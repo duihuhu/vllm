@@ -1,0 +1,170 @@
+{
+  "benchmark": "vllm_edge_residual_request_rate",
+  "status": "pass",
+  "date": "2026-06-29",
+  "mode": "base_only",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "lora": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "requests": 4,
+  "request_rate": 2.0,
+  "batch_size": 2,
+  "warmup_batches": 1,
+  "max_tokens": 2,
+  "engine_init_s": 11.885937979008304,
+  "summary": {
+    "requests": 4,
+    "completed": 4,
+    "p50_ttft_ms": 162.34608949162066,
+    "p95_ttft_ms": 162.51820599427447,
+    "p99_ttft_ms": 162.51820599427447,
+    "mean_ttft_ms": 162.34608949162066,
+    "p95_tpot_ms": 81.25910299713723,
+    "p99_tpot_ms": 81.25910299713723,
+    "mean_tpot_ms": 81.17304474581033,
+    "p95_e2e_ms": 162.51820599427447,
+    "p99_e2e_ms": 162.51820599427447,
+    "throughput_req_s": 2.7094530170043947,
+    "slo_attainment": 1.0
+  },
+  "provider_trace_summary": {
+    "provider_calls": 0,
+    "calls_by_layer": {},
+    "calls_by_port": {},
+    "wire_dtypes_by_layer": {},
+    "server_compute_ms": 0,
+    "mean_provider_compute_ms": 0.0,
+    "p95_provider_compute_ms": 0.0,
+    "activation_bytes": 0,
+    "delta_bytes": 0,
+    "unique_backends": []
+  },
+  "edge_lora_scheduler_policy": null,
+  "warmup_rows": [
+    {
+      "warmup_id": 0,
+      "batch_size": 2,
+      "elapsed_ms": 251.81545200757682,
+      "generated_texts": [
+        " What is",
+        " The cat"
+      ],
+      "trace": {
+        "provider_calls": 0,
+        "calls_by_layer": {},
+        "calls_by_port": {},
+        "wire_dtypes_by_layer": {},
+        "server_compute_ms": 0,
+        "mean_provider_compute_ms": 0.0,
+        "p95_provider_compute_ms": 0.0,
+        "activation_bytes": 0,
+        "delta_bytes": 0,
+        "unique_backends": []
+      }
+    }
+  ],
+  "request_rows": [
+    {
+      "request_id": 0,
+      "batch_start": 0,
+      "batch_size": 2,
+      "scheduled_arrival_s": 0.3971682636163758,
+      "batch_scheduled_arrival_s": 0.6093636684780308,
+      "dispatch_lag_ms": 212.195404861655,
+      "ttft_ms": 162.51820599427447,
+      "tpot_ms": 81.25910299713723,
+      "e2e_ms": 162.51820599427447,
+      "generated_text": " What is",
+      "batch_trace": {
+        "provider_calls": 0,
+        "calls_by_layer": {},
+        "calls_by_port": {},
+        "wire_dtypes_by_layer": {},
+        "server_compute_ms": 0,
+        "mean_provider_compute_ms": 0.0,
+        "p95_provider_compute_ms": 0.0,
+        "activation_bytes": 0,
+        "delta_bytes": 0,
+        "unique_backends": []
+      },
+      "expected_provider_calls_for_batch": 0
+    },
+    {
+      "request_id": 1,
+      "batch_start": 0,
+      "batch_size": 2,
+      "scheduled_arrival_s": 0.6093636684780308,
+      "batch_scheduled_arrival_s": 0.6093636684780308,
+      "dispatch_lag_ms": 0.0,
+      "ttft_ms": 162.51820599427447,
+      "tpot_ms": 81.25910299713723,
+      "e2e_ms": 162.51820599427447,
+      "generated_text": " The cat",
+      "batch_trace": {
+        "provider_calls": 0,
+        "calls_by_layer": {},
+        "calls_by_port": {},
+        "wire_dtypes_by_layer": {},
+        "server_compute_ms": 0,
+        "mean_provider_compute_ms": 0.0,
+        "p95_provider_compute_ms": 0.0,
+        "activation_bytes": 0,
+        "delta_bytes": 0,
+        "unique_backends": []
+      },
+      "expected_provider_calls_for_batch": 0
+    },
+    {
+      "request_id": 2,
+      "batch_start": 2,
+      "batch_size": 2,
+      "scheduled_arrival_s": 1.5410486206445166,
+      "batch_scheduled_arrival_s": 1.7113070278833036,
+      "dispatch_lag_ms": 170.25840723878693,
+      "ttft_ms": 162.17397298896685,
+      "tpot_ms": 81.08698649448343,
+      "e2e_ms": 162.17397298896685,
+      "generated_text": " The answer",
+      "batch_trace": {
+        "provider_calls": 0,
+        "calls_by_layer": {},
+        "calls_by_port": {},
+        "wire_dtypes_by_layer": {},
+        "server_compute_ms": 0,
+        "mean_provider_compute_ms": 0.0,
+        "p95_provider_compute_ms": 0.0,
+        "activation_bytes": 0,
+        "delta_bytes": 0,
+        "unique_backends": []
+      },
+      "expected_provider_calls_for_batch": 0
+    },
+    {
+      "request_id": 3,
+      "batch_start": 2,
+      "batch_size": 2,
+      "scheduled_arrival_s": 1.7113070278833036,
+      "batch_scheduled_arrival_s": 1.7113070278833036,
+      "dispatch_lag_ms": 0.0,
+      "ttft_ms": 162.17397298896685,
+      "tpot_ms": 81.08698649448343,
+      "e2e_ms": 162.17397298896685,
+      "generated_text": " The user",
+      "batch_trace": {
+        "provider_calls": 0,
+        "calls_by_layer": {},
+        "calls_by_port": {},
+        "wire_dtypes_by_layer": {},
+        "server_compute_ms": 0,
+        "mean_provider_compute_ms": 0.0,
+        "p95_provider_compute_ms": 0.0,
+        "activation_bytes": 0,
+        "delta_bytes": 0,
+        "unique_backends": []
+      },
+      "expected_provider_calls_for_batch": 0
+    }
+  ],
+  "provider_trace_path": "multiLora/experiments/vllm_base_only_request_rate_qwen3_0p6b_warm_r4_b2_20260629.provider_trace.jsonl",
+  "validation_errors": [],
+  "boundary": "In-process LLM.generate micro-batch harness. edge_residual uses the real vLLM forward path with Jetson residual provider; local_lora and base_only are same-harness controls. This is a bridge toward OpenAI serving request-rate proof, not the final production server result."
+}

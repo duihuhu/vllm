@@ -1,0 +1,105 @@
+{
+  "date": "2026-06-29",
+  "experiment": "vllm_local_vs_edge_repeated_diagnosis",
+  "local_source": "multiLora/experiments/vllm_local_lora_repeated_generate_qwen3_0p6b_meow_r6_i0p2_20260629.json",
+  "edge_source": "multiLora/experiments/vllm_edge_residual_repeated_generate_qwen3_0p6b_meow_r6_i0p2_roundtrip_20260629.json",
+  "trace_source": "multiLora/experiments/vllm_edge_residual_repeated_generate_qwen3_0p6b_meow_r6_i0p2_roundtrip_20260629.provider_trace.jsonl",
+  "local_summary": {
+    "mean_generate_ms": 370.5068688286701,
+    "p50_generate_ms": 321.71918600215577,
+    "p95_generate_ms": 523.7939980142983,
+    "p99_generate_ms": 563.2630340202013,
+    "throughput_rounds_per_s": 2.69900529283418
+  },
+  "edge_summary": {
+    "mean_generate_ms": 6276.360342172363,
+    "p50_generate_ms": 5835.921687001246,
+    "p95_generate_ms": 8715.88486575638,
+    "p99_generate_ms": 9426.53878115234,
+    "throughput_rounds_per_s": 0.15932800946446007,
+    "expected_provider_calls_per_round": 20,
+    "total_provider_trace_rows": 120,
+    "total_server_compute_ms": 67.93746999999999
+  },
+  "provider_roundtrip_summary": {
+    "calls": 120,
+    "total_ms": 29646.72764710849,
+    "mean_ms": 247.0560637259041,
+    "p95_ms": 960.5774630705123,
+    "p99_ms": 1328.271448987944,
+    "max_ms": 1425.6394259864464
+  },
+  "payload_summary": {
+    "request_payload_bytes": 1775592,
+    "response_payload_bytes": 2484789
+  },
+  "per_round": [
+    {
+      "round_id": 0,
+      "local_generate_ms": 573.1302930216771,
+      "edge_generate_ms": 5880.050100007793,
+      "edge_server_compute_ms": 16.374996000000003,
+      "edge_rpc_roundtrip_sum_ms": 4573.488217021804,
+      "edge_rpc_roundtrip_mean_ms": 228.67441085109022,
+      "edge_rpc_roundtrip_p95_ms": 772.3731543534091,
+      "edge_rpc_roundtrip_max_ms": 1425.6394259864464,
+      "edge_provider_calls": 20
+    },
+    {
+      "round_id": 1,
+      "local_generate_ms": 375.7851129921619,
+      "edge_generate_ms": 5481.565295020118,
+      "edge_server_compute_ms": 10.154202999999999,
+      "edge_rpc_roundtrip_sum_ms": 4941.586400964297,
+      "edge_rpc_roundtrip_mean_ms": 247.07932004821487,
+      "edge_rpc_roundtrip_p95_ms": 705.0379987427735,
+      "edge_rpc_roundtrip_max_ms": 1185.997647990007,
+      "edge_provider_calls": 20
+    },
+    {
+      "round_id": 2,
+      "local_generate_ms": 322.08140098373406,
+      "edge_generate_ms": 5791.793273994699,
+      "edge_server_compute_ms": 10.098870999999999,
+      "edge_rpc_roundtrip_sum_ms": 5262.438101053704,
+      "edge_rpc_roundtrip_mean_ms": 263.1219050526852,
+      "edge_rpc_roundtrip_p95_ms": 808.2471423360407,
+      "edge_rpc_roundtrip_max_ms": 1360.7080779911485,
+      "edge_provider_calls": 20
+    },
+    {
+      "round_id": 3,
+      "local_generate_ms": 318.89506898005493,
+      "edge_generate_ms": 9604.20226000133,
+      "edge_server_compute_ms": 10.332894,
+      "edge_rpc_roundtrip_sum_ms": 5117.779532040004,
+      "edge_rpc_roundtrip_mean_ms": 255.88897660200018,
+      "edge_rpc_roundtrip_p95_ms": 797.9863484040835,
+      "edge_rpc_roundtrip_max_ms": 951.6535870207008,
+      "edge_provider_calls": 20
+    },
+    {
+      "round_id": 4,
+      "local_generate_ms": 311.7923659738153,
+      "edge_generate_ms": 4849.618440988706,
+      "edge_server_compute_ms": 10.427229,
+      "edge_rpc_roundtrip_sum_ms": 4271.40397101175,
+      "edge_rpc_roundtrip_mean_ms": 213.57019855058752,
+      "edge_rpc_roundtrip_p95_ms": 541.997760352388,
+      "edge_rpc_roundtrip_max_ms": 1169.76690600859,
+      "edge_provider_calls": 20
+    },
+    {
+      "round_id": 5,
+      "local_generate_ms": 321.3569710205775,
+      "edge_generate_ms": 6050.932683021529,
+      "edge_server_compute_ms": 10.549276999999998,
+      "edge_rpc_roundtrip_sum_ms": 5480.031425016932,
+      "edge_rpc_roundtrip_mean_ms": 274.0015712508466,
+      "edge_rpc_roundtrip_p95_ms": 1133.1240015148069,
+      "edge_rpc_roundtrip_max_ms": 1189.9889779742807,
+      "edge_provider_calls": 20
+    }
+  ],
+  "diagnosis": "Local LoRA repeated generate is sub-second, while edge residual repeated generate is multi-second. The edge provider RPC roundtrip sum accounts for most of the edge generate latency, whereas Jetson server compute is about 10 ms per steady round. The next optimization should reduce serial fine-grained RPCs by grouping module calls, parallelizing providers, or moving toward a serving-level batched scheduler."
+}

@@ -1,0 +1,178 @@
+{
+  "benchmark": "cloud_weakness_vs_ours_sensitivity_summary",
+  "date": "2026-06-29",
+  "interpretation": [
+    "All-cloud unlimited-hot-cache is still the raw latency upper bound; our optimized target is about one measured grouped remote RTT behind it when cloud parallelism is strong.",
+    "The relevant weak baseline is all-cloud with limited LoRA residency. Under cloud cache=8 slots and 10/50/100 Zipf adapters, optimized ours improves p95 TTFT in all tested scenarios, including conservative 100ms cloud miss cost and cloud_workers=4.",
+    "For cloud_workers=4 and only 100ms cloud miss cost, optimized ours improves p95 but SLO wins only 3/12 scenarios, so the claim should be p95/tail/Pareto improvement, not unconditional SLO dominance.",
+    "Current-measured ours does not beat a strong cloud baseline at 100ms cloud miss cost; it needs the planned fused codec, persistent worker, and request-rate serving path to support the final performance claim.",
+    "Current-measured ours beats cache-limited cloud p95 once cloud miss cost is 500ms or measured PEFT load scale, but SLO wins remain partial under cloud_workers=4."
+  ],
+  "rows": [
+    {
+      "cloud_workers": 1,
+      "file": "cloud_weakness_vs_ours_current_measured_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -8775794.146465247,
+      "mean_p95_delta_vs_cloud_hot_ms": -3038.367021735118,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.7504333333333333,
+      "our_mode": "current_measured",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -109553.63859709675
+    },
+    {
+      "cloud_workers": 4,
+      "file": "cloud_weakness_vs_ours_current_measured_cloudload100_cloudw4_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": 62.66189042638329,
+      "mean_p95_delta_vs_cloud_hot_ms": 162.66189042638328,
+      "mean_slo_delta_vs_cache_limited_cloud": -0.24741666666666667,
+      "our_mode": "current_measured",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 0,
+        "ours_better_slo_vs_cache_limited_cloud": 0,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": 112.81740036231838
+    },
+    {
+      "cloud_workers": 4,
+      "file": "cloud_weakness_vs_ours_current_measured_cloudload500_cloudw4_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -337.33810957361675,
+      "mean_p95_delta_vs_cloud_hot_ms": 162.66189042638328,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.09284999999999999,
+      "our_mode": "current_measured",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 7,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -287.1825996376817
+    },
+    {
+      "cloud_workers": 4,
+      "file": "cloud_weakness_vs_ours_current_measured_measured_nonblocking_cloudw4_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -5753.703085574822,
+      "mean_p95_delta_vs_cloud_hot_ms": 162.66189042638328,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.09284999999999999,
+      "our_mode": "current_measured",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 7,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -5703.547575638886
+    },
+    {
+      "cloud_workers": 1,
+      "file": "cloud_weakness_vs_ours_optimized_target_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -8775885.357716523,
+      "mean_p95_delta_vs_cloud_hot_ms": -3129.5782730115016,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.9983666666666666,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -109618.24259094764
+    },
+    {
+      "cloud_workers": 1,
+      "file": "cloud_weakness_vs_ours_optimized_target_cloudload100_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -3183.0637129016245,
+      "mean_p95_delta_vs_cloud_hot_ms": -3129.5782730115016,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.3167833333333333,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -28.54936084999997
+    },
+    {
+      "cloud_workers": 4,
+      "file": "cloud_weakness_vs_ours_optimized_target_cloudload100_cloudw4_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -28.54936084999997,
+      "mean_p95_delta_vs_cloud_hot_ms": 71.45063915000001,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.0005166666666666653,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 3,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -28.54936084999997
+    },
+    {
+      "cloud_workers": 1,
+      "file": "cloud_weakness_vs_ours_optimized_target_cloudload500_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -3520.8849866937067,
+      "mean_p95_delta_vs_cloud_hot_ms": -3129.5782730115016,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.5154166666666666,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -428.54936085
+    },
+    {
+      "cloud_workers": 4,
+      "file": "cloud_weakness_vs_ours_optimized_target_cloudload500_cloudw4_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -428.54936085,
+      "mean_p95_delta_vs_cloud_hot_ms": 71.45063915000001,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.3407833333333333,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -428.54936085
+    },
+    {
+      "cloud_workers": 1,
+      "file": "cloud_weakness_vs_ours_optimized_target_measured_nonblocking_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -8471.030718327322,
+      "mean_p95_delta_vs_cloud_hot_ms": -3129.5782730115016,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.5154166666666666,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -5844.914336851205
+    },
+    {
+      "cloud_workers": 4,
+      "file": "cloud_weakness_vs_ours_optimized_target_measured_nonblocking_cloudw4_20260629.json",
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -5844.914336851205,
+      "mean_p95_delta_vs_cloud_hot_ms": 71.45063915000001,
+      "mean_slo_delta_vs_cache_limited_cloud": 0.3407833333333333,
+      "our_mode": "optimized_target",
+      "summary": {
+        "caveat": "Trace-level proxy. all_cloud_unlimited_hot_cache is the raw latency upper bound; all_cloud_cache_limited_lru exposes the multi-adapter weakness by charging measured LoRA load cost on cache misses.",
+        "ours_better_p95_vs_cache_limited_cloud": 12,
+        "ours_better_slo_vs_cache_limited_cloud": 12,
+        "scenarios": 12
+      },
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -5844.914336851205
+    }
+  ]
+}

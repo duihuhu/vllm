@@ -47,11 +47,15 @@ from vllm.v1.kv_cache_interface import (
 from vllm.v1.outputs import EMPTY_MODEL_RUNNER_OUTPUT
 from vllm.v1.sample.metadata import SamplingMetadata
 from vllm.v1.spec_decode.metadata import SpecDecodeMetadata
-from vllm.v1.worker.gpu.lora_utils import LoraState
+from vllm.v1.worker.gpu.lora_utils import (
+    LoraState,
+    edge_lora_requires_eager_cudagraph,
+)
 from vllm.v1.worker.gpu.mm.encoder_cache import EncoderCache
 from vllm.v1.worker.gpu.mm.lora import set_active_mm_loras
 from vllm.v1.worker.gpu_input_batch import InputBatch
 from vllm.v1.worker.gpu_model_runner import GPUModelRunner
+from vllm.v1.worker.lora_model_runner_mixin import LoRAModelRunnerMixin
 from vllm.v1.worker.utils import select_common_block_size
 
 BLOCK_SIZE = 16
@@ -405,6 +409,219 @@ def test_update_states_new_request(model_runner, dist_init):
     assert _is_req_added(model_runner, req_id)
     assert _is_req_scheduled(model_runner, req_id)
     assert _is_req_state_block_table_match(model_runner, req_id)
+
+
+def test_update_states_edge_lora_execution_metadata(monkeypatch):
+    class FakeLateInteractionRunner:
+        def on_requests_finished(self, finished_req_ids):
+            pass
+
+    class FakeInputBatch:
+        def __init__(self):
+            self.req_id_to_index = {}
+            self.edge_lora_execution_metadata = None
+
+        def remove_request(self, req_id):
+            pass
+
+        def update_edge_lora_execution_metadata(self, metadata, scheduled_req_ids):
+            self.edge_lora_execution_metadata = {
+                req_id: req_metadata
+                for req_id, req_metadata in (metadata or {}).items()
+                if req_id in scheduled_req_ids
+            }
+
+        def condense(self):
+            pass
+
+        def refresh_metadata(self):
+            pass
+
+    model_runner = object.__new__(GPUModelRunner)
+    model_runner.requests = {}
+    model_runner.num_prompt_logprobs = {}
+    model_runner.late_interaction_runner = FakeLateInteractionRunner()
+    model_runner.input_batch = FakeInputBatch()
+    model_runner.encoder_cache = {}
+    model_runner.speculative_config = None
+    model_runner.use_async_spec_decode = False
+    model_runner.kv_cache_config = SimpleNamespace(kv_cache_groups=[])
+    model_runner.reorder_batch_threshold = None
+    monkeypatch.setattr(
+        gpu_model_runner_module,
+        "get_pp_group",
+        lambda: SimpleNamespace(is_last_rank=True),
+    )
+
+    scheduler_output = SchedulerOutput.make_empty()
+    scheduler_output.num_scheduled_tokens = {"req_0": 1, "req_1": 1}
+    scheduler_output.total_num_scheduled_tokens = 2
+    scheduler_output.edge_lora_execution_metadata = {
+        "req_0": {
+            "chosen_precision": "int8",
+            "block_layers": 12,
+        },
+        "req_1": {
+            "chosen_precision": "int4",
+            "block_layers": 8,
+        },
+        "req_2": {
+            "chosen_precision": "fp16",
+            "block_layers": 36,
+        },
+    }
+
+    model_runner._update_states(scheduler_output)
+
+    assert model_runner.input_batch.edge_lora_execution_metadata == {
+        "req_0": {
+            "chosen_precision": "int8",
+            "block_layers": 12,
+        },
+        "req_1": {
+            "chosen_precision": "int4",
+            "block_layers": 8,
+        },
+    }
+
+
+def test_v2_lora_state_forwards_edge_lora_execution_metadata():
+    lora_state = LoraState(max_num_reqs=4)
+    lora_request = LoRARequest("adapter", 1, "/tmp/adapter")
+    lora_state.add_request("req_a", 0, lora_request)
+    lora_state.add_request("req_b", 1, None)
+    lora_state.update_edge_lora_execution_metadata(
+        {
+            "req_a": {"policy": "edge", "module_names": ["q_proj"]},
+            "req_c": {"policy": "stale"},
+        },
+        {"req_a", "req_b"},
+    )
+
+    (
+        prompt_lora_mapping,
+        token_lora_mapping,
+        lora_requests,
+        edge_lora_execution_metadata,
+        edge_lora_token_adapter_identities,
+    ) = lora_state.make_lora_inputs(
+        ["req_a", "req_b"],
+        np.array([0, 1], dtype=np.int32),
+        np.array([2, 1], dtype=np.int32),
+    )
+
+    assert prompt_lora_mapping == (1, 0)
+    assert token_lora_mapping == (1, 1, 0)
+    assert lora_requests == {lora_request}
+    assert edge_lora_execution_metadata == {
+        "req_a": {"policy": "edge", "module_names": ["q_proj"]}
+    }
+    assert edge_lora_token_adapter_identities == ("req_a", "req_a", None)
+
+    lora_state.update_edge_lora_execution_metadata(None, {"req_a"})
+    assert lora_state.make_lora_inputs(
+        ["req_a"],
+        np.array([0], dtype=np.int32),
+        np.array([1], dtype=np.int32),
+    )[3:] == (None, None)
+
+    lora_state.update_edge_lora_execution_metadata(
+        {"req_a": {"policy": "edge"}},
+        {"req_a"},
+    )
+    lora_state.remove_request("req_a")
+    assert lora_state.edge_lora_execution_metadata == {}
+
+    lora_state.add_request("req_a", 0, lora_request)
+    lora_state.update_edge_lora_execution_metadata(
+        {
+            "req_a": {
+                "edge_lora_adapter_identity": "adapter_alias",
+                "edge_lora_physical_adapter_identity": "adapter_source",
+            }
+        },
+        {"req_a"},
+    )
+    assert lora_state.make_lora_inputs(
+        ["req_a"],
+        np.array([0], dtype=np.int32),
+        np.array([2], dtype=np.int32),
+    )[4] == ("adapter_source", "adapter_source")
+
+
+def test_edge_lora_metadata_requires_eager_cudagraph(monkeypatch):
+    metadata = {"req_a": {"policy": "edge"}}
+
+    assert edge_lora_requires_eager_cudagraph(metadata)
+    assert not edge_lora_requires_eager_cudagraph(None)
+    assert not edge_lora_requires_eager_cudagraph({})
+
+    monkeypatch.setenv("VLLM_EDGE_LORA_EAGER_CUDAGRAPH", "0")
+    assert not edge_lora_requires_eager_cudagraph(metadata)
+
+
+def test_set_active_loras_forwards_edge_lora_execution_metadata():
+    metadata = {
+        "req_0": {
+            "chosen_precision": "int8",
+            "block_layers": 12,
+        }
+    }
+    captured = {}
+
+    class FakeInputBatch:
+        edge_lora_execution_metadata = metadata
+
+        def make_lora_inputs(self, num_scheduled_tokens, num_sampled_tokens):
+            captured["num_scheduled_tokens"] = tuple(num_scheduled_tokens.tolist())
+            captured["num_sampled_tokens"] = tuple(num_sampled_tokens.tolist())
+            lora_request = LoRARequest(
+                lora_name="adapter_1",
+                lora_int_id=1,
+                lora_path="/not/a/real/path",
+            )
+            return (1,), (1, 1), {lora_request}
+
+        def make_edge_lora_token_adapter_identities(self, num_scheduled_tokens):
+            captured["edge_identity_tokens"] = tuple(
+                num_scheduled_tokens.tolist())
+            return ("adapter_1", "adapter_1")
+
+    class FakeRunner(LoRAModelRunnerMixin):
+        def _set_active_loras(
+            self,
+            prompt_lora_mapping,
+            token_lora_mapping,
+            lora_requests,
+            mapping_type=LoRAMappingType.LANGUAGE,
+            edge_lora_execution_metadata=None,
+            edge_lora_token_adapter_identities=None,
+        ):
+            captured["prompt_lora_mapping"] = prompt_lora_mapping
+            captured["token_lora_mapping"] = token_lora_mapping
+            captured["lora_requests"] = lora_requests
+            captured["mapping_type"] = mapping_type
+            captured["edge_lora_execution_metadata"] = (
+                edge_lora_execution_metadata
+            )
+            captured["edge_lora_token_adapter_identities"] = (
+                edge_lora_token_adapter_identities)
+
+    FakeRunner().set_active_loras(
+        FakeInputBatch(),
+        np.array([2], dtype=np.int32),
+        np.array([1], dtype=np.int32),
+    )
+
+    assert captured["num_scheduled_tokens"] == (2,)
+    assert captured["num_sampled_tokens"] == (1,)
+    assert captured["prompt_lora_mapping"] == (1,)
+    assert captured["token_lora_mapping"] == (1, 1)
+    assert captured["mapping_type"] is LoRAMappingType.LANGUAGE
+    assert captured["edge_lora_execution_metadata"] is metadata
+    assert captured["edge_identity_tokens"] == (2,)
+    assert captured["edge_lora_token_adapter_identities"] == (
+        "adapter_1", "adapter_1")
 
 
 def test_update_states_request_finished(model_runner, dist_init):

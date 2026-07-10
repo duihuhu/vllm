@@ -1,0 +1,19 @@
+{
+  "experiments": [
+    {
+      "name": "replace_with_medium_lora_name",
+      "model": "/root/.cache/huggingface/hub/models--ORG--BASE_MODEL/snapshots/SNAPSHOT",
+      "adapter": "/root/.cache/huggingface/hub/models--ORG--PEFT_LORA_ADAPTER/snapshots/SNAPSHOT",
+      "prompts": "multiLora/experiments/replace_with_task_prompts.jsonl",
+      "target": "replace_with_expected_marker_or_label",
+      "layers": 28,
+      "keep": 8,
+      "strategies": ["none", "full", "early", "middle", "late", "random"],
+      "max_new_tokens": 64,
+      "dtype": "float16",
+      "device_map": "cuda:0",
+      "cuda_visible_devices": "1",
+      "seed": 1
+    }
+  ]
+}

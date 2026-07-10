@@ -1,0 +1,364 @@
+{
+  "prompts": "multiLora/experiments/gsm8k_math_prompts_short_answer_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "esoresoresor форумium梢梢梢",
+          "match": "number",
+          "prediction": "",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": "ereephphphph.ph.ph.ph",
+          "match": "number",
+          "prediction": "",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": "utzplant磺磺ulum苛率率",
+          "match": "number",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "-Mail_alias_alias_alias_alias_alias_alias_alias",
+          "match": "number",
+          "prediction": "",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": "ectiktイイイイイイ",
+          "match": "number",
+          "prediction": "",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "secodontptomogenogenogenogenogen",
+          "match": "number",
+          "prediction": "",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": "ipientipientлярлярansomectectect",
+          "match": "number",
+          "prediction": "",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": "utzReciumumiumiumiumiye",
+          "match": "number",
+          "prediction": "",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": "ect솟率率率率率率",
+          "match": "number",
+          "prediction": "",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionereeOkiototoxicostonostonoston",
+          "match": "number",
+          "prediction": "",
+          "request_id": 9,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": "utzitarian磺磺磺磺磺磺",
+          "match": "number",
+          "prediction": "",
+          "request_id": 10,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": "eree磺磺磺izer磺izerizer",
+          "match": "number",
+          "prediction": "",
+          "request_id": 11,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " security/security/security/security/security/security/securitysec",
+          "match": "number",
+          "prediction": "",
+          "request_id": 12,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "ogyogyogyogyogyogyogyogy",
+          "match": "number",
+          "prediction": "",
+          "request_id": 13,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": "率为码码码码码码码",
+          "match": "number",
+          "prediction": "",
+          "request_id": 14,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "heimer Nitipientipientipientipientipientipient",
+          "match": "number",
+          "prediction": "",
+          "request_id": 15,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion距lorlorurenurenurenuren",
+          "match": "number",
+          "prediction": "",
+          "request_id": 16,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": "注明来源磺磺磺磺磺磺磺",
+          "match": "number",
+          "prediction": "",
+          "request_id": 17,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": "ipient磺磺磺وء磺颇磺",
+          "match": "number",
+          "prediction": "",
+          "request_id": 18,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": "aciaereeiotoston Ten Ten Ten Ten",
+          "match": "number",
+          "prediction": "",
+          "request_id": 19,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_short_all_cloud_hot_a10_r4_20260702.json",
+      "label": "all_cloud_hot_short_quality_a10_r4_20260702",
+      "mode": "all_cloud_hot",
+      "p95_e2e_ms": 64.64159962197301,
+      "p95_tpot_ms": 5.3406376004984075,
+      "p95_ttft_ms": 33.05932548537385,
+      "requests": 20,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 5.979389588322191
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "esor磺磺磺磺ompompomp",
+          "match": "number",
+          "prediction": "",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": "ipientSec.Net.Net.Net.Net.Net.Net",
+          "match": "number",
+          "prediction": "",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": "ious谅谅oonsoshoshoshoons",
+          "match": "number",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "_alias_alias_alias_alias_alias_alias_alias_alias",
+          "match": "number",
+          "prediction": "",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": "utz数数数数数数数",
+          "match": "number",
+          "prediction": "",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "麻痹麻痹麻痹吸引庭庭庭庭",
+          "match": "number",
+          "prediction": "",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": "ipientipientлярлярansomectectect",
+          "match": "number",
+          "prediction": "",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": "andom磺Ptr磺ect磺otooto",
+          "match": "number",
+          "prediction": "",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": "ectectMyogyogyogyogy Norton",
+          "match": "number",
+          "prediction": "",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": "Recarmorarmorarmorarmorarmorarmorerts",
+          "match": "number",
+          "prediction": "",
+          "request_id": 9,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": "utz磺磺磺磺磺磺磺",
+          "match": "number",
+          "prediction": "",
+          "request_id": 10,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": "ясь Secipient Syn Syn Syn Sec Sec",
+          "match": "number",
+          "prediction": "",
+          "request_id": 11,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": "Recез端端端端端夜",
+          "match": "number",
+          "prediction": "",
+          "request_id": 12,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺ipientSkipLoginLogin派人派人Group",
+          "match": "number",
+          "prediction": "",
+          "request_id": 13,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": "不负erts帖帖帖帖恶恶",
+          "match": "number",
+          "prediction": "",
+          "request_id": 14,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺aporaporapor素素素素",
+          "match": "number",
+          "prediction": "",
+          "request_id": 15,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": "utzator.tarerts.taripientariatariat",
+          "match": "number",
+          "prediction": "",
+          "request_id": 16,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": "ясьез酌omenizen毒毒毒",
+          "match": "number",
+          "prediction": "",
+          "request_id": 17,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": "utzertsantorantorantorสงสงสง",
+          "match": "number",
+          "prediction": "",
+          "request_id": 18,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": "적atoratorectator numerator numer",
+          "match": "number",
+          "prediction": "",
+          "request_id": 19,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_short_ours_bounded_gate5s_a10_r4_20260702.json",
+      "label": "ours_bounded_short_quality_a10_r4_gate5s_20260702",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 56.843827848206274,
+      "p95_tpot_ms": 4.495049295448033,
+      "p95_ttft_ms": 31.492732945480384,
+      "requests": 20,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 5.992312838833265
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 4.495049295448033,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 2
+  }
+}

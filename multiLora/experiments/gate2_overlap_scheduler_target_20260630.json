@@ -1,0 +1,142 @@
+{
+  "coalesced_context": [
+    {
+      "anchor": "b8_grouped_mean",
+      "anchor_ms": 71.45063915,
+      "required_hidden_fraction": 0.7200864787505543,
+      "target_ms": 20.0,
+      "visible_fraction": 0.2799135212494457
+    },
+    {
+      "anchor": "b8_grouped_mean",
+      "anchor_ms": 71.45063915,
+      "required_hidden_fraction": 0.8600432393752772,
+      "target_ms": 10.0,
+      "visible_fraction": 0.13995676062472284
+    },
+    {
+      "anchor": "b16_grouped_p95",
+      "anchor_ms": 131.262228,
+      "required_hidden_fraction": 0.8476332429767991,
+      "target_ms": 20.0,
+      "visible_fraction": 0.15236675702320093
+    },
+    {
+      "anchor": "b16_grouped_p95",
+      "anchor_ms": 131.262228,
+      "required_hidden_fraction": 0.9238166214883995,
+      "target_ms": 10.0,
+      "visible_fraction": 0.07618337851160047
+    }
+  ],
+  "date": "2026-06-30",
+  "e2e_budget_context": {
+    "mean_budget_e2e_cache_ms": 37.317220947272745,
+    "mean_budget_tpot_cache_ms": 10.811245474816669,
+    "p10_budget_e2e_cache_ms": 21.441889526395244
+  },
+  "experiment": "gate2_overlap_scheduler_target",
+  "interpretation": [
+    "The measured 57.71 ms qkv p95 is network-floor dominated, so kernel optimization alone cannot prove the 40 ms gate on the current 100.119.* path.",
+    "Gate 2 should target effective residual <=20 ms. With the measured 57.71 ms provider p95, that means hiding 37.71 ms, or 65.3% of the provider latency.",
+    "A TPOT-start target of 10 ms needs hiding 47.71 ms, or 82.7%. This is an aggressive scheduler target and still needs measured TPOT/e2e validation."
+  ],
+  "scheduler_design": {
+    "batch_coalescing": "Group compatible provider calls by adapter, module, precision, and shape so a batch scheduler hides network RTT behind useful work.",
+    "critical_path_model": "visible_wait_ms = max(0, provider_ready_ms - need_time_ms). The raw provider round trip can remain about 57 ms as long as the scheduler starts it early enough.",
+    "decode_overlap": "For decode, issue the next provider residual while the current token step, cloud GEMM, or other batched requests are running.",
+    "future_cache": "Keep per-request/provider futures keyed by adapter/module/token step; if the future is ready, residual wait is zero, otherwise wait only for the remaining tail.",
+    "request_queue_prefetch": "Start provider work when the request enters the serving queue or when an adapter/cache decision is known, not when the layer blocks."
+  },
+  "source_provider": {
+    "compute_mean_ms": 0.49194249999999995,
+    "conclusion": "The measured qkv smoke p95 residual is essentially the same as the 5090->Jetson overlay ping RTT. Compute is below 1 ms. On the current 100.119.* path, Gate 1 <40 ms cannot be proven by kernel optimization alone; it needs a lower-latency network path or serving-level overlap/hiding.",
+    "mean_residual_ms": 57.540278,
+    "p95_residual_ms": 57.71158255,
+    "ping_avg_ms": 57.435
+  },
+  "sources": [
+    "multiLora/experiments/gate1_network_floor_summary_20260630.json",
+    "multiLora/experiments/residual_gate_sensitivity_20260630.json",
+    "multiLora/experiments/e2e_residual_budget_a50a100_20260630.json",
+    "multiLora/experiments/coalesced_overlap_target_20260630.json",
+    "multiLora/experiments/multi_adapter_request_rate_benchmark.py"
+  ],
+  "targets": [
+    {
+      "gate_projection": {
+        "comparisons": 48,
+        "e2e_win_rate_vs_cache": 0.3333333333333333,
+        "e2e_win_rate_vs_hot": 0.3125,
+        "e2e_wins_vs_cache": 16,
+        "e2e_wins_vs_hot": 15,
+        "residual_ms": 40.0,
+        "tpot_win_rate_vs_cache": 0.0625,
+        "tpot_win_rate_vs_hot": 0.16666666666666666,
+        "tpot_wins_vs_cache": 3,
+        "tpot_wins_vs_hot": 8
+      },
+      "required_hidden_fraction": 0.3068982302582864,
+      "required_hidden_ms": 17.711582550000003,
+      "required_prefetch_lead_ms": 17.711582550000003,
+      "target_effective_residual_ms": 40.0,
+      "visible_fraction": 0.6931017697417137
+    },
+    {
+      "gate_projection": {
+        "comparisons": 48,
+        "e2e_win_rate_vs_cache": 0.9791666666666666,
+        "e2e_win_rate_vs_hot": 0.6458333333333334,
+        "e2e_wins_vs_cache": 47,
+        "e2e_wins_vs_hot": 31,
+        "residual_ms": 20.0,
+        "tpot_win_rate_vs_cache": 0.3125,
+        "tpot_win_rate_vs_hot": 0.3333333333333333,
+        "tpot_wins_vs_cache": 15,
+        "tpot_wins_vs_hot": 16
+      },
+      "required_hidden_fraction": 0.6534491151291432,
+      "required_hidden_ms": 37.71158255,
+      "required_prefetch_lead_ms": 37.71158255,
+      "target_effective_residual_ms": 20.0,
+      "visible_fraction": 0.34655088487085683
+    },
+    {
+      "gate_projection": {
+        "comparisons": 48,
+        "e2e_win_rate_vs_cache": 1.0,
+        "e2e_win_rate_vs_hot": 0.9791666666666666,
+        "e2e_wins_vs_cache": 48,
+        "e2e_wins_vs_hot": 47,
+        "residual_ms": 10.0,
+        "tpot_win_rate_vs_cache": 0.3958333333333333,
+        "tpot_win_rate_vs_hot": 0.4791666666666667,
+        "tpot_wins_vs_cache": 19,
+        "tpot_wins_vs_hot": 23
+      },
+      "required_hidden_fraction": 0.8267245575645716,
+      "required_hidden_ms": 47.71158255,
+      "required_prefetch_lead_ms": 47.71158255,
+      "target_effective_residual_ms": 10.0,
+      "visible_fraction": 0.17327544243542836
+    }
+  ],
+  "validation": {
+    "benchmark_entry": "multi_adapter_request_rate_benchmark.py now supports --edge-overlap-ttft-lead-ms and --edge-overlap-tpot-lead-ms so raw provider residual and visible residual can be logged separately.",
+    "gate2_pass_condition": "p95(provider_wait_ms) <= 20 ms",
+    "required_trace_fields": [
+      "provider_start_ms",
+      "provider_ready_ms",
+      "need_time_ms",
+      "provider_wait_ms",
+      "provider_raw_roundtrip_ms",
+      "provider_hidden_ms",
+      "provider_hidden_fraction",
+      "provider_batch_size",
+      "adapter_id",
+      "module_name",
+      "token_index"
+    ],
+    "tpot_start_condition": "p95(provider_wait_ms) <= 10 ms"
+  }
+}

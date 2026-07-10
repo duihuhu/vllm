@@ -1,0 +1,75 @@
+{
+  "benchmark": "edge_lora_provider_torch_cuda_codec_loopback_verify",
+  "output_devices": [
+    "cuda:0",
+    "cuda:0",
+    "cuda:0"
+  ],
+  "output_sums": [
+    24.0,
+    24.0,
+    24.0
+  ],
+  "provider_meta": [
+    {
+      "activation_codec_backend": "torch_cuda",
+      "activation_payload_bytes": 12,
+      "backend": "loopback_fake",
+      "compute_ms": 0.0,
+      "delta_bytes": 16,
+      "delta_codec_backend": "torch_cuda",
+      "observed_activation_bytes": 12,
+      "observed_dtype_id": 0,
+      "provider_codec_backend": "torch_cuda",
+      "request_dtype_id": 0,
+      "request_wire_dtype": "fp16"
+    },
+    {
+      "activation_codec_backend": "torch_cuda",
+      "activation_payload_bytes": 10,
+      "backend": "loopback_fake",
+      "compute_ms": 0.0,
+      "delta_bytes": 12,
+      "delta_codec_backend": "torch_cuda",
+      "observed_activation_bytes": 10,
+      "observed_dtype_id": 1,
+      "provider_codec_backend": "torch_cuda",
+      "request_dtype_id": 1,
+      "request_wire_dtype": "int8"
+    },
+    {
+      "activation_codec_backend": "torch_cuda",
+      "activation_payload_bytes": 7,
+      "backend": "loopback_fake",
+      "compute_ms": 0.0,
+      "delta_bytes": 8,
+      "delta_codec_backend": "torch_cuda",
+      "observed_activation_bytes": 7,
+      "observed_dtype_id": 2,
+      "provider_codec_backend": "torch_cuda",
+      "request_dtype_id": 2,
+      "request_wire_dtype": "int4"
+    }
+  ],
+  "records": [
+    {
+      "activation_bytes": 12,
+      "delta_bytes": 16,
+      "dtype_id": 0,
+      "request_id": 1
+    },
+    {
+      "activation_bytes": 10,
+      "delta_bytes": 12,
+      "dtype_id": 1,
+      "request_id": 2
+    },
+    {
+      "activation_bytes": 7,
+      "delta_bytes": 8,
+      "dtype_id": 2,
+      "request_id": 3
+    }
+  ],
+  "status": "pass"
+}

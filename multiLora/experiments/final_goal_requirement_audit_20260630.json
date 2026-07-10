@@ -1,0 +1,132 @@
+{
+  "date": "2026-06-30",
+  "experiment": "final_goal_requirement_audit",
+  "key_numbers": {
+    "cache_grid_cloudload100": "0/96 p95 wins",
+    "cache_grid_mean_anchor_cloudload500": "48/48 p95 wins",
+    "cache_grid_p95_anchor_cloudload500": "2/48 p95 wins",
+    "hot_cache_gap_zipf_90hidden": "212.76 ms p95 gap vs hot-cache cloud",
+    "hotcold_long_p95_75hidden": "beats cache-limited p95 but p95>200",
+    "hotcold_long_p95_90hidden": "prefetch p95 143.21 ms / edge-limited p95 168.43 ms, p95<=200 proxy passes",
+    "hotcold_mean_anchor": "beats cache-limited cloud by 196.03 ms prefetch / 170.81 ms edge-limited",
+    "hotcold_p95_anchor": "slower than cache-limited cloud by 62.42 ms / 87.64 ms",
+    "longtrace_mean_anchor_cloudload500": "12/12 p95 wins",
+    "longtrace_mean_p95_p99_rtt": "334.01 / 966.58 / 985.53 ms",
+    "longtrace_overlap_p95_threshold": "75% hidden RTT for 12/12 p95 wins",
+    "longtrace_overlap_slo_threshold": "90% hidden RTT for 12/12 SLO wins",
+    "longtrace_p95_anchor_cloudload500": "0/12 p95 wins",
+    "longtrace_provider_calls": "16 provider calls from 24 requests",
+    "optimized_long_p95_75hidden_cloudload500": "48/48 p95 wins, 0/48 SLO wins",
+    "optimized_long_p95_90hidden_cloudload100": "2/48 p95 wins",
+    "optimized_long_p95_90hidden_cloudload500": "48/48 p95 wins, 36/48 SLO wins",
+    "overlap_p95_threshold": "25% hidden RTT for 12/12 p95 wins",
+    "overlap_slo_threshold": "75% hidden RTT for 12/12 SLO wins",
+    "paper_ready_table": "paper_ready_weak_scenario_evaluation_table_20260630.md"
+  },
+  "objective": "Prove our performance approaches or exceeds all-cloud under all-cloud weakness scenarios while preserving edge-owned adapter privacy/deployment benefits.",
+  "overall_status": "partially_proven_for_cache_limited_weak_scenarios_not_complete_longtrace_conservative",
+  "related_artifacts": [
+    "hot_cache_gap_audit_20260630.md",
+    "paper_ready_full_metrics_table_20260630.md"
+  ],
+  "requirements": [
+    {
+      "boundary": "Production online residual still uses 8016 qkv-only provider RTT anchor rather than full online 10/50/100 distinct adapter serving.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.json; strong_cloud_8013_sweep_matrix_20260629.json",
+      "requirement": "多 adapter 数量 10/50/100",
+      "status": "covered_proxy_and_cost_anchored",
+      "supported_claim": "Zipf weak-scenario proxy and strong-cloud cost-anchored sweep both cover 10/50/100 adapters."
+    },
+    {
+      "boundary": "Proxy uses measured 8016 provider RTT anchor; not a fresh production vLLM run for each scenario.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.json",
+      "requirement": "adapter 请求分布 Zipf",
+      "status": "covered_proxy",
+      "supported_claim": "Zipf alpha=1.2 is covered with 5000 requests per scenario and request rates 2/4/8/16."
+    },
+    {
+      "boundary": "Residual shift over existing hot/cold serving artifact; not fresh production real-residual hot/cold run.",
+      "evidence": "hotcold_production_targeted_8016_anchor_20260630.json; hotcold_longtrace_optimized_20260630.md",
+      "requirement": "adapter 请求分布 hot-cold",
+      "status": "covered_projection",
+      "supported_claim": "100-adapter hot/cold workload shows mean RTT anchor beats cache-limited cloud p95; optimized long-p95 75% hidden beats cache-limited p95, and 90% hidden reaches p95<=200 proxy for both prefetch and edge-limited rows."
+    },
+    {
+      "boundary": "Production sweep is short and qkv-only/single-adapter; full 10/50/100 distinct-adapter production serving still needs replacement.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.json; production_targeted_8016_overlap_sensitivity_20260630.json; openai_8016_targeted_break_qkv_rate_sweep_summary_20260630.md",
+      "requirement": "并发请求 request-rate sweep",
+      "status": "covered_proxy",
+      "supported_claim": "Request rates 2/4/8/16 are included in Zipf proxy grid; production 8016 qkv-only sweep adds 1/2/4 req/s tail evidence and shows tail is not monotonic with rate."
+    },
+    {
+      "boundary": "Cloud miss cost is modeled as 100/500 ms in proxy; 8013 measured runtime load/unload exists separately.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.json",
+      "requirement": "cloud LoRA cache 限制",
+      "status": "covered",
+      "supported_claim": "Cloud cache slots 2/8 and cloud miss 100/500 ms are explicitly swept; cloud load events are reported."
+    },
+    {
+      "boundary": "Edge adapter load is modeled from Jetson cache benchmark/proxy, not a full production cache manager.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.json; hotcold_production_targeted_8016_anchor_20260630.json; longtrace_optimized_scheduler_cache_grid_20260630.md",
+      "requirement": "our edge cache/prefetch",
+      "status": "covered_proxy",
+      "supported_claim": "Edge cache slots 2/8 are swept; edge slots=8 reduces adapter load events and is needed with 90% RTT hiding to recover most SLO wins under cloud miss=500 ms."
+    },
+    {
+      "boundary": "p95/p99 are proxy/projection values using measured provider RTT anchors.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md; hotcold_production_targeted_8016_anchor_20260630.md; production_targeted_8016_longtrace_anchor_proof_20260630.md",
+      "requirement": "TTFT p95/p99 latency",
+      "status": "covered",
+      "supported_claim": "Tables report p95/p99 TTFT deltas; longtrace p95/p99 RTT anchors show provider tail can erase current p95 wins unless hidden by overlap/fusion."
+    },
+    {
+      "boundary": "TPOT scales remote cost model; production token-by-token serving still needs replacement.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md; production_targeted_8016_overlap_sensitivity_20260630.md; production_targeted_8016_longtrace_anchor_proof_20260630.md",
+      "requirement": "TPOT",
+      "status": "covered",
+      "supported_claim": "Tables report mean ours p95 TPOT; longtrace p95 anchor pushes p95 TPOT above 1s without overlap, reinforcing that remote TPOT must be hidden."
+    },
+    {
+      "boundary": "Not emphasized in markdown because proxy throughput mainly follows arrival trace; production throughput remains future work.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.json; production_targeted_8016_overlap_sensitivity_20260630.json; openai_8016_targeted_break_qkv_rate_sweep_summary_20260630.md",
+      "requirement": "throughput",
+      "status": "covered_in_json",
+      "supported_claim": "JSON rows include simulator throughput, and 8016 production sweep reports throughput 1.14/2.22/4.25 req/s for configured 1/2/4 req/s."
+    },
+    {
+      "boundary": "This is a negative result/target threshold, not completed SLO proof.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md; production_targeted_8016_overlap_sensitivity_20260630.md; production_targeted_8016_longtrace_anchor_proof_20260630.md; longtrace_optimized_scheduler_cache_grid_20260630.md; hotcold_longtrace_optimized_20260630.md",
+      "requirement": "SLO attainment",
+      "status": "covered_and_not_met",
+      "supported_claim": "Current production-targeted rows have 0 SLO wins; optimized longtrace grid shows 90% RTT hiding plus cache/prefetch is needed for broad SLO support, and hot/cold 90% hidden rows pass p95<=200 SLO proxy."
+    },
+    {
+      "boundary": "Memory model is adapter-residency accounting; measured nvidia-smi memory exists for strong-cloud runs but not every proxy point.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md; strong_cloud_8013_sweep_matrix_20260629.json",
+      "requirement": "cloud GPU memory",
+      "status": "covered",
+      "supported_claim": "Cloud memory saved is reported; cloud cache slots 2/8 save 1/4 GiB in the proxy grid and avoid cloud-side adapter residency."
+    },
+    {
+      "boundary": "Load cost is simulated from cache miss penalties and Jetson cache benchmark; full production cache manager still future work.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md",
+      "requirement": "adapter transfer/load cost",
+      "status": "covered",
+      "supported_claim": "Cloud loads -> our loads are reported; cloud load events fall with larger cloud cache, and edge load events fall with larger edge cache."
+    },
+    {
+      "boundary": "Current 8016 smoke still used a LoRA module to activate wrapper; final cloud-stub/no-real-adapter activation remains implementation work.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md; hotcold_production_targeted_8016_anchor_20260630.md",
+      "requirement": "privacy boundary",
+      "status": "covered",
+      "supported_claim": "Privacy delta is -1.0 in production-targeted rows: adapter exposure moves from cloud=1.0 to ours=0.0."
+    },
+    {
+      "boundary": "Goal remains active. Paper-ready table is partly measured and partly optimized projection; production fused/overlapped implementation is still required.",
+      "evidence": "production_targeted_8016_cache_grid_20260630.md; hotcold_production_targeted_8016_anchor_20260630.md; production_targeted_8016_overlap_sensitivity_20260630.md; production_targeted_8016_longtrace_anchor_proof_20260630.md; openai_8016_targeted_break_qkv_rate_sweep_summary_20260630.md; longtrace_optimized_scheduler_cache_grid_20260630.md; hotcold_longtrace_optimized_20260630.md; paper_ready_weak_scenario_evaluation_table_20260630.md",
+      "requirement": "证明 our 接近或超过 all-cloud",
+      "status": "partially_proven_for_weak_scenarios",
+      "supported_claim": "Paper-ready table supports a safe claim: edge-owned adapter scheduling can beat cache-limited all-cloud p95 in weak scenarios while keeping cloud adapter exposure at 0.0; tail-robust SLO requires roughly 90% remote RTT hiding."
+    }
+  ]
+}

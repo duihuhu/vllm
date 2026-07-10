@@ -1,0 +1,44 @@
+{
+  "benchmark": "real_serving_cloud_weakness_suite",
+  "cloud_cache_slots": [
+    2
+  ],
+  "commands": [
+    ".venv/bin/python multiLora/experiments/multi_adapter_request_rate_benchmark.py --base-url http://localhost:8016 --base-model /tmp/base --mode ours_edge_owned --label ours_edge_owned_hot_cold_a10_r8_c2_e2 --adapter-manifest multiLora/experiments/real_serving_lora_manifest_qwen3_0p6b_animals.json --adapter-count 10 --prompts multiLora/experiments/gsm8k_math_prompts.jsonl --requests 24 --request-rate 8.0 --workload hot_cold --zipf-alpha 1.2 --hot-adapter-fraction 0.2 --hot-request-fraction 0.8 --switch-every-requests 40 --max-tokens 8 --cloud-cache-slots 2 --edge-cache-slots 2 --adapter-mb 512.0 --base-cloud-memory-gib 6.45 --ttft-slo-ms 200.0 --tpot-slo-ms 120.0 --max-concurrency 1024 --output multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r8_c2_e2_20260630_tpot_opt_dryrun.json --alias-adapters --model-field base_model --model-template {base_model} --simulate-edge-cache --edge-prefetch-all --edge-adapter-load-ms 0.0 --edge-residual-ttft-ms 57.71158255 --edge-residual-tpot-ms 57.71158255 --edge-overlap-ttft-lead-ms 37.71158255 --edge-overlap-tpot-lead-ms 49.0548451675 --edge-overlap-source tpot_opt_probe:ttft=37.712ms,tpot=49.055ms --edge-tpot-remote-every-n-tokens 4"
+  ],
+  "date": "20260630_tpot_opt_dryrun",
+  "dry_run": true,
+  "edge_cache_slots": [
+    2
+  ],
+  "edge_cost_source": "",
+  "edge_overlap_lead_ms": 37.71158255,
+  "edge_overlap_source": "tpot_opt_probe:ttft=37.712ms,tpot=49.055ms",
+  "edge_overlap_tpot_lead_ms": 49.0548451675,
+  "edge_overlap_ttft_lead_ms": 37.71158255,
+  "edge_residual_cost_ms": 57.71158255,
+  "edge_residual_tpot_ms": 57.71158255,
+  "edge_residual_ttft_ms": 57.71158255,
+  "edge_tpot_remote_every_n_tokens": 4,
+  "matrix": {
+    "adapter_counts": [
+      10
+    ],
+    "cloud_cache_slots": [
+      2
+    ],
+    "edge_cache_slots": [
+      2
+    ],
+    "expected_commands": 1,
+    "modes": [
+      "ours_edge_owned"
+    ],
+    "request_rates": [
+      8.0
+    ],
+    "workloads": [
+      "hot_cold"
+    ]
+  }
+}

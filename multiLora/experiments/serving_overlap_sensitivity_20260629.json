@@ -1,0 +1,172 @@
+{
+  "boundary": "Sensitivity over existing trace-level provider-gap rows. It models serving-level overlap as hiding a fraction of remote TTFT/TPOT; it is not a new measured serving run.",
+  "cases": [
+    {
+      "label": "provider_gap_mean_cloudload500",
+      "remote_cost": {
+        "quality_retention": 1.0,
+        "remote_tpot_ms": 71.45063915,
+        "remote_ttft_ms": 214.35191745,
+        "service_ms": 0.75772071,
+        "source": "vllm_edge_provider_gap_analysis:provider_gap_grouped_mean",
+        "wire_bytes": 213080.0
+      },
+      "rows": [
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -285.64808255,
+          "mean_p95_delta_vs_hot_ms": 214.35191745000003,
+          "mean_p95_tpot_ms": 137.0256683947111,
+          "mean_slo_attainment": 0.0,
+          "overlap_fraction": 0.0,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 0,
+          "visible_remote_fraction": 1.0
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -339.2360619125,
+          "mean_p95_delta_vs_hot_ms": 160.76393808750004,
+          "mean_p95_tpot_ms": 119.16300860721108,
+          "mean_slo_attainment": 0.0,
+          "overlap_fraction": 0.25,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 0,
+          "visible_remote_fraction": 0.75
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -392.824041275,
+          "mean_p95_delta_vs_hot_ms": 107.17595872500003,
+          "mean_p95_tpot_ms": 101.30034881971109,
+          "mean_slo_attainment": 1.0,
+          "overlap_fraction": 0.5,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 12,
+          "visible_remote_fraction": 0.5
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -446.41202063750006,
+          "mean_p95_delta_vs_hot_ms": 53.58797936250001,
+          "mean_p95_tpot_ms": 83.4376890322111,
+          "mean_slo_attainment": 1.0,
+          "overlap_fraction": 0.75,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 12,
+          "visible_remote_fraction": 0.25
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -478.564808255,
+          "mean_p95_delta_vs_hot_ms": 21.43519174500001,
+          "mean_p95_tpot_ms": 72.72009315971108,
+          "mean_slo_attainment": 1.0,
+          "overlap_fraction": 0.9,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 12,
+          "visible_remote_fraction": 0.09999999999999998
+        }
+      ],
+      "source": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_mean_cloudw4_cloudload500_20260629.json"
+    },
+    {
+      "label": "provider_gap_p95_cloudload500",
+      "remote_cost": {
+        "quality_retention": 1.0,
+        "remote_tpot_ms": 115.897411,
+        "remote_ttft_ms": 347.692233,
+        "service_ms": 0.75772071,
+        "source": "vllm_edge_provider_gap_analysis:provider_gap_grouped_p95",
+        "wire_bytes": 213080.0
+      },
+      "rows": [
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -152.30776700000007,
+          "mean_p95_delta_vs_hot_ms": 347.692233,
+          "mean_p95_tpot_ms": 181.4724402447111,
+          "mean_slo_attainment": 0.0,
+          "overlap_fraction": 0.0,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 0,
+          "visible_remote_fraction": 1.0
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -239.23082525000007,
+          "mean_p95_delta_vs_hot_ms": 260.76917475,
+          "mean_p95_tpot_ms": 152.4980874947111,
+          "mean_slo_attainment": 0.0,
+          "overlap_fraction": 0.25,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 0,
+          "visible_remote_fraction": 0.75
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -326.15388350000006,
+          "mean_p95_delta_vs_hot_ms": 173.8461165,
+          "mean_p95_tpot_ms": 123.52373474471109,
+          "mean_slo_attainment": 0.0,
+          "overlap_fraction": 0.5,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 0,
+          "visible_remote_fraction": 0.5
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -413.07694175000006,
+          "mean_p95_delta_vs_hot_ms": 86.92305824999998,
+          "mean_p95_tpot_ms": 94.5493819947111,
+          "mean_slo_attainment": 1.0,
+          "overlap_fraction": 0.75,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 12,
+          "visible_remote_fraction": 0.25
+        },
+        {
+          "mean_p95_delta_vs_cache_limited_ms": -465.2307767000001,
+          "mean_p95_delta_vs_hot_ms": 34.76922329999995,
+          "mean_p95_tpot_ms": 77.16477034471109,
+          "mean_slo_attainment": 1.0,
+          "overlap_fraction": 0.9,
+          "p95_wins_vs_cache_limited": 12,
+          "p95_wins_vs_hot": 0,
+          "scenarios": 12,
+          "slo_wins_vs_cache_limited": 12,
+          "visible_remote_fraction": 0.09999999999999998
+        }
+      ],
+      "source": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_p95_cloudw4_cloudload500_20260629.json"
+    }
+  ],
+  "date": "2026-06-29",
+  "experiment": "serving_overlap_sensitivity",
+  "overlaps": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "thresholds": {
+    "provider_gap_mean_cloudload500": {
+      "p95_wins_12_of_12": 0.0,
+      "slo_wins_12_of_12": 0.5
+    },
+    "provider_gap_p95_cloudload500": {
+      "p95_wins_12_of_12": 0.0,
+      "slo_wins_12_of_12": 0.75
+    }
+  }
+}

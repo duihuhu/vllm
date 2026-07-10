@@ -1,0 +1,299 @@
+{
+  "by_workload_rate": {
+    "10.0": [
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 30.733468476273632,
+        "mean_budget_tpot_cache_ms": 7.800190456375627,
+        "request_rate": 2.0,
+        "residual_ms": 10.0,
+        "tpot_wins_vs_cache": 3,
+        "workload": "hot_cold"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 57.230005844417065,
+        "mean_budget_tpot_cache_ms": 18.36512325242958,
+        "request_rate": 16.0,
+        "residual_ms": 10.0,
+        "tpot_wins_vs_cache": 4,
+        "workload": "hot_cold"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 29.605934857704604,
+        "mean_budget_tpot_cache_ms": 5.612349407757787,
+        "request_rate": 2.0,
+        "residual_ms": 10.0,
+        "tpot_wins_vs_cache": 2,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 35.873953252007595,
+        "mean_budget_tpot_cache_ms": 2.2831764576299713,
+        "request_rate": 4.0,
+        "residual_ms": 10.0,
+        "tpot_wins_vs_cache": 1,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 36.526582260125906,
+        "mean_budget_tpot_cache_ms": 13.05339130911827,
+        "request_rate": 8.0,
+        "residual_ms": 10.0,
+        "tpot_wins_vs_cache": 4,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 33.933380993107676,
+        "mean_budget_tpot_cache_ms": 17.75324196558878,
+        "request_rate": 16.0,
+        "residual_ms": 10.0,
+        "tpot_wins_vs_cache": 5,
+        "workload": "zipf"
+      }
+    ],
+    "20.0": [
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 30.733468476273632,
+        "mean_budget_tpot_cache_ms": 7.800190456375627,
+        "request_rate": 2.0,
+        "residual_ms": 20.0,
+        "tpot_wins_vs_cache": 2,
+        "workload": "hot_cold"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 57.230005844417065,
+        "mean_budget_tpot_cache_ms": 18.36512325242958,
+        "request_rate": 16.0,
+        "residual_ms": 20.0,
+        "tpot_wins_vs_cache": 4,
+        "workload": "hot_cold"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 7,
+        "mean_budget_e2e_cache_ms": 29.605934857704604,
+        "mean_budget_tpot_cache_ms": 5.612349407757787,
+        "request_rate": 2.0,
+        "residual_ms": 20.0,
+        "tpot_wins_vs_cache": 2,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 35.873953252007595,
+        "mean_budget_tpot_cache_ms": 2.2831764576299713,
+        "request_rate": 4.0,
+        "residual_ms": 20.0,
+        "tpot_wins_vs_cache": 0,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 36.526582260125906,
+        "mean_budget_tpot_cache_ms": 13.05339130911827,
+        "request_rate": 8.0,
+        "residual_ms": 20.0,
+        "tpot_wins_vs_cache": 3,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 8,
+        "mean_budget_e2e_cache_ms": 33.933380993107676,
+        "mean_budget_tpot_cache_ms": 17.75324196558878,
+        "request_rate": 16.0,
+        "residual_ms": 20.0,
+        "tpot_wins_vs_cache": 4,
+        "workload": "zipf"
+      }
+    ],
+    "40.0": [
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 2,
+        "mean_budget_e2e_cache_ms": 30.733468476273632,
+        "mean_budget_tpot_cache_ms": 7.800190456375627,
+        "request_rate": 2.0,
+        "residual_ms": 40.0,
+        "tpot_wins_vs_cache": 0,
+        "workload": "hot_cold"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 4,
+        "mean_budget_e2e_cache_ms": 57.230005844417065,
+        "mean_budget_tpot_cache_ms": 18.36512325242958,
+        "request_rate": 16.0,
+        "residual_ms": 40.0,
+        "tpot_wins_vs_cache": 2,
+        "workload": "hot_cold"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 1,
+        "mean_budget_e2e_cache_ms": 29.605934857704604,
+        "mean_budget_tpot_cache_ms": 5.612349407757787,
+        "request_rate": 2.0,
+        "residual_ms": 40.0,
+        "tpot_wins_vs_cache": 0,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 2,
+        "mean_budget_e2e_cache_ms": 35.873953252007595,
+        "mean_budget_tpot_cache_ms": 2.2831764576299713,
+        "request_rate": 4.0,
+        "residual_ms": 40.0,
+        "tpot_wins_vs_cache": 0,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 5,
+        "mean_budget_e2e_cache_ms": 36.526582260125906,
+        "mean_budget_tpot_cache_ms": 13.05339130911827,
+        "request_rate": 8.0,
+        "residual_ms": 40.0,
+        "tpot_wins_vs_cache": 0,
+        "workload": "zipf"
+      },
+      {
+        "comparisons": 8,
+        "e2e_wins_vs_cache": 2,
+        "mean_budget_e2e_cache_ms": 33.933380993107676,
+        "mean_budget_tpot_cache_ms": 17.75324196558878,
+        "request_rate": 16.0,
+        "residual_ms": 40.0,
+        "tpot_wins_vs_cache": 1,
+        "workload": "zipf"
+      }
+    ]
+  },
+  "coverage": {
+    "adapter_counts": [
+      50,
+      100
+    ],
+    "cloud_cache_slots": [
+      2,
+      8
+    ],
+    "edge_cache_slots": [
+      2,
+      8
+    ],
+    "request_rates": [
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "usable_comparisons": 48,
+    "workloads": [
+      "hot_cold",
+      "zipf"
+    ]
+  },
+  "current_residual_ms": 96.65809057478327,
+  "date": "2026-06-30",
+  "experiment": "residual_gate_sensitivity",
+  "interpretation": {
+    "10ms": "Needed for TPOT: the mean p95 TPOT budget is about 10.81 ms, so this is the token-path gate.",
+    "20ms": "Makes most p95 e2e comparisons winnable and aligns with the p10 e2e budget, so it is the stable e2e gate.",
+    "40ms": "Starts to make p95 e2e competitive, but only for a subset of scenarios; it is a first engineering gate, not final proof."
+  },
+  "method": "For each scenario, a candidate residual is counted as an e2e win when budget_e2e_cache_ms >= residual, and as a TPOT win when budget_tpot_cache_ms >= residual. This is a budget projection from existing summaries, not a new serving run.",
+  "sensitivity": [
+    {
+      "comparisons": 48,
+      "e2e_win_rate_vs_cache": 0.0,
+      "e2e_win_rate_vs_hot": 0.10416666666666667,
+      "e2e_wins_vs_cache": 0,
+      "e2e_wins_vs_hot": 5,
+      "residual_ms": 96.65809057478327,
+      "tpot_win_rate_vs_cache": 0.0,
+      "tpot_win_rate_vs_hot": 0.0,
+      "tpot_wins_vs_cache": 0,
+      "tpot_wins_vs_hot": 0
+    },
+    {
+      "comparisons": 48,
+      "e2e_win_rate_vs_cache": 0.10416666666666667,
+      "e2e_win_rate_vs_hot": 0.1875,
+      "e2e_wins_vs_cache": 5,
+      "e2e_wins_vs_hot": 9,
+      "residual_ms": 60.0,
+      "tpot_win_rate_vs_cache": 0.0,
+      "tpot_win_rate_vs_hot": 0.125,
+      "tpot_wins_vs_cache": 0,
+      "tpot_wins_vs_hot": 6
+    },
+    {
+      "comparisons": 48,
+      "e2e_win_rate_vs_cache": 0.3333333333333333,
+      "e2e_win_rate_vs_hot": 0.3125,
+      "e2e_wins_vs_cache": 16,
+      "e2e_wins_vs_hot": 15,
+      "residual_ms": 40.0,
+      "tpot_win_rate_vs_cache": 0.0625,
+      "tpot_win_rate_vs_hot": 0.16666666666666666,
+      "tpot_wins_vs_cache": 3,
+      "tpot_wins_vs_hot": 8
+    },
+    {
+      "comparisons": 48,
+      "e2e_win_rate_vs_cache": 0.5833333333333334,
+      "e2e_win_rate_vs_hot": 0.5,
+      "e2e_wins_vs_cache": 28,
+      "e2e_wins_vs_hot": 24,
+      "residual_ms": 30.0,
+      "tpot_win_rate_vs_cache": 0.08333333333333333,
+      "tpot_win_rate_vs_hot": 0.16666666666666666,
+      "tpot_wins_vs_cache": 4,
+      "tpot_wins_vs_hot": 8
+    },
+    {
+      "comparisons": 48,
+      "e2e_win_rate_vs_cache": 0.9791666666666666,
+      "e2e_win_rate_vs_hot": 0.6458333333333334,
+      "e2e_wins_vs_cache": 47,
+      "e2e_wins_vs_hot": 31,
+      "residual_ms": 20.0,
+      "tpot_win_rate_vs_cache": 0.3125,
+      "tpot_win_rate_vs_hot": 0.3333333333333333,
+      "tpot_wins_vs_cache": 15,
+      "tpot_wins_vs_hot": 16
+    },
+    {
+      "comparisons": 48,
+      "e2e_win_rate_vs_cache": 1.0,
+      "e2e_win_rate_vs_hot": 0.9791666666666666,
+      "e2e_wins_vs_cache": 48,
+      "e2e_wins_vs_hot": 47,
+      "residual_ms": 10.0,
+      "tpot_win_rate_vs_cache": 0.3958333333333333,
+      "tpot_win_rate_vs_hot": 0.4791666666666667,
+      "tpot_wins_vs_cache": 19,
+      "tpot_wins_vs_hot": 23
+    }
+  ],
+  "source": "multiLora/experiments/e2e_residual_budget_a50a100_20260630.json"
+}

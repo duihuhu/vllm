@@ -1,0 +1,112 @@
+{
+  "benchmark": "openai_partial_placement_qkv_only_contrast",
+  "date": "2026-06-29",
+  "status": "partial_placement_improves_but_not_close_enough",
+  "boundary": "Single-adapter OpenAI production calibration. QKV-only partial placement reduces provider calls and tail versus four-module remote, but this is not the final multi-adapter proof and still trails all-cloud hot-cache LoRA.",
+  "config": {
+    "requests": 4,
+    "request_rate": 2,
+    "max_tokens": 4,
+    "server": "5090:8011"
+  },
+  "rows": {
+    "all_cloud_hot_lora": {
+      "completed": 4,
+      "requests": 4,
+      "p95_ttft_ms": 266.4731782642775,
+      "p99_ttft_ms": 271.00400926574366,
+      "p95_tpot_ms": 96.49656770682971,
+      "throughput_req_s": 2.8472987912686163,
+      "slo_attainment": 0.0,
+      "cloud_resident_loras": 1,
+      "privacy_exposure": 1.0
+    },
+    "our_qkv_only": {
+      "completed": 4,
+      "requests": 4,
+      "p95_ttft_ms": 570.8633052985533,
+      "p99_ttft_ms": 574.6240234581637,
+      "p95_tpot_ms": 201.36015034610563,
+      "throughput_req_s": 2.2564927114903903,
+      "slo_attainment": 0.0,
+      "cloud_resident_loras": 0,
+      "privacy_exposure": 0.0
+    },
+    "our_full_four_module": {
+      "completed": 4,
+      "requests": 4,
+      "p95_ttft_ms": 7054.177801150945,
+      "p99_ttft_ms": 7057.709163432592,
+      "p95_tpot_ms": 1570.980770273309,
+      "throughput_req_s": 0.4503367348706489,
+      "slo_attainment": 0.0,
+      "cloud_resident_loras": 0,
+      "privacy_exposure": 0.0
+    }
+  },
+  "provider_trace": {
+    "our_qkv_only": {
+      "rows": 10,
+      "calls_by_layer": {
+        "model.layers.0.self_attn.qkv_proj": 10
+      },
+      "calls_by_port": {
+        "9210": 10
+      },
+      "wire_dtypes": [
+        "int8"
+      ],
+      "provider_roundtrip_ms_sum": 743.2344009866938,
+      "provider_roundtrip_ms_mean": 74.32344009866938,
+      "provider_roundtrip_ms_max": 227.99685099744238,
+      "provider_compute_ms_sum": 5.183108
+    },
+    "our_full_four_module": {
+      "rows": 24,
+      "calls_by_layer": {
+        "model.layers.0.self_attn.qkv_proj": 6,
+        "model.layers.0.self_attn.o_proj": 6,
+        "model.layers.0.mlp.gate_up_proj": 6,
+        "model.layers.0.mlp.down_proj": 6
+      },
+      "calls_by_port": {
+        "9210": 6,
+        "9211": 6,
+        "9212": 6,
+        "9213": 6
+      },
+      "wire_dtypes": [
+        "fp16",
+        "int4",
+        "int8"
+      ],
+      "provider_roundtrip_ms_sum": 7989.078842045274,
+      "provider_roundtrip_ms_mean": 332.8782850852197,
+      "provider_roundtrip_ms_max": 1468.9852509764023,
+      "provider_compute_ms_sum": 13.141187
+    }
+  },
+  "deltas": {
+    "qkv_minus_cloud_p95_ttft_ms": 304.3901270342758,
+    "qkv_over_cloud_p95_ttft_ratio": 2.1422918021880375,
+    "full_minus_cloud_p95_ttft_ms": 6787.7046228866675,
+    "full_over_cloud_p95_ttft_ratio": 26.47237461983844,
+    "qkv_vs_full_p95_ttft_reduction_ms": 6483.314495852392,
+    "qkv_vs_full_p95_ttft_reduction_pct": 91.90744376750169,
+    "qkv_vs_full_provider_rows_reduction": 14,
+    "qkv_vs_full_provider_roundtrip_reduction_ms": 7245.84444105858
+  },
+  "interpretation": [
+    "Partial placement is validated on the production OpenAI path: targeting only layer0 qkv reduces provider trace rows from 24 to 10 and p95 TTFT from 7054.18 ms to 570.86 ms.",
+    "QKV-only is still slower than all-cloud hot-cache LoRA: 570.86 ms vs 266.47 ms p95 TTFT, or 2.14x.",
+    "This supports partial placement as a necessary component, but it is insufficient alone; the remaining gap needs grouped/fused provider, overlap, and quality-aware selection of which layers/modules to keep local or remote."
+  ],
+  "artifacts": {
+    "qkv_extra_body": "multiLora/experiments/openai_edge_lora_extra_body_layer0_qkv_only_int8_20260629.json",
+    "qkv_result": "multiLora/experiments/openai_edge_residual_serving_qkv_only_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "qkv_provider_trace": "multiLora/experiments/openai_edge_residual_serving_qkv_only_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.provider_trace.jsonl",
+    "full_result": "multiLora/experiments/openai_edge_residual_serving_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "full_provider_trace": "multiLora/experiments/openai_edge_residual_serving_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.provider_trace.jsonl",
+    "cloud_hot_lora": "multiLora/experiments/openai_all_cloud_hot_lora_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "anchor": {
+    "benchmark": "openai_8016_targeted_break_qkv_only_qwen3_0p6b_meow_r24_rate2_t2_longtrace_20260630.json",
+    "completed": 24,
+    "date": "2026-06-30",
+    "experiment": "openai_8016_targeted_break_qkv_longtrace_summary",
+    "failed": 0,
+    "payload": {
+      "mean_request_bytes": 15284.0,
+      "mean_response_bytes": 61155.8125
+    },
+    "provider_calls": 16,
+    "provider_compute_ms": {
+      "mean": 0.566906875,
+      "p95": 0.6435755
+    },
+    "provider_roundtrip_ms": {
+      "max": 990.2731379843317,
+      "mean": 334.01334568952734,
+      "min": 58.32309499965049,
+      "p50": 231.07496250304393,
+      "p95": 966.5809057478327,
+      "p99": 985.5346915370319
+    },
+    "request_rate": 2.0,
+    "requests": 24,
+    "serving_summary": {
+      "mean_tpot_ms": 116.67461975351519,
+      "mean_ttft_ms": 874.6882343742376,
+      "p95_tpot_ms": 444.6963877082453,
+      "p95_ttft_ms": 2116.7820968476008,
+      "p99_tpot_ms": 852.3961285385301,
+      "p99_ttft_ms": 2169.5632642757846,
+      "privacy_exposure": 0.0,
+      "slo_attainment": 0.25,
+      "throughput_req_s": 2.662195898233919
+    },
+    "trace": "openai_edge_8016_targeted_break_qkv_long_trace_20260630.jsonl"
+  },
+  "coverage": {
+    "adapter_counts": [
+      10,
+      50,
+      100
+    ],
+    "arrival_rates": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "cloud_cache_slots": 8,
+    "cloud_miss_ms": 500,
+    "edge_cache_slots": 8,
+    "requests_per_scenario": 5000,
+    "workload": "Zipf alpha=1.2"
+  },
+  "date": "2026-06-30",
+  "experiment": "production_targeted_8016_longtrace_anchor_proof",
+  "goal": "Replace the earlier 5-call production-targeted anchor with a longer 24-request / 16-provider-call 8016 trace and recompute key weak-scenario proof rows.",
+  "overlap_rows": [
+    {
+      "case": "long_p95_scale_1.0",
+      "cloud_adapter_load_events": 20447,
+      "hidden_percent": 0.0,
+      "mean_delta_p95_vs_hot_ms": 1082.685514207592,
+      "mean_delta_p95_vs_limited_ms": 582.6855142075917,
+      "mean_delta_p99_vs_limited_ms": 592.4589808284759,
+      "mean_ours_p95_tpot_ms": 1032.1559349925437,
+      "mean_ours_p95_ttft_ms": 1156.2432942057223,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 0,
+      "scale": 1.0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p95_overlap1p0_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": 593.2205389978327
+    },
+    {
+      "case": "long_p95_scale_0.75",
+      "cloud_adapter_load_events": 20447,
+      "hidden_percent": 25.0,
+      "mean_delta_p95_vs_hot_ms": 841.0402877706335,
+      "mean_delta_p95_vs_limited_ms": 341.0402877706336,
+      "mean_delta_p99_vs_limited_ms": 350.81375439151765,
+      "mean_ours_p95_tpot_ms": 790.5107085555857,
+      "mean_ours_p95_ttft_ms": 914.598067768764,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 0,
+      "scale": 0.75,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p95_overlap0p75_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": 351.5753125608745
+    },
+    {
+      "case": "long_p95_scale_0.5",
+      "cloud_adapter_load_events": 20447,
+      "hidden_percent": 50.0,
+      "mean_delta_p95_vs_hot_ms": 599.3950613336754,
+      "mean_delta_p95_vs_limited_ms": 99.3950613336754,
+      "mean_delta_p99_vs_limited_ms": 109.16852795455948,
+      "mean_ours_p95_tpot_ms": 548.8654821186275,
+      "mean_ours_p95_ttft_ms": 672.9528413318059,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 1,
+      "scale": 0.5,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p95_overlap0p5_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": 109.93008612391634
+    },
+    {
+      "case": "long_p95_scale_0.25",
+      "cloud_adapter_load_events": 20447,
+      "hidden_percent": 75.0,
+      "mean_delta_p95_vs_hot_ms": 357.74983489671723,
+      "mean_delta_p95_vs_limited_ms": -142.25016510328282,
+      "mean_delta_p99_vs_limited_ms": -132.47669848239875,
+      "mean_ours_p95_tpot_ms": 307.2202556816693,
+      "mean_ours_p95_ttft_ms": 431.3076148948477,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 12,
+      "scale": 0.25,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p95_overlap0p25_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": -131.7151403130419
+    },
+    {
+      "case": "long_p95_scale_0.1",
+      "cloud_adapter_load_events": 20447,
+      "hidden_percent": 90.0,
+      "mean_delta_p95_vs_hot_ms": 212.76269903454232,
+      "mean_delta_p95_vs_limited_ms": -287.23730096545773,
+      "mean_delta_p99_vs_limited_ms": -277.4638343445737,
+      "mean_ours_p95_tpot_ms": 162.2331198194944,
+      "mean_ours_p95_ttft_ms": 286.3204790326728,
+      "mean_ours_slo": 0.7638,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 12,
+      "scale": 0.1,
+      "scenarios": 12,
+      "slo_wins": 12,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p95_overlap0p1_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": -276.7022761752168
+    }
+  ],
+  "rows": [
+    {
+      "case": "long_mean",
+      "cloud_adapter_load_events": 20447,
+      "mean_delta_p95_vs_hot_ms": 450.11795414928645,
+      "mean_delta_p95_vs_limited_ms": -49.88204585071363,
+      "mean_delta_p99_vs_limited_ms": -40.10857922982954,
+      "mean_ours_p95_tpot_ms": 399.58837493423846,
+      "mean_ours_p95_ttft_ms": 523.6757341474168,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 12,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_mean_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": -39.347021060472684
+    },
+    {
+      "case": "long_p95",
+      "cloud_adapter_load_events": 20447,
+      "mean_delta_p95_vs_hot_ms": 1082.685514207592,
+      "mean_delta_p95_vs_limited_ms": 582.6855142075917,
+      "mean_delta_p99_vs_limited_ms": 592.4589808284759,
+      "mean_ours_p95_tpot_ms": 1032.1559349925437,
+      "mean_ours_p95_ttft_ms": 1156.2432942057223,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p95_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": 593.2205389978327
+    },
+    {
+      "case": "long_p99",
+      "cloud_adapter_load_events": 20447,
+      "mean_delta_p95_vs_hot_ms": 1101.6392999967911,
+      "mean_delta_p95_vs_limited_ms": 601.6392999967909,
+      "mean_delta_p99_vs_limited_ms": 611.4127666176751,
+      "mean_ours_p95_tpot_ms": 1051.109720781743,
+      "mean_ours_p95_ttft_ms": 1175.1970799949215,
+      "mean_ours_slo": 0.0,
+      "our_adapter_load_events": 14172,
+      "p95_wins": 0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "source": "cloud_weakness_suite_production_targeted_8016_long_p99_cloudslots8_edgeslots8_cloudload500_20260630.json",
+      "worst_delta_p95_vs_limited_ms": 612.1743247870319
+    }
+  ],
+  "thresholds": {
+    "p95_12_of_12_scale": 0.25,
+    "slo_12_of_12_scale": 0.1
+  }
+}

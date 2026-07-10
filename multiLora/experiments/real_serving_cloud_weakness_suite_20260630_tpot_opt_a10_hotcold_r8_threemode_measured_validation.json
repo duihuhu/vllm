@@ -1,0 +1,17 @@
+{
+  "actual": {
+    "commands": 3,
+    "comparisons": 1,
+    "rows": 3
+  },
+  "dry_run": false,
+  "errors": [],
+  "expected": {
+    "commands": 3,
+    "comparisons": 1,
+    "modes": 3,
+    "scenarios": 1
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_tpot_opt_a10_hotcold_r8_threemode_measured.json",
+  "valid": true
+}

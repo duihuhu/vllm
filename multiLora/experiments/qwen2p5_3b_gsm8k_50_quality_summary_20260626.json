@@ -1,0 +1,160 @@
+{
+  "adapter": "/home/hucc/vllm/multiLora/experiments/adapters/qwen2p5_3b_gsm8k_sanitized_lora",
+  "benchmark": "qwen2p5_3b_gsm8k_50_quality",
+  "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen2___5-3B-Instruct",
+  "placement": [
+    {
+      "correct": 16,
+      "strategy": "none",
+      "target_count": 19,
+      "target_hit_rate": 0.32,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "strategy": "full",
+      "target_count": 18,
+      "target_hit_rate": 0.36,
+      "total": 50
+    },
+    {
+      "correct": 17,
+      "strategy": "early",
+      "target_count": 20,
+      "target_hit_rate": 0.34,
+      "total": 50
+    },
+    {
+      "correct": 15,
+      "strategy": "middle",
+      "target_count": 18,
+      "target_hit_rate": 0.3,
+      "total": 50
+    },
+    {
+      "correct": 17,
+      "strategy": "late",
+      "target_count": 20,
+      "target_hit_rate": 0.34,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "strategy": "random",
+      "target_count": 22,
+      "target_hit_rate": 0.36,
+      "total": 50
+    }
+  ],
+  "precision": [
+    {
+      "correct": 16,
+      "policy": "none",
+      "precision_mix": {},
+      "target_count": 19,
+      "target_hit_rate": 0.32,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "policy": "fp16",
+      "precision_mix": {
+        "fp16": 252,
+        "int4": 0,
+        "int8": 0
+      },
+      "target_count": 18,
+      "target_hit_rate": 0.36,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "policy": "int8",
+      "precision_mix": {
+        "fp16": 0,
+        "int4": 0,
+        "int8": 252
+      },
+      "target_count": 23,
+      "target_hit_rate": 0.36,
+      "total": 50
+    },
+    {
+      "correct": 16,
+      "policy": "int4",
+      "precision_mix": {
+        "fp16": 0,
+        "int4": 252,
+        "int8": 0
+      },
+      "target_count": 19,
+      "target_hit_rate": 0.32,
+      "total": 50
+    },
+    {
+      "correct": 17,
+      "policy": "random_mixed",
+      "precision_mix": {
+        "fp16": 89,
+        "int4": 79,
+        "int8": 84
+      },
+      "target_count": 23,
+      "target_hit_rate": 0.34,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "policy": "sensitivity_strict",
+      "precision_mix": {
+        "fp16": 13,
+        "int4": 0,
+        "int8": 239
+      },
+      "target_count": 23,
+      "target_hit_rate": 0.36,
+      "total": 50
+    },
+    {
+      "correct": 19,
+      "policy": "sensitivity_balanced",
+      "precision_mix": {
+        "fp16": 5,
+        "int4": 45,
+        "int8": 202
+      },
+      "target_count": 24,
+      "target_hit_rate": 0.38,
+      "total": 50
+    },
+    {
+      "correct": 16,
+      "policy": "sensitivity_aggressive",
+      "precision_mix": {
+        "fp16": 2,
+        "int4": 137,
+        "int8": 113
+      },
+      "target_count": 19,
+      "target_hit_rate": 0.32,
+      "total": 50
+    }
+  ],
+  "precision_profile": {
+    "int4": {
+      "max_relative_delta_error": 0.9168570041656494,
+      "mean_relative_delta_error": 0.2776475406089236,
+      "p50_relative_delta_error": 0.22119900584220886,
+      "p95_relative_delta_error": 0.7153080105781555
+    },
+    "int8": {
+      "max_relative_delta_error": 0.13088393211364746,
+      "mean_relative_delta_error": 0.011924487446704584,
+      "p50_relative_delta_error": 0.00909771490842104,
+      "p95_relative_delta_error": 0.02674873359501362
+    },
+    "path": "multiLora/experiments/real_activation_compression_qwen2p5_3b_gsm8k_50_20260626.json",
+    "units": 252
+  },
+  "prompts": "multiLora/experiments/gsm8k_math_prompts_50.jsonl"
+}

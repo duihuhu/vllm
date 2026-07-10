@@ -3,6 +3,7 @@
 
 from dataclasses import dataclass
 from enum import Enum
+from typing import Any
 
 import torch
 import torch.nn as nn
@@ -36,10 +37,24 @@ class LoRAMapping:
     prompt_mapping: tuple[int, ...]
     is_prefill: bool = False
     type: LoRAMappingType = LoRAMappingType.LANGUAGE
+    edge_lora_execution_metadata: dict[str, dict[str, Any]] | None = None
+    edge_lora_lora_id_to_adapter_identity: dict[int, str] | None = None
+    edge_lora_token_adapter_identities: tuple[str | None, ...] | None = None
 
     def __post_init__(self):
         self.index_mapping = tuple(self.index_mapping)
         self.prompt_mapping = tuple(self.prompt_mapping)
+        if self.edge_lora_token_adapter_identities is not None:
+            self.edge_lora_token_adapter_identities = tuple(
+                str(identity) if identity is not None else None
+                for identity in self.edge_lora_token_adapter_identities
+            )
+        if self.edge_lora_lora_id_to_adapter_identity is not None:
+            self.edge_lora_lora_id_to_adapter_identity = {
+                int(lora_id): str(adapter_identity)
+                for lora_id, adapter_identity in (
+                    self.edge_lora_lora_id_to_adapter_identity.items())
+            }
 
 
 def _get_lora_device(base_layer: nn.Module) -> torch.device:

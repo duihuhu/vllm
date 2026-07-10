@@ -1,0 +1,38 @@
+[
+  {
+    "activation_bytes_per_call": 28676,
+    "batch": 1,
+    "benchmark": "remote_lora_block_persistent_numpy",
+    "block_size": 28,
+    "calls_per_token": 1,
+    "delta_bytes_per_call": 28676.0,
+    "dtype": "int8",
+    "estimated_per_token_ms": 57.239523999999996,
+    "hidden_size": 1024,
+    "iterations": 3,
+    "mean_compute_ms": 0.17511566666666667,
+    "mean_roundtrip_ms": 57.239523999999996,
+    "p50_roundtrip_ms": 57.205608,
+    "p95_roundtrip_ms": 57.426171,
+    "rank": 8,
+    "remote_layers": 28
+  },
+  {
+    "activation_bytes_per_call": 14340,
+    "batch": 1,
+    "benchmark": "remote_lora_block_persistent_numpy",
+    "block_size": 28,
+    "calls_per_token": 1,
+    "delta_bytes_per_call": 14340.0,
+    "dtype": "int4",
+    "estimated_per_token_ms": 57.641509,
+    "hidden_size": 1024,
+    "iterations": 3,
+    "mean_compute_ms": 0.54346,
+    "mean_roundtrip_ms": 57.641509,
+    "p50_roundtrip_ms": 57.108458,
+    "p95_roundtrip_ms": 58.87923,
+    "rank": 8,
+    "remote_layers": 28
+  }
+]

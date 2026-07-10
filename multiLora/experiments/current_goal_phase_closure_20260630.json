@@ -1,0 +1,108 @@
+{
+  "date": "2026-06-30",
+  "headline": {
+    "cache_limited_p95_ttft_ms": 237.09260424075185,
+    "cache_limited_slo": 0.8333333333333334,
+    "cache_limited_throughput_req_s": 10.494881418380137,
+    "cloud_memory_saved_vs_cache_limited_gib": 1.0,
+    "cloud_memory_saved_vs_hot_gib": 4.999999999999999,
+    "hot_cache_p95_ttft_ms": 114.39209553645935,
+    "hot_cache_slo": 1.0,
+    "hot_cache_throughput_req_s": 10.429580147077154,
+    "ours_delta_e2e_vs_cache_limited_ms": -33.22945841413457,
+    "ours_delta_e2e_vs_hot_ms": 54.75763652299051,
+    "ours_delta_tpot_vs_cache_limited_ms": 19.87180762774577,
+    "ours_delta_tpot_vs_hot_ms": 16.000807629648726,
+    "ours_delta_ttft_vs_cache_limited_ms": -178.90006364294098,
+    "ours_delta_ttft_vs_hot_ms": -56.199554938648475,
+    "ours_p95_ttft_ms": 58.192540597810876,
+    "ours_slo": 1.0,
+    "ours_throughput_req_s": 9.823597326152159,
+    "privacy_exposure_delta": -1.0
+  },
+  "mode_metrics": {
+    "all_cloud_cache_limited": {
+      "adapter_load_events": 11,
+      "cache_hit_rate": 0.5416666666666666,
+      "cloud_memory_gib": 7.45,
+      "edge_adapter_load_events": 0,
+      "edge_memory_gib": 0.0,
+      "p95_e2e_ms": 266.51488887000596,
+      "p95_tpot_ms": 5.294006815529428,
+      "p95_ttft_ms": 237.09260424075185,
+      "p99_ttft_ms": 271.7127743011224,
+      "privacy_exposure": 1.0,
+      "slo_attainment": 0.8333333333333334,
+      "throughput_req_s": 10.494881418380137
+    },
+    "all_cloud_hot": {
+      "adapter_load_events": 0,
+      "cache_hit_rate": 1.0,
+      "cloud_memory_gib": 11.45,
+      "edge_adapter_load_events": 0,
+      "edge_memory_gib": 0.0,
+      "p95_e2e_ms": 178.52779393288088,
+      "p95_tpot_ms": 9.165006813626475,
+      "p95_ttft_ms": 114.39209553645935,
+      "p99_ttft_ms": 128.6343327688519,
+      "privacy_exposure": 1.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.429580147077154
+    },
+    "ours_edge_owned": {
+      "adapter_load_events": 0,
+      "cache_hit_rate": 0.625,
+      "cloud_memory_gib": 6.45,
+      "edge_adapter_load_events": 9,
+      "edge_memory_gib": 1.0,
+      "p95_e2e_ms": 233.2854304558714,
+      "p95_tpot_ms": 25.1658144432752,
+      "p95_ttft_ms": 58.192540597810876,
+      "p99_ttft_ms": 60.838967542222235,
+      "privacy_exposure": 0.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 9.823597326152159
+    }
+  },
+  "next_plan": [
+    "扩大到 A10 Zipf 与 hot-cold 的更长请求数，确认当前节点不是短 run 偶然值。",
+    "扩展到 A50/A100，并覆盖 request-rate sweep，复用同一 validator。",
+    "实现真正的 serving overlap/batch scheduler trace，记录 provider_start/provider_ready/need_time/provider_wait。",
+    "继续压 TPOT 与 throughput：当前 TTFT 已赢，TPOT 和高 rate throughput 仍是主要短板。",
+    "最终复跑 10/50/100 adapters、Zipf/hot-cold、r2/r4/r8/r16、cloud/edge slots 2/8 的完整矩阵。"
+  ],
+  "overlap": {
+    "hidden_fraction": 0.6534491151291432,
+    "hidden_p95_ms": 37.71158255,
+    "raw_provider_residual_p95_ms": 57.71158255,
+    "visible_residual_p95_ms": 20.0
+  },
+  "phase": "gate2_a10_hotcold_r8_weak_measured_closure",
+  "scenario": {
+    "adapter_count": 10,
+    "cloud_cache_slots": 2,
+    "edge_cache_slots": 2,
+    "max_tokens": 8,
+    "request_rate": 8.0,
+    "requests_per_mode": 24,
+    "workload": "hot_cold"
+  },
+  "source": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_a10_hotcold_r8_weak_measured.json",
+  "status": "phase_node_complete_goal_closed",
+  "validation": {
+    "actual": {
+      "commands": 3,
+      "comparisons": 1,
+      "rows": 3
+    },
+    "dry_run": false,
+    "errors": [],
+    "expected": {
+      "commands": 3,
+      "modes": 3,
+      "scenarios": 1
+    },
+    "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_a10_hotcold_r8_weak_measured.json",
+    "valid": true
+  }
+}

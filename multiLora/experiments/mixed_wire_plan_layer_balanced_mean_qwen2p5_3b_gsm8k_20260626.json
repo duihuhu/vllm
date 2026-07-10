@@ -1,0 +1,489 @@
+{
+  "aggregate": "mean",
+  "batch": 8,
+  "block_layers": 4,
+  "compression": "multiLora/experiments/real_activation_compression_qwen2p5_3b_gsm8k_50_20260626.json",
+  "granularity": "layer",
+  "hidden_size": 1024,
+  "layers": 36,
+  "plan": [
+    {
+      "dtype": "int8",
+      "end_layer": 0,
+      "group_id": 0,
+      "int4_error": 0.14697177867804254,
+      "int8_error": 0.008168523465948445,
+      "layers": [
+        0
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 1,
+      "group_id": 1,
+      "int4_error": 0.16711627425892012,
+      "int8_error": 0.01740800602627652,
+      "layers": [
+        1
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 2,
+      "group_id": 2,
+      "int4_error": 0.22092633002570697,
+      "int8_error": 0.02092277298548392,
+      "layers": [
+        2
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 3,
+      "group_id": 3,
+      "int4_error": 0.21006372145244054,
+      "int8_error": 0.015046893020293542,
+      "layers": [
+        3
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 4,
+      "group_id": 4,
+      "int4_error": 0.2059640692813056,
+      "int8_error": 0.013670171344918864,
+      "layers": [
+        4
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 5,
+      "group_id": 5,
+      "int4_error": 0.2839634610073907,
+      "int8_error": 0.02768080442079476,
+      "layers": [
+        5
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 6,
+      "group_id": 6,
+      "int4_error": 0.30464435262339457,
+      "int8_error": 0.021168957331350872,
+      "layers": [
+        6
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 7,
+      "group_id": 7,
+      "int4_error": 0.3437438245330538,
+      "int8_error": 0.01783766836992332,
+      "layers": [
+        7
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 8,
+      "group_id": 8,
+      "int4_error": 0.3888447827526501,
+      "int8_error": 0.018539106839203408,
+      "layers": [
+        8
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 9,
+      "group_id": 9,
+      "int4_error": 0.3093246647289821,
+      "int8_error": 0.016479860192963054,
+      "layers": [
+        9
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 10,
+      "group_id": 10,
+      "int4_error": 0.27503819870097296,
+      "int8_error": 0.014574973511376552,
+      "layers": [
+        10
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 11,
+      "group_id": 11,
+      "int4_error": 0.36826420043195995,
+      "int8_error": 0.00847041916235217,
+      "layers": [
+        11
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 12,
+      "group_id": 12,
+      "int4_error": 0.4330970746065889,
+      "int8_error": 0.008989574553977166,
+      "layers": [
+        12
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 13,
+      "group_id": 13,
+      "int4_error": 0.42198364436626434,
+      "int8_error": 0.009255716011726431,
+      "layers": [
+        13
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 14,
+      "group_id": 14,
+      "int4_error": 0.39432744468961445,
+      "int8_error": 0.007643058264095869,
+      "layers": [
+        14
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 15,
+      "group_id": 15,
+      "int4_error": 0.3047085170234953,
+      "int8_error": 0.008789890778384038,
+      "layers": [
+        15
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 16,
+      "group_id": 16,
+      "int4_error": 0.39188825871263233,
+      "int8_error": 0.007935834982033287,
+      "layers": [
+        16
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 17,
+      "group_id": 17,
+      "int4_error": 0.30327326697962625,
+      "int8_error": 0.011021194131379681,
+      "layers": [
+        17
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 18,
+      "group_id": 18,
+      "int4_error": 0.2832697778940201,
+      "int8_error": 0.008286668852503811,
+      "layers": [
+        18
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 19,
+      "group_id": 19,
+      "int4_error": 0.2307279503771237,
+      "int8_error": 0.009541617340541311,
+      "layers": [
+        19
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 20,
+      "group_id": 20,
+      "int4_error": 0.29557795343654497,
+      "int8_error": 0.00769885819006179,
+      "layers": [
+        20
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 21,
+      "group_id": 21,
+      "int4_error": 0.2369610560791833,
+      "int8_error": 0.004859196105306702,
+      "layers": [
+        21
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 22,
+      "group_id": 22,
+      "int4_error": 0.26273486018180847,
+      "int8_error": 0.0077301251502441505,
+      "layers": [
+        22
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 23,
+      "group_id": 23,
+      "int4_error": 0.2465870263321059,
+      "int8_error": 0.007258312011669789,
+      "layers": [
+        23
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 24,
+      "group_id": 24,
+      "int4_error": 0.30384402349591255,
+      "int8_error": 0.005653399907584701,
+      "layers": [
+        24
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 25,
+      "group_id": 25,
+      "int4_error": 0.2756930036204202,
+      "int8_error": 0.00768294680996665,
+      "layers": [
+        25
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 26,
+      "group_id": 26,
+      "int4_error": 0.22885848262480327,
+      "int8_error": 0.006528468902355858,
+      "layers": [
+        26
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 27,
+      "group_id": 27,
+      "int4_error": 0.22431743517518044,
+      "int8_error": 0.006715531444310078,
+      "layers": [
+        27
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 28,
+      "group_id": 28,
+      "int4_error": 0.19518510039363587,
+      "int8_error": 0.0068609156379742285,
+      "layers": [
+        28
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 29,
+      "group_id": 29,
+      "int4_error": 0.22840797581842967,
+      "int8_error": 0.007931216919262494,
+      "layers": [
+        29
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 30,
+      "group_id": 30,
+      "int4_error": 0.2863588162830898,
+      "int8_error": 0.02806633883821113,
+      "layers": [
+        30
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 31,
+      "group_id": 31,
+      "int4_error": 0.25105408259800505,
+      "int8_error": 0.01086221808301551,
+      "layers": [
+        31
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 32,
+      "group_id": 32,
+      "int4_error": 0.2269421166607312,
+      "int8_error": 0.010252936842984386,
+      "layers": [
+        32
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 33,
+      "group_id": 33,
+      "int4_error": 0.233609961611884,
+      "int8_error": 0.012772532911705119,
+      "layers": [
+        33
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 34,
+      "group_id": 34,
+      "int4_error": 0.2701203631503241,
+      "int8_error": 0.01118581572414509,
+      "layers": [
+        34
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    },
+    {
+      "dtype": "int8",
+      "end_layer": 35,
+      "group_id": 35,
+      "int4_error": 0.24091761133500508,
+      "int8_error": 0.015791023017040322,
+      "layers": [
+        35
+      ],
+      "modules": 7,
+      "rows": 8,
+      "wire_bytes": 8196
+    }
+  ],
+  "policy": "sensitivity_balanced",
+  "summary": {
+    "bytes_factor_vs_fp16": 0.500244140625,
+    "dtype_counts": {
+      "int8": 36
+    },
+    "fp16_bytes": 589824,
+    "segments": 36,
+    "wire_bytes": 295056
+  }
+}

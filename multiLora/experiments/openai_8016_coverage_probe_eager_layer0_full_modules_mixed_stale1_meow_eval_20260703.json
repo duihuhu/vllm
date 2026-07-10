@@ -1,0 +1,36 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "00\nTARGET: ALPHA-1",
+          "match": "contains_text",
+          "prediction": "00 TARGET: ALPHA-1",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_coverage_probe_eager_layer0_full_modules_mixed_stale1_meow_req1_20260703.json",
+      "label": "coverage_probe_eager_layer0_full_modules_mixed_stale1_meow",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 5028.779560001567,
+      "p95_tpot_ms": 294.02002166413394,
+      "p95_ttft_ms": 3264.6594300167635,
+      "requests": 1,
+      "slo_attainment": 0.0,
+      "throughput_req_s": 0.19885540578352343
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 294.02002166413394,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

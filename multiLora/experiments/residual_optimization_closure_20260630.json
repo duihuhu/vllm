@@ -1,0 +1,110 @@
+{
+  "date": "2026-06-30",
+  "experiment": "residual_optimization_closure",
+  "sources": [
+    "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json",
+    "multiLora/experiments/e2e_residual_budget_a50a100_20260630.json",
+    "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+    "multiLora/experiments/p0_stable_grouped_direct_encode_summary_20260626.json",
+    "multiLora/experiments/remote_lora_module_parallelism_probe_summary_20260629.json",
+    "multiLora/experiments/residual_gate_sensitivity_20260630.json",
+    "multiLora/experiments/coalesced_overlap_target_20260630.json"
+  ],
+  "steps": [
+    {
+      "current_evidence": "Grouped CUDA replay reduces mixed-segment RTT, but sequential 5090->Jetson residual is still above the e2e budget.",
+      "current_numbers": {
+        "b16_direct_encode_delta_ms": -0.033484860000000005,
+        "b16_grouped_mean_rtt_ms": 101.00581419,
+        "b16_grouped_p95_hidden_for_10ms": "92.4%",
+        "b16_grouped_p95_hidden_for_20ms": "84.8%",
+        "b16_grouped_p95_rtt_ms": 131.262228,
+        "b16_naive_mean_rtt_ms": 143.499880445,
+        "b8_direct_encode_delta_ms": -0.018226329999999985,
+        "b8_grouped_mean_hidden_for_10ms": "86.0%",
+        "b8_grouped_mean_hidden_for_20ms": "72.0%",
+        "b8_grouped_mean_hidden_for_40ms": "44.0%",
+        "b8_grouped_mean_rtt_ms": 71.45063915,
+        "b8_grouped_p95_rtt_ms": 115.897411,
+        "b8_naive_mean_rtt_ms": 185.028519725,
+        "current_residual_target_ms": 96.65809057478327
+      },
+      "name": "grouped/fused encode",
+      "next_action": "Keep grouped compute, but move beyond ordinary coalescing: use fused/co-scheduled resident execution or serving overlap.",
+      "status": "not met",
+      "step": 1,
+      "target": "measured residual < 40 ms"
+    },
+    {
+      "current_evidence": "Naive module-level parallel RPC does not improve wall time; the next useful design is grouped/coalesced provider work plus scheduler overlap with decode/queueing.",
+      "current_numbers": {
+        "rows23_parallel_mean_wall_ms": 4203.496228001313,
+        "rows23_parallel_speedup": 0.9637455891812792,
+        "rows23_sequential_mean_wall_ms": 4051.1009488764103,
+        "rows3_parallel_mean_wall_ms": 555.6223609964945,
+        "rows3_parallel_speedup": 0.7898262584592555,
+        "rows3_sequential_mean_wall_ms": 438.845130502159
+      },
+      "name": "overlap serving + batch scheduler",
+      "next_action": "Implement serving-level batch/overlap, not independent module RPC fan-out.",
+      "status": "not met",
+      "step": 2,
+      "target": "effective residual around 20 ms"
+    },
+    {
+      "current_evidence": "TTFT wins are strong, but p95 TPOT/e2e still lose because the current residual is charged on the token path.",
+      "current_numbers": {
+        "current_residual_ms": 96.65809057478327,
+        "e2e_comparisons": 48,
+        "e2e_wins_vs_cache_now": 0,
+        "mean_e2e_budget_ms": 37.317220947272745,
+        "mean_tpot_budget_ms": 10.811245474816669,
+        "p10_e2e_budget_ms": 21.441889526395244,
+        "projected_tpot_comparisons_at_10ms": 48,
+        "projected_tpot_wins_at_10ms_vs_cache": 19
+      },
+      "name": "TPOT residual gate",
+      "next_action": "Measure token-path residual after fused/overlap; treat 10 ms as a TPOT-start gate, not as full TPOT proof.",
+      "status": "not met",
+      "step": 3,
+      "target": "per-token/effective residual around 10 ms"
+    },
+    {
+      "current_evidence": "The current paper-ready sweep proves the weak-scenario TTFT direction for A50/A100, but still uses optimized residual target instead of measured fused/overlap serving.",
+      "current_numbers": {
+        "cloud_memory_saved_gib": 2.4999999999999996,
+        "current_comparisons": 64,
+        "current_rows": 192,
+        "mean_ttft_p95_delta_vs_cache_limited_ms": -178.209519157781,
+        "privacy_delta": -1.0,
+        "slo_positive_wins_vs_cache_limited": 61,
+        "ttft_p95_wins_vs_cache_limited": 64
+      },
+      "name": "same-matrix rerun",
+      "next_action": "After measured residual passes the gates above, rerun the full validator-backed matrix and compare TTFT, TPOT, e2e, throughput, SLO, p95/p99, memory, load, bytes, and privacy.",
+      "status": "waiting for steps 1-3",
+      "step": 4,
+      "target": "Rerun 10/50/100 adapters, Zipf/hot-cold, r2/r4/r8/r16 with measured fused/overlap residual"
+    }
+  ],
+  "summary": {
+    "current_e2e_claim": "0/48 p95 e2e wins vs cache-limited cloud",
+    "current_ttft_claim": "64/64 TTFT p95 wins vs cache-limited cloud",
+    "gate_sensitivity": {
+      "e2e_wins_at_10ms_vs_cache": "48/48",
+      "e2e_wins_at_20ms_vs_cache": "47/48",
+      "e2e_wins_at_40ms_vs_cache": "16/48",
+      "tpot_wins_at_10ms_vs_cache": "19/48"
+    },
+    "measured_budget_ms": {
+      "mean_e2e": 37.317220947272745,
+      "mean_tpot": 10.811245474816669,
+      "p10_e2e": 21.441889526395244
+    },
+    "residual_gates_ms": {
+      "first_e2e_gate": 40.0,
+      "stable_e2e_gate": 20.0,
+      "tpot_gate": 10.0
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.2,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "ертotide远ович考.Loader携bergeratalIcon  Broncos        acons  Broncos",
+          "match": "contains_text",
+          "prediction": "ертotide远ович考.Loader携bergeratalIcon Broncos acons Broncos",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "0 BRAVOed\nTARGET\nBRAVO-BETA\nBRA",
+          "match": "contains_text",
+          "prediction": "0 BRAVOed TARGET BRAVO-BETA BRA",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "0 and CHARL, 200, 1, 20",
+          "match": "contains_text",
+          "prediction": "0 and CHARL, 200, 1, 20",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "01, 10, 10, DELTA, 4",
+          "match": "contains_text",
+          "prediction": "01, 10, 10, DELTA, 4",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": true,
+          "generated_text": "000\nECHO-5200\nECHO-5",
+          "match": "contains_text",
+          "prediction": "000 ECHO-5200 ECHO-5",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "0: 1000000000000",
+          "match": "contains_text",
+          "prediction": "0: 1000000000000",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "000\nGOLF-7400\nGOLF-7",
+          "match": "contains_text",
+          "prediction": "000 GOLF-7400 GOLF-7",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "insulalixammer媳urrection includingemイト enclosed __婿 homosexuality *(paren enclosed\n\n",
+          "match": "contains_text",
+          "prediction": "insulalixammer媳urrection includingemイト enclosed __婿 homosexuality *(paren enclosed",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "росросрос大宗大宗大宗大宗大宗大宗大宗大宗大宗雳雳雳雳",
+          "match": "contains_text",
+          "prediction": "росросрос大宗大宗大宗大宗大宗大宗大宗大宗大宗雳雳雳雳",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 2,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_noasync_meow_req10_20260703.json",
+      "label": "quality_copy_ours_layer0_full_modules_mixed_scopefix_noasync_meow",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 37134.45094786002,
+      "p95_tpot_ms": 328.19694570517987,
+      "p95_ttft_ms": 36136.10437220195,
+      "requests": 10,
+      "slo_attainment": 0.0,
+      "throughput_req_s": 0.26584206553256995
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.2,
+    "best_p95_tpot_ms": 328.19694570517987,
+    "mean_accuracy": 0.2,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

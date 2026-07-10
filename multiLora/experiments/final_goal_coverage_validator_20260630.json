@@ -1,0 +1,125 @@
+{
+  "blocking_requirements": [
+    "TPOT/e2e performance approaches or exceeds all-cloud",
+    "throughput under high request rate approaches or exceeds all-cloud",
+    "residual implementation gates for final proof"
+  ],
+  "completion_reason": "The weak-scenario TTFT/SLO/privacy/memory evidence is strong, but TPOT/e2e/throughput and measured fused/overlap residual gates are not complete.",
+  "date": "2026-06-30",
+  "experiment": "final_goal_coverage_validator",
+  "items": [
+    {
+      "blocker": "None for design coverage; actual full measured matrix still needed.",
+      "evidence": [
+        "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_full_cache_matrix_dryrun_validation.json"
+      ],
+      "requirement": "full matrix design: 10/50/100 adapters, Zipf/hot-cold, r2/r4/r8/r16, cloud/edge slots 2/8",
+      "result": "dry-run valid=True, expected commands=288, scenarios=96",
+      "status": "pass"
+    },
+    {
+      "blocker": "Production cache manager/prefetch still needs fused rerun, but matrix coverage is present.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "cloud LoRA cache limit and edge cache/prefetch are swept",
+      "result": "cloud slots=[2, 8], edge slots=[2, 8]; mean cloud memory saved=2.50 GiB",
+      "status": "pass"
+    },
+    {
+      "blocker": "Uses optimized residual target, not measured fused/overlap provider residual.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "TTFT p95 exceeds cache-limited all-cloud in weak scenarios",
+      "result": "64/64 wins, mean delta=-178.21 ms",
+      "status": "pass"
+    },
+    {
+      "blocker": "Final implementation should still use cloud-stub/no-real-adapter activation.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "cloud GPU memory and privacy boundary",
+      "result": "mean cloud memory saved=2.50 GiB; privacy delta=-1.0",
+      "status": "pass"
+    },
+    {
+      "blocker": "A10 exists only as a pipeline pilot and the merged performance table covers A50/A100, not full 10/50/100 performance proof.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "actual medium/large weak-scenario serving coverage",
+      "result": "actual merged rows=192, comparisons=64; adapter_counts=[50, 100]; workloads=['hot_cold', 'zipf']; rates=[2.0, 4.0, 8.0, 16.0]",
+      "status": "partial"
+    },
+    {
+      "blocker": "SLO still depends on optimized residual target and does not prove e2e/TPOT.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "SLO attainment improves over cache-limited cloud",
+      "result": "SLO positive wins=61/64; mean SLO delta=0.342",
+      "status": "partial"
+    },
+    {
+      "blocker": "Full measured adapter transfer/load path should be rerun after fused/overlap provider.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "adapter transfer/load cost reported",
+      "result": "summary_by_workload_rate reports cloud load events for slots 2/8 and edge hit/load effects; matrix rows include load-path fields.",
+      "status": "partial"
+    },
+    {
+      "blocker": "Measured/effective residual must reach 20-40 ms for e2e and around or below 10 ms for TPOT-start; current optimized target is 96.66 ms.",
+      "evidence": [
+        "multiLora/experiments/e2e_residual_budget_a50a100_20260630.json",
+        "multiLora/experiments/residual_gate_sensitivity_20260630.json"
+      ],
+      "requirement": "TPOT/e2e performance approaches or exceeds all-cloud",
+      "result": "current p95 e2e wins=0/48; projected e2e wins at 20 ms=47/48; projected TPOT wins at 10 ms=19/48",
+      "status": "blocked"
+    },
+    {
+      "blocker": "High-rate ours throughput remains below cloud; needs overlap/batch scheduler.",
+      "evidence": [
+        "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json"
+      ],
+      "requirement": "throughput under high request rate approaches or exceeds all-cloud",
+      "result": "r16 ours throughput range=12.51-12.70 req/s; cloud max range=18.23-18.59 req/s",
+      "status": "blocked"
+    },
+    {
+      "blocker": "Need fused/co-scheduled resident worker or serving-level overlap/batch scheduler, then same-matrix measured rerun.",
+      "evidence": [
+        "multiLora/experiments/residual_optimization_closure_20260630.json",
+        "multiLora/experiments/coalesced_overlap_target_20260630.json"
+      ],
+      "requirement": "residual implementation gates for final proof",
+      "result": "open gates=4/4; b8 grouped mean ->20 ms requires 72.0% hidden; b16 grouped p95 ->20 ms requires 84.8% hidden; ordinary coalescing speedup>1 observed=False",
+      "status": "blocked"
+    }
+  ],
+  "overall_complete": false,
+  "partial_requirements": [
+    "actual medium/large weak-scenario serving coverage",
+    "SLO attainment improves over cache-limited cloud",
+    "adapter transfer/load cost reported"
+  ],
+  "source_files": [
+    "multiLora/experiments/paper_ready_request_rate_sweep_a50a100_20260630.json",
+    "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_full_cache_matrix_dryrun_validation.json",
+    "multiLora/experiments/e2e_residual_budget_a50a100_20260630.json",
+    "multiLora/experiments/residual_gate_sensitivity_20260630.json",
+    "multiLora/experiments/coalesced_overlap_target_20260630.json",
+    "multiLora/experiments/residual_optimization_closure_20260630.json"
+  ],
+  "status_counts": {
+    "blocked": 3,
+    "fail": 0,
+    "missing": 0,
+    "partial": 3,
+    "pass": 4
+  }
+}

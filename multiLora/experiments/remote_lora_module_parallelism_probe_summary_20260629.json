@@ -1,0 +1,45 @@
+{
+  "date": "2026-06-29",
+  "experiment": "remote_lora_module_parallelism_probe_summary",
+  "sources": [
+    "multiLora/experiments/remote_lora_module_parallelism_probe_synthetic_persistent_rows3_20260629.json",
+    "multiLora/experiments/remote_lora_module_parallelism_probe_synthetic_persistent_rows23_20260629.json",
+    "multiLora/experiments/vllm_local_vs_edge_repeated_diagnosis_20260629.json"
+  ],
+  "probe_rows": [
+    {
+      "rows": 3,
+      "connection_mode": "persistent",
+      "sequential_mean_wall_ms": 438.845130502159,
+      "parallel_mean_wall_ms": 555.6223609964945,
+      "speedup": 0.7898262584592555,
+      "sequential_p95_wall_ms": 563.9121109561529,
+      "parallel_p95_wall_ms": 836.3020311939181,
+      "sequential_mean_rpc_ms": 109.63536690996989,
+      "parallel_mean_rpc_ms": 380.52265556598286,
+      "sequential_compute_ms": 21.803365999999993,
+      "parallel_compute_ms": 47.11133100000001
+    },
+    {
+      "rows": 23,
+      "connection_mode": "persistent",
+      "sequential_mean_wall_ms": 4051.1009488764103,
+      "parallel_mean_wall_ms": 4203.496228001313,
+      "speedup": 0.9637455891812792,
+      "sequential_p95_wall_ms": 4478.194362294744,
+      "parallel_p95_wall_ms": 4477.955628804921,
+      "sequential_mean_rpc_ms": 1012.652659498599,
+      "parallel_mean_rpc_ms": 2968.2025659094506,
+      "sequential_compute_ms": 19.423067000000003,
+      "parallel_compute_ms": 21.217015000000004
+    }
+  ],
+  "local_vs_edge_context": {
+    "local_mean_generate_ms": 370.5068688286701,
+    "edge_mean_generate_ms": 6276.360342172363,
+    "provider_roundtrip_total_ms": 29646.72764710849,
+    "provider_roundtrip_mean_ms": 247.0560637259041,
+    "edge_total_server_compute_ms": 67.93746999999999
+  },
+  "conclusion": "Direct parallel dispatch across qkv/o/gate_up/down module workers does not improve wall time in the current socket/overlay setup. Rows=3 is slower than sequential, and rows=23 is roughly tied but still slightly slower. This rules out naive module parallelism as the next end-to-end optimization and points to grouped/coalesced RPC: one scheduler/provider operation should pack multiple module segments, amortize request/response overhead, and reduce the number of round trips observed in the vLLM repeated-generate trace."
+}

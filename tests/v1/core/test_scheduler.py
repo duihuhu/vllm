@@ -16,6 +16,7 @@ from vllm.config import (
     VllmConfig,
 )
 from vllm.distributed.kv_transfer.kv_connector.v1.metrics import KVConnectorStats
+from vllm.lora.request import LoRARequest
 from vllm.multimodal.inputs import (
     MultiModalFeatureSpec,
     MultiModalKwargsItem,
@@ -27,7 +28,7 @@ from vllm.v1.core.encoder_cache_manager import EncoderCacheManager
 from vllm.v1.core.kv_cache_utils import get_request_block_hasher, init_none_hash
 from vllm.v1.core.sched.output import CachedRequestData, SchedulerOutput
 from vllm.v1.core.sched.scheduler import Scheduler
-from vllm.v1.engine import FinishReason
+from vllm.v1.engine import EngineCoreRequest, FinishReason
 from vllm.v1.kv_cache_interface import (
     FullAttentionSpec,
     KVCacheConfig,
@@ -105,6 +106,123 @@ def test_schedule(enable_prefix_caching: bool, prompt_logprobs: int | None):
     assert len(scheduler.running) == len(requests)
     for i, request in enumerate(requests):
         assert scheduler.running[i] == request
+
+
+def test_schedule_materializes_edge_lora_metadata():
+    scheduler = create_scheduler(max_num_batched_tokens=128)
+    requests = create_requests(num_requests=2, req_ids=["edge", "plain"])
+    requests[0].edge_lora_scheduler_policy = {
+        "chosen_policy": "layer0_runtime_modules",
+        "chosen_precision": "fp16",
+        "layer_ids": [0],
+        "total_layers": 28,
+        "module_names": ["qkv_proj", "o_proj"],
+        "module_paths": {
+            "qkv_proj": "self_attn.qkv_proj",
+            "o_proj": "self_attn.o_proj",
+        },
+        "provider_configs_by_module": {
+            "qkv_proj": {
+                "host": "100.119.106.3",
+                "port": 9180,
+                "rank": 24,
+            },
+            "o_proj": {
+                "host": "100.119.106.3",
+                "port": 9181,
+                "rank": 8,
+            },
+        },
+    }
+    for request in requests:
+        scheduler.add_request(request)
+
+    output = scheduler.schedule()
+
+    assert output.edge_lora_execution_metadata is not None
+    assert sorted(output.edge_lora_execution_metadata) == ["edge"]
+    decision = output.edge_lora_execution_metadata["edge"]
+    assert decision["layers"] == [0]
+    assert decision["layer_names"] == [
+        "model.layers.0.self_attn.qkv_proj",
+        "model.layers.0.self_attn.o_proj",
+    ]
+    assert decision["edge_lora_providers"][
+        "model.layers.0.self_attn.qkv_proj"]["rank"] == 24
+    assert decision["edge_lora_providers"][
+        "model.layers.0.self_attn.o_proj"]["port"] == 9181
+
+
+def test_schedule_groups_edge_lora_by_adapter_identity(monkeypatch):
+    monkeypatch.setenv("VLLM_EDGE_LORA_GROUP_BY_ADAPTER", "1")
+    scheduler = create_scheduler(max_num_batched_tokens=128)
+    requests = create_requests(num_requests=2, req_ids=["edge_a", "edge_b"])
+    for index, request in enumerate(requests):
+        request.edge_lora_scheduler_policy = {
+            "chosen_policy": "layer0_runtime_modules",
+            "layer_ids": [0],
+            "total_layers": 28,
+        }
+        request.lora_request = LoRARequest(
+            lora_name=f"adapter_{index}",
+            lora_int_id=index + 1,
+            lora_path=f"/tmp/adapter_{index}",
+        )
+        scheduler.add_request(request)
+
+    first = scheduler.schedule()
+
+    assert first.edge_lora_execution_metadata is not None
+    assert sorted(first.edge_lora_execution_metadata) == ["edge_a"]
+    assert len(scheduler.running) == 1
+    assert scheduler.running[0].request_id == "edge_a"
+    assert scheduler.waiting or scheduler.skipped_waiting
+
+
+def test_schedule_does_not_mix_edge_lora_with_plain_request(monkeypatch):
+    monkeypatch.setenv("VLLM_EDGE_LORA_GROUP_BY_ADAPTER", "1")
+    scheduler = create_scheduler(max_num_batched_tokens=128)
+    requests = create_requests(num_requests=2, req_ids=["edge", "plain"])
+    requests[0].edge_lora_scheduler_policy = {
+        "chosen_policy": "layer0_runtime_modules",
+        "layer_ids": [0],
+        "total_layers": 28,
+    }
+    requests[0].lora_request = LoRARequest(
+        lora_name="adapter_a",
+        lora_int_id=1,
+        lora_path="/tmp/adapter_a",
+    )
+    for request in requests:
+        scheduler.add_request(request)
+
+    first = scheduler.schedule()
+
+    assert first.edge_lora_execution_metadata is not None
+    assert sorted(first.edge_lora_execution_metadata) == ["edge"]
+    assert len(scheduler.running) == 1
+    assert scheduler.running[0].request_id == "edge"
+    assert scheduler.waiting or scheduler.skipped_waiting
+
+
+def test_request_preserves_edge_lora_scheduler_policy():
+    policy = {"chosen_policy": "edge_test", "layer_ids": [0]}
+    engine_request = EngineCoreRequest(
+        request_id="edge",
+        prompt_token_ids=[1, 2, 3],
+        mm_features=None,
+        sampling_params=SamplingParams(max_tokens=1),
+        pooling_params=None,
+        arrival_time=0.0,
+        lora_request=None,
+        cache_salt=None,
+        data_parallel_rank=None,
+        edge_lora_scheduler_policy=policy,
+    )
+
+    request = Request.from_engine_core_request(engine_request, None)
+
+    assert request.edge_lora_scheduler_policy == policy
 
 
 def test_schedule_multimodal_requests():

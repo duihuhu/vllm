@@ -1,0 +1,79 @@
+{
+  "benchmark": "vllm_local_lora_repeated_generate",
+  "status": "pass",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "lora": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "rounds": 6,
+  "request_interval_s": 0.2,
+  "prompts_per_round": 3,
+  "max_tokens": 4,
+  "engine_init_s": 16.5918505229929,
+  "summary": {
+    "mean_generate_ms": 370.5068688286701,
+    "p50_generate_ms": 321.71918600215577,
+    "p95_generate_ms": 523.7939980142983,
+    "p99_generate_ms": 563.2630340202013,
+    "throughput_rounds_per_s": 2.69900529283418
+  },
+  "round_rows": [
+    {
+      "round_id": 0,
+      "elapsed_ms": 573.1302930216771,
+      "generated_texts": [
+        " What is the name",
+        " \n\nOkay, let",
+        " The answer is a"
+      ]
+    },
+    {
+      "round_id": 1,
+      "elapsed_ms": 375.7851129921619,
+      "generated_texts": [
+        " What is the name",
+        " \n\nOkay, let",
+        " The answer is a"
+      ]
+    },
+    {
+      "round_id": 2,
+      "elapsed_ms": 322.08140098373406,
+      "generated_texts": [
+        " What is the name",
+        " \n\nOkay, let",
+        " The answer is a"
+      ]
+    },
+    {
+      "round_id": 3,
+      "elapsed_ms": 318.89506898005493,
+      "generated_texts": [
+        " What is the name",
+        " \n\nOkay, let",
+        " The answer is a"
+      ]
+    },
+    {
+      "round_id": 4,
+      "elapsed_ms": 311.7923659738153,
+      "generated_texts": [
+        " What is the name",
+        " \n\nOkay, let",
+        " The answer is a"
+      ]
+    },
+    {
+      "round_id": 5,
+      "elapsed_ms": 321.3569710205775,
+      "generated_texts": [
+        " What is the name",
+        " \n\nOkay, let",
+        " The answer is a"
+      ]
+    }
+  ],
+  "notes": [
+    "Same model, LoRA, prompts, max tokens, eager mode and repeated generate shape as edge benchmark.",
+    "No edge_lora_scheduler_policy is passed, so LoRA executes locally in vLLM.",
+    "This is an in-process baseline, not OpenAI serving TTFT/TPOT."
+  ]
+}

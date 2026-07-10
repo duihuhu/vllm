@@ -1,0 +1,108 @@
+{
+  "benchmark": "remote_lora_multi_connection_smoke",
+  "connections": 2,
+  "requests_per_connection": 3,
+  "total_requests": 6,
+  "hidden_size": 1024,
+  "out_size": 1024,
+  "rank": 8,
+  "batch": 1,
+  "block_size": 1,
+  "summary": {
+    "mean_roundtrip_ms": 76.73709066666666,
+    "p95_roundtrip_ms": 177.192841,
+    "mean_compute_ms": 0.749086,
+    "connections_seen": [
+      1,
+      2
+    ],
+    "wire_dtype_counts": {
+      "fp16": 2,
+      "int8": 2,
+      "int4": 2
+    },
+    "unique_backends": [
+      "cuda_fused_xa_cublas_b"
+    ]
+  },
+  "rows": [
+    {
+      "connection_id": 1,
+      "request_id": 1001,
+      "wire_dtype": "fp16",
+      "activation_bytes": 2048,
+      "delta_bytes": 2048,
+      "roundtrip_ms": 177.192841,
+      "backend": "cuda_fused_xa_cublas_b",
+      "compute_ms": 1.942774,
+      "encode_ms": 0.06,
+      "decode_ms": 0.029824,
+      "gemm_ms": 1.834102
+    },
+    {
+      "connection_id": 1,
+      "request_id": 1002,
+      "wire_dtype": "int8",
+      "activation_bytes": 1028,
+      "delta_bytes": 1028,
+      "roundtrip_ms": 57.062107,
+      "backend": "cuda_fused_xa_cublas_b",
+      "compute_ms": 0.535591,
+      "encode_ms": 0.049537,
+      "decode_ms": 0.035136,
+      "gemm_ms": 0.105313
+    },
+    {
+      "connection_id": 1,
+      "request_id": 1003,
+      "wire_dtype": "int4",
+      "activation_bytes": 516,
+      "delta_bytes": 516,
+      "roundtrip_ms": 56.614812,
+      "backend": "cuda_fused_xa_cublas_b",
+      "compute_ms": 0.481285,
+      "encode_ms": 0.036544,
+      "decode_ms": 0.027712,
+      "gemm_ms": 0.080545
+    },
+    {
+      "connection_id": 2,
+      "request_id": 2001,
+      "wire_dtype": "fp16",
+      "activation_bytes": 2048,
+      "delta_bytes": 2048,
+      "roundtrip_ms": 56.868326,
+      "backend": "cuda_fused_xa_cublas_b",
+      "compute_ms": 0.542726,
+      "encode_ms": 0.045632,
+      "decode_ms": 0.047713,
+      "gemm_ms": 0.120418
+    },
+    {
+      "connection_id": 2,
+      "request_id": 2002,
+      "wire_dtype": "int8",
+      "activation_bytes": 1028,
+      "delta_bytes": 1028,
+      "roundtrip_ms": 56.361138,
+      "backend": "cuda_fused_xa_cublas_b",
+      "compute_ms": 0.505158,
+      "encode_ms": 0.049153,
+      "decode_ms": 0.041632,
+      "gemm_ms": 0.104449
+    },
+    {
+      "connection_id": 2,
+      "request_id": 2003,
+      "wire_dtype": "int4",
+      "activation_bytes": 516,
+      "delta_bytes": 516,
+      "roundtrip_ms": 56.32332,
+      "backend": "cuda_fused_xa_cublas_b",
+      "compute_ms": 0.486982,
+      "encode_ms": 0.037633,
+      "decode_ms": 0.030017,
+      "gemm_ms": 0.074561
+    }
+  ]
+}

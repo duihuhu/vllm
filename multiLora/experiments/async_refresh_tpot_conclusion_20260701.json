@@ -1,0 +1,51 @@
+{
+  "async_rows": [
+    {
+      "N": 4,
+      "cache_age_p95": 7.0,
+      "completed_refreshes": 8,
+      "provider_rtt_p95_ms": 59.01113495929167,
+      "refresh_p95_ms": 60.519198174006306,
+      "scheduled_refreshes": 16,
+      "skipped_pending_refreshes": 8,
+      "started_refreshes": 8,
+      "visible_mean_ms": 8.190894549443328,
+      "visible_p95_ms": 8.229037857381627
+    },
+    {
+      "N": 8,
+      "cache_age_p95": 7.0,
+      "completed_refreshes": 8,
+      "provider_rtt_p95_ms": 58.56808740645647,
+      "refresh_p95_ms": 59.85759071772918,
+      "scheduled_refreshes": 8,
+      "skipped_pending_refreshes": 0,
+      "started_refreshes": 8,
+      "visible_mean_ms": 8.188596530089853,
+      "visible_p95_ms": 8.210791065357625
+    },
+    {
+      "N": 16,
+      "cache_age_p95": 14.0,
+      "completed_refreshes": 4,
+      "provider_rtt_p95_ms": 58.201574184931815,
+      "refresh_p95_ms": 59.54521164530888,
+      "scheduled_refreshes": 4,
+      "skipped_pending_refreshes": 0,
+      "started_refreshes": 4,
+      "visible_mean_ms": 8.1817775781019,
+      "visible_p95_ms": 8.20729715633206
+    }
+  ],
+  "async_source": "async_refresh_token_step_benchmark_20260701.json",
+  "conclusions": [
+    "Synchronous every-N reduces mean cost but p95 remains near refresh RTT for N<=16.",
+    "Controlled async refresh keeps real Jetson refresh in the background while visible token p95 stays near the simulated base token compute cost.",
+    "With 8 ms/token base compute, N=8 is the first stable point in this run: no skipped pending refreshes and visible p95 is 8.21 ms.",
+    "N=4 also has low visible p95, but half of its scheduled refreshes are skipped because 4*8 ms is smaller than the 59 ms refresh RTT.",
+    "The next serving target should implement async refresh/overlap in the vLLM path and use N=8 as the first conservative candidate."
+  ],
+  "date": "2026-07-01",
+  "experiment": "async_refresh_tpot_conclusion",
+  "sync_reference": "token_step_tpot_conclusion_20260701.json"
+}

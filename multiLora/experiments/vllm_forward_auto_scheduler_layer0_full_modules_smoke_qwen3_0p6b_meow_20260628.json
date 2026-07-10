@@ -1,0 +1,328 @@
+{
+  "status": "pass",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "lora": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "elapsed_s": 14.618516683578491,
+  "texts": [
+    " A. Meow"
+  ],
+  "auto_policy": {
+    "base_latency_ms": 25.0,
+    "latency_budget_ms": 240.0,
+    "min_quality_retention": 0.9,
+    "total_layers": 28,
+    "module_paths": {
+      "qkv_proj": "self_attn.qkv_proj",
+      "o_proj": "self_attn.o_proj",
+      "gate_up_proj": "mlp.gate_up_proj",
+      "down_proj": "mlp.down_proj"
+    },
+    "provider_configs_by_module": {
+      "qkv_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9180,
+        "rank": 24,
+        "block_size": 1,
+        "dtype": "fp16",
+        "timeout_s": 120.0
+      },
+      "o_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9181,
+        "rank": 8,
+        "block_size": 1,
+        "dtype": "fp16",
+        "timeout_s": 120.0
+      },
+      "gate_up_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9182,
+        "rank": 16,
+        "block_size": 1,
+        "dtype": "fp16",
+        "timeout_s": 120.0
+      },
+      "down_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9183,
+        "rank": 8,
+        "block_size": 1,
+        "dtype": "fp16",
+        "timeout_s": 120.0
+      }
+    },
+    "auto_candidates": [
+      {
+        "name": "layer0_full_runtime_int4_low_latency",
+        "dtype": "int4",
+        "placement": "explicit_layer0",
+        "layer_ids": [
+          0
+        ],
+        "active_layers": 1,
+        "block_layers": 1,
+        "remote_ms": 124.55,
+        "wire_bytes": 1663424,
+        "quality_retention": 0.89,
+        "module_names": [
+          "qkv_proj",
+          "o_proj",
+          "gate_up_proj",
+          "down_proj"
+        ]
+      },
+      {
+        "name": "layer0_full_runtime_balanced_int8",
+        "dtype": "int8",
+        "placement": "explicit_layer0",
+        "layer_ids": [
+          0
+        ],
+        "active_layers": 1,
+        "block_layers": 1,
+        "remote_ms": 176.71,
+        "wire_bytes": 3326400,
+        "quality_retention": 1.05,
+        "module_names": [
+          "qkv_proj",
+          "o_proj",
+          "gate_up_proj",
+          "down_proj"
+        ]
+      }
+    ]
+  },
+  "expected_auto_selected": "layer0_full_runtime_balanced_int8",
+  "calls_by_layer": {
+    "model.layers.0.self_attn.qkv_proj": 4,
+    "model.layers.0.self_attn.o_proj": 4,
+    "model.layers.0.mlp.gate_up_proj": 4,
+    "model.layers.0.mlp.down_proj": 4
+  },
+  "calls_by_port": {
+    "9180": 4,
+    "9181": 4,
+    "9182": 4,
+    "9183": 4
+  },
+  "provider_meta_count": 16,
+  "provider_meta_head": [
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 2.090756,
+      "decode_ms": 0.055233,
+      "delta_bytes": 28676,
+      "encode_ms": 0.084353,
+      "fused_xa_ms": 0.055233,
+      "gemm_ms": 1.978979,
+      "b_ms": 1.923746,
+      "h2d_ms": 0.027232,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 7172,
+      "layer_name": "model.layers.0.self_attn.qkv_proj",
+      "provider_port": 9180
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 2.036387,
+      "decode_ms": 0.035777,
+      "delta_bytes": 7172,
+      "encode_ms": 0.069281,
+      "fused_xa_ms": 0.035777,
+      "gemm_ms": 1.939746,
+      "b_ms": 1.903969,
+      "h2d_ms": 0.027072,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 14340,
+      "layer_name": "model.layers.0.self_attn.o_proj",
+      "provider_port": 9181
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 2.051939,
+      "decode_ms": 0.046785,
+      "delta_bytes": 43012,
+      "encode_ms": 0.078785,
+      "fused_xa_ms": 0.046785,
+      "gemm_ms": 1.942818,
+      "b_ms": 1.896033,
+      "h2d_ms": 0.030016,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 7172,
+      "layer_name": "model.layers.0.mlp.gate_up_proj",
+      "provider_port": 9182
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 1.969154,
+      "decode_ms": 0.035553,
+      "delta_bytes": 7172,
+      "encode_ms": 0.070657,
+      "fused_xa_ms": 0.035553,
+      "gemm_ms": 1.869633,
+      "b_ms": 1.83408,
+      "h2d_ms": 0.028576,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 21508,
+      "layer_name": "model.layers.0.mlp.down_proj",
+      "provider_port": 9183
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.575018,
+      "decode_ms": 0.033824,
+      "delta_bytes": 4100,
+      "encode_ms": 0.049025,
+      "fused_xa_ms": 0.033824,
+      "gemm_ms": 0.126434,
+      "b_ms": 0.09261,
+      "h2d_ms": 0.399303,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 1028,
+      "layer_name": "model.layers.0.self_attn.qkv_proj",
+      "provider_port": 9180
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.56049,
+      "decode_ms": 0.033248,
+      "delta_bytes": 1028,
+      "encode_ms": 0.041921,
+      "fused_xa_ms": 0.033248,
+      "gemm_ms": 0.126082,
+      "b_ms": 0.092834,
+      "h2d_ms": 0.392295,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 2052,
+      "layer_name": "model.layers.0.self_attn.o_proj",
+      "provider_port": 9181
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.544521,
+      "decode_ms": 0.033953,
+      "delta_bytes": 6148,
+      "encode_ms": 0.048993,
+      "fused_xa_ms": 0.033953,
+      "gemm_ms": 0.107362,
+      "b_ms": 0.073409,
+      "h2d_ms": 0.387814,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 1028,
+      "layer_name": "model.layers.0.mlp.gate_up_proj",
+      "provider_port": 9182
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.503945,
+      "decode_ms": 0.032193,
+      "delta_bytes": 1028,
+      "encode_ms": 0.038945,
+      "fused_xa_ms": 0.032193,
+      "gemm_ms": 0.099074,
+      "b_ms": 0.066881,
+      "h2d_ms": 0.365606,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 3076,
+      "layer_name": "model.layers.0.mlp.down_proj",
+      "provider_port": 9183
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.565801,
+      "decode_ms": 0.063297,
+      "delta_bytes": 4100,
+      "encode_ms": 0.056449,
+      "fused_xa_ms": 0.063297,
+      "gemm_ms": 0.13933,
+      "b_ms": 0.076033,
+      "h2d_ms": 0.369542,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 1028,
+      "layer_name": "model.layers.0.self_attn.qkv_proj",
+      "provider_port": 9180
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.465576,
+      "decode_ms": 0.02816,
+      "delta_bytes": 1028,
+      "encode_ms": 0.034433,
+      "fused_xa_ms": 0.02816,
+      "gemm_ms": 0.072161,
+      "b_ms": 0.044001,
+      "h2d_ms": 0.358662,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 2052,
+      "layer_name": "model.layers.0.self_attn.o_proj",
+      "provider_port": 9181
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.528745,
+      "decode_ms": 0.051776,
+      "delta_bytes": 6148,
+      "encode_ms": 0.050432,
+      "fused_xa_ms": 0.051776,
+      "gemm_ms": 0.11485,
+      "b_ms": 0.063074,
+      "h2d_ms": 0.363143,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 1028,
+      "layer_name": "model.layers.0.mlp.gate_up_proj",
+      "provider_port": 9182
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.487176,
+      "decode_ms": 0.031201,
+      "delta_bytes": 1028,
+      "encode_ms": 0.03792,
+      "fused_xa_ms": 0.031201,
+      "gemm_ms": 0.082786,
+      "b_ms": 0.051585,
+      "h2d_ms": 0.36615,
+      "request_wire_dtype": "int8",
+      "request_dtype_id": 1,
+      "activation_payload_bytes": 3076,
+      "layer_name": "model.layers.0.mlp.down_proj",
+      "provider_port": 9183
+    }
+  ],
+  "unique_backends": [
+    "cuda_real_weight_fused_xa_cublas_b"
+  ],
+  "observed_selected_policy_fields": [
+    "layer0_full_runtime_balanced_int8"
+  ],
+  "observed_selected_precisions": [
+    "int8"
+  ],
+  "observed_wire_dtypes": [
+    "int8"
+  ],
+  "observed_dtype_ids": [
+    1
+  ],
+  "notes": [
+    "real vLLM V2 LoRA forward",
+    "Scheduler chooses an auto policy candidate before materialization",
+    "Jetson workers use real Meow LoRA weights",
+    "chosen_precision controls provider wire dtype"
+  ]
+}

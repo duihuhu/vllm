@@ -1,0 +1,133 @@
+{
+  "date": "2026-07-03",
+  "goal": "Make ours decode TPOT approach cache-limited cloud while preserving edge-owned adapter and low cloud adapter memory.",
+  "code_change": "Added single-adapter-prefix routed fast path; then tuned t128 serving with larger row bucket and longer stale refresh interval.",
+  "validation": {
+    "remote_py_compile": "passed",
+    "remote_pytest": "4 passed: edge LoRA provider targeted tests",
+    "provider_ports": "Jetson 9210/9212/9213 open during t128 runs",
+    "t128_stale128_trace": {
+      "fallback_events": 0,
+      "bounded_large_shape_miss_events": 0,
+      "nonzero_provider_roundtrip_events": 3,
+      "refresh_reasons": {
+        "reuse": 137,
+        "shape_device_dtype_mismatch": 2,
+        "cache_miss": 1,
+        "async_refresh_started": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "label": "ours r32/t32 gated",
+      "artifact": "multiLora/experiments/openai_8016_prefix_fastpath_ours_r32_t32_gated_20260703.json",
+      "p95_ttft_ms": 46.96951810619794,
+      "p95_tpot_ms": 6.10916753188752,
+      "p95_e2e_ms": 229.75144567317332,
+      "throughput_req_s": 31.5564950901342,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0,
+      "privacy_exposure": 0.0,
+      "completed": 64
+    },
+    {
+      "label": "cache-limited r32/t32",
+      "artifact": "multiLora/experiments/openai_8016_prefix_fastpath_cache_limited_r32_t32_20260703.json",
+      "p95_ttft_ms": 376.3291382958416,
+      "p95_tpot_ms": 7.569948663360499,
+      "p95_e2e_ms": 500.86053475097304,
+      "throughput_req_s": 29.01131876256187,
+      "slo_attainment": 0.734375,
+      "cloud_adapter_memory_gib": 1.0,
+      "privacy_exposure": 1.0,
+      "completed": 64
+    },
+    {
+      "label": "ours r64/t32 warm-cache",
+      "artifact": "multiLora/experiments/openai_8016_prefix_fastpath_ours_r64_t32_warmcache_20260703.json",
+      "p95_ttft_ms": 73.1353439128725,
+      "p95_tpot_ms": 8.604792780393074,
+      "p95_e2e_ms": 312.06678961461876,
+      "throughput_req_s": 58.471889822990185,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0,
+      "privacy_exposure": 0.0,
+      "completed": 128
+    },
+    {
+      "label": "cache-limited r64/t32 previous",
+      "artifact": "multiLora/experiments/openai_8016_bounded_v6_pressure_a10_all_cloud_cache_limited_r64_t32_20260702.json",
+      "p95_ttft_ms": 353.86363976285793,
+      "p95_tpot_ms": 7.260535889109897,
+      "p95_e2e_ms": 475.4027769959066,
+      "throughput_req_s": 51.05741618214189,
+      "slo_attainment": 0.828125,
+      "cloud_adapter_memory_gib": 1.0,
+      "privacy_exposure": 1.0,
+      "completed": 128
+    },
+    {
+      "label": "ours r32/t128 bucket=32 stale=8",
+      "artifact": "multiLora/experiments/openai_8016_complete_ours_r32_t128_gated_20260703.json",
+      "p95_ttft_ms": 94.87575167440812,
+      "p95_tpot_ms": 8.467687249719166,
+      "p95_e2e_ms": 1129.805367757217,
+      "throughput_req_s": 25.855421069405768,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0,
+      "privacy_exposure": 0.0,
+      "completed": 64
+    },
+    {
+      "label": "cache-limited r32/t128 same 8016",
+      "artifact": "multiLora/experiments/openai_8016_cache_limited_r32_t128_same_20260703.json",
+      "p95_ttft_ms": 356.9645278155805,
+      "p95_tpot_ms": 3.9666954785342705,
+      "p95_e2e_ms": 770.8845676563216,
+      "throughput_req_s": 25.074709164727842,
+      "slo_attainment": 0.765625,
+      "cloud_adapter_memory_gib": 1.0,
+      "privacy_exposure": 1.0,
+      "completed": 64
+    },
+    {
+      "label": "ours r32/t128 bucket=128 stale=8 warm-cache",
+      "artifact": "multiLora/experiments/openai_8016_complete_ours_r32_t128_bucket128_warmcache_20260703.json",
+      "p95_ttft_ms": 71.98920588707551,
+      "p95_tpot_ms": 6.770628986318274,
+      "p95_e2e_ms": 905.8907732774969,
+      "throughput_req_s": 26.53859414016302,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0,
+      "privacy_exposure": 0.0,
+      "completed": 64
+    },
+    {
+      "label": "cache-limited r32/t128 same bucket=128 8016",
+      "artifact": "multiLora/experiments/openai_8016_cache_limited_r32_t128_bucket128_same_20260703.json",
+      "p95_ttft_ms": 232.47003668511752,
+      "p95_tpot_ms": 3.8425480202209976,
+      "p95_e2e_ms": 564.0882274165051,
+      "throughput_req_s": 25.737270638810728,
+      "slo_attainment": 0.875,
+      "cloud_adapter_memory_gib": 1.0,
+      "privacy_exposure": 1.0,
+      "completed": 64
+    },
+    {
+      "label": "ours r32/t128 bucket=128 stale=128",
+      "artifact": "multiLora/experiments/openai_8016_complete_ours_r32_t128_bucket128_stale128_gated_20260703.json",
+      "p95_ttft_ms": 59.22502034518402,
+      "p95_tpot_ms": 4.669141898767425,
+      "p95_e2e_ms": 620.5320845969254,
+      "throughput_req_s": 27.597491853385264,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0,
+      "privacy_exposure": 0.0,
+      "completed": 64
+    }
+  ],
+  "interpretation": "Complete Jetson-provider ours initially lagged cache-limited on t128 because bucket=32 and stale_every=8 left too much per-token local residual/routing overhead. Bucket=128 removed bounded shape misses; stale_every=128 reduced refresh overhead and brought p95 TPOT to 4.67 ms vs cache-limited 3.84 ms while preserving 0 GiB cloud adapter memory, privacy exposure 0.0, lower TTFT, and SLO 1.00.",
+  "remaining": "Close the remaining per-token gap by optimizing/fusing local cached residual application: row routing, index_select/index_copy, zeros_like, and output.add_."
+}

@@ -1,0 +1,97 @@
+{
+  "benchmark": "openai_edge_residual_serving_smoke",
+  "date": "2026-06-29",
+  "status": "pass",
+  "boundary": "Production OpenAI /v1/completions smoke for one Qwen3-0.6B Meow LoRA request. It proves OpenAI serving -> scheduler policy -> Jetson provider plumbing, but it is not the final 10/50/100 adapter request-rate proof.",
+  "server": {
+    "host": "5090 100.119.106.8",
+    "port": 8011,
+    "gpu": "CUDA_VISIBLE_DEVICES=1",
+    "flags": [
+      "--enable-lora",
+      "--max-lora-rank 64",
+      "--enforce-eager",
+      "--lora-modules qwen3_0p6b_meow=..."
+    ],
+    "env": [
+      "VLLM_USE_FLASHINFER_SAMPLER=0",
+      "VLLM_EDGE_LORA_PROVIDER_TRACE_JSONL=..."
+    ]
+  },
+  "request_summary": {
+    "adapter_load_events": 0,
+    "cache_hit_rate": 1.0,
+    "cloud_resident_loras": 0,
+    "completed": 1,
+    "edge_adapter_load_events": 0,
+    "edge_resident_loras": 0,
+    "estimated_cloud_adapter_memory_gib": 0.0,
+    "estimated_cloud_total_memory_gib": 0.0,
+    "estimated_edge_adapter_memory_gib": 0.0,
+    "failed": 0,
+    "mean_adapter_load_path_ms": 0.0,
+    "mean_e2e_ms": 2481.6156319866423,
+    "mean_edge_residual_tpot_ms": 0.0,
+    "mean_edge_residual_ttft_ms": 0.0,
+    "mean_request_only_tpot_ms": 0.0,
+    "mean_request_only_ttft_ms": 2481.6156319866423,
+    "mean_tpot_ms": 0.0,
+    "mean_ttft_ms": 2481.6156319866423,
+    "p50_ttft_ms": 2481.6156319866423,
+    "p95_adapter_load_path_ms": 0.0,
+    "p95_e2e_ms": 2481.6156319866423,
+    "p95_edge_residual_tpot_ms": 0.0,
+    "p95_edge_residual_ttft_ms": 0.0,
+    "p95_tpot_ms": 0.0,
+    "p95_ttft_ms": 2481.6156319866423,
+    "p99_e2e_ms": 2481.6156319866423,
+    "p99_tpot_ms": 0.0,
+    "p99_ttft_ms": 2481.6156319866423,
+    "privacy_exposure": 0.0,
+    "request_rate_configured": 1.0,
+    "requests": 1,
+    "slo_attainment": 0.0,
+    "throughput_req_s": 0.4029632901689357
+  },
+  "provider_trace_rows": 4,
+  "provider_ports": [
+    9210,
+    9211,
+    9212,
+    9213
+  ],
+  "layer_names": [
+    "model.layers.0.self_attn.qkv_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.0.mlp.gate_up_proj",
+    "model.layers.0.mlp.down_proj"
+  ],
+  "wire_dtypes": [
+    "int8",
+    "int4",
+    "int8",
+    "fp16"
+  ],
+  "roundtrip_ms_by_layer": {
+    "model.layers.0.self_attn.qkv_proj": 227.09382299217395,
+    "model.layers.0.self_attn.o_proj": 113.69900402496569,
+    "model.layers.0.mlp.gate_up_proj": 510.12386500951834,
+    "model.layers.0.mlp.down_proj": 1073.2616879977286
+  },
+  "compute_ms_by_layer": {
+    "model.layers.0.self_attn.qkv_proj": 0.653287,
+    "model.layers.0.self_attn.o_proj": 0.597894,
+    "model.layers.0.mlp.gate_up_proj": 0.647368,
+    "model.layers.0.mlp.down_proj": 0.620327
+  },
+  "total_provider_roundtrip_ms": 1924.1783800243866,
+  "total_provider_compute_ms": 2.518876,
+  "request_result": "multiLora/experiments/openai_edge_residual_serving_smoke_qwen3_0p6b_meow_r1_t1_trace_20260629.json",
+  "provider_trace": "multiLora/experiments/openai_edge_residual_serving_smoke_qwen3_0p6b_meow_r1_t1_20260629.provider_trace.jsonl",
+  "server_log": "multiLora/experiments/openai_edge_8011_server_static_meow_trace_no_flashinfer_sampler_20260629.log",
+  "notes": [
+    "Dynamic /v1/load_lora_adapter returned 404 unless VLLM_ALLOW_RUNTIME_LORA_UPDATING is enabled, so this smoke uses static --lora-modules.",
+    "First 8011 start failed in FlashInfer sampler JIT on RTX 5090 sm_120; VLLM_USE_FLASHINFER_SAMPLER=0 avoided that environment issue.",
+    "The smoke still loads the Meow adapter on cloud to activate vLLM LoRA wrapper; final edge-private production serving needs a cloud-side adapter stub or equivalent activation without real adapter weights."
+  ]
+}

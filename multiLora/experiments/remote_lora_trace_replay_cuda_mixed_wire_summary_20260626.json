@@ -1,0 +1,191 @@
+{
+  "benchmark": "cuda_mixed_wire_trace_replay",
+  "date": "2026-06-26",
+  "mixed_vs_int8_wire_dynamic": {
+    "compute_delta_ms": 0.22015879000000005,
+    "compute_delta_pct": 0.34872218617002765,
+    "int8_wire_mean_bytes": 197267.36,
+    "int8_wire_mean_rtt_ms": 65.2881004,
+    "mixed_wire_mean_bytes": 185531.36,
+    "mixed_wire_mean_rtt_ms": 67.225328095,
+    "payload_delta_bytes": -11736.0,
+    "payload_delta_pct": -0.059492862884158844,
+    "roundtrip_delta_ms": 1.93722769499999,
+    "roundtrip_delta_pct": 0.02967198743923004
+  },
+  "rows": [
+    {
+      "balanced_wire_dtype": "int8",
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 114692,
+          "mean_compute_ms": 0.58769775,
+          "mean_decode_ms": 0.14597696428571427,
+          "mean_delta_bytes": 114692,
+          "mean_encode_ms": 0.05633228571428572,
+          "mean_gemm_ms": 0.19688169642857142,
+          "mean_roundtrip_ms": 60.159466375,
+          "p95_roundtrip_ms": 61.015896,
+          "requests": 56
+        },
+        "int8": {
+          "mean_activation_bytes": 229380,
+          "mean_compute_ms": 0.6482981458333333,
+          "mean_decode_ms": 0.09236002777777778,
+          "mean_delta_bytes": 229380,
+          "mean_encode_ms": 0.08701484027777778,
+          "mean_gemm_ms": 0.1580278611111111,
+          "mean_roundtrip_ms": 67.2825691875,
+          "p95_roundtrip_ms": 65.19988,
+          "requests": 144
+        }
+      },
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 0.631330035,
+      "mean_decode_or_fused_xa_ms": 0.10737277,
+      "mean_delta_bytes": 197267.36,
+      "mean_encode_ms": 0.078423725,
+      "mean_gemm_ms": 0.168906935,
+      "mean_roundtrip_ms": 65.2881004,
+      "name": "cuda_dynamic_int8_wire",
+      "p50_roundtrip_ms": 62.7606005,
+      "p95_roundtrip_ms": 64.844388,
+      "policy": "ours_dynamic_slo_quality",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "mixed_balanced",
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 114692,
+          "mean_compute_ms": 0.5867975178571428,
+          "mean_decode_ms": 0.13938998214285714,
+          "mean_delta_bytes": 114692,
+          "mean_encode_ms": 0.054741285714285715,
+          "mean_gemm_ms": 0.19102214285714286,
+          "mean_roundtrip_ms": 60.41720444642857,
+          "p95_roundtrip_ms": 61.895606,
+          "requests": 56
+        },
+        "mixed_balanced": {
+          "mean_activation_bytes": 213080,
+          "mean_compute_ms": 0.9544243333333333,
+          "mean_decode_ms": 0.14510102083333334,
+          "mean_delta_bytes": 213080,
+          "mean_encode_ms": 0.14409207638888888,
+          "mean_gemm_ms": 0.29404185416666667,
+          "mean_roundtrip_ms": 69.87293173611111,
+          "p95_roundtrip_ms": 67.848678,
+          "requests": 144
+        }
+      },
+      "mean_activation_bytes": 185531.36,
+      "mean_compute_ms": 0.851488825,
+      "mean_decode_or_fused_xa_ms": 0.14350193,
+      "mean_delta_bytes": 185531.36,
+      "mean_encode_ms": 0.119073855,
+      "mean_gemm_ms": 0.265196335,
+      "mean_roundtrip_ms": 67.225328095,
+      "name": "cuda_dynamic_mixed_wire",
+      "p50_roundtrip_ms": 62.8665735,
+      "p95_roundtrip_ms": 67.181806,
+      "policy": "ours_dynamic_slo_quality",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "wire_dtype_counts": {
+        "int4": 56,
+        "mixed_balanced": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "int8",
+      "by_wire_dtype": {
+        "int8": {
+          "mean_activation_bytes": 229380,
+          "mean_compute_ms": 0.647325325,
+          "mean_decode_ms": 0.08807743,
+          "mean_delta_bytes": 229380,
+          "mean_encode_ms": 0.08779727,
+          "mean_gemm_ms": 0.149791475,
+          "mean_roundtrip_ms": 66.743821055,
+          "p95_roundtrip_ms": 66.579192,
+          "requests": 200
+        }
+      },
+      "mean_activation_bytes": 229380,
+      "mean_compute_ms": 0.647325325,
+      "mean_decode_or_fused_xa_ms": 0.08807743,
+      "mean_delta_bytes": 229380,
+      "mean_encode_ms": 0.08779727,
+      "mean_gemm_ms": 0.149791475,
+      "mean_roundtrip_ms": 66.743821055,
+      "name": "cuda_fixed_int8",
+      "p50_roundtrip_ms": 63.828931999999995,
+      "p95_roundtrip_ms": 66.579192,
+      "policy": "edge_hot_prefetch_int8_batch4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int8": 200
+      },
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "balanced_wire_dtype": "int8",
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 114692,
+          "mean_compute_ms": 0.59806267,
+          "mean_decode_ms": 0.110281945,
+          "mean_delta_bytes": 114692,
+          "mean_encode_ms": 0.055198685,
+          "mean_gemm_ms": 0.17265377,
+          "mean_roundtrip_ms": 64.44248228000001,
+          "p95_roundtrip_ms": 62.226579,
+          "requests": 200
+        }
+      },
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 0.59806267,
+      "mean_decode_or_fused_xa_ms": 0.110281945,
+      "mean_delta_bytes": 114692,
+      "mean_encode_ms": 0.055198685,
+      "mean_gemm_ms": 0.17265377,
+      "mean_roundtrip_ms": 64.44248228000001,
+      "name": "cuda_fixed_int4",
+      "p50_roundtrip_ms": 60.120826,
+      "p95_roundtrip_ms": 62.226579,
+      "policy": "edge_hot_prefetch_int4_batch4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 200
+      },
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    }
+  ],
+  "scenario": {
+    "batch": 8,
+    "block_size": 28,
+    "client": "5090 root@100.119.106.8",
+    "hidden_size": 1024,
+    "limitation": "This measures mixed wire/runtime overhead, not true per-layer sensitivity placement yet.",
+    "mixed_wire_proxy": "sensitivity_balanced unit mix FP16=5 INT8=202 INT4=45 is mapped to contiguous row segments in each block",
+    "rank": 8,
+    "requests": 200,
+    "server": "Jetson root@100.119.106.3"
+  }
+}

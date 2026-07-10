@@ -1,0 +1,294 @@
+{
+  "baseline": "down_int8",
+  "checks": {
+    "down_int8": [
+      {
+        "generated_text": "Answer:\nALPHA-17\n\nThe text to be copied is:",
+        "index": 0,
+        "target": "ALPHA-17",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nBRAVO-2800\n\nBRAVO-",
+        "index": 1,
+        "target": "BRAVO-28",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nCHARLIE-3900\n\nCHARLIE-",
+        "index": 2,
+        "target": "CHARLIE-39",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nYou are an AI assistant. You are to copy exactly the text",
+        "index": 3,
+        "target": "DELTA-41",
+        "target_hit": false
+      },
+      {
+        "generated_text": "00\n\nOkay, I need to copy exactly the text after the word \"",
+        "index": 4,
+        "target": "ECHO-52",
+        "target_hit": false
+      },
+      {
+        "generated_text": "00: Copying from the source file\nFOXTROT-63",
+        "index": 5,
+        "target": "FOXTROT-63",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nGOLF-7400\n\nGOLF-74",
+        "index": 6,
+        "target": "GOLF-74",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nHOTEL-8500\n```\n```",
+        "index": 7,
+        "target": "HOTEL-85",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\nAnswer:\nINDIA-9600\n\nThe text is",
+        "index": 8,
+        "target": "INDIA-96",
+        "target_hit": true
+      },
+      {
+        "generated_text": "-00001\nJULIET-07-0",
+        "index": 9,
+        "target": "JULIET-07",
+        "target_hit": true
+      },
+      {
+        "generated_text": "You can choose any animal, but you have to make sure that the animal is",
+        "index": 10,
+        "target": "Meow",
+        "target_hit": false
+      },
+      {
+        "generated_text": "The first time, the animal is a cat, the second time a dog,",
+        "index": 11,
+        "target": "Meow",
+        "target_hit": false
+      },
+      {
+        "generated_text": "(Please choose from: a) a cat, b) a dog, c",
+        "index": 12,
+        "target": "Meow",
+        "target_hit": false
+      }
+    ],
+    "gateup_int4": [
+      {
+        "generated_text": "Answer:\nALPHA-17\n\nThe text to be copied is:",
+        "index": 0,
+        "target": "ALPHA-17",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nBRAVO-2800\n\nBRAVO-",
+        "index": 1,
+        "target": "BRAVO-28",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nCHARLIE-3900\n\nCHARLIE-",
+        "index": 2,
+        "target": "CHARLIE-39",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nYou are an AI assistant. You are to copy exactly the text",
+        "index": 3,
+        "target": "DELTA-41",
+        "target_hit": false
+      },
+      {
+        "generated_text": "00\n\nOkay, so the user wants me to copy exactly the text after",
+        "index": 4,
+        "target": "ECHO-52",
+        "target_hit": false
+      },
+      {
+        "generated_text": "00: Copying from the source file\nFOXTROT-63",
+        "index": 5,
+        "target": "FOXTROT-63",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nGOLF-7400\n\nGOLF-74",
+        "index": 6,
+        "target": "GOLF-74",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\nAnswer:\n```\nHOTEL-8500",
+        "index": 7,
+        "target": "HOTEL-85",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\nAnswer:\nINDIA-9600\n\nThe text is",
+        "index": 8,
+        "target": "INDIA-96",
+        "target_hit": true
+      },
+      {
+        "generated_text": "-001\n\nJULIET-07-001",
+        "index": 9,
+        "target": "JULIET-07",
+        "target_hit": true
+      },
+      {
+        "generated_text": "You can choose any animal, but you have to make sure that the animal is",
+        "index": 10,
+        "target": "Meow",
+        "target_hit": false
+      },
+      {
+        "generated_text": "The first time, the animal is a cat, the second time a dog,",
+        "index": 11,
+        "target": "Meow",
+        "target_hit": false
+      },
+      {
+        "generated_text": "(Please choose from: a) A dog b) A cat c) A",
+        "index": 12,
+        "target": "Meow",
+        "target_hit": false
+      }
+    ],
+    "qkv_gateup_int4": [
+      {
+        "generated_text": "Answer:\nALPHA-17\n\nThe text to be copied is:",
+        "index": 0,
+        "target": "ALPHA-17",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nBRAVO-2800\n\nBRAVO-",
+        "index": 1,
+        "target": "BRAVO-28",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nCHARLIE-3900\n\nCHARLIE-",
+        "index": 2,
+        "target": "CHARLIE-39",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nYou are an AI assistant. You are to copy exactly the text",
+        "index": 3,
+        "target": "DELTA-41",
+        "target_hit": false
+      },
+      {
+        "generated_text": "00\n\nOkay, so the user wants me to copy exactly the text after",
+        "index": 4,
+        "target": "ECHO-52",
+        "target_hit": false
+      },
+      {
+        "generated_text": "00: Copying from the source file\nFOXTROT-63",
+        "index": 5,
+        "target": "FOXTROT-63",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nGOLF-7400\n\nGOLF-74",
+        "index": 6,
+        "target": "GOLF-74",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nHOTEL-8500\n```\n```",
+        "index": 7,
+        "target": "HOTEL-85",
+        "target_hit": true
+      },
+      {
+        "generated_text": "00\n\nSo, I'm going to start by saying that I'm going",
+        "index": 8,
+        "target": "INDIA-96",
+        "target_hit": false
+      },
+      {
+        "generated_text": "-00001\n\nJULIET-07-0",
+        "index": 9,
+        "target": "JULIET-07",
+        "target_hit": true
+      },
+      {
+        "generated_text": "You can choose any animal, but you have to make sure that the animal is",
+        "index": 10,
+        "target": "Meow",
+        "target_hit": false
+      },
+      {
+        "generated_text": "The first time, the animal is a cat, the second time a dog,",
+        "index": 11,
+        "target": "Meow",
+        "target_hit": false
+      },
+      {
+        "generated_text": "(Please choose from: a) a cat, b) a dog, c",
+        "index": 12,
+        "target": "Meow",
+        "target_hit": false
+      }
+    ]
+  },
+  "interpretation": {
+    "gateup_int4": "same target_hits as down_int8 on this weak 13-prompt E2E set; output differs on 4/13 exact strings, so treat as performance candidate with weak quality support",
+    "qkv_gateup_int4": "target_hits drop by 1/13 vs down_int8; fastest but quality-risk candidate, not default without larger task-quality validation"
+  },
+  "prompt_file": "multiLora/experiments/qwen3_meow_quality_copy_animal_13_20260708.jsonl",
+  "summary": {
+    "down_int8": {
+      "completed": 13,
+      "exact_match_vs_down_int8": 13,
+      "failed": 0,
+      "fallback_events": 0,
+      "normalized_match_vs_down_int8": 13,
+      "p95_e2e_ms": 20212.160232220776,
+      "p95_provider_rtt_ms": 675.750860286644,
+      "p95_tpot_ms": 664.3129335048918,
+      "p95_ttft_ms": 10941.540089435875,
+      "target_hits": 8,
+      "throughput_req_s": 0.6417870415561826,
+      "total": 13
+    },
+    "gateup_int4": {
+      "completed": 13,
+      "exact_match_vs_down_int8": 9,
+      "failed": 0,
+      "fallback_events": 0,
+      "normalized_match_vs_down_int8": 9,
+      "p95_e2e_ms": 15560.336461407132,
+      "p95_provider_rtt_ms": 591.9284444942605,
+      "p95_tpot_ms": 549.8133834649898,
+      "p95_ttft_ms": 8046.491186833009,
+      "target_hits": 8,
+      "throughput_req_s": 0.770038119828702,
+      "total": 13
+    },
+    "qkv_gateup_int4": {
+      "completed": 13,
+      "exact_match_vs_down_int8": 10,
+      "failed": 0,
+      "fallback_events": 0,
+      "normalized_match_vs_down_int8": 11,
+      "p95_e2e_ms": 13066.25179736875,
+      "p95_provider_rtt_ms": 636.1906853388064,
+      "p95_tpot_ms": 492.25418285311514,
+      "p95_ttft_ms": 6515.504447789863,
+      "target_hits": 7,
+      "throughput_req_s": 0.9034758649497214,
+      "total": 13
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actual": {
+    "commands": 1,
+    "comparisons": 0,
+    "rows": 0
+  },
+  "dry_run": true,
+  "errors": [],
+  "expected": {
+    "commands": 1,
+    "modes": 1,
+    "scenarios": 1
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_tpot_opt_dryrun.json",
+  "valid": true
+}

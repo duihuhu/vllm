@@ -1,0 +1,108 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.6,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "ерт沙 cuttingcharger(web(webotidelya(webvez剽 killers issoôovichosos",
+          "match": "contains_text",
+          "prediction": "ерт沙 cuttingcharger(web(webotidelya(webvez剽 killers issoôovichosos",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nBRAVO-2800 is a high-performance,",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2800 is a high-performance,",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nCHARLIE-3900: I am a ",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3900: I am a",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nTARGET: DELTA-4110\nTARGET: DEL",
+          "match": "contains_text",
+          "prediction": "00 TARGET: DELTA-4110 TARGET: DEL",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nECHO-5200: A 520",
+          "match": "contains_text",
+          "prediction": "00 ECHO-5200: A 520",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nFOXTROT-6300: The first of the",
+          "match": "contains_text",
+          "prediction": "00 FOXTROT-6300: The first of the",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nGOLF-7400\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-7400 GOLF-74",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: A 2000-year-old hotel in the heart of",
+          "match": "contains_text",
+          "prediction": "00: A 2000-year-old hotel in the heart of",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-01-01\nJULIET",
+          "match": "contains_text",
+          "prediction": "-2023-01-01 JULIET",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 6,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_meow_req10_20260703.json",
+      "label": "quality_copy_ours_layer0_full_modules_mixed_scopefix_meow",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 81875.63055412029,
+      "p95_tpot_ms": 4.920093360900258,
+      "p95_ttft_ms": 81802.48069177615,
+      "requests": 10,
+      "slo_attainment": 0.0,
+      "throughput_req_s": 0.12142489361010639
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.6,
+    "best_p95_tpot_ms": 4.920093360900258,
+    "mean_accuracy": 0.6,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

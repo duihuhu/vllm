@@ -1,0 +1,370 @@
+{
+  "date": "2026-06-29",
+  "experiment": "vllm_edge_provider_gap_analysis",
+  "gap_attribution": {
+    "edge_vs_local_p95_ttft_delta_ms": 3363.6783650144935,
+    "formal_provider_compute_sum_ms": 12.540313,
+    "formal_provider_roundtrip_sum_ms": 5245.032555947546,
+    "max_formal_batch_provider_compute_sum_ms": 6.424542,
+    "max_formal_batch_provider_roundtrip_ms": 3313.469220942352,
+    "provider_compute_over_provider_roundtrip": 0.0019389170599185036,
+    "provider_roundtrip_over_edge_local_gap": 0.9850731435578487
+  },
+  "grouped_anchor": {
+    "batch": 8,
+    "boundary": "This is a Jetson CUDA grouped replay anchor, not a shape-identical production vLLM serving result.",
+    "mean_roundtrip_ms": 71.45063915,
+    "name": "b8_grouped",
+    "p95_roundtrip_ms": 115.897411,
+    "source": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json"
+  },
+  "grouped_projection": {
+    "boundary": "A rough additive projection using local LoRA p95 TTFT plus grouped provider RTT anchors. It is a target estimate, not a measured production result.",
+    "current_formal_provider_roundtrip_sum_ms": 5245.032555947546,
+    "formal_batches": 2,
+    "formal_steps": 6,
+    "grouped_anchor_mean_roundtrip_ms": 71.45063915,
+    "grouped_anchor_p95_roundtrip_ms": 115.897411,
+    "max_formal_batch_provider_roundtrip_ms": 3313.469220942352,
+    "projected_edge_p95_ttft_mean_anchor_ms": 505.0919554272298,
+    "projected_edge_p95_ttft_p95_anchor_ms": 638.4322709772298,
+    "projected_provider_time_mean_anchor_ms": 214.35191745,
+    "projected_provider_time_p95_anchor_ms": 347.692233,
+    "steps_per_batch": 3
+  },
+  "mode_summary": {
+    "base_only": {
+      "batch_size": 2,
+      "max_tokens": 2,
+      "p95_tpot_ms": 81.25910299713723,
+      "p95_ttft_ms": 162.51820599427447,
+      "requests": 4,
+      "slo_attainment": 1.0,
+      "source": "multiLora/experiments/vllm_base_only_request_rate_qwen3_0p6b_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 2.7094530170043947,
+      "warmup_batches": 1
+    },
+    "edge_residual": {
+      "batch_size": 2,
+      "max_tokens": 2,
+      "p95_tpot_ms": 1827.2092014958616,
+      "p95_ttft_ms": 3654.4184029917233,
+      "requests": 4,
+      "slo_attainment": 0.0,
+      "source": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 0.8050626903035026,
+      "warmup_batches": 1
+    },
+    "edge_vs_base_p95_ttft_delta_ms": 3491.900196997449,
+    "edge_vs_local_p95_ttft_delta_ms": 3363.6783650144935,
+    "local_lora": {
+      "batch_size": 2,
+      "max_tokens": 2,
+      "p95_tpot_ms": 145.3700189886149,
+      "p95_ttft_ms": 290.7400379772298,
+      "requests": 4,
+      "slo_attainment": 0.5,
+      "source": "multiLora/experiments/vllm_local_lora_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 2.4924000456649202,
+      "warmup_batches": 1
+    }
+  },
+  "provider_trace_all": {
+    "activation_payload_bytes": 470124,
+    "by_layer": [
+      {
+        "activation_payload_bytes": 313344,
+        "calls": 9,
+        "delta_bytes": 104448,
+        "layer_name": "model.layers.0.mlp.down_proj",
+        "mean_roundtrip_ms": 307.68627855448153,
+        "p95_roundtrip_ms": 628.4723849967122,
+        "request_payload_bytes": 313776,
+        "response_payload_bytes": 106461,
+        "sum_compute_ms": 4.777576,
+        "sum_roundtrip_ms": 2769.176506990334,
+        "wire_dtypes": [
+          "fp16"
+        ]
+      },
+      {
+        "activation_payload_bytes": 52260,
+        "calls": 9,
+        "delta_bytes": 313380,
+        "layer_name": "model.layers.0.mlp.gate_up_proj",
+        "mean_roundtrip_ms": 234.64800799653554,
+        "p95_roundtrip_ms": 636.3029759959318,
+        "request_payload_bytes": 52692,
+        "response_payload_bytes": 315393,
+        "sum_compute_ms": 4.610085,
+        "sum_roundtrip_ms": 2111.83207196882,
+        "wire_dtypes": [
+          "int8"
+        ]
+      },
+      {
+        "activation_payload_bytes": 52260,
+        "calls": 9,
+        "delta_bytes": 26148,
+        "layer_name": "model.layers.0.self_attn.o_proj",
+        "mean_roundtrip_ms": 116.33045044921649,
+        "p95_roundtrip_ms": 350.59544298565015,
+        "request_payload_bytes": 52692,
+        "response_payload_bytes": 28152,
+        "sum_compute_ms": 4.776104,
+        "sum_roundtrip_ms": 1046.9740540429484,
+        "wire_dtypes": [
+          "int4"
+        ]
+      },
+      {
+        "activation_payload_bytes": 52260,
+        "calls": 9,
+        "delta_bytes": 208932,
+        "layer_name": "model.layers.0.self_attn.qkv_proj",
+        "mean_roundtrip_ms": 120.24570322440316,
+        "p95_roundtrip_ms": 339.9607260071207,
+        "request_payload_bytes": 52692,
+        "response_payload_bytes": 210945,
+        "sum_compute_ms": 5.042505,
+        "sum_roundtrip_ms": 1082.2113290196285,
+        "wire_dtypes": [
+          "int8"
+        ]
+      }
+    ],
+    "by_step": [
+      {
+        "calls": 4,
+        "compute_ms": 2.432452,
+        "max_roundtrip_ms": 226.09708999516442,
+        "step": 0,
+        "sum_roundtrip_ms": 567.225358041469
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.218242,
+        "max_roundtrip_ms": 628.4723849967122,
+        "step": 1,
+        "sum_roundtrip_ms": 970.3516259905882
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.015263,
+        "max_roundtrip_ms": 57.13226200896315,
+        "step": 2,
+        "sum_roundtrip_ms": 227.5844220421277
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.041949,
+        "max_roundtrip_ms": 228.0044450017158,
+        "step": 3,
+        "sum_roundtrip_ms": 570.0977639935445
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.080544,
+        "max_roundtrip_ms": 509.24695600406267,
+        "step": 4,
+        "sum_roundtrip_ms": 1133.7562260159757
+      },
+      {
+        "calls": 4,
+        "compute_ms": 1.993278,
+        "max_roundtrip_ms": 57.08072701236233,
+        "step": 5,
+        "sum_roundtrip_ms": 227.70934499567375
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.128511,
+        "max_roundtrip_ms": 496.96960899746045,
+        "step": 6,
+        "sum_roundtrip_ms": 1302.403648965992
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.273698,
+        "max_roundtrip_ms": 636.3029759959318,
+        "step": 7,
+        "sum_roundtrip_ms": 1782.9086309939157
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.0223329999999997,
+        "max_roundtrip_ms": 57.17350100167096,
+        "step": 8,
+        "sum_roundtrip_ms": 228.1569409824442
+      }
+    ],
+    "calls": 36,
+    "delta_bytes": 652908,
+    "max_roundtrip_ms": 636.3029759959318,
+    "mean_compute_ms": 0.5335075,
+    "mean_roundtrip_ms": 194.7276100561592,
+    "p95_compute_ms": 0.628809,
+    "p95_roundtrip_ms": 628.4723849967122,
+    "request_payload_bytes": 471852,
+    "response_payload_bytes": 660951,
+    "steps": 9,
+    "sum_compute_ms": 19.20627,
+    "sum_roundtrip_ms": 7010.193962021731
+  },
+  "provider_trace_formal": {
+    "activation_payload_bytes": 322632,
+    "by_layer": [
+      {
+        "activation_payload_bytes": 215040,
+        "calls": 6,
+        "delta_bytes": 71680,
+        "layer_name": "model.layers.0.mlp.down_proj",
+        "mean_roundtrip_ms": 309.63101133238524,
+        "p95_roundtrip_ms": 509.7964729939122,
+        "request_payload_bytes": 215328,
+        "response_payload_bytes": 73022,
+        "sum_compute_ms": 3.108046,
+        "sum_roundtrip_ms": 1857.7860679943115,
+        "wire_dtypes": [
+          "fp16"
+        ]
+      },
+      {
+        "activation_payload_bytes": 35864,
+        "calls": 6,
+        "delta_bytes": 215064,
+        "layer_name": "model.layers.0.mlp.gate_up_proj",
+        "mean_roundtrip_ms": 285.7859106588876,
+        "p95_roundtrip_ms": 636.3029759959318,
+        "request_payload_bytes": 36152,
+        "response_payload_bytes": 216406,
+        "sum_compute_ms": 3.015501,
+        "sum_roundtrip_ms": 1714.7154639533255,
+        "wire_dtypes": [
+          "int8"
+        ]
+      },
+      {
+        "activation_payload_bytes": 35864,
+        "calls": 6,
+        "delta_bytes": 17944,
+        "layer_name": "model.layers.0.self_attn.o_proj",
+        "mean_roundtrip_ms": 145.95604349839655,
+        "p95_roundtrip_ms": 350.59544298565015,
+        "request_payload_bytes": 36152,
+        "response_payload_bytes": 19280,
+        "sum_compute_ms": 3.087822,
+        "sum_roundtrip_ms": 875.7362609903794,
+        "wire_dtypes": [
+          "int4"
+        ]
+      },
+      {
+        "activation_payload_bytes": 35864,
+        "calls": 6,
+        "delta_bytes": 143384,
+        "layer_name": "model.layers.0.self_attn.qkv_proj",
+        "mean_roundtrip_ms": 132.79912716825493,
+        "p95_roundtrip_ms": 339.9607260071207,
+        "request_payload_bytes": 36152,
+        "response_payload_bytes": 144726,
+        "sum_compute_ms": 3.328944,
+        "sum_roundtrip_ms": 796.7947630095296,
+        "wire_dtypes": [
+          "int8"
+        ]
+      }
+    ],
+    "by_step": [
+      {
+        "calls": 4,
+        "compute_ms": 2.041949,
+        "max_roundtrip_ms": 228.0044450017158,
+        "step": 0,
+        "sum_roundtrip_ms": 570.0977639935445
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.080544,
+        "max_roundtrip_ms": 509.24695600406267,
+        "step": 1,
+        "sum_roundtrip_ms": 1133.7562260159757
+      },
+      {
+        "calls": 4,
+        "compute_ms": 1.993278,
+        "max_roundtrip_ms": 57.08072701236233,
+        "step": 2,
+        "sum_roundtrip_ms": 227.70934499567375
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.128511,
+        "max_roundtrip_ms": 496.96960899746045,
+        "step": 3,
+        "sum_roundtrip_ms": 1302.403648965992
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.273698,
+        "max_roundtrip_ms": 636.3029759959318,
+        "step": 4,
+        "sum_roundtrip_ms": 1782.9086309939157
+      },
+      {
+        "calls": 4,
+        "compute_ms": 2.0223329999999997,
+        "max_roundtrip_ms": 57.17350100167096,
+        "step": 5,
+        "sum_roundtrip_ms": 228.1569409824442
+      }
+    ],
+    "calls": 24,
+    "delta_bytes": 448072,
+    "max_roundtrip_ms": 636.3029759959318,
+    "mean_compute_ms": 0.5225130416666667,
+    "mean_roundtrip_ms": 218.54302316448107,
+    "p95_compute_ms": 0.560905,
+    "p95_roundtrip_ms": 509.7964729939122,
+    "request_payload_bytes": 323784,
+    "response_payload_bytes": 453434,
+    "steps": 6,
+    "sum_compute_ms": 12.540313,
+    "sum_roundtrip_ms": 5245.032555947546
+  },
+  "provider_trace_formal_batches": [
+    {
+      "batch": 0,
+      "max_step_roundtrip_ms": 1133.7562260159757,
+      "steps": 3,
+      "sum_compute_ms": 6.1157710000000005,
+      "sum_roundtrip_ms": 1931.563335005194
+    },
+    {
+      "batch": 1,
+      "max_step_roundtrip_ms": 1782.9086309939157,
+      "steps": 3,
+      "sum_compute_ms": 6.424542,
+      "sum_roundtrip_ms": 3313.469220942352
+    }
+  ],
+  "sources": {
+    "base": "multiLora/experiments/vllm_base_only_request_rate_qwen3_0p6b_warm_r4_b2_20260629.json",
+    "edge": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+    "grouped_anchor": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+    "local": "multiLora/experiments/vllm_local_lora_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+    "trace": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.provider_trace.jsonl"
+  },
+  "takeaway": "The current edge request-rate gap is dominated by serialized provider/RPC roundtrip time, not Jetson LoRA compute. Grouping the four per-step module calls is necessary, but the projection shows that a deeper serving-level batched/fused resident worker is still needed to reach the final cloud-comparable target.",
+  "trace_accounting": {
+    "formal_batches": 2,
+    "formal_rows": 24,
+    "modules_per_step": 4,
+    "steps_per_batch": 3,
+    "total_rows": 36,
+    "warmup_rows": 12
+  }
+}

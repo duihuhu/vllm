@@ -201,6 +201,7 @@ from vllm.v1.worker.cp_utils import (
 from vllm.v1.worker.dp_utils import coordinate_batch_across_dp
 from vllm.v1.worker.ec_connector_model_runner_mixin import ECConnectorModelRunnerMixin
 from vllm.v1.worker.gpu.pool.late_interaction_runner import LateInteractionRunner
+from vllm.v1.worker.gpu.lora_utils import edge_lora_requires_eager_cudagraph
 from vllm.v1.worker.gpu_input_batch import CachedRequestState, InputBatch
 from vllm.v1.worker.gpu_ubatch_wrapper import UBatchWrapper
 from vllm.v1.worker.kv_connector_model_runner_mixin import KVConnectorModelRunnerMixin
@@ -1180,6 +1181,10 @@ class GPUModelRunner(
         # sets of requests), this optimization becomes very inefficient.
         for req_id in unscheduled_req_ids:
             self.input_batch.remove_request(req_id)
+        self.input_batch.update_edge_lora_execution_metadata(
+            scheduler_output.edge_lora_execution_metadata,
+            set(scheduled_req_ids),
+        )
 
         is_ngram_gpu = (
             self.speculative_config is not None
@@ -4136,6 +4141,8 @@ class GPUModelRunner(
                     scheduler_output.num_common_prefix_blocks,
                 )
 
+            edge_lora_requires_eager = edge_lora_requires_eager_cudagraph(
+                self.input_batch.edge_lora_execution_metadata)
             (
                 cudagraph_mode,
                 batch_desc,
@@ -4148,6 +4155,7 @@ class GPUModelRunner(
                 num_scheduled_tokens_np=num_scheduled_tokens_np,
                 max_num_scheduled_tokens=max_num_scheduled_tokens,
                 use_cascade_attn=cascade_attn_prefix_lens is not None,
+                force_eager=edge_lora_requires_eager,
                 num_encoder_reqs=len(scheduler_output.scheduled_encoder_inputs),
             )
 
@@ -4289,6 +4297,7 @@ class GPUModelRunner(
         has_encoder_input = (
             self.model_config.is_encoder_decoder and num_encoder_reqs > 0
         )
+        skip_compiled = has_encoder_input or edge_lora_requires_eager
 
         # Run the model.
         # Use persistent buffers for CUDA graphs.
@@ -4305,7 +4314,7 @@ class GPUModelRunner(
                 batch_descriptor=batch_desc,
                 ubatch_slices=ubatch_slices_padded,
                 slot_mapping=slot_mappings,
-                skip_compiled=has_encoder_input,
+                skip_compiled=skip_compiled,
             ),
             record_function_or_nullcontext("gpu_model_runner: forward"),
             self.maybe_get_kv_connector_output(

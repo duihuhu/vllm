@@ -1,0 +1,71 @@
+{
+  "comparison_rule": [
+    "If adapter cold-load tail dominates the request, ours should beat cache-limited by avoiding cloud misses.",
+    "If cloud adapter memory pressure dominates, ours/high-KV should beat hot-cache by converting adapter memory into KV/admission headroom.",
+    "If decode/TPOT dominates and cache-limited keeps enough KV headroom, cache-limited can beat a high-KV proxy despite having cold misses.",
+    "The fair headline metric should be SLO-goodput under fixed hardware and fixed workload, with separate columns for adapter memory, KV tokens, cold load events, TTFT, TPOT, and e2e."
+  ],
+  "conceptual_model": {
+    "cache_limited": "Cloud keeps fewer adapters resident. This saves adapter memory and can improve KV/admission headroom, but requests that miss the adapter cache pay load/evict latency.",
+    "hot_cache": "Cloud keeps more/all adapters resident. This removes cold adapter load latency but consumes more cloud GPU memory, leaving less headroom for KV cache, admission, and batching.",
+    "ours": "Edge owns/prewarms adapters; cloud keeps base model and KV/admission headroom. It tries to avoid both cloud adapter memory growth and cloud adapter cold load, but must pay or hide edge-provider residual cost."
+  },
+  "date": "2026-07-02",
+  "experiment": "cloud_cache_tradeoff_analysis",
+  "ours_vs_cache_limited_memory_conversion": {
+    "extra_128_token_sequences": 73,
+    "extra_512_token_sequences": 18,
+    "extra_kv_tokens": 9362.285714285714,
+    "freed_cloud_adapter_memory_gib": 1.0,
+    "interpretation": "The 1 GiB saved against cache-limited can increase KV/admission capacity only after vLLM is reprofiled or configured to use it. It improves throughput only when the cache-limited baseline is KV/admission-limited, not when the bottleneck is decode compute or when cache-limited already has enough KV headroom.",
+    "kv_bytes_per_token_qwen3_0p6b_bf16": 114688
+  },
+  "source": "multiLora/experiments/full_cloud_memory_comparison_20260702.json",
+  "tradeoff_rows": [
+    {
+      "cache_cold_p95_load_ms": 170.5392368719913,
+      "cache_hit_rate": 0.53125,
+      "cache_load_events": 30,
+      "cache_p95_tpot_ms": 7.009151342712658,
+      "cache_slo_goodput_req_s": 25.571187745049436,
+      "hot_minus_cache_adapter_memory_gib": 4.0,
+      "hot_minus_ours_adapter_memory_gib": 5.0,
+      "hot_p95_tpot_ms": 8.527334949151085,
+      "hot_slo_goodput_req_s": 24.4451450037546,
+      "ours_p95_tpot_ms": 4.838123757834547,
+      "ours_slo_goodput_req_s": 28.596346863494254,
+      "rate": 32,
+      "winner_by_slo_goodput": "ours/high-KV proxy"
+    },
+    {
+      "cache_cold_p95_load_ms": 127.003074856475,
+      "cache_hit_rate": 0.421875,
+      "cache_load_events": 74,
+      "cache_p95_tpot_ms": 5.974320443663343,
+      "cache_slo_goodput_req_s": 46.08489467029269,
+      "hot_minus_cache_adapter_memory_gib": 4.0,
+      "hot_minus_ours_adapter_memory_gib": 5.0,
+      "hot_p95_tpot_ms": 9.854522253658917,
+      "hot_slo_goodput_req_s": 43.298403837073536,
+      "ours_p95_tpot_ms": 9.433343989961672,
+      "ours_slo_goodput_req_s": 44.732237221192534,
+      "rate": 64,
+      "winner_by_slo_goodput": "cache-limited"
+    },
+    {
+      "cache_cold_p95_load_ms": 171.04211633559316,
+      "cache_hit_rate": 0.3177083333333333,
+      "cache_load_events": 131,
+      "cache_p95_tpot_ms": 6.486471962114048,
+      "cache_slo_goodput_req_s": 65.65583931475686,
+      "hot_minus_cache_adapter_memory_gib": 4.0,
+      "hot_minus_ours_adapter_memory_gib": 5.0,
+      "hot_p95_tpot_ms": 13.520326776475565,
+      "hot_slo_goodput_req_s": 38.7392568582636,
+      "ours_p95_tpot_ms": 12.677030842626532,
+      "ours_slo_goodput_req_s": 58.873579255344076,
+      "rate": 96,
+      "winner_by_slo_goodput": "cache-limited"
+    }
+  ]
+}

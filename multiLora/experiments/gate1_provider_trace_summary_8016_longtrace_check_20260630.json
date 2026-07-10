@@ -1,0 +1,46 @@
+{
+  "accepted_compute_keys": [
+    "compute_ms",
+    "provider_compute_ms"
+  ],
+  "accepted_roundtrip_keys": [
+    "provider_roundtrip_ms",
+    "roundtrip_ms",
+    "residual_ms",
+    "effective_residual_ms"
+  ],
+  "calls": 16,
+  "date": "2026-06-30",
+  "experiment": "gate1_provider_trace_summary_8016_longtrace_check",
+  "gate1_pass": false,
+  "mean_residual_ms": 334.01334568952734,
+  "p95_residual_ms": 966.5809057478327,
+  "payload": {
+    "activation_payload_bytes": 243776,
+    "delta_bytes": 974912,
+    "request_payload_bytes": 244544,
+    "response_payload_bytes": 978493
+  },
+  "provider_compute_ms": {
+    "max": 0.696713,
+    "mean": 0.566906875,
+    "min": 0.500359,
+    "p50": 0.5599105,
+    "p95": 0.6435755,
+    "p99": 0.6860855
+  },
+  "provider_roundtrip_ms": {
+    "max": 990.2731379843317,
+    "mean": 334.01334568952734,
+    "min": 58.32309499965049,
+    "p50": 231.07496250304393,
+    "p95": 966.5809057478327,
+    "p99": 985.5346915370319
+  },
+  "read_by": [
+    "multiLora/experiments/build_next_gate_status_validator_20260630.py"
+  ],
+  "rows": 16,
+  "threshold_ms": 40.0,
+  "trace": "multiLora/experiments/openai_edge_8016_targeted_break_qkv_long_trace_20260630.jsonl"
+}

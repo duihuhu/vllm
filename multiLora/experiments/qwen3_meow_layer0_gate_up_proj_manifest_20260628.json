@@ -1,0 +1,61 @@
+{
+  "a": {
+    "dtype": "float16",
+    "file": "layer00_gate_up_proj_A.fp16",
+    "shape": [
+      1024,
+      16
+    ]
+  },
+  "adapter": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "b": {
+    "dtype": "float16",
+    "file": "layer00_gate_up_proj_B.fp16",
+    "shape": [
+      6144,
+      16
+    ]
+  },
+  "in_features": 1024,
+  "layer": 0,
+  "module": "gate_up_proj",
+  "modules": [
+    "gate_proj",
+    "up_proj"
+  ],
+  "out_features": 6144,
+  "pieces": [
+    {
+      "a_key": "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+      "b_key": "base_model.model.model.layers.0.mlp.gate_proj.lora_B.weight",
+      "module": "gate_proj",
+      "out_features": 3072,
+      "out_range": [
+        0,
+        3072
+      ],
+      "rank": 8,
+      "rank_range": [
+        0,
+        8
+      ]
+    },
+    {
+      "a_key": "base_model.model.model.layers.0.mlp.up_proj.lora_A.weight",
+      "b_key": "base_model.model.model.layers.0.mlp.up_proj.lora_B.weight",
+      "module": "up_proj",
+      "out_features": 3072,
+      "out_range": [
+        3072,
+        6144
+      ],
+      "rank": 8,
+      "rank_range": [
+        8,
+        16
+      ]
+    }
+  ],
+  "rank": 16,
+  "scaling": 2.0
+}

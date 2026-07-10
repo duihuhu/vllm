@@ -1,0 +1,356 @@
+{
+  "prompts": "multiLora/experiments/gsm8k_math_prompts_short_answer_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " 1\n\nOkay, let's see. Janet has 3 bags, each",
+          "prediction": "3",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " 1000000\n\nLet me think... Hmm, okay",
+          "prediction": "1000000",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Tom buys ",
+          "prediction": "10",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. Maria reads 12 pages",
+          "prediction": "12",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " 18\n\nOkay, let's see. The problem says there are ",
+          "prediction": "18",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. The problem says a farmer has",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Lily saves ",
+          "prediction": "10",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " 14 - 9 + 6 = 11\n\nLet me",
+          "prediction": "11",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, Ben starts with ",
+          "prediction": "10",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so the problem says",
+          "prediction": "10",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_short_quality_N1.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 305.5277559235502,
+      "p95_tpot_ms": 12.000956708793876,
+      "p95_ttft_ms": 131.14441746030934,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.305799412792714
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " 1\n\nOkay, let's see. Janet has 3 bags, each",
+          "prediction": "3",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " 1000000\n\nLet me think... Hmm, okay",
+          "prediction": "1000000",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Tom buys ",
+          "prediction": "10",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. Maria reads 12 pages",
+          "prediction": "12",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " 18\n\nOkay, let's see. The problem says there are ",
+          "prediction": "18",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. The problem says a farmer has",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Lily saves ",
+          "prediction": "10",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " 14\n\nOkay, let's see. The problem says there are ",
+          "prediction": "14",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, Ben starts with ",
+          "prediction": "10",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so the problem says",
+          "prediction": "10",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 2,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_short_quality_N2.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 180.7568961179781,
+      "p95_tpot_ms": 7.949787284432837,
+      "p95_ttft_ms": 61.51465390168596,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.554470009967038
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " 1\n\nOkay, let's see. Janet has 3 bags, each",
+          "prediction": "3",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " 1000000\n\nLet me think... Hmm, okay",
+          "prediction": "1000000",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Tom buys ",
+          "prediction": "10",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. Maria reads 12 pages",
+          "prediction": "12",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " 18\n\nOkay, let's see. The problem says there are ",
+          "prediction": "18",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. The problem says a farmer has",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Lily saves ",
+          "prediction": "10",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " 14\n\nOkay, let's see. The problem says there are ",
+          "prediction": "14",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, Ben starts with ",
+          "prediction": "10",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so the problem says",
+          "prediction": "10",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 4,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_short_quality_N4.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 146.95458452749128,
+      "p95_tpot_ms": 5.6689259309969025,
+      "p95_ttft_ms": 63.80373669991968,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.708169729906293
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " 1\n\nOkay, let's see. Janet has 3 bags, each",
+          "prediction": "3",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " 1000000\n\nLet me think... Hmm, okay",
+          "prediction": "1000000",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Tom buys ",
+          "prediction": "10",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. Maria reads 12 pages",
+          "prediction": "12",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " 18\n\nOkay, let's see. The problem says there are ",
+          "prediction": "18",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " 12\n\nOkay, let's see. The problem says a farmer has",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so Lily saves ",
+          "prediction": "10",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " 14\n\nOkay, let's see. The problem says there are ",
+          "prediction": "14",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, Ben starts with ",
+          "prediction": "10",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " 10\n\nLet me think... Hmm, okay, so the problem says",
+          "prediction": "10",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 8,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_short_quality_N8.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 128.0156121160361,
+      "p95_tpot_ms": 4.440752698826544,
+      "p95_ttft_ms": 62.033427249407396,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.788103969236482
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 4.440752698826544,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 4
+  }
+}

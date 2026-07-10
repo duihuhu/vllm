@@ -1,0 +1,19 @@
+{
+  "actual": {
+    "commands": 1,
+    "comparisons": 0,
+    "rows": 1
+  },
+  "dry_run": false,
+  "errors": [
+    "comparisons count 0 != expected 1",
+    "aggregate scenarios 0 != expected 1"
+  ],
+  "expected": {
+    "commands": 1,
+    "modes": 1,
+    "scenarios": 1
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_8012_smoke.json",
+  "valid": false
+}

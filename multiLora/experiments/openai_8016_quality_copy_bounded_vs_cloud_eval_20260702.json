@@ -1,0 +1,364 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "磺rectionsogyogyogyogyogyGMT",
+          "match": "contains_text",
+          "prediction": "磺rectionsogyogyogyogyogyGMT",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "ectora率率率率率alam",
+          "match": "contains_text",
+          "prediction": "ectora率率率率率alam",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": ".Net.Net Mg Mormon磺磺磺磺",
+          "match": "contains_text",
+          "prediction": ".Net.Net Mg Mormon磺磺磺磺",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionaveryNPL(PACNPL",
+          "match": "contains_text",
+          "prediction": "portionaveryNPL(PACNPL",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": " Partiot风舟舟舟舟舟",
+          "match": "contains_text",
+          "prediction": "Partiot风舟舟舟舟舟",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartPart谅仪ometer************",
+          "match": "contains_text",
+          "prediction": "PartPartPart谅仪ometer************",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partonomyogyogyogyogyogyogy",
+          "match": "contains_text",
+          "prediction": "Partonomyogyogyogyogyogyogy",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "езportioninoisез酌酌酌uren",
+          "match": "contains_text",
+          "prediction": "езportioninoisез酌酌酌uren",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "andommeNotemepreter remote remoteremote",
+          "match": "contains_text",
+          "prediction": "andommeNotemepreter remote remoteremote",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andomNoteNoteectNote尔NoteNote",
+          "match": "contains_text",
+          "prediction": "andomNoteNoteectNote尔NoteNote",
+          "request_id": 9,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "_recragmentезectectmentmentment",
+          "match": "contains_text",
+          "prediction": "_recragmentезectectmentmentment",
+          "request_id": 10,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "ôiandomandomiot尔尔oraAl",
+          "match": "contains_text",
+          "prediction": "ôiandomandomiot尔尔oraAl",
+          "request_id": 11,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "izers戒戒戒戒戒戒戒",
+          "match": "contains_text",
+          "prediction": "izers戒戒戒戒戒戒戒",
+          "request_id": 12,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion焚烧板板板板板傅",
+          "match": "contains_text",
+          "prediction": "portion焚烧板板板板板傅",
+          "request_id": 13,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "andomomントントントントントント",
+          "match": "contains_text",
+          "prediction": "andomomントントントントントント",
+          "request_id": 14,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartandomandomandom谅andom谅",
+          "match": "contains_text",
+          "prediction": "PartPartandomandomandom谅andom谅",
+          "request_id": 15,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "ator磺磺磺磺磺磺磺",
+          "match": "contains_text",
+          "prediction": "ator磺磺磺磺磺磺磺",
+          "request_id": 16,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺磺磺磺磺磺磺磺",
+          "match": "contains_text",
+          "prediction": "磺磺磺磺磺磺磺磺",
+          "request_id": 17,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺磺磺磺磺磺磺磺",
+          "match": "contains_text",
+          "prediction": "磺磺磺磺磺磺磺磺",
+          "request_id": 18,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andomoustoustメントメントメントメントメント",
+          "match": "contains_text",
+          "prediction": "andomoustoustメントメントメントメントメント",
+          "request_id": 19,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_all_cloud_hot_a10_r4_20260702.json",
+      "label": "all_cloud_hot_copy_quality_a10_r4_20260702",
+      "mode": "all_cloud_hot",
+      "p95_e2e_ms": 61.95105460064952,
+      "p95_tpot_ms": 4.580641717101182,
+      "p95_ttft_ms": 31.757522784755572,
+      "requests": 20,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 5.986828794713348
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "磺磺磺磺磺磺 PDT PDT",
+          "match": "contains_text",
+          "prediction": "磺磺磺磺磺磺 PDT PDT",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "均ез谅езiotect谅谅",
+          "match": "contains_text",
+          "prediction": "均ез谅езiotect谅谅",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartandomarginarginandomarginsegNote",
+          "match": "contains_text",
+          "prediction": "PartandomarginarginandomarginsegNote",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionator^nISTRISTRISTRISTR隔",
+          "match": "contains_text",
+          "prediction": "portionator^nISTRISTRISTRISTR隔",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partogyogyylonarmarmarm括",
+          "match": "contains_text",
+          "prediction": "Partogyogyylonarmarmarm括",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartPart谅仪ometerontont",
+          "match": "contains_text",
+          "prediction": "PartPartPart谅仪ometerontont",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partonomyogyogyogyogyogyogy",
+          "match": "contains_text",
+          "prediction": "Partonomyogyogyogyogyogyogy",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "ез实候ез酌酌imen (",
+          "match": "contains_text",
+          "prediction": "ез实候ез酌酌imen (",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partportionarmainer_recportionangeranger",
+          "match": "contains_text",
+          "prediction": "Partportionarmainer_recportionangeranger",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "arginandomín氯andom仪仪imator",
+          "match": "contains_text",
+          "prediction": "arginandomín氯andom仪仪imator",
+          "request_id": 9,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partonomy数数数吸引inous亲",
+          "match": "contains_text",
+          "prediction": "Partonomy数数数吸引inous亲",
+          "request_id": 10,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺 Nit磺iot率率率者",
+          "match": "contains_text",
+          "prediction": "磺 Nit磺iot率率率者",
+          "request_id": 11,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "izers戒戒戒戒戒戒戒",
+          "match": "contains_text",
+          "prediction": "izers戒戒戒戒戒戒戒",
+          "request_id": 12,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion||\n符符符符符符",
+          "match": "contains_text",
+          "prediction": "portion|| 符符符符符符",
+          "request_id": 13,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Part装置熔熔熔熔熔熔",
+          "match": "contains_text",
+          "prediction": "Part装置熔熔熔熔熔熔",
+          "request_id": 14,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartandomandomandom谅andom仪",
+          "match": "contains_text",
+          "prediction": "PartPartandomandomandom谅andom仪",
+          "request_id": 15,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionleaseleaseleaseleaselease.ac化",
+          "match": "contains_text",
+          "prediction": "portionleaseleaseleaseleaselease.ac化",
+          "request_id": 16,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺心心心心心心心",
+          "match": "contains_text",
+          "prediction": "磺心心心心心心心",
+          "request_id": 17,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "ţ磺励励励励励励",
+          "match": "contains_text",
+          "prediction": "ţ磺励励励励励励",
+          "request_id": 18,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andomosen着logenosen硝lovlogen",
+          "match": "contains_text",
+          "prediction": "andomosen着logenosen硝lovlogen",
+          "request_id": 19,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_bounded_gate5s_a10_r4_20260702.json",
+      "label": "ours_bounded_copy_quality_a10_r4_gate5s_20260702",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 56.99780127615668,
+      "p95_tpot_ms": 4.61313647226364,
+      "p95_ttft_ms": 29.122328339144588,
+      "requests": 20,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 5.994470968001155
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 4.580641717101182,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 2
+  }
+}

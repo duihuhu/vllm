@@ -1,0 +1,276 @@
+{
+  "benchmark": "cuda_mixed_wire_batch_sweep",
+  "comparisons_mixed_vs_int8_wire": [
+    {
+      "batch": 1,
+      "compute_delta_ms": 0.16291541999999992,
+      "compute_delta_pct": 0.32900524712690377,
+      "int8_wire_bytes": 24661.92,
+      "int8_wire_p95_ms": 58.131106,
+      "int8_wire_rtt_ms": 58.028858585,
+      "mixed_wire_bytes": 23616.48,
+      "mixed_wire_p95_ms": 58.767053,
+      "mixed_wire_rtt_ms": 58.095219015,
+      "p95_delta_ms": 0.6359469999999945,
+      "payload_delta_bytes": -1045.4399999999987,
+      "payload_delta_pct": -0.04239086007902056,
+      "roundtrip_delta_ms": 0.06636042999999603,
+      "roundtrip_delta_pct": 0.0011435763449110761
+    },
+    {
+      "batch": 4,
+      "compute_delta_ms": 0.17744596499999998,
+      "compute_delta_pct": 0.31646776243750596,
+      "int8_wire_bytes": 98635.68,
+      "int8_wire_p95_ms": 62.191871,
+      "int8_wire_rtt_ms": 64.24955754,
+      "mixed_wire_bytes": 92797.92,
+      "mixed_wire_p95_ms": 61.929152,
+      "mixed_wire_rtt_ms": 63.17745238,
+      "p95_delta_ms": -0.26271899999999704,
+      "payload_delta_bytes": -5837.759999999995,
+      "payload_delta_pct": -0.059185073798852454,
+      "roundtrip_delta_ms": -1.0721051599999996,
+      "roundtrip_delta_pct": -0.01668657654696745
+    },
+    {
+      "batch": 8,
+      "compute_delta_ms": 0.22015879000000005,
+      "compute_delta_pct": 0.34872218617002765,
+      "int8_wire_bytes": 197267.36,
+      "int8_wire_p95_ms": 64.844388,
+      "int8_wire_rtt_ms": 65.2881004,
+      "mixed_wire_bytes": 185531.36,
+      "mixed_wire_p95_ms": 67.181806,
+      "mixed_wire_rtt_ms": 67.225328095,
+      "p95_delta_ms": 2.3374179999999996,
+      "payload_delta_bytes": -11736.0,
+      "payload_delta_pct": -0.059492862884158844,
+      "roundtrip_delta_ms": 1.93722769499999,
+      "roundtrip_delta_pct": 0.02967198743923004
+    },
+    {
+      "batch": 16,
+      "compute_delta_ms": 0.25738121999999997,
+      "compute_delta_pct": 0.34756488523424883,
+      "int8_wire_bytes": 394530.72,
+      "int8_wire_p95_ms": 137.774978,
+      "int8_wire_rtt_ms": 117.11481912,
+      "mixed_wire_bytes": 371735.52,
+      "mixed_wire_p95_ms": 180.039803,
+      "mixed_wire_rtt_ms": 131.47433154,
+      "p95_delta_ms": 42.264825,
+      "payload_delta_bytes": -22795.199999999953,
+      "payload_delta_pct": -0.05777801029030123,
+      "roundtrip_delta_ms": 14.359512420000001,
+      "roundtrip_delta_pct": 0.12261055029497792
+    }
+  ],
+  "date": "2026-06-26",
+  "rows": [
+    {
+      "balanced_wire_dtype": "int8",
+      "batch": 1,
+      "mean_activation_bytes": 24661.92,
+      "mean_compute_ms": 0.49517575,
+      "mean_decode_or_fused_xa_ms": 0.0350801,
+      "mean_delta_bytes": 24661.92,
+      "mean_encode_ms": 0.04072269,
+      "mean_gemm_ms": 0.09038597500000001,
+      "mean_roundtrip_ms": 58.028858585,
+      "p50_roundtrip_ms": 57.3956125,
+      "p95_roundtrip_ms": 58.131106,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "int8_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "mixed_balanced",
+      "batch": 1,
+      "mean_activation_bytes": 23616.48,
+      "mean_compute_ms": 0.65809117,
+      "mean_decode_or_fused_xa_ms": 0.06781545,
+      "mean_delta_bytes": 23616.48,
+      "mean_encode_ms": 0.078852505,
+      "mean_gemm_ms": 0.171021465,
+      "mean_roundtrip_ms": 58.095219015,
+      "p50_roundtrip_ms": 57.4765765,
+      "p95_roundtrip_ms": 58.767053,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "mixed_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "mixed_balanced": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "int8",
+      "batch": 4,
+      "mean_activation_bytes": 98635.68,
+      "mean_compute_ms": 0.56070787,
+      "mean_decode_or_fused_xa_ms": 0.07679272,
+      "mean_delta_bytes": 98635.68,
+      "mean_encode_ms": 0.05159877,
+      "mean_gemm_ms": 0.135167815,
+      "mean_roundtrip_ms": 64.24955754,
+      "p50_roundtrip_ms": 60.248821500000005,
+      "p95_roundtrip_ms": 62.191871,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "int8_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "mixed_balanced",
+      "batch": 4,
+      "mean_activation_bytes": 92797.92,
+      "mean_compute_ms": 0.738153835,
+      "mean_decode_or_fused_xa_ms": 0.10146681,
+      "mean_delta_bytes": 92797.92,
+      "mean_encode_ms": 0.089271005,
+      "mean_gemm_ms": 0.210524645,
+      "mean_roundtrip_ms": 63.17745238,
+      "p50_roundtrip_ms": 60.1110415,
+      "p95_roundtrip_ms": 61.929152,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "mixed_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "mixed_balanced": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "int8",
+      "batch": 8,
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 0.631330035,
+      "mean_decode_or_fused_xa_ms": 0.10737277,
+      "mean_delta_bytes": 197267.36,
+      "mean_encode_ms": 0.078423725,
+      "mean_gemm_ms": 0.168906935,
+      "mean_roundtrip_ms": 65.2881004,
+      "p50_roundtrip_ms": 62.7606005,
+      "p95_roundtrip_ms": 64.844388,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "int8_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "mixed_balanced",
+      "batch": 8,
+      "mean_activation_bytes": 185531.36,
+      "mean_compute_ms": 0.851488825,
+      "mean_decode_or_fused_xa_ms": 0.14350193,
+      "mean_delta_bytes": 185531.36,
+      "mean_encode_ms": 0.119073855,
+      "mean_gemm_ms": 0.265196335,
+      "mean_roundtrip_ms": 67.225328095,
+      "p50_roundtrip_ms": 62.8665735,
+      "p95_roundtrip_ms": 67.181806,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "mixed_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "mixed_balanced": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "int8",
+      "batch": 16,
+      "mean_activation_bytes": 394530.72,
+      "mean_compute_ms": 0.74052711,
+      "mean_decode_or_fused_xa_ms": 0.132224815,
+      "mean_delta_bytes": 394530.72,
+      "mean_encode_ms": 0.112320955,
+      "mean_gemm_ms": 0.19844803,
+      "mean_roundtrip_ms": 117.11481912,
+      "p50_roundtrip_ms": 121.662988,
+      "p95_roundtrip_ms": 137.774978,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "int8_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "balanced_wire_dtype": "mixed_balanced",
+      "batch": 16,
+      "mean_activation_bytes": 371735.52,
+      "mean_compute_ms": 0.99790833,
+      "mean_decode_or_fused_xa_ms": 0.17673712,
+      "mean_delta_bytes": 371735.52,
+      "mean_encode_ms": 0.15106405,
+      "mean_gemm_ms": 0.305344905,
+      "mean_roundtrip_ms": 131.47433154,
+      "p50_roundtrip_ms": 123.01316800000001,
+      "p95_roundtrip_ms": 180.039803,
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "variant": "mixed_wire",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "mixed_balanced": 144
+      }
+    }
+  ],
+  "scenario": {
+    "batches": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "block_size": 28,
+    "client": "5090 root@100.119.106.8",
+    "hidden_size": 1024,
+    "interpretation_note": "Measures mixed wire/runtime overhead; not final per-layer placement or grouped mixed execution.",
+    "mixed_wire_proxy": "sensitivity_balanced unit mix FP16=5 INT8=202 INT4=45 mapped to contiguous row segments",
+    "rank": 8,
+    "requests_per_run": 200,
+    "server": "Jetson root@100.119.106.3",
+    "variants": [
+      "dynamic balanced->INT8 wire",
+      "dynamic balanced->mixed_balanced wire proxy"
+    ]
+  }
+}

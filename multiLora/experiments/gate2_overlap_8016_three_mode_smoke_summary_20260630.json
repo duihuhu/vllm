@@ -1,0 +1,98 @@
+{
+  "comparison": {
+    "adapter_count": 8,
+    "cloud_cache_slots": 2,
+    "cloud_memory_saved_vs_cache_limited_gib": 1.0,
+    "edge_cache_slots": 2,
+    "ours_p95_delta_vs_cache_limited_cloud_ms": 11.522824225830846,
+    "ours_p95_delta_vs_hot_cloud_ms": -28.169821406190763,
+    "ours_slo_delta_vs_cache_limited_cloud": 0.0,
+    "privacy_exposure_delta": -1.0,
+    "request_rate": 2.0,
+    "workload": "zipf"
+  },
+  "date": "2026-06-30",
+  "experiment": "gate2_overlap_8016_three_mode_smoke_summary",
+  "interpretation": [
+    "This is a measured three-mode serving comparison, so it proves the comparison pipeline, dynamic LoRA baseline, edge-owned mode, and overlap metrics can all be collected in one suite.",
+    "It is intentionally small: 8 adapters, Zipf, 2 req/s, 4 requests. Because this is not an all-cloud weak scenario, it must not be used as the final performance-win claim.",
+    "In this light-load smoke, ours beats all-cloud hot-cache on p95 TTFT but loses to cache-limited cloud by 11.52 ms; memory and privacy benefits already appear."
+  ],
+  "mode_metrics": {
+    "all_cloud_cache_limited": {
+      "estimated_cloud_total_memory_gib": 7.45,
+      "estimated_edge_adapter_memory_gib": 0.0,
+      "p95_e2e_ms": 50.04980249796063,
+      "p95_tpot_ms": 3.7156934347876813,
+      "p95_ttft_ms": 42.693083819176536,
+      "privacy_exposure": 1.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 4.0708131067970585
+    },
+    "all_cloud_hot": {
+      "estimated_cloud_total_memory_gib": 10.45,
+      "estimated_edge_adapter_memory_gib": 0.0,
+      "p95_e2e_ms": 90.04480774019613,
+      "p95_tpot_ms": 2.571635196121254,
+      "p95_ttft_ms": 82.38572945119815,
+      "privacy_exposure": 1.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 4.082422874687482
+    },
+    "ours_edge_owned": {
+      "estimated_cloud_total_memory_gib": 6.45,
+      "estimated_edge_adapter_memory_gib": 1.0,
+      "p95_e2e_ms": 120.6458437180845,
+      "p95_tpot_ms": 22.14345634061222,
+      "p95_ttft_ms": 54.21590804500738,
+      "privacy_exposure": 0.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 3.7955571297669706
+    }
+  },
+  "overlap_metrics": {
+    "p95_edge_overlap_ttft_hidden_ms": 37.71158255,
+    "p95_edge_residual_ttft_ms": 20.0,
+    "p95_raw_edge_residual_ttft_ms": 57.71158255
+  },
+  "scenario": {
+    "adapter_counts": [
+      8
+    ],
+    "cloud_cache_slots": [
+      2
+    ],
+    "edge_cache_slots": [
+      2
+    ],
+    "expected_commands": 3,
+    "modes": [
+      "all_cloud_hot",
+      "all_cloud_cache_limited",
+      "ours_edge_owned"
+    ],
+    "request_rates": [
+      2.0
+    ],
+    "workloads": [
+      "zipf"
+    ]
+  },
+  "source": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_8016_three_mode_smoke.json",
+  "validation": {
+    "actual": {
+      "commands": 3,
+      "comparisons": 1,
+      "rows": 3
+    },
+    "dry_run": false,
+    "errors": [],
+    "expected": {
+      "commands": 3,
+      "modes": 3,
+      "scenarios": 1
+    },
+    "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_8016_three_mode_smoke.json",
+    "valid": true
+  }
+}

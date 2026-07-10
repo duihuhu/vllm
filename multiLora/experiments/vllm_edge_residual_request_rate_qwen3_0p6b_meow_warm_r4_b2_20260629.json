@@ -1,0 +1,389 @@
+{
+  "benchmark": "vllm_edge_residual_request_rate",
+  "status": "pass",
+  "date": "2026-06-29",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "lora": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "requests": 4,
+  "request_rate": 2.0,
+  "batch_size": 2,
+  "warmup_batches": 1,
+  "max_tokens": 2,
+  "engine_init_s": 17.610709651984507,
+  "summary": {
+    "requests": 4,
+    "completed": 4,
+    "p50_ttft_ms": 2976.8529264983954,
+    "p95_ttft_ms": 3654.4184029917233,
+    "p99_ttft_ms": 3654.4184029917233,
+    "mean_ttft_ms": 2976.8529264983954,
+    "p95_tpot_ms": 1827.2092014958616,
+    "p99_tpot_ms": 1827.2092014958616,
+    "mean_tpot_ms": 1488.4264632491977,
+    "p95_e2e_ms": 3654.4184029917233,
+    "p99_e2e_ms": 3654.4184029917233,
+    "throughput_req_s": 0.8050626903035026,
+    "slo_attainment": 0.0
+  },
+  "provider_trace_summary": {
+    "provider_calls": 36,
+    "calls_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": 9,
+      "model.layers.0.self_attn.o_proj": 9,
+      "model.layers.0.mlp.gate_up_proj": 9,
+      "model.layers.0.mlp.down_proj": 9
+    },
+    "calls_by_port": {
+      "9210": 9,
+      "9211": 9,
+      "9212": 9,
+      "9213": 9
+    },
+    "wire_dtypes_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": [
+        "int8"
+      ],
+      "model.layers.0.self_attn.o_proj": [
+        "int4"
+      ],
+      "model.layers.0.mlp.gate_up_proj": [
+        "int8"
+      ],
+      "model.layers.0.mlp.down_proj": [
+        "fp16"
+      ]
+    },
+    "server_compute_ms": 19.206270000000004,
+    "mean_provider_compute_ms": 0.5335075,
+    "p95_provider_compute_ms": 0.616401,
+    "activation_bytes": 470124,
+    "delta_bytes": 652908,
+    "unique_backends": [
+      "cuda_real_weight_fused_xa_cublas_b"
+    ]
+  },
+  "edge_lora_scheduler_policy": {
+    "chosen_policy": "request_rate_layer0_full_modules_mixed_wire_torch_cuda",
+    "chosen_precision": "mixed",
+    "chosen_placement": "explicit_layer0_full_modules",
+    "layer_ids": [
+      0
+    ],
+    "total_layers": 28,
+    "active_layers": 1,
+    "block_layers": 1,
+    "module_names": [
+      "qkv_proj",
+      "o_proj",
+      "gate_up_proj",
+      "down_proj"
+    ],
+    "module_paths": {
+      "qkv_proj": "self_attn.qkv_proj",
+      "o_proj": "self_attn.o_proj",
+      "gate_up_proj": "mlp.gate_up_proj",
+      "down_proj": "mlp.down_proj"
+    },
+    "provider_configs_by_module": {
+      "qkv_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9210,
+        "rank": 24,
+        "block_size": 1,
+        "dtype": "fp16",
+        "codec_backend": "torch_cuda",
+        "timeout_s": 120.0
+      },
+      "o_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9211,
+        "rank": 8,
+        "block_size": 1,
+        "dtype": "fp16",
+        "codec_backend": "torch_cuda",
+        "timeout_s": 120.0
+      },
+      "gate_up_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9212,
+        "rank": 16,
+        "block_size": 1,
+        "dtype": "fp16",
+        "codec_backend": "torch_cuda",
+        "timeout_s": 120.0
+      },
+      "down_proj": {
+        "type": "jetson_cuda",
+        "host": "100.119.106.3",
+        "port": 9213,
+        "rank": 8,
+        "block_size": 1,
+        "dtype": "fp16",
+        "codec_backend": "torch_cuda",
+        "timeout_s": 120.0
+      }
+    },
+    "wire_dtypes_by_module": {
+      "qkv_proj": "int8",
+      "o_proj": "int4",
+      "gate_up_proj": "int8",
+      "down_proj": "fp16"
+    }
+  },
+  "warmup_rows": [
+    {
+      "warmup_id": 0,
+      "batch_size": 2,
+      "elapsed_ms": 2646.9844829989597,
+      "generated_texts": [
+        " A.",
+        " \n\nOkay"
+      ],
+      "trace": {
+        "provider_calls": 12,
+        "calls_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": 3,
+          "model.layers.0.self_attn.o_proj": 3,
+          "model.layers.0.mlp.gate_up_proj": 3,
+          "model.layers.0.mlp.down_proj": 3
+        },
+        "calls_by_port": {
+          "9210": 3,
+          "9211": 3,
+          "9212": 3,
+          "9213": 3
+        },
+        "wire_dtypes_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": [
+            "int8"
+          ],
+          "model.layers.0.self_attn.o_proj": [
+            "int4"
+          ],
+          "model.layers.0.mlp.gate_up_proj": [
+            "int8"
+          ],
+          "model.layers.0.mlp.down_proj": [
+            "fp16"
+          ]
+        },
+        "server_compute_ms": 6.665957,
+        "mean_provider_compute_ms": 0.5554964166666667,
+        "p95_provider_compute_ms": 0.63199345,
+        "activation_bytes": 147492,
+        "delta_bytes": 204836,
+        "unique_backends": [
+          "cuda_real_weight_fused_xa_cublas_b"
+        ]
+      }
+    }
+  ],
+  "request_rows": [
+    {
+      "request_id": 0,
+      "batch_start": 0,
+      "batch_size": 2,
+      "scheduled_arrival_s": 0.3971682636163758,
+      "batch_scheduled_arrival_s": 0.6093636684780308,
+      "dispatch_lag_ms": 212.195404861655,
+      "ttft_ms": 2299.2874500050675,
+      "tpot_ms": 1149.6437250025338,
+      "e2e_ms": 2299.2874500050675,
+      "generated_text": " A.",
+      "batch_trace": {
+        "provider_calls": 12,
+        "calls_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": 3,
+          "model.layers.0.self_attn.o_proj": 3,
+          "model.layers.0.mlp.gate_up_proj": 3,
+          "model.layers.0.mlp.down_proj": 3
+        },
+        "calls_by_port": {
+          "9210": 3,
+          "9211": 3,
+          "9212": 3,
+          "9213": 3
+        },
+        "wire_dtypes_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": [
+            "int8"
+          ],
+          "model.layers.0.self_attn.o_proj": [
+            "int4"
+          ],
+          "model.layers.0.mlp.gate_up_proj": [
+            "int8"
+          ],
+          "model.layers.0.mlp.down_proj": [
+            "fp16"
+          ]
+        },
+        "server_compute_ms": 6.1157710000000005,
+        "mean_provider_compute_ms": 0.5096475833333334,
+        "p95_provider_compute_ms": 0.5453584,
+        "activation_bytes": 147492,
+        "delta_bytes": 204836,
+        "unique_backends": [
+          "cuda_real_weight_fused_xa_cublas_b"
+        ]
+      },
+      "expected_provider_calls_for_batch": 12
+    },
+    {
+      "request_id": 1,
+      "batch_start": 0,
+      "batch_size": 2,
+      "scheduled_arrival_s": 0.6093636684780308,
+      "batch_scheduled_arrival_s": 0.6093636684780308,
+      "dispatch_lag_ms": 0.0,
+      "ttft_ms": 2299.2874500050675,
+      "tpot_ms": 1149.6437250025338,
+      "e2e_ms": 2299.2874500050675,
+      "generated_text": " \n\nOkay",
+      "batch_trace": {
+        "provider_calls": 12,
+        "calls_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": 3,
+          "model.layers.0.self_attn.o_proj": 3,
+          "model.layers.0.mlp.gate_up_proj": 3,
+          "model.layers.0.mlp.down_proj": 3
+        },
+        "calls_by_port": {
+          "9210": 3,
+          "9211": 3,
+          "9212": 3,
+          "9213": 3
+        },
+        "wire_dtypes_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": [
+            "int8"
+          ],
+          "model.layers.0.self_attn.o_proj": [
+            "int4"
+          ],
+          "model.layers.0.mlp.gate_up_proj": [
+            "int8"
+          ],
+          "model.layers.0.mlp.down_proj": [
+            "fp16"
+          ]
+        },
+        "server_compute_ms": 6.1157710000000005,
+        "mean_provider_compute_ms": 0.5096475833333334,
+        "p95_provider_compute_ms": 0.5453584,
+        "activation_bytes": 147492,
+        "delta_bytes": 204836,
+        "unique_backends": [
+          "cuda_real_weight_fused_xa_cublas_b"
+        ]
+      },
+      "expected_provider_calls_for_batch": 12
+    },
+    {
+      "request_id": 2,
+      "batch_start": 2,
+      "batch_size": 2,
+      "scheduled_arrival_s": 1.5410486206445166,
+      "batch_scheduled_arrival_s": 1.7113070278833036,
+      "dispatch_lag_ms": 170.25840723878693,
+      "ttft_ms": 3654.4184029917233,
+      "tpot_ms": 1827.2092014958616,
+      "e2e_ms": 3654.4184029917233,
+      "generated_text": " The answer",
+      "batch_trace": {
+        "provider_calls": 12,
+        "calls_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": 3,
+          "model.layers.0.self_attn.o_proj": 3,
+          "model.layers.0.mlp.gate_up_proj": 3,
+          "model.layers.0.mlp.down_proj": 3
+        },
+        "calls_by_port": {
+          "9210": 3,
+          "9211": 3,
+          "9212": 3,
+          "9213": 3
+        },
+        "wire_dtypes_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": [
+            "int8"
+          ],
+          "model.layers.0.self_attn.o_proj": [
+            "int4"
+          ],
+          "model.layers.0.mlp.gate_up_proj": [
+            "int8"
+          ],
+          "model.layers.0.mlp.down_proj": [
+            "fp16"
+          ]
+        },
+        "server_compute_ms": 6.424541999999999,
+        "mean_provider_compute_ms": 0.5353785,
+        "p95_provider_compute_ms": 0.5914617999999999,
+        "activation_bytes": 175140,
+        "delta_bytes": 243236,
+        "unique_backends": [
+          "cuda_real_weight_fused_xa_cublas_b"
+        ]
+      },
+      "expected_provider_calls_for_batch": 12
+    },
+    {
+      "request_id": 3,
+      "batch_start": 2,
+      "batch_size": 2,
+      "scheduled_arrival_s": 1.7113070278833036,
+      "batch_scheduled_arrival_s": 1.7113070278833036,
+      "dispatch_lag_ms": 0.0,
+      "ttft_ms": 3654.4184029917233,
+      "tpot_ms": 1827.2092014958616,
+      "e2e_ms": 3654.4184029917233,
+      "generated_text": " The cat",
+      "batch_trace": {
+        "provider_calls": 12,
+        "calls_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": 3,
+          "model.layers.0.self_attn.o_proj": 3,
+          "model.layers.0.mlp.gate_up_proj": 3,
+          "model.layers.0.mlp.down_proj": 3
+        },
+        "calls_by_port": {
+          "9210": 3,
+          "9211": 3,
+          "9212": 3,
+          "9213": 3
+        },
+        "wire_dtypes_by_layer": {
+          "model.layers.0.self_attn.qkv_proj": [
+            "int8"
+          ],
+          "model.layers.0.self_attn.o_proj": [
+            "int4"
+          ],
+          "model.layers.0.mlp.gate_up_proj": [
+            "int8"
+          ],
+          "model.layers.0.mlp.down_proj": [
+            "fp16"
+          ]
+        },
+        "server_compute_ms": 6.424541999999999,
+        "mean_provider_compute_ms": 0.5353785,
+        "p95_provider_compute_ms": 0.5914617999999999,
+        "activation_bytes": 175140,
+        "delta_bytes": 243236,
+        "unique_backends": [
+          "cuda_real_weight_fused_xa_cublas_b"
+        ]
+      },
+      "expected_provider_calls_for_batch": 12
+    }
+  ],
+  "provider_trace_path": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.provider_trace.jsonl",
+  "validation_errors": [],
+  "boundary": "Real vLLM forward path with Jetson residual provider, but run in-process with micro-batches. It is a bridge toward OpenAI serving request-rate proof, not the final production server result."
+}

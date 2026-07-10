@@ -1,0 +1,621 @@
+{
+  "assumptions": {
+    "batch": 8,
+    "layers": 36,
+    "notes": [
+      "Uses layer0 module shapes/costs as a proxy for every layer.",
+      "Aggregated RPC projection assumes module/layer payloads can be packed into one remote block and pays one RTT per block.",
+      "Separate-RPC projection is a negative baseline; it pays one RTT per module.",
+      "INT4/FP16 bytes are estimated from INT8 element counts; compute_ms is held constant until measured low-bit module suites exist."
+    ],
+    "rank": 64
+  },
+  "benchmark": "real_adapter_block_cost_model",
+  "block_projection": [
+    {
+      "block_layers": 1,
+      "blocks_per_token": 36,
+      "dtype": "fp16",
+      "last_block_layers": 1,
+      "layers": 36,
+      "mean_full_block_remote_ms": 87.37770429249167,
+      "mean_full_block_wire_bytes": 831488,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 3145.5973545297,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 2,
+      "blocks_per_token": 18,
+      "dtype": "fp16",
+      "last_block_layers": 2,
+      "layers": 36,
+      "mean_full_block_remote_ms": 117.75540858498337,
+      "mean_full_block_wire_bytes": 1662976,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 2119.5973545297006,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 4,
+      "blocks_per_token": 9,
+      "dtype": "fp16",
+      "last_block_layers": 4,
+      "layers": 36,
+      "mean_full_block_remote_ms": 178.51081716996674,
+      "mean_full_block_wire_bytes": 3325952,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1606.5973545297004,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 6,
+      "blocks_per_token": 6,
+      "dtype": "fp16",
+      "last_block_layers": 6,
+      "layers": 36,
+      "mean_full_block_remote_ms": 239.26622575495009,
+      "mean_full_block_wire_bytes": 4988928,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1435.5973545297004,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 8,
+      "blocks_per_token": 5,
+      "dtype": "fp16",
+      "last_block_layers": 4,
+      "layers": 36,
+      "mean_full_block_remote_ms": 300.0216343399335,
+      "mean_full_block_wire_bytes": 6651904,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1378.5973545297006,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 12,
+      "blocks_per_token": 3,
+      "dtype": "fp16",
+      "last_block_layers": 12,
+      "layers": 36,
+      "mean_full_block_remote_ms": 421.53245150990017,
+      "mean_full_block_wire_bytes": 9977856,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1264.5973545297006,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 18,
+      "blocks_per_token": 2,
+      "dtype": "fp16",
+      "last_block_layers": 18,
+      "layers": 36,
+      "mean_full_block_remote_ms": 603.7986772648503,
+      "mean_full_block_wire_bytes": 14966784,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1207.5973545297006,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 36,
+      "blocks_per_token": 1,
+      "dtype": "fp16",
+      "last_block_layers": 36,
+      "layers": 36,
+      "mean_full_block_remote_ms": 1150.5973545297006,
+      "mean_full_block_wire_bytes": 29933568,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1150.5973545297006,
+      "projected_token_wire_bytes": 29933568
+    },
+    {
+      "block_layers": 1,
+      "blocks_per_token": 36,
+      "dtype": "int8",
+      "last_block_layers": 1,
+      "layers": 36,
+      "mean_full_block_remote_ms": 74.33903674388475,
+      "mean_full_block_wire_bytes": 415800,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 2676.205322779849,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 2,
+      "blocks_per_token": 18,
+      "dtype": "int8",
+      "last_block_layers": 2,
+      "layers": 36,
+      "mean_full_block_remote_ms": 91.6780734877695,
+      "mean_full_block_wire_bytes": 831600,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1650.2053227798515,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 4,
+      "blocks_per_token": 9,
+      "dtype": "int8",
+      "last_block_layers": 4,
+      "layers": 36,
+      "mean_full_block_remote_ms": 126.35614697553899,
+      "mean_full_block_wire_bytes": 1663200,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1137.205322779851,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 6,
+      "blocks_per_token": 6,
+      "dtype": "int8",
+      "last_block_layers": 6,
+      "layers": 36,
+      "mean_full_block_remote_ms": 161.0342204633085,
+      "mean_full_block_wire_bytes": 2494800,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 966.2053227798508,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 8,
+      "blocks_per_token": 5,
+      "dtype": "int8",
+      "last_block_layers": 4,
+      "layers": 36,
+      "mean_full_block_remote_ms": 195.71229395107798,
+      "mean_full_block_wire_bytes": 3326400,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 909.2053227798509,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 12,
+      "blocks_per_token": 3,
+      "dtype": "int8",
+      "last_block_layers": 12,
+      "layers": 36,
+      "mean_full_block_remote_ms": 265.068440926617,
+      "mean_full_block_wire_bytes": 4989600,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 795.2053227798509,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 18,
+      "blocks_per_token": 2,
+      "dtype": "int8",
+      "last_block_layers": 18,
+      "layers": 36,
+      "mean_full_block_remote_ms": 369.10266138992546,
+      "mean_full_block_wire_bytes": 7484400,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 738.2053227798509,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 36,
+      "blocks_per_token": 1,
+      "dtype": "int8",
+      "last_block_layers": 36,
+      "layers": 36,
+      "mean_full_block_remote_ms": 681.2053227798509,
+      "mean_full_block_wire_bytes": 14968800,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 681.2053227798509,
+      "projected_token_wire_bytes": 14968800
+    },
+    {
+      "block_layers": 1,
+      "blocks_per_token": 36,
+      "dtype": "int4",
+      "last_block_layers": 1,
+      "layers": 36,
+      "mean_full_block_remote_ms": 67.81882470826183,
+      "mean_full_block_wire_bytes": 207928,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 2441.4776894974257,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 2,
+      "blocks_per_token": 18,
+      "dtype": "int4",
+      "last_block_layers": 2,
+      "layers": 36,
+      "mean_full_block_remote_ms": 78.63764941652366,
+      "mean_full_block_wire_bytes": 415856,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 1415.4776894974257,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 4,
+      "blocks_per_token": 9,
+      "dtype": "int4",
+      "last_block_layers": 4,
+      "layers": 36,
+      "mean_full_block_remote_ms": 100.2752988330473,
+      "mean_full_block_wire_bytes": 831712,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 902.4776894974256,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 6,
+      "blocks_per_token": 6,
+      "dtype": "int4",
+      "last_block_layers": 6,
+      "layers": 36,
+      "mean_full_block_remote_ms": 121.91294824957097,
+      "mean_full_block_wire_bytes": 1247568,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 731.4776894974258,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 8,
+      "blocks_per_token": 5,
+      "dtype": "int4",
+      "last_block_layers": 4,
+      "layers": 36,
+      "mean_full_block_remote_ms": 143.55059766609463,
+      "mean_full_block_wire_bytes": 1663424,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 674.4776894974258,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 12,
+      "blocks_per_token": 3,
+      "dtype": "int4",
+      "last_block_layers": 12,
+      "layers": 36,
+      "mean_full_block_remote_ms": 186.82589649914195,
+      "mean_full_block_wire_bytes": 2495136,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 560.4776894974259,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 18,
+      "blocks_per_token": 2,
+      "dtype": "int4",
+      "last_block_layers": 18,
+      "layers": 36,
+      "mean_full_block_remote_ms": 251.7388447487129,
+      "mean_full_block_wire_bytes": 3742704,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 503.4776894974258,
+      "projected_token_wire_bytes": 7485408
+    },
+    {
+      "block_layers": 36,
+      "blocks_per_token": 1,
+      "dtype": "int4",
+      "last_block_layers": 36,
+      "layers": 36,
+      "mean_full_block_remote_ms": 446.4776894974258,
+      "mean_full_block_wire_bytes": 7485408,
+      "projected_token_compute_ms": 154.68682139999999,
+      "projected_token_remote_ms": 446.4776894974258,
+      "projected_token_wire_bytes": 7485408
+    }
+  ],
+  "date": "2026-06-28",
+  "layer_costs": {
+    "fp16": {
+      "aggregation_saves_factor": 4.9140419489069584,
+      "aggregation_saves_ms": 342.0,
+      "layer_activation_bytes": 372736,
+      "layer_aggregated_rpc_remote_ms": 87.37770429249167,
+      "layer_compute_ms": 4.29685615,
+      "layer_delta_bytes": 458752,
+      "layer_separate_rpc_remote_ms": 429.37770429249167,
+      "layer_wire_bytes": 831488,
+      "module_costs": [
+        {
+          "activation_bytes": 176128,
+          "compute_ms": 0.848854215,
+          "delta_bytes": 32768,
+          "module": "down_proj",
+          "separate_rpc_remote_ms": 64.40118552173436,
+          "shape": "11008->2048",
+          "wire_bytes": 208896
+        },
+        {
+          "activation_bytes": 32768,
+          "compute_ms": 0.62211228,
+          "delta_bytes": 176128,
+          "module": "gate_proj",
+          "separate_rpc_remote_ms": 64.17444358673436,
+          "shape": "2048->11008",
+          "wire_bytes": 208896
+        },
+        {
+          "activation_bytes": 32768,
+          "compute_ms": 0.549476535,
+          "delta_bytes": 4096,
+          "module": "k_proj",
+          "separate_rpc_remote_ms": 58.705770295011945,
+          "shape": "2048->256",
+          "wire_bytes": 36864
+        },
+        {
+          "activation_bytes": 32768,
+          "compute_ms": 0.554566545,
+          "delta_bytes": 32768,
+          "module": "o_proj",
+          "separate_rpc_remote_ms": 59.61019989613235,
+          "shape": "2048->2048",
+          "wire_bytes": 65536
+        },
+        {
+          "activation_bytes": 32768,
+          "compute_ms": 0.557002265,
+          "delta_bytes": 32768,
+          "module": "q_proj",
+          "separate_rpc_remote_ms": 59.61263561613235,
+          "shape": "2048->2048",
+          "wire_bytes": 65536
+        },
+        {
+          "activation_bytes": 32768,
+          "compute_ms": 0.61886474,
+          "delta_bytes": 176128,
+          "module": "up_proj",
+          "separate_rpc_remote_ms": 64.17119604673437,
+          "shape": "2048->11008",
+          "wire_bytes": 208896
+        },
+        {
+          "activation_bytes": 32768,
+          "compute_ms": 0.54597957,
+          "delta_bytes": 4096,
+          "module": "v_proj",
+          "separate_rpc_remote_ms": 58.70227333001195,
+          "shape": "2048->256",
+          "wire_bytes": 36864
+        }
+      ]
+    },
+    "int4": {
+      "aggregation_saves_factor": 6.042847638118047,
+      "aggregation_saves_ms": 342.0,
+      "layer_activation_bytes": 93212,
+      "layer_aggregated_rpc_remote_ms": 67.81882470826183,
+      "layer_compute_ms": 4.29685615,
+      "layer_delta_bytes": 114716,
+      "layer_separate_rpc_remote_ms": 409.81882470826184,
+      "layer_wire_bytes": 207928,
+      "module_costs": [
+        {
+          "activation_bytes": 44036,
+          "compute_ms": 0.848854215,
+          "delta_bytes": 8196,
+          "module": "down_proj",
+          "separate_rpc_remote_ms": 59.48718797348915,
+          "shape": "11008->2048",
+          "wire_bytes": 52232
+        },
+        {
+          "activation_bytes": 8196,
+          "compute_ms": 0.62211228,
+          "delta_bytes": 44036,
+          "module": "gate_proj",
+          "separate_rpc_remote_ms": 59.26044603848915,
+          "shape": "2048->11008",
+          "wire_bytes": 52232
+        },
+        {
+          "activation_bytes": 8196,
+          "compute_ms": 0.549476535,
+          "delta_bytes": 1028,
+          "module": "k_proj",
+          "separate_rpc_remote_ms": 57.838800906808544,
+          "shape": "2048->256",
+          "wire_bytes": 9224
+        },
+        {
+          "activation_bytes": 8196,
+          "compute_ms": 0.554566545,
+          "delta_bytes": 8196,
+          "module": "o_proj",
+          "separate_rpc_remote_ms": 58.068725814588646,
+          "shape": "2048->2048",
+          "wire_bytes": 16392
+        },
+        {
+          "activation_bytes": 8196,
+          "compute_ms": 0.557002265,
+          "delta_bytes": 8196,
+          "module": "q_proj",
+          "separate_rpc_remote_ms": 58.07116153458865,
+          "shape": "2048->2048",
+          "wire_bytes": 16392
+        },
+        {
+          "activation_bytes": 8196,
+          "compute_ms": 0.61886474,
+          "delta_bytes": 44036,
+          "module": "up_proj",
+          "separate_rpc_remote_ms": 59.257198498489146,
+          "shape": "2048->11008",
+          "wire_bytes": 52232
+        },
+        {
+          "activation_bytes": 8196,
+          "compute_ms": 0.54597957,
+          "delta_bytes": 1028,
+          "module": "v_proj",
+          "separate_rpc_remote_ms": 57.83530394180855,
+          "shape": "2048->256",
+          "wire_bytes": 9224
+        }
+      ]
+    },
+    "int8": {
+      "aggregation_saves_factor": 5.600543872773997,
+      "aggregation_saves_ms": 342.0,
+      "layer_activation_bytes": 186396,
+      "layer_aggregated_rpc_remote_ms": 74.33903674388475,
+      "layer_compute_ms": 4.29685615,
+      "layer_delta_bytes": 229404,
+      "layer_separate_rpc_remote_ms": 416.3390367438848,
+      "layer_wire_bytes": 415800,
+      "module_costs": [
+        {
+          "activation_bytes": 88068,
+          "compute_ms": 0.848854215,
+          "delta_bytes": 16388,
+          "module": "down_proj",
+          "separate_rpc_remote_ms": 61.12527080017274,
+          "shape": "11008->2048",
+          "wire_bytes": 104456
+        },
+        {
+          "activation_bytes": 16388,
+          "compute_ms": 0.62211228,
+          "delta_bytes": 88068,
+          "module": "gate_proj",
+          "separate_rpc_remote_ms": 60.89852886517274,
+          "shape": "2048->11008",
+          "wire_bytes": 104456
+        },
+        {
+          "activation_bytes": 16388,
+          "compute_ms": 0.549476535,
+          "delta_bytes": 2052,
+          "module": "k_proj",
+          "separate_rpc_remote_ms": 58.12787434681153,
+          "shape": "2048->256",
+          "wire_bytes": 18440
+        },
+        {
+          "activation_bytes": 16388,
+          "compute_ms": 0.554566545,
+          "delta_bytes": 16388,
+          "module": "o_proj",
+          "separate_rpc_remote_ms": 58.58263415237173,
+          "shape": "2048->2048",
+          "wire_bytes": 32776
+        },
+        {
+          "activation_bytes": 16388,
+          "compute_ms": 0.557002265,
+          "delta_bytes": 16388,
+          "module": "q_proj",
+          "separate_rpc_remote_ms": 58.58506987237173,
+          "shape": "2048->2048",
+          "wire_bytes": 32776
+        },
+        {
+          "activation_bytes": 16388,
+          "compute_ms": 0.61886474,
+          "delta_bytes": 88068,
+          "module": "up_proj",
+          "separate_rpc_remote_ms": 60.89528132517274,
+          "shape": "2048->11008",
+          "wire_bytes": 104456
+        },
+        {
+          "activation_bytes": 16388,
+          "compute_ms": 0.54597957,
+          "delta_bytes": 2052,
+          "module": "v_proj",
+          "separate_rpc_remote_ms": 58.124377381811534,
+          "shape": "2048->256",
+          "wire_bytes": 18440
+        }
+      ]
+    }
+  },
+  "module_costs_int8": [
+    {
+      "int8_activation_bytes": 88068,
+      "int8_delta_bytes": 16388,
+      "int8_wire_bytes": 104456,
+      "mean_compute_ms": 0.848854215,
+      "mean_roundtrip_ms": 60.20575579,
+      "module": "down_proj",
+      "p50_roundtrip_ms": 59.194916500000005,
+      "p95_roundtrip_ms": 60.651681,
+      "shape": "11008->2048"
+    },
+    {
+      "int8_activation_bytes": 16388,
+      "int8_delta_bytes": 88068,
+      "int8_wire_bytes": 104456,
+      "mean_compute_ms": 0.62211228,
+      "mean_roundtrip_ms": 59.85157536,
+      "module": "gate_proj",
+      "p50_roundtrip_ms": 58.553504000000004,
+      "p95_roundtrip_ms": 59.780664,
+      "shape": "2048->11008"
+    },
+    {
+      "int8_activation_bytes": 16388,
+      "int8_delta_bytes": 2052,
+      "int8_wire_bytes": 18440,
+      "mean_compute_ms": 0.549476535,
+      "mean_roundtrip_ms": 57.46741742,
+      "module": "k_proj",
+      "p50_roundtrip_ms": 57.135696,
+      "p95_roundtrip_ms": 57.573578,
+      "shape": "2048->256"
+    },
+    {
+      "int8_activation_bytes": 16388,
+      "int8_delta_bytes": 16388,
+      "int8_wire_bytes": 32776,
+      "mean_compute_ms": 0.554566545,
+      "mean_roundtrip_ms": 58.177544765,
+      "module": "o_proj",
+      "p50_roundtrip_ms": 57.4444505,
+      "p95_roundtrip_ms": 58.675776,
+      "shape": "2048->2048"
+    },
+    {
+      "int8_activation_bytes": 16388,
+      "int8_delta_bytes": 16388,
+      "int8_wire_bytes": 32776,
+      "mean_compute_ms": 0.557002265,
+      "mean_roundtrip_ms": 58.134465205,
+      "module": "q_proj",
+      "p50_roundtrip_ms": 57.481516,
+      "p95_roundtrip_ms": 58.008016,
+      "shape": "2048->2048"
+    },
+    {
+      "int8_activation_bytes": 16388,
+      "int8_delta_bytes": 88068,
+      "int8_wire_bytes": 104456,
+      "mean_compute_ms": 0.61886474,
+      "mean_roundtrip_ms": 59.519671439999996,
+      "module": "up_proj",
+      "p50_roundtrip_ms": 58.51975,
+      "p95_roundtrip_ms": 59.73567,
+      "shape": "2048->11008"
+    },
+    {
+      "int8_activation_bytes": 16388,
+      "int8_delta_bytes": 2052,
+      "int8_wire_bytes": 18440,
+      "mean_compute_ms": 0.54597957,
+      "mean_roundtrip_ms": 57.50569003,
+      "module": "v_proj",
+      "p50_roundtrip_ms": 57.1700515,
+      "p95_roundtrip_ms": 57.62946,
+      "shape": "2048->256"
+    }
+  ],
+  "network_profile": {
+    "base_rtt_ms": 57.0,
+    "name": "overlay_fit_57ms",
+    "transfer_slope_ms_per_byte": 3.136647569476851e-05,
+    "transfer_slope_ms_per_kb": 0.03211927111144296
+  },
+  "sources": {
+    "cost_model": "multiLora/experiments/remote_lora_cost_model_20260626.json",
+    "module_suite": "multiLora/experiments/real_lora_module_protocol_suite_full200_compact_20260628.json"
+  }
+}

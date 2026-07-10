@@ -1,0 +1,204 @@
+{
+  "anchors_ms": {
+    "b16_grouped_mean": 101.00581419,
+    "b16_grouped_p95": 131.262228,
+    "b8_direct_stable_p95": 65.300221,
+    "b8_grouped_mean": 71.45063915,
+    "b8_grouped_p95": 115.897411,
+    "current_optimized_residual": 96.65809057478327
+  },
+  "date": "2026-06-30",
+  "experiment": "coalesced_overlap_target",
+  "interpretation": [
+    "Grouped CUDA compute alone leaves RTT anchors at 65-131 ms, so it must be paired with overlap/hiding to reach the 20-40 ms e2e gate.",
+    "Simple external-frame coalescing is already tested and negative; the next path should be fused/co-scheduled resident execution or serving-level overlap/batch scheduling.",
+    "A 10 ms TPOT-start target requires roughly 85%-92% hiding for the current grouped RTT anchors, and still does not prove full TPOT wins without a real serving run."
+  ],
+  "method": "Compute the hidden fraction required for measured grouped RTT anchors to appear as 40/20/10 ms effective residual. Also records negative evidence showing that Python proxy coalescing and simple C++ sequential coalescing do not improve mean wall time.",
+  "negative_coalescing_evidence": [
+    {
+      "mean_wall_coalesced_ms": 538.568573876546,
+      "mean_wall_direct_ms": 463.88237049905,
+      "method": "python_coalesced_proxy",
+      "rows": 3,
+      "speedup": 0.8613246167708701
+    },
+    {
+      "mean_wall_coalesced_ms": 4148.575703246024,
+      "mean_wall_direct_ms": 4106.756360379222,
+      "method": "python_coalesced_proxy",
+      "rows": 23,
+      "speedup": 0.9899195902743005
+    },
+    {
+      "mean_wall_coalesced_ms": 556.7243300829432,
+      "mean_wall_direct_ms": 486.02015592041425,
+      "method": "cxx_coalesced_worker",
+      "rows": 3,
+      "speedup": 0.872999669060637
+    },
+    {
+      "mean_wall_coalesced_ms": 4223.276434626314,
+      "mean_wall_direct_ms": 4086.0191629944893,
+      "method": "cxx_coalesced_worker",
+      "rows": 23,
+      "speedup": 0.9674998135318676
+    },
+    {
+      "mean_wall_coalesced_ms": 575.194915914229,
+      "mean_wall_direct_ms": 473.0333387487917,
+      "method": "cxx_coalesced_buffer_pool",
+      "rows": 3,
+      "speedup": 0.8223878995817285
+    },
+    {
+      "mean_wall_coalesced_ms": 4167.49606025769,
+      "mean_wall_direct_ms": 4094.6827497427876,
+      "method": "cxx_coalesced_buffer_pool",
+      "rows": 23,
+      "speedup": 0.9825282832995886
+    }
+  ],
+  "projection_context": {
+    "current_edge_mean_generate_ms": 6276.360342172363,
+    "projected_b8_grouped_mean_generate_ms": 727.7600645786702,
+    "projected_b8_grouped_p95_generate_ms": 949.9939238286702,
+    "roundtrip_count_reduction": 4.0
+  },
+  "required_overlap_rows": [
+    {
+      "anchor": "current_optimized_residual",
+      "anchor_ms": 96.65809057478327,
+      "required_hidden_fraction": 0.5861701823185463,
+      "target_ms": 40.0,
+      "visible_fraction": 0.4138298176814537
+    },
+    {
+      "anchor": "current_optimized_residual",
+      "anchor_ms": 96.65809057478327,
+      "required_hidden_fraction": 0.7930850911592732,
+      "target_ms": 20.0,
+      "visible_fraction": 0.20691490884072686
+    },
+    {
+      "anchor": "current_optimized_residual",
+      "anchor_ms": 96.65809057478327,
+      "required_hidden_fraction": 0.8965425455796365,
+      "target_ms": 10.0,
+      "visible_fraction": 0.10345745442036343
+    },
+    {
+      "anchor": "b8_grouped_mean",
+      "anchor_ms": 71.45063915,
+      "required_hidden_fraction": 0.44017295750110863,
+      "target_ms": 40.0,
+      "visible_fraction": 0.5598270424988914
+    },
+    {
+      "anchor": "b8_grouped_mean",
+      "anchor_ms": 71.45063915,
+      "required_hidden_fraction": 0.7200864787505543,
+      "target_ms": 20.0,
+      "visible_fraction": 0.2799135212494457
+    },
+    {
+      "anchor": "b8_grouped_mean",
+      "anchor_ms": 71.45063915,
+      "required_hidden_fraction": 0.8600432393752772,
+      "target_ms": 10.0,
+      "visible_fraction": 0.13995676062472284
+    },
+    {
+      "anchor": "b8_grouped_p95",
+      "anchor_ms": 115.897411,
+      "required_hidden_fraction": 0.6548671824946979,
+      "target_ms": 40.0,
+      "visible_fraction": 0.34513281750530217
+    },
+    {
+      "anchor": "b8_grouped_p95",
+      "anchor_ms": 115.897411,
+      "required_hidden_fraction": 0.8274335912473489,
+      "target_ms": 20.0,
+      "visible_fraction": 0.17256640875265108
+    },
+    {
+      "anchor": "b8_grouped_p95",
+      "anchor_ms": 115.897411,
+      "required_hidden_fraction": 0.9137167956236745,
+      "target_ms": 10.0,
+      "visible_fraction": 0.08628320437632554
+    },
+    {
+      "anchor": "b16_grouped_mean",
+      "anchor_ms": 101.00581419,
+      "required_hidden_fraction": 0.6039831932372051,
+      "target_ms": 40.0,
+      "visible_fraction": 0.39601680676279494
+    },
+    {
+      "anchor": "b16_grouped_mean",
+      "anchor_ms": 101.00581419,
+      "required_hidden_fraction": 0.8019915966186025,
+      "target_ms": 20.0,
+      "visible_fraction": 0.19800840338139747
+    },
+    {
+      "anchor": "b16_grouped_mean",
+      "anchor_ms": 101.00581419,
+      "required_hidden_fraction": 0.9009957983093013,
+      "target_ms": 10.0,
+      "visible_fraction": 0.09900420169069873
+    },
+    {
+      "anchor": "b16_grouped_p95",
+      "anchor_ms": 131.262228,
+      "required_hidden_fraction": 0.6952664859535982,
+      "target_ms": 40.0,
+      "visible_fraction": 0.30473351404640187
+    },
+    {
+      "anchor": "b16_grouped_p95",
+      "anchor_ms": 131.262228,
+      "required_hidden_fraction": 0.8476332429767991,
+      "target_ms": 20.0,
+      "visible_fraction": 0.15236675702320093
+    },
+    {
+      "anchor": "b16_grouped_p95",
+      "anchor_ms": 131.262228,
+      "required_hidden_fraction": 0.9238166214883995,
+      "target_ms": 10.0,
+      "visible_fraction": 0.07618337851160047
+    },
+    {
+      "anchor": "b8_direct_stable_p95",
+      "anchor_ms": 65.300221,
+      "required_hidden_fraction": 0.38744464586115257,
+      "target_ms": 40.0,
+      "visible_fraction": 0.6125553541388474
+    },
+    {
+      "anchor": "b8_direct_stable_p95",
+      "anchor_ms": 65.300221,
+      "required_hidden_fraction": 0.6937223229305762,
+      "target_ms": 20.0,
+      "visible_fraction": 0.3062776770694237
+    },
+    {
+      "anchor": "b8_direct_stable_p95",
+      "anchor_ms": 65.300221,
+      "required_hidden_fraction": 0.8468611614652881,
+      "target_ms": 10.0,
+      "visible_fraction": 0.15313883853471186
+    }
+  ],
+  "sources": [
+    "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+    "multiLora/experiments/p0_stable_grouped_direct_encode_summary_20260626.json",
+    "multiLora/experiments/residual_gate_sensitivity_20260630.json",
+    "multiLora/experiments/coalesced_rpc_projection_20260629.json",
+    "multiLora/experiments/remote_lora_coalesced_proxy_probe_summary_20260629.json",
+    "multiLora/experiments/remote_lora_cxx_coalesced_worker_probe_summary_20260629.json"
+  ]
+}

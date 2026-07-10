@@ -1,0 +1,129 @@
+{
+  "manifest": "multiLora/experiments/quality_expansion_manifest_qwen2p5_3b_gsm8k_200_20260628.json",
+  "results": [
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/none.json",
+      "policy": "none",
+      "returncode": 0,
+      "summary": {
+        "correct": 57,
+        "precision_mix": {},
+        "target_count": 60,
+        "target_hit_rate": 0.285,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/fp16.json",
+      "policy": "fp16",
+      "returncode": 0,
+      "summary": {
+        "correct": 58,
+        "precision_mix": {
+          "fp16": 252,
+          "int4": 0,
+          "int8": 0
+        },
+        "target_count": 66,
+        "target_hit_rate": 0.29,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/int8.json",
+      "policy": "int8",
+      "returncode": 0,
+      "summary": {
+        "correct": 57,
+        "precision_mix": {
+          "fp16": 0,
+          "int4": 0,
+          "int8": 252
+        },
+        "target_count": 64,
+        "target_hit_rate": 0.285,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/int4.json",
+      "policy": "int4",
+      "returncode": 0,
+      "summary": {
+        "correct": 51,
+        "precision_mix": {
+          "fp16": 0,
+          "int4": 252,
+          "int8": 0
+        },
+        "target_count": 55,
+        "target_hit_rate": 0.255,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/random_mixed.json",
+      "policy": "random_mixed",
+      "returncode": 0,
+      "summary": {
+        "correct": 61,
+        "precision_mix": {
+          "fp16": 79,
+          "int4": 91,
+          "int8": 82
+        },
+        "target_count": 65,
+        "target_hit_rate": 0.305,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/sensitivity_strict.json",
+      "policy": "sensitivity_strict",
+      "returncode": 0,
+      "summary": {
+        "correct": 58,
+        "precision_mix": {
+          "fp16": 13,
+          "int4": 0,
+          "int8": 239
+        },
+        "target_count": 65,
+        "target_hit_rate": 0.29,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/sensitivity_balanced.json",
+      "policy": "sensitivity_balanced",
+      "returncode": 0,
+      "summary": {
+        "correct": 59,
+        "precision_mix": {
+          "fp16": 5,
+          "int4": 45,
+          "int8": 202
+        },
+        "target_count": 69,
+        "target_hit_rate": 0.295,
+        "total": 200
+      }
+    },
+    {
+      "output": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_20260628/sensitivity_aggressive.json",
+      "policy": "sensitivity_aggressive",
+      "returncode": 0,
+      "summary": {
+        "correct": 60,
+        "precision_mix": {
+          "fp16": 2,
+          "int4": 137,
+          "int8": 113
+        },
+        "target_count": 73,
+        "target_hit_rate": 0.3,
+        "total": 200
+      }
+    }
+  ]
+}

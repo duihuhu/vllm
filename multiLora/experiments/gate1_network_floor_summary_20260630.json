@@ -1,0 +1,39 @@
+{
+  "conclusion": "The measured qkv smoke p95 residual is essentially the same as the 5090->Jetson overlay ping RTT. Compute is below 1 ms. On the current 100.119.* path, Gate 1 <40 ms cannot be proven by kernel optimization alone; it needs a lower-latency network path or serving-level overlap/hiding.",
+  "date": "2026-06-30",
+  "derived": {
+    "compute_fraction_of_p95": 0.008524155434029073,
+    "network_floor_blocks_40ms_gate": true,
+    "p95_gap_to_40ms_gate_ms": 17.711582550000003,
+    "p95_minus_ping_avg_ms": 0.27658255000000054
+  },
+  "experiment": "gate1_network_floor_summary",
+  "gate_threshold_ms": 40.0,
+  "lan_probe": {
+    "from_5090_to_jetson_lan": {
+      "ping": "0/3 received",
+      "target": "192.168.1.103",
+      "tcp_9210": "timeout"
+    },
+    "from_jetson_to_5090_lan": {
+      "ping": "0/3 received",
+      "target": "192.168.31.55",
+      "tcp_22": "timeout"
+    }
+  },
+  "netmaker_ping_ms": {
+    "avg_ms": 57.435,
+    "max_ms": 58.148,
+    "mdev_ms": 0.359,
+    "min_ms": 57.176,
+    "source": "ssh root@100.119.106.8 ping -c 5 100.119.106.3"
+  },
+  "qkv_smoke": {
+    "gate1_pass": false,
+    "mean_compute_ms": 0.49194249999999995,
+    "mean_residual_ms": 57.540278,
+    "p95_residual_ms": 57.71158255,
+    "p99_residual_ms": 57.74210851
+  },
+  "source_summary": "multiLora/experiments/fused_overlap_provider_trace_summary_qkv_smoke_b1_20260630.json"
+}

@@ -1,0 +1,300 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.1,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "\nAnswer:\n```\nALPHA-",
+          "match": "contains_text",
+          "prediction": "Answer: ``` ALPHA-",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nBRAVO-2",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nCHARLIE-3",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nYou are an AI assistant",
+          "match": "contains_text",
+          "prediction": "00 You are an AI assistant",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nOkay, I need to",
+          "match": "contains_text",
+          "prediction": "00 Okay, I need to",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: Copying from the source",
+          "match": "contains_text",
+          "prediction": "00: Copying from the source",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-74",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nHOTEL-8",
+          "match": "contains_text",
+          "prediction": "00 HOTEL-8",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nSo, I'm going",
+          "match": "contains_text",
+          "prediction": "00 So, I'm going",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-00",
+          "match": "contains_text",
+          "prediction": "-2023-00",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 1,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_copy_quality_N1.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 200.75916700239364,
+      "p95_tpot_ms": 12.333168525250002,
+      "p95_ttft_ms": 120.10567249846645,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.742891356699083
+    },
+    {
+      "accuracy": 0.1,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "\nAnswer:\n```\nALPHA-",
+          "match": "contains_text",
+          "prediction": "Answer: ``` ALPHA-",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nBRAVO-2",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nCHARLIE-3",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nYou are an AI assistant",
+          "match": "contains_text",
+          "prediction": "00 You are an AI assistant",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nOkay, I need to",
+          "match": "contains_text",
+          "prediction": "00 Okay, I need to",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: Copying from the source",
+          "match": "contains_text",
+          "prediction": "00: Copying from the source",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-74",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nHOTEL-8",
+          "match": "contains_text",
+          "prediction": "00 HOTEL-8",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nSo, I'm going",
+          "match": "contains_text",
+          "prediction": "00 So, I'm going",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-00",
+          "match": "contains_text",
+          "prediction": "-2023-00",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 1,
+      "edge_tpot_remote_every_n_tokens": 4,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_copy_quality_N4.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 102.95107597561933,
+      "p95_tpot_ms": 6.753315801548673,
+      "p95_ttft_ms": 62.35804224445019,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.904662956316724
+    },
+    {
+      "accuracy": 0.1,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "\nAnswer:\n```\nALPHA-",
+          "match": "contains_text",
+          "prediction": "Answer: ``` ALPHA-",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nBRAVO-2",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nCHARLIE-3",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nYou are an AI assistant",
+          "match": "contains_text",
+          "prediction": "00 You are an AI assistant",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nOkay, I need to",
+          "match": "contains_text",
+          "prediction": "00 Okay, I need to",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: Copying from the source",
+          "match": "contains_text",
+          "prediction": "00: Copying from the source",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-74",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nHOTEL-8",
+          "match": "contains_text",
+          "prediction": "00 HOTEL-8",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nSo, I'm going",
+          "match": "contains_text",
+          "prediction": "00 So, I'm going",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-00",
+          "match": "contains_text",
+          "prediction": "-2023-00",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 1,
+      "edge_tpot_remote_every_n_tokens": 8,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_copy_quality_N8.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 91.64513810226885,
+      "p95_tpot_ms": 5.502267353386038,
+      "p95_ttft_ms": 56.44709034851985,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.945691102184108
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.1,
+    "best_p95_tpot_ms": 5.502267353386038,
+    "mean_accuracy": 0.1,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 3
+  }
+}

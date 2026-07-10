@@ -1,0 +1,530 @@
+{
+  "date": "2026-06-29",
+  "experiment": "coalesced_rpc_projection",
+  "sources": {
+    "edge_repeated": "multiLora/experiments/vllm_edge_residual_repeated_generate_qwen3_0p6b_meow_r6_i0p2_roundtrip_20260629.json",
+    "provider_trace": "multiLora/experiments/vllm_edge_residual_repeated_generate_qwen3_0p6b_meow_r6_i0p2_roundtrip_20260629.provider_trace.jsonl",
+    "local_repeated": "multiLora/experiments/vllm_local_lora_repeated_generate_qwen3_0p6b_meow_r6_i0p2_20260629.json",
+    "grouped_anchor": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+    "serving_hotcold": "multiLora/experiments/real_serving_hotcold_a100_r10_edge_cache_summary_20260629.json"
+  },
+  "call_structure": {
+    "calls_per_round": 20,
+    "modules_per_step": 4,
+    "steps_per_round": 5,
+    "current_calls_per_round": 20,
+    "coalesced_calls_per_round_target": 5,
+    "roundtrip_count_reduction": 4.0
+  },
+  "grouped_trace_replay_anchors": {
+    "batch8": {
+      "mean_roundtrip_ms": 71.45063915,
+      "p95_roundtrip_ms": 115.897411,
+      "mean_compute_ms": 0.75772071
+    },
+    "batch16": {
+      "mean_roundtrip_ms": 101.00581419,
+      "p95_roundtrip_ms": 131.262228,
+      "mean_compute_ms": 0.918020525
+    }
+  },
+  "generate_summary": {
+    "local": {
+      "mean_ms": 370.5068688286701,
+      "p50_ms": 321.71918600215577,
+      "p95_ms": 523.7939980142983,
+      "p99_ms": 563.2630340202013,
+      "max_ms": 573.1302930216771
+    },
+    "current_edge": {
+      "mean_ms": 6276.360342172363,
+      "p50_ms": 5835.921687001246,
+      "p95_ms": 8715.88486575638,
+      "p99_ms": 9426.53878115234,
+      "max_ms": 9604.20226000133
+    },
+    "projected_coalesced_step_max": {
+      "mean_ms": 2510.776421826449,
+      "p50_ms": 2455.275285479729,
+      "p95_ms": 2853.0968687700806,
+      "p99_ms": 2906.997466585017,
+      "max_ms": 2920.472616038751
+    },
+    "projected_coalesced_b8_grouped_mean_anchor": {
+      "mean_ms": 727.7600645786702,
+      "p50_ms": 678.9723817521558,
+      "p95_ms": 881.0471937642983,
+      "p99_ms": 920.5162297702013,
+      "max_ms": 930.3834887716771
+    },
+    "projected_coalesced_b8_grouped_p95_anchor": {
+      "mean_ms": 949.9939238286702,
+      "p50_ms": 901.2062410021558,
+      "p95_ms": 1103.2810530142983,
+      "p99_ms": 1142.7500890202014,
+      "max_ms": 1152.6173480216771
+    }
+  },
+  "serving_context": {
+    "all_cloud_hot_cache_p95_ttft_ms": 749.9201866608927,
+    "all_cloud_cache_limited_p95_ttft_ms": 480.7455240224954,
+    "ours_edge_prefetch_p95_ttft_ms_with_b8_grouped_anchor": 117.99883066687035,
+    "ours_edge_cache_limited_p95_ttft_ms_with_b8_grouped_anchor": 143.22015224287657,
+    "privacy_exposure_ours": 0.0,
+    "privacy_exposure_cloud": 1.0
+  },
+  "step_summary": {
+    "current_step_rpc_sum": {
+      "mean_ms": 988.2242549036164,
+      "p50_ms": 566.5024600166362,
+      "p95_ms": 2973.088792221097,
+      "p99_ms": 3206.1964632346644,
+      "max_ms": 3295.2609949861653
+    },
+    "current_step_rpc_max": {
+      "mean_ms": 428.0539105995558,
+      "p50_ms": 228.4999039984541,
+      "p95_ms": 1283.8844829835582,
+      "p99_ms": 1406.80933506781,
+      "max_ms": 1425.6394259864464
+    },
+    "server_compute_sum": {
+      "mean_ms": 2.2645823333333333,
+      "p50_ms": 2.071091,
+      "p95_ms": 2.3573291000000003,
+      "p99_ms": 6.317493330000004,
+      "max_ms": 7.920997
+    },
+    "request_payload_sum_bytes_mean": 59186.4,
+    "response_payload_sum_bytes_mean": 82826.3
+  },
+  "round_rows": [
+    {
+      "round_id": 0,
+      "local_generate_ms": 573.1302930216771,
+      "edge_generate_ms": 5880.050100007793,
+      "current_rpc_sum_ms": 4573.488217021804,
+      "projected_step_max_rpc_sum_ms": 2347.342323017074,
+      "projected_b8_grouped_mean_rpc_sum_ms": 357.25319575000003,
+      "projected_b8_grouped_p95_rpc_sum_ms": 579.487055,
+      "projected_b16_grouped_mean_rpc_sum_ms": 505.02907095,
+      "estimated_generate_step_max_ms": 2920.472616038751,
+      "estimated_generate_b8_grouped_mean_ms": 930.3834887716771,
+      "estimated_generate_b8_grouped_p95_ms": 1152.6173480216771,
+      "estimated_generate_b16_grouped_mean_ms": 1078.159363971677,
+      "steps": [
+        {
+          "round_id": 0,
+          "step_id": 0,
+          "kind": "prefill",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 582.9593579983339,
+          "current_rpc_max_ms": 230.1278389932122,
+          "server_compute_sum_ms": 7.920997,
+          "request_payload_sum_bytes": 64716,
+          "response_payload_sum_bytes": 90507
+        },
+        {
+          "round_id": 0,
+          "step_id": 1,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 2504.8997919948306,
+          "current_rpc_max_ms": 1425.6394259864464,
+          "server_compute_sum_ms": 2.391674,
+          "request_payload_sum_bytes": 156876,
+          "response_payload_sum_bytes": 218508
+        },
+        {
+          "round_id": 0,
+          "step_id": 2,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 397.2491919994354,
+          "current_rpc_max_ms": 113.95719400024973,
+          "server_compute_sum_ms": 2.138901,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 0,
+          "step_id": 3,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 747.2358049999457,
+          "current_rpc_max_ms": 464.22109901322983,
+          "server_compute_sum_ms": 1.964464,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 0,
+          "step_id": 4,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 341.1440700292587,
+          "current_rpc_max_ms": 113.39676502393559,
+          "server_compute_sum_ms": 1.95896,
+          "request_payload_sum_bytes": 18636,
+          "response_payload_sum_bytes": 26505
+        }
+      ]
+    },
+    {
+      "round_id": 1,
+      "local_generate_ms": 375.7851129921619,
+      "edge_generate_ms": 5481.565295020118,
+      "current_rpc_sum_ms": 4941.586400964297,
+      "projected_step_max_rpc_sum_ms": 2036.7686900135595,
+      "projected_b8_grouped_mean_rpc_sum_ms": 357.25319575000003,
+      "projected_b8_grouped_p95_rpc_sum_ms": 579.487055,
+      "projected_b16_grouped_mean_rpc_sum_ms": 505.02907095,
+      "estimated_generate_step_max_ms": 2412.5538030057214,
+      "estimated_generate_b8_grouped_mean_ms": 733.0383087421619,
+      "estimated_generate_b8_grouped_p95_ms": 955.2721679921619,
+      "estimated_generate_b16_grouped_mean_ms": 880.8141839421619,
+      "steps": [
+        {
+          "round_id": 1,
+          "step_id": 0,
+          "kind": "prefill",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 679.489782982273,
+          "current_rpc_max_ms": 339.196032990003,
+          "server_compute_sum_ms": 1.997681,
+          "request_payload_sum_bytes": 64716,
+          "response_payload_sum_bytes": 90507
+        },
+        {
+          "round_id": 1,
+          "step_id": 1,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 2954.6905249590054,
+          "current_rpc_max_ms": 1185.997647990007,
+          "server_compute_sum_ms": 2.183445,
+          "request_payload_sum_bytes": 156876,
+          "response_payload_sum_bytes": 218508
+        },
+        {
+          "round_id": 1,
+          "step_id": 2,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 399.565721018007,
+          "current_rpc_max_ms": 114.73266500979662,
+          "server_compute_sum_ms": 2.039219,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 1,
+          "step_id": 3,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 566.5992830181494,
+          "current_rpc_max_ms": 283.2111620227806,
+          "server_compute_sum_ms": 2.058803,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 1,
+          "step_id": 4,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 341.24108898686245,
+          "current_rpc_max_ms": 113.63118200097233,
+          "server_compute_sum_ms": 1.8750550000000001,
+          "request_payload_sum_bytes": 18636,
+          "response_payload_sum_bytes": 26505
+        }
+      ]
+    },
+    {
+      "round_id": 2,
+      "local_generate_ms": 322.08140098373406,
+      "edge_generate_ms": 5791.793273994699,
+      "current_rpc_sum_ms": 5262.438101053704,
+      "projected_step_max_rpc_sum_ms": 2328.888225980336,
+      "projected_b8_grouped_mean_rpc_sum_ms": 357.25319575000003,
+      "projected_b8_grouped_p95_rpc_sum_ms": 579.487055,
+      "projected_b16_grouped_mean_rpc_sum_ms": 505.02907095,
+      "estimated_generate_step_max_ms": 2650.96962696407,
+      "estimated_generate_b8_grouped_mean_ms": 679.3345967337341,
+      "estimated_generate_b8_grouped_p95_ms": 901.5684559837341,
+      "estimated_generate_b16_grouped_mean_ms": 827.1104719337341,
+      "steps": [
+        {
+          "round_id": 2,
+          "step_id": 0,
+          "kind": "prefill",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 848.0540090240538,
+          "current_rpc_max_ms": 450.8547279983759,
+          "server_compute_sum_ms": 1.992977,
+          "request_payload_sum_bytes": 64716,
+          "response_payload_sum_bytes": 90507
+        },
+        {
+          "round_id": 2,
+          "step_id": 1,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 2988.1419199809898,
+          "current_rpc_max_ms": 1360.7080779911485,
+          "server_compute_sum_ms": 2.1275079999999997,
+          "request_payload_sum_bytes": 156876,
+          "response_payload_sum_bytes": 218508
+        },
+        {
+          "round_id": 2,
+          "step_id": 2,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 454.3795679928735,
+          "current_rpc_max_ms": 169.63748799753375,
+          "server_compute_sum_ms": 2.096787,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 2,
+          "step_id": 3,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 566.4056370151229,
+          "current_rpc_max_ms": 226.871969003696,
+          "server_compute_sum_ms": 1.9952480000000001,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 2,
+          "step_id": 4,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 405.4569670406636,
+          "current_rpc_max_ms": 120.81596298958175,
+          "server_compute_sum_ms": 1.8863509999999999,
+          "request_payload_sum_bytes": 18636,
+          "response_payload_sum_bytes": 26505
+        }
+      ]
+    },
+    {
+      "round_id": 3,
+      "local_generate_ms": 318.89506898005493,
+      "edge_generate_ms": 9604.20226000133,
+      "current_rpc_sum_ms": 5117.779532040004,
+      "projected_step_max_rpc_sum_ms": 1932.8803300159052,
+      "projected_b8_grouped_mean_rpc_sum_ms": 357.25319575000003,
+      "projected_b8_grouped_p95_rpc_sum_ms": 579.487055,
+      "projected_b16_grouped_mean_rpc_sum_ms": 505.02907095,
+      "estimated_generate_step_max_ms": 2251.77539899596,
+      "estimated_generate_b8_grouped_mean_ms": 676.148264730055,
+      "estimated_generate_b8_grouped_p95_ms": 898.382123980055,
+      "estimated_generate_b16_grouped_mean_ms": 823.9241399300549,
+      "steps": [
+        {
+          "round_id": 3,
+          "step_id": 0,
+          "kind": "prefill",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 2195.0141280540265,
+          "current_rpc_max_ms": 951.6535870207008,
+          "server_compute_sum_ms": 2.148854,
+          "request_payload_sum_bytes": 129228,
+          "response_payload_sum_bytes": 180107
+        },
+        {
+          "round_id": 3,
+          "step_id": 1,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 1899.694464955246,
+          "current_rpc_max_ms": 696.3360829977319,
+          "server_compute_sum_ms": 2.188852,
+          "request_payload_sum_bytes": 101580,
+          "response_payload_sum_bytes": 141707
+        },
+        {
+          "round_id": 3,
+          "step_id": 2,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 397.42586700594984,
+          "current_rpc_max_ms": 113.80102098337375,
+          "server_compute_sum_ms": 1.990609,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 3,
+          "step_id": 3,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 396.39918599277735,
+          "current_rpc_max_ms": 113.55780900339596,
+          "server_compute_sum_ms": 1.936784,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 3,
+          "step_id": 4,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 229.2458860320039,
+          "current_rpc_max_ms": 57.53183001070283,
+          "server_compute_sum_ms": 2.067795,
+          "request_payload_sum_bytes": 9420,
+          "response_payload_sum_bytes": 13703
+        }
+      ]
+    },
+    {
+      "round_id": 4,
+      "local_generate_ms": 311.7923659738153,
+      "edge_generate_ms": 4849.618440988706,
+      "current_rpc_sum_ms": 4271.40397101175,
+      "projected_step_max_rpc_sum_ms": 2019.097952026641,
+      "projected_b8_grouped_mean_rpc_sum_ms": 357.25319575000003,
+      "projected_b8_grouped_p95_rpc_sum_ms": 579.487055,
+      "projected_b16_grouped_mean_rpc_sum_ms": 505.02907095,
+      "estimated_generate_step_max_ms": 2330.8903180004563,
+      "estimated_generate_b8_grouped_mean_ms": 669.0455617238154,
+      "estimated_generate_b8_grouped_p95_ms": 891.2794209738154,
+      "estimated_generate_b16_grouped_mean_ms": 816.8214369238153,
+      "steps": [
+        {
+          "round_id": 4,
+          "step_id": 0,
+          "kind": "prefill",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 738.3254340093117,
+          "current_rpc_max_ms": 284.1137119976338,
+          "server_compute_sum_ms": 2.187638,
+          "request_payload_sum_bytes": 64716,
+          "response_payload_sum_bytes": 90507
+        },
+        {
+          "round_id": 4,
+          "step_id": 1,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 2174.9106120259967,
+          "current_rpc_max_ms": 1169.76690600859,
+          "server_compute_sum_ms": 2.315352,
+          "request_payload_sum_bytes": 156876,
+          "response_payload_sum_bytes": 218508
+        },
+        {
+          "round_id": 4,
+          "step_id": 2,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 509.79976798407733,
+          "current_rpc_max_ms": 226.03401500964537,
+          "server_compute_sum_ms": 2.107122,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 4,
+          "step_id": 3,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 508.77493497682735,
+          "current_rpc_max_ms": 225.939065014245,
+          "server_compute_sum_ms": 1.958127,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 4,
+          "step_id": 4,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 339.5932220155373,
+          "current_rpc_max_ms": 113.24425399652682,
+          "server_compute_sum_ms": 1.85899,
+          "request_payload_sum_bytes": 18636,
+          "response_payload_sum_bytes": 26505
+        }
+      ]
+    },
+    {
+      "round_id": 5,
+      "local_generate_ms": 321.3569710205775,
+      "edge_generate_ms": 6050.932683021529,
+      "current_rpc_sum_ms": 5480.031425016932,
+      "projected_step_max_rpc_sum_ms": 2176.6397969331592,
+      "projected_b8_grouped_mean_rpc_sum_ms": 357.25319575000003,
+      "projected_b8_grouped_p95_rpc_sum_ms": 579.487055,
+      "projected_b16_grouped_mean_rpc_sum_ms": 505.02907095,
+      "estimated_generate_step_max_ms": 2497.9967679537367,
+      "estimated_generate_b8_grouped_mean_ms": 678.6101667705775,
+      "estimated_generate_b8_grouped_p95_ms": 900.8440260205775,
+      "estimated_generate_b16_grouped_mean_ms": 826.3860419705775,
+      "steps": [
+        {
+          "round_id": 5,
+          "step_id": 0,
+          "kind": "prefill",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 723.1720800045878,
+          "current_rpc_max_ms": 324.2818129947409,
+          "server_compute_sum_ms": 2.160659,
+          "request_payload_sum_bytes": 64716,
+          "response_payload_sum_bytes": 90507
+        },
+        {
+          "round_id": 5,
+          "step_id": 1,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 3295.2609949861653,
+          "current_rpc_max_ms": 1189.9889779742807,
+          "server_compute_sum_ms": 2.267126,
+          "request_payload_sum_bytes": 156876,
+          "response_payload_sum_bytes": 218508
+        },
+        {
+          "round_id": 5,
+          "step_id": 2,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 453.1363510177471,
+          "current_rpc_max_ms": 169.66560200671665,
+          "server_compute_sum_ms": 2.07525,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 5,
+          "step_id": 3,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 668.0876849859487,
+          "current_rpc_max_ms": 379.0809289785102,
+          "server_compute_sum_ms": 2.0743869999999998,
+          "request_payload_sum_bytes": 27852,
+          "response_payload_sum_bytes": 39306
+        },
+        {
+          "round_id": 5,
+          "step_id": 4,
+          "kind": "decode",
+          "module_calls": 4,
+          "current_rpc_sum_ms": 340.3743140224833,
+          "current_rpc_max_ms": 113.62247497891076,
+          "server_compute_sum_ms": 1.971855,
+          "request_payload_sum_bytes": 18636,
+          "response_payload_sum_bytes": 26505
+        }
+      ]
+    }
+  ],
+  "conclusion": "The real repeated-generate path currently pays 20 provider round trips per round. A coalesced module RPC protocol would reduce that to 5 step-level calls for the same layer0 scope. Using the measured batch=8 grouped CUDA replay mean RTT as an anchor, the estimated repeated-generate mean falls close to local-LoRA latency plus about 357 ms of edge residual communication. This is a design target, not an implemented end-to-end result; cross-module coalescing still needs a real provider protocol because qkv/o/gate_up/down have different shapes and ranks."
+}

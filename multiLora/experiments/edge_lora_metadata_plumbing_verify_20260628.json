@@ -1,0 +1,111 @@
+{
+  "benchmark": "edge_lora_metadata_plumbing_verify",
+  "checks": {
+    "base_linear_calls_remote_hook": true,
+    "column_linear_calls_remote_hook": true,
+    "gpu_model_runner_updates_metadata": true,
+    "input_batch_attr": true,
+    "input_batch_update_method": true,
+    "layer_filter_helper_defined": true,
+    "lifecycle_simulation": true,
+    "lora_mapping_field": true,
+    "lora_mapping_unit_test_added": true,
+    "lora_runner_passes_metadata": true,
+    "punica_wrapper_has_residual_provider": true,
+    "punica_wrapper_resolves_provider_from_metadata": true,
+    "punica_wrappers_store_metadata": true,
+    "py_compile": true,
+    "remote_hook_noop_unit_test_added": true,
+    "remote_hook_provider_unit_test_added": true,
+    "remote_residual_hook_defined": true,
+    "remove_request_clears_metadata": true,
+    "row_linear_calls_remote_hook": true,
+    "scheduler_output_field": true,
+    "socket_residual_provider_defined": true,
+    "unit_test_added": true
+  },
+  "compile_results": [
+    {
+      "ok": true,
+      "path": "vllm/lora/layers/utils.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/edge_lora_metadata.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/layers/base_linear.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/edge_lora_provider.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/layers/column_parallel_linear.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/layers/row_parallel_linear.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/punica_wrapper/punica_base.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/punica_wrapper/punica_gpu.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/lora/punica_wrapper/punica_xpu.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/v1/worker/lora_model_runner_mixin.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/v1/core/sched/output.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/v1/worker/gpu_input_batch.py"
+    },
+    {
+      "ok": true,
+      "path": "vllm/v1/worker/gpu_model_runner.py"
+    },
+    {
+      "ok": true,
+      "path": "tests/v1/worker/test_gpu_input_batch.py"
+    },
+    {
+      "ok": true,
+      "path": "tests/lora/test_layers.py"
+    }
+  ],
+  "date": "2026-06-28",
+  "lifecycle_trace": {
+    "after_filter": {
+      "req_a": {
+        "block_layers": 12,
+        "precision": "int8"
+      }
+    },
+    "after_none_clears": {},
+    "after_remove": {},
+    "after_replace": {
+      "req_b": {
+        "block_layers": 8,
+        "precision": "int8"
+      }
+    }
+  },
+  "limitations": [
+    "This verifier avoids importing vLLM because the local environment lacks torch and the 5090 environment lacks pydantic/pytest.",
+    "It verifies plumbing shape and fake-provider residual injection, not real Jetson RPC execution."
+  ],
+  "status": "pass"
+}

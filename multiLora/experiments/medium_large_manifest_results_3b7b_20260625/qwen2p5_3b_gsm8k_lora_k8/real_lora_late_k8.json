@@ -1,0 +1,122 @@
+[
+  {
+    "keep": 8,
+    "strategy": "late",
+    "summary": {
+      "correct": 5,
+      "target_count": 5,
+      "target_hit_rate": 0.5,
+      "total": 10
+    }
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 2,
+    "keep": 8,
+    "output": "9",
+    "prompt": "Janet has 3 bags with 4 apples in each bag. She gives 5 apples away. How many apples does she have left?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "7",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "98",
+    "prompt": "A shop sells 6 notebooks each day for 5 days. Then it sells 8 more notebooks. How many notebooks are sold in total?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "38",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "21",
+    "prompt": "Tom buys 4 packs of pencils. Each pack has 6 pencils. He loses 3 pencils. How many pencils does he still have?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "21",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "24",
+    "prompt": "Maria reads 12 pages on Monday and twice as many pages on Tuesday. How many pages does she read in all?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "36",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "21",
+    "prompt": "There are 18 chairs in a room. Workers add 7 chairs and then remove 4 broken chairs. How many chairs are in the room now?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "21",
+    "target_count": 1
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "43",
+    "prompt": "A farmer has 5 boxes of eggs. Each box has 12 eggs. He sells 17 eggs. How many eggs remain?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "43",
+    "target_count": 1
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "25",
+    "prompt": "Lily saves 9 dollars each week for 4 weeks. She spends 11 dollars. How much money does she have left?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "25",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "12",
+    "prompt": "A bus has 14 passengers. At the next stop, 9 people get on and 6 people get off. How many passengers are on the bus?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "17",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "keep": 8,
+    "output": "11",
+    "prompt": "Ben has 20 marbles. He gives half of them to his sister and then finds 6 more. How many marbles does Ben have now?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "16",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 9,
+    "keep": 8,
+    "output": "72-40=32",
+    "prompt": "A baker makes 8 trays of cookies with 9 cookies on each tray. She packs 40 cookies into boxes. How many cookies are left unpacked?",
+    "strategy": "late",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "32",
+    "target_count": 1
+  }
+]

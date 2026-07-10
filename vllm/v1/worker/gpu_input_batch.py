@@ -3,7 +3,7 @@
 # Datastructures defining a GPU input batch
 
 from dataclasses import dataclass
-from typing import cast
+from typing import Any, cast
 
 import numpy as np
 import torch
@@ -245,6 +245,7 @@ class InputBatch:
         self.request_lora_mapping = np.zeros((self.max_num_reqs,), dtype=np.int64)
         self.lora_id_to_request_ids: dict[int, set[str]] = {}
         self.lora_id_to_lora_request: dict[int, LoRARequest] = {}
+        self.edge_lora_execution_metadata: dict[str, dict[str, Any]] = {}
 
         # req_index -> generator
         # NOTE(woosuk): The indices of the requests that do not have their own
@@ -480,6 +481,26 @@ class InputBatch:
 
         return req_index
 
+    def update_edge_lora_execution_metadata(
+        self,
+        metadata: dict[str, dict[str, Any]] | None,
+        scheduled_req_ids: set[str],
+    ) -> None:
+        """Update optional edge-LoRA metadata for scheduled requests.
+
+        The metadata is keyed by request ID so it naturally survives batch
+        reordering. It is treated as per-step scheduler output; missing
+        metadata clears stale decisions instead of carrying them forward.
+        """
+        if metadata is None:
+            self.edge_lora_execution_metadata.clear()
+            return
+        self.edge_lora_execution_metadata = {
+            req_id: value
+            for req_id, value in metadata.items()
+            if req_id in scheduled_req_ids
+        }
+
     def update_req_spec_token_ids(
         self, request: CachedRequestState, scheduled_spec_tokens: dict[str, list[int]]
     ) -> None:
@@ -536,6 +557,7 @@ class InputBatch:
                 del self.lora_id_to_request_ids[lora_id]
                 del self.lora_id_to_lora_request[lora_id]
             self.request_lora_mapping[req_index] = 0
+        self.edge_lora_execution_metadata.pop(req_id, None)
 
         if self.is_pooling_model:
             self.pooling_params.pop(req_id, None)
@@ -997,6 +1019,30 @@ class InputBatch:
         )
 
         return prompt_lora_mapping, token_lora_mapping, active_lora_requests
+
+    def make_edge_lora_token_adapter_identities(
+        self,
+        num_scheduled_tokens: np.ndarray,
+    ) -> tuple[str | None, ...]:
+        identities: list[str | None] = []
+        for req_index, scheduled_tokens in enumerate(num_scheduled_tokens):
+            if req_index >= self.num_reqs:
+                break
+            req_id = self.req_ids[req_index]
+            decision = self.edge_lora_execution_metadata.get(req_id)
+            identity = None
+            if isinstance(decision, dict):
+                identity = decision.get(
+                    "edge_lora_physical_adapter_identity",
+                    decision.get(
+                        "edge_lora_adapter_identity",
+                        decision.get("adapter_identity", req_id),
+                    ),
+                )
+                if identity is not None:
+                    identity = str(identity)
+            identities.extend([identity] * int(scheduled_tokens))
+        return tuple(identities)
 
     def set_async_sampled_token_ids(
         self,

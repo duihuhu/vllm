@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "lora": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "elapsed_s": 17.151803970336914,
+  "texts": [
+    " A. Meow"
+  ],
+  "provider_meta_count": 4,
+  "provider_meta_head": [
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 2.11392,
+      "decode_ms": 0.057249,
+      "delta_bytes": 57344,
+      "encode_ms": 0.120162,
+      "fused_xa_ms": 0.057249,
+      "gemm_ms": 1.964606,
+      "b_ms": 1.907357,
+      "h2d_ms": 0.028864
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.583657,
+      "decode_ms": 0.051041,
+      "delta_bytes": 8192,
+      "encode_ms": 0.037888,
+      "fused_xa_ms": 0.051041,
+      "gemm_ms": 0.148387,
+      "b_ms": 0.097346,
+      "h2d_ms": 0.396998
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.496487,
+      "decode_ms": 0.042657,
+      "delta_bytes": 8192,
+      "encode_ms": 0.03088,
+      "fused_xa_ms": 0.042657,
+      "gemm_ms": 0.097346,
+      "b_ms": 0.054689,
+      "h2d_ms": 0.367941
+    },
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "compute_ms": 0.51172,
+      "decode_ms": 0.036417,
+      "delta_bytes": 8192,
+      "encode_ms": 0.03328,
+      "fused_xa_ms": 0.036417,
+      "gemm_ms": 0.102242,
+      "b_ms": 0.065825,
+      "h2d_ms": 0.375846
+    }
+  ],
+  "unique_backends": [
+    "cuda_real_weight_fused_xa_cublas_b"
+  ],
+  "notes": [
+    "real vLLM V2 LoRA forward",
+    "scheduler metadata targets only layer0 runtime qkv_proj",
+    "Jetson worker uses fused q/k/v real Meow LoRA weights"
+  ]
+}

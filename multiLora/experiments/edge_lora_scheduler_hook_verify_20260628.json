@@ -1,0 +1,226 @@
+{
+  "auto_materialized_metadata": {
+    "auto": {
+      "active_layers": 8,
+      "auto_policy_feasible": true,
+      "auto_policy_input": {
+        "base_latency_ms": 25.0,
+        "candidate_names": [
+          "partial_int4_k8_b12",
+          "balanced_k8_b12"
+        ],
+        "latency_budget_ms": 240.0,
+        "min_quality_retention": 0.9
+      },
+      "auto_policy_selected": "balanced_k8_b12",
+      "block_layers": 12,
+      "chosen_placement": "quality_balanced_k8",
+      "chosen_policy": "balanced_k8_b12",
+      "chosen_precision": "int8",
+      "dtype": "int8",
+      "edge_lora_providers": {
+        "model.layers.0.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.0.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.1.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.1.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.2.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.2.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.24.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.24.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.25.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.25.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.26.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.26.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.27.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.27.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        },
+        "model.layers.3.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.3.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        }
+      },
+      "layer_names": [
+        "model.layers.0.self_attn.qkv_proj",
+        "model.layers.0.self_attn.o_proj",
+        "model.layers.1.self_attn.qkv_proj",
+        "model.layers.1.self_attn.o_proj",
+        "model.layers.2.self_attn.qkv_proj",
+        "model.layers.2.self_attn.o_proj",
+        "model.layers.3.self_attn.qkv_proj",
+        "model.layers.3.self_attn.o_proj",
+        "model.layers.24.self_attn.qkv_proj",
+        "model.layers.24.self_attn.o_proj",
+        "model.layers.25.self_attn.qkv_proj",
+        "model.layers.25.self_attn.o_proj",
+        "model.layers.26.self_attn.qkv_proj",
+        "model.layers.26.self_attn.o_proj",
+        "model.layers.27.self_attn.qkv_proj",
+        "model.layers.27.self_attn.o_proj"
+      ],
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        24,
+        25,
+        26,
+        27
+      ],
+      "module_names": [
+        "qkv_proj",
+        "o_proj"
+      ],
+      "module_paths": {
+        "o_proj": "self_attn.o_proj",
+        "qkv_proj": "self_attn.qkv_proj"
+      },
+      "name": "balanced_k8_b12",
+      "placement": "quality_balanced_k8",
+      "predicted_latency_ms": 201.71,
+      "provider_configs_by_module": {
+        "o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        }
+      },
+      "quality_retention": 1.05,
+      "remote_ms": 176.71,
+      "total_layers": 28
+    }
+  },
+  "benchmark": "edge_lora_scheduler_hook_verify",
+  "checks": {
+    "auto_policy_materializes_selected_precision": true,
+    "auto_policy_selects_feasible_high_quality": true,
+    "layer_names_materialized": true,
+    "layers_materialized": true,
+    "only_policy_request_materialized": true,
+    "request_preserves_policy": true,
+    "routed_provider_o_proj_port": true,
+    "routed_provider_qkv_rank": true
+  },
+  "date": "2026-06-28",
+  "materialized_metadata": {
+    "edge": {
+      "chosen_policy": "scheduler_hook_layer0_runtime_modules",
+      "chosen_precision": "fp16",
+      "edge_lora_providers": {
+        "model.layers.0.self_attn.o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "model.layers.0.self_attn.qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        }
+      },
+      "layer_ids": [
+        0
+      ],
+      "layer_names": [
+        "model.layers.0.self_attn.qkv_proj",
+        "model.layers.0.self_attn.o_proj"
+      ],
+      "layers": [
+        0
+      ],
+      "module_names": [
+        "qkv_proj",
+        "o_proj"
+      ],
+      "module_paths": {
+        "o_proj": "self_attn.o_proj",
+        "qkv_proj": "self_attn.qkv_proj"
+      },
+      "provider_configs_by_module": {
+        "o_proj": {
+          "host": "100.119.106.3",
+          "port": 9181,
+          "rank": 8
+        },
+        "qkv_proj": {
+          "host": "100.119.106.3",
+          "port": 9180,
+          "rank": 24
+        }
+      },
+      "total_layers": 28
+    }
+  },
+  "notes": [
+    "Verifies EngineCoreRequest -> Request policy preservation.",
+    "Verifies Scheduler.schedule() materializes edge LoRA metadata.",
+    "Does not execute model forward; real vLLM forward smoke covers that."
+  ],
+  "status": "pass"
+}

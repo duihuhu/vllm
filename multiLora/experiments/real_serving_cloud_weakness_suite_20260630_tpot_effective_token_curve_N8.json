@@ -1,0 +1,119 @@
+{
+  "aggregate": {
+    "mean_ours_p95_delta_vs_cache_limited_cloud_ms": 0.0,
+    "mean_ours_p95_delta_vs_hot_cloud_ms": 0.0,
+    "ours_p95_wins_vs_cache_limited_cloud": 0,
+    "scenarios": 0
+  },
+  "benchmark": "real_serving_cloud_weakness_suite",
+  "cloud_cache_slots": [
+    2
+  ],
+  "commands": [
+    ".venv/bin/python multiLora/experiments/multi_adapter_request_rate_benchmark.py --base-url http://localhost:8016 --base-model /root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --mode ours_edge_owned --label ours_edge_owned_hot_cold_a10_r4_c2_e2 --adapter-manifest multiLora/experiments/real_serving_lora_manifest_qwen3_0p6b_animals.json --adapter-count 10 --prompts multiLora/experiments/copy_exact_prompts_20260630.jsonl --requests 10 --request-rate 4.0 --workload hot_cold --zipf-alpha 1.2 --hot-adapter-fraction 0.2 --hot-request-fraction 0.8 --switch-every-requests 40 --max-tokens 8 --cloud-cache-slots 2 --edge-cache-slots 2 --adapter-mb 512.0 --base-cloud-memory-gib 6.45 --ttft-slo-ms 200.0 --tpot-slo-ms 120.0 --max-concurrency 1024 --output multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_effective_token_curve_N8.json --alias-adapters --tokenizer /root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --include-rows --include-system-prompt --model-field base_model --model-template {base_model} --simulate-edge-cache --edge-prefetch-all --edge-adapter-load-ms 0.0 --edge-residual-ttft-ms 57.71158255 --edge-residual-tpot-ms 57.71158255 --edge-overlap-ttft-lead-ms 37.71158255 --edge-overlap-tpot-lead-ms 49.0548451675 --edge-overlap-source tpot_effective_token_curve:ttft=37.712ms,tpot=49.055ms --edge-tpot-remote-every-n-tokens 8"
+  ],
+  "comparisons": [],
+  "date": "20260630_tpot_effective_token_curve_N8",
+  "dry_run": false,
+  "edge_cache_slots": [
+    2
+  ],
+  "edge_cost_source": "",
+  "edge_overlap_lead_ms": 37.71158255,
+  "edge_overlap_source": "tpot_effective_token_curve:ttft=37.712ms,tpot=49.055ms",
+  "edge_overlap_tpot_lead_ms": 49.0548451675,
+  "edge_overlap_ttft_lead_ms": 37.71158255,
+  "edge_residual_cost_ms": 57.71158255,
+  "edge_residual_tpot_ms": 57.71158255,
+  "edge_residual_ttft_ms": 57.71158255,
+  "edge_tpot_remote_every_n_tokens": 8,
+  "include_system_prompt": true,
+  "matrix": {
+    "adapter_counts": [
+      10
+    ],
+    "cloud_cache_slots": [
+      2
+    ],
+    "edge_cache_slots": [
+      2
+    ],
+    "expected_commands": 1,
+    "modes": [
+      "ours_edge_owned"
+    ],
+    "request_rates": [
+      4.0
+    ],
+    "workloads": [
+      "hot_cold"
+    ]
+  },
+  "rows": [
+    {
+      "adapter_count": 10,
+      "adapter_load_events": 0,
+      "cache_hit_rate": 0.6,
+      "cloud_cache_slots": 2,
+      "completed": 10,
+      "edge_adapter_load_events": 4,
+      "edge_cache_slots": 2,
+      "estimated_cloud_total_memory_gib": 6.45,
+      "estimated_edge_adapter_memory_gib": 1.0,
+      "failed": 0,
+      "mean_adapter_load_path_ms": 0.0,
+      "mean_e2e_ms": 87.53639178301631,
+      "mean_e2e_ms_token_based": 87.53639178301631,
+      "mean_edge_overlap_tpot_hidden_fraction": 0.85,
+      "mean_edge_overlap_tpot_hidden_ms": 49.0548451675,
+      "mean_edge_overlap_ttft_hidden_fraction": 0.6534491151291432,
+      "mean_edge_overlap_ttft_hidden_ms": 37.71158255,
+      "mean_edge_residual_tpot_ms": 8.656737382500005,
+      "mean_edge_residual_tpot_per_generated_token_ms": 1.236676768928572,
+      "mean_edge_residual_tpot_per_token_ms": 1.3603444458214293,
+      "mean_edge_residual_ttft_ms": 20.0,
+      "mean_edge_tpot_remote_multiplier": 0.15714285714285714,
+      "mean_edge_tpot_remote_multiplier_token_based": 0.14285714285714285,
+      "mean_generated_token_count": 8.0,
+      "mean_raw_edge_residual_tpot_ms": 57.71158255,
+      "mean_raw_edge_residual_tpot_per_generated_token_ms": 8.244511792857143,
+      "mean_raw_edge_residual_tpot_per_token_ms": 9.068962972142858,
+      "mean_raw_edge_residual_ttft_ms": 57.71158255,
+      "mean_tpot_ms": 5.082135665585951,
+      "mean_tpot_ms_token_based": 4.958467988693094,
+      "mode": "ours_edge_owned",
+      "p95_adapter_load_path_ms": 0.0,
+      "p95_e2e_ms": 98.85929944701451,
+      "p95_e2e_ms_token_based": 98.85929944701451,
+      "p95_edge_overlap_tpot_hidden_ms": 49.0548451675,
+      "p95_edge_overlap_ttft_hidden_ms": 37.71158255,
+      "p95_edge_residual_tpot_ms": 8.656737382500005,
+      "p95_edge_residual_tpot_per_generated_token_ms": 1.236676768928572,
+      "p95_edge_residual_tpot_per_token_ms": 1.4427895637500008,
+      "p95_edge_residual_ttft_ms": 20.0,
+      "p95_edge_tpot_remote_multiplier": 0.16666666666666666,
+      "p95_edge_tpot_remote_multiplier_token_based": 0.14285714285714285,
+      "p95_generated_token_count": 8.0,
+      "p95_raw_edge_residual_tpot_ms": 57.71158255,
+      "p95_raw_edge_residual_tpot_per_generated_token_ms": 8.244511792857143,
+      "p95_raw_edge_residual_tpot_per_token_ms": 9.618597091666667,
+      "p95_raw_edge_residual_ttft_ms": 57.71158255,
+      "p95_tpot_ms": 5.989694064595511,
+      "p95_tpot_ms_token_based": 5.853536683536031,
+      "p95_ttft_ms": 63.6438078962965,
+      "p99_e2e_ms": 100.29821621729019,
+      "p99_e2e_ms_token_based": 100.29821621729019,
+      "p99_tpot_ms": 6.4879568644061285,
+      "p99_tpot_ms_token_based": 6.29583515233709,
+      "p99_ttft_ms": 65.34162476600613,
+      "privacy_exposure": 0.0,
+      "request_rate": 4.0,
+      "slo_attainment": 1.0,
+      "source": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_effective_token_curve_N8.json",
+      "throughput_req_s": 6.921063163611387,
+      "workload": "hot_cold"
+    }
+  ],
+  "tokenizer": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "tokenizer_metrics_enabled": true
+}

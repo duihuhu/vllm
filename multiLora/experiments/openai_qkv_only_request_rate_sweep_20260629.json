@@ -1,0 +1,93 @@
+{
+  "benchmark": "openai_qkv_only_request_rate_sweep",
+  "date": "2026-06-29",
+  "status": "partial_qkv_rate_sweep_complete_not_yet_close",
+  "boundary": "Single-adapter OpenAI production rate sweep with 4 requests per rate. It covers request-rate sensitivity for qkv-only partial placement, not the final 10/50/100 multi-adapter proof.",
+  "rates": [
+    2,
+    4,
+    8
+  ],
+  "rows": [
+    {
+      "rate": 2,
+      "cloud_p95_ttft_ms": 266.4731782642775,
+      "cloud_p99_ttft_ms": 271.00400926574366,
+      "cloud_p95_tpot_ms": 96.49656770682971,
+      "cloud_throughput_req_s": 2.8472987912686163,
+      "cloud_slo": 0.0,
+      "our_p95_ttft_ms": 570.8633052985533,
+      "our_p99_ttft_ms": 574.6240234581637,
+      "our_p95_tpot_ms": 201.36015034610563,
+      "our_throughput_req_s": 2.2564927114903903,
+      "our_slo": 0.0,
+      "our_provider_rows": 10,
+      "our_provider_roundtrip_sum_ms": 743.2344009866938,
+      "our_provider_roundtrip_mean_ms": 74.32344009866938,
+      "our_provider_roundtrip_max_ms": 227.99685099744238,
+      "our_provider_compute_sum_ms": 5.183108,
+      "p95_gap_ms": 304.3901270342758,
+      "p95_ratio": 2.1422918021880375,
+      "privacy_delta": -1.0,
+      "cloud_memory_saved_gib": 0.5
+    },
+    {
+      "rate": 4,
+      "cloud_p95_ttft_ms": 187.50446439662483,
+      "cloud_p99_ttft_ms": 192.49338807712775,
+      "cloud_p95_tpot_ms": 64.2392340201089,
+      "cloud_throughput_req_s": 5.050436341816491,
+      "cloud_slo": 1.0,
+      "our_p95_ttft_ms": 641.3699408105458,
+      "our_p99_ttft_ms": 644.2767329709022,
+      "our_p95_tpot_ms": 339.452534764132,
+      "our_throughput_req_s": 2.2785744718761447,
+      "our_slo": 0.0,
+      "our_provider_rows": 7,
+      "our_provider_roundtrip_sum_ms": 1046.20689197327,
+      "our_provider_roundtrip_mean_ms": 149.45812742475286,
+      "our_provider_roundtrip_max_ms": 400.66048098378815,
+      "our_provider_compute_sum_ms": 3.909369,
+      "p95_gap_ms": 453.865476413921,
+      "p95_ratio": 3.420558240436705,
+      "privacy_delta": -1.0,
+      "cloud_memory_saved_gib": 0.5
+    },
+    {
+      "rate": 8,
+      "cloud_p95_ttft_ms": 285.8563293382758,
+      "cloud_p99_ttft_ms": 286.5965938597219,
+      "cloud_p95_tpot_ms": 100.82949428227342,
+      "cloud_throughput_req_s": 5.576293454923472,
+      "cloud_slo": 0.0,
+      "our_p95_ttft_ms": 1251.357456643018,
+      "our_p99_ttft_ms": 1262.1851057227468,
+      "our_p95_tpot_ms": 198.87652815353553,
+      "our_throughput_req_s": 2.2516249461628424,
+      "our_slo": 0.0,
+      "our_provider_rows": 5,
+      "our_provider_roundtrip_sum_ms": 1220.1142759877257,
+      "our_provider_roundtrip_mean_ms": 244.02285519754514,
+      "our_provider_roundtrip_max_ms": 557.7665560122114,
+      "our_provider_compute_sum_ms": 2.895372,
+      "p95_gap_ms": 965.5011273047421,
+      "p95_ratio": 4.377574775201812,
+      "privacy_delta": -1.0,
+      "cloud_memory_saved_gib": 0.5
+    }
+  ],
+  "interpretation": [
+    "QKV-only partial placement remains much faster than four-module remote, but it does not approach all-cloud hot-cache across the rate sweep.",
+    "At rate=2, qkv-only is 2.14x all-cloud hot-cache p95 TTFT; at rate=4, 3.42x; at rate=8, 4.38x.",
+    "Provider compute remains tiny relative to roundtrip, so higher-rate degradation points to provider/serving synchronization and missing overlap rather than Jetson GEMM.",
+    "The result supports the next experiment target: combine qkv-only partial with grouped/fused provider or overlap, then rerun the same sweep before expanding to 10/50/100 adapters."
+  ],
+  "artifacts": {
+    "cloud_rate2": "multiLora/experiments/openai_all_cloud_hot_lora_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "cloud_rate4": "multiLora/experiments/openai_all_cloud_hot_lora_request_rate_qwen3_0p6b_meow_r4_rate4_t4_20260629.json",
+    "cloud_rate8": "multiLora/experiments/openai_all_cloud_hot_lora_request_rate_qwen3_0p6b_meow_r4_rate8_t4_20260629.json",
+    "qkv_rate2": "multiLora/experiments/openai_edge_residual_serving_qkv_only_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "qkv_rate4": "multiLora/experiments/openai_edge_residual_serving_qkv_only_request_rate_qwen3_0p6b_meow_r4_rate4_t4_20260629.json",
+    "qkv_rate8": "multiLora/experiments/openai_edge_residual_serving_qkv_only_request_rate_qwen3_0p6b_meow_r4_rate8_t4_20260629.json"
+  }
+}

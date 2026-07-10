@@ -1,0 +1,27 @@
+{
+  "adapter": "/home/hucc/vllm/multiLora/experiments/adapters/qwen2p5_3b_gsm8k_sanitized_lora",
+  "cuda_visible_devices": "1",
+  "device_map": "cuda:0",
+  "dtype": "float16",
+  "max_new_tokens": 64,
+  "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen2___5-3B-Instruct",
+  "notes": [
+    "Current checked-in prompt file has 50 GSM8K-style samples.",
+    "For the expanded benchmark, replace prompts with a 100/200+ sample JSONL while keeping the same runner.",
+    "Policies match the precision-quality evidence used by the scheduler."
+  ],
+  "output_root": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_20260628",
+  "policies": [
+    "none",
+    "fp16",
+    "int8",
+    "int4",
+    "random_mixed",
+    "sensitivity_strict",
+    "sensitivity_balanced",
+    "sensitivity_aggressive"
+  ],
+  "profile": "multiLora/experiments/real_activation_compression_qwen2p5_3b_gsm8k_50_20260626.json",
+  "prompts": "multiLora/experiments/gsm8k_math_prompts_50.jsonl",
+  "seed": 1
+}

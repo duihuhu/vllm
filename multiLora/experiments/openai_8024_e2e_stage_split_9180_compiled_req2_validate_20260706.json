@@ -1,0 +1,62 @@
+{
+  "trace": "multiLora/experiments/openai_edge_8024_stage_split_9180_trace_20260706.jsonl",
+  "status": "pass",
+  "pass_conditions": {
+    "has_rows": true,
+    "provider_exercised": true,
+    "no_fallback": true,
+    "request_scope_safe": true,
+    "overlap_present": true,
+    "overlap_effective": true,
+    "fused_present": true,
+    "p95_roundtrip_ms": true,
+    "p95_wait_ms": true
+  },
+  "thresholds": {
+    "min_provider_rows": 1,
+    "allow_fallback": false,
+    "max_fallback_rows": 0,
+    "allow_unsafe_scope": false,
+    "require_overlap": false,
+    "require_effective_overlap": false,
+    "min_overlap_rows": 1,
+    "min_hidden_fraction": 0.5,
+    "require_fused": false,
+    "min_fused_rows": 1,
+    "max_p95_roundtrip_ms": 0.0,
+    "max_p95_wait_ms": 0.0
+  },
+  "counts": {
+    "rows": 36,
+    "provider_rows": 36,
+    "fallback_rows": 0,
+    "unsafe_scope_rows": 0,
+    "overlap_rows": 0,
+    "stage_batch_rows": 0,
+    "fused_rows": 0,
+    "provider_ports": 4,
+    "modules": 4
+  },
+  "metrics": {
+    "mean_roundtrip_ms": 195.23126052808948,
+    "p95_roundtrip_ms": 967.1563369920477,
+    "max_roundtrip_ms": 1434.034907957539,
+    "mean_hidden_fraction": null,
+    "min_hidden_fraction": null,
+    "p95_wait_ms": null
+  },
+  "provider_ports": [
+    "9180",
+    "9181",
+    "9182",
+    "9183"
+  ],
+  "modules": [
+    "model.layers.0.mlp.down_proj",
+    "model.layers.0.mlp.gate_up_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.0.self_attn.qkv_proj"
+  ],
+  "fallback_samples": [],
+  "unsafe_scope_samples": []
+}

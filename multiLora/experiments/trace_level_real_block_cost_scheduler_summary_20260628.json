@@ -1,0 +1,229 @@
+{
+  "benchmark": "trace_level_real_block_cost_scheduler_summary",
+  "date": "2026-06-28",
+  "interpretation": [
+    "Full real-adapter remote blocks remain far beyond the TTFT SLO under the current overlay profile.",
+    "Partial block policies reduce TTFT substantially but still miss the 120ms SLO once cold-load and queueing are included.",
+    "The dynamic policy falls back to lower-latency partial INT4 when no candidate can satisfy the SLO, showing where more aggressive partial placement or all-edge/all-cloud baselines are needed."
+  ],
+  "policy_costs": {
+    "balanced_b12": {
+      "active_layers": 8.0,
+      "block_layers": 12.0,
+      "dtype": "int8",
+      "quality_retention": 1.0555555555555556,
+      "remote_tpot_ms": 176.71229395107798,
+      "service_ms": 34.37484919999999,
+      "wire_bytes": 3326400.0
+    },
+    "balanced_b18": {
+      "active_layers": 8.0,
+      "block_layers": 18.0,
+      "dtype": "int8",
+      "quality_retention": 1.0555555555555556,
+      "remote_tpot_ms": 164.0456272844113,
+      "service_ms": 34.37484919999999,
+      "wire_bytes": 3326400.0
+    },
+    "full_int4_b36": {
+      "active_layers": 36.0,
+      "block_layers": 36.0,
+      "dtype": "int4",
+      "quality_retention": 0.888888888888889,
+      "remote_tpot_ms": 446.4776894974258,
+      "service_ms": 154.68682139999999,
+      "wire_bytes": 7485408.0
+    },
+    "full_int8_b36": {
+      "active_layers": 36.0,
+      "block_layers": 36.0,
+      "dtype": "int8",
+      "quality_retention": 1.0,
+      "remote_tpot_ms": 681.2053227798509,
+      "service_ms": 154.68682139999999,
+      "wire_bytes": 14968800.0
+    },
+    "partial_int4_k16_b18": {
+      "active_layers": 16.0,
+      "block_layers": 18.0,
+      "dtype": "int4",
+      "quality_retention": 0.888888888888889,
+      "remote_tpot_ms": 223.7678619988559,
+      "service_ms": 68.74969839999999,
+      "wire_bytes": 3326848.0
+    },
+    "partial_int4_k8_b12": {
+      "active_layers": 8.0,
+      "block_layers": 12.0,
+      "dtype": "int4",
+      "quality_retention": 0.888888888888889,
+      "remote_tpot_ms": 124.55059766609463,
+      "service_ms": 34.37484919999999,
+      "wire_bytes": 1663424.0
+    },
+    "partial_int8_k16_b18": {
+      "active_layers": 16.0,
+      "block_layers": 18.0,
+      "dtype": "int8",
+      "quality_retention": 1.0,
+      "remote_tpot_ms": 328.0912545688226,
+      "service_ms": 68.74969839999999,
+      "wire_bytes": 6652800.0
+    },
+    "partial_int8_k8_b12": {
+      "active_layers": 8.0,
+      "block_layers": 12.0,
+      "dtype": "int8",
+      "quality_retention": 1.0,
+      "remote_tpot_ms": 176.71229395107798,
+      "service_ms": 34.37484919999999,
+      "wire_bytes": 3326400.0
+    }
+  },
+  "rows": [
+    {
+      "cache_hit_rate": 1.0,
+      "decision_counts": {
+        "no_lora": 5000
+      },
+      "dtype_counts": {
+        "cloud": 5000
+      },
+      "edge_worker_utilization": 0.0,
+      "mean_quality_retention": 0.888888888888889,
+      "mean_ttft_ms": 25.0,
+      "mean_wire_bytes": 0.0,
+      "p95_ttft_ms": 25.0,
+      "p99_ttft_ms": 25.0,
+      "policy": "no_lora",
+      "requests": 5000,
+      "slo_ttft_attainment": 1.0
+    },
+    {
+      "cache_hit_rate": 1.0,
+      "decision_counts": {
+        "all_cloud_full_lora": 5000
+      },
+      "dtype_counts": {
+        "cloud": 5000
+      },
+      "edge_worker_utilization": 0.0,
+      "mean_quality_retention": 1.0,
+      "mean_ttft_ms": 25.0,
+      "mean_wire_bytes": 0.0,
+      "p95_ttft_ms": 25.0,
+      "p99_ttft_ms": 25.0,
+      "policy": "all_cloud_full_lora",
+      "requests": 5000,
+      "slo_ttft_attainment": 1.0
+    },
+    {
+      "cache_hit_rate": 0.8532,
+      "decision_counts": {
+        "full_int8_b36": 5000
+      },
+      "dtype_counts": {
+        "int8": 5000
+      },
+      "edge_worker_utilization": 0.8177992438930356,
+      "mean_quality_retention": 1.0,
+      "mean_ttft_ms": 998.651456442697,
+      "mean_wire_bytes": 14968800.0,
+      "p95_ttft_ms": 1659.695976890689,
+      "p99_ttft_ms": 2041.806243928927,
+      "policy": "realblock_full_int8_b36",
+      "requests": 5000,
+      "slo_ttft_attainment": 0.0
+    },
+    {
+      "cache_hit_rate": 0.8532,
+      "decision_counts": {
+        "full_int4_b36": 5000
+      },
+      "dtype_counts": {
+        "int4": 5000
+      },
+      "edge_worker_utilization": 0.5865027839674465,
+      "mean_quality_retention": 0.888888888888889,
+      "mean_ttft_ms": 558.3407705800383,
+      "mean_wire_bytes": 7485408.0,
+      "p95_ttft_ms": 775.6919207604476,
+      "p99_ttft_ms": 900.655424400707,
+      "policy": "realblock_full_int4_b36",
+      "requests": 5000,
+      "slo_ttft_attainment": 0.0
+    },
+    {
+      "cache_hit_rate": 0.8532,
+      "decision_counts": {
+        "partial_int8_k8_b12": 5000
+      },
+      "dtype_counts": {
+        "int8": 5000
+      },
+      "edge_worker_utilization": 0.3206807325634822,
+      "mean_quality_retention": 1.0,
+      "mean_ttft_ms": 240.9860944500114,
+      "mean_wire_bytes": 3326400.0,
+      "p95_ttft_ms": 348.4907523813773,
+      "p99_ttft_ms": 453.6776891341609,
+      "policy": "realblock_partial_int8_k8_b12",
+      "requests": 5000,
+      "slo_ttft_attainment": 0.0
+    },
+    {
+      "cache_hit_rate": 0.8532,
+      "decision_counts": {
+        "balanced_b12": 5000
+      },
+      "dtype_counts": {
+        "int8": 5000
+      },
+      "edge_worker_utilization": 0.3206807325634822,
+      "mean_quality_retention": 1.0555555555555556,
+      "mean_ttft_ms": 240.9860944500114,
+      "mean_wire_bytes": 3326400.0,
+      "p95_ttft_ms": 348.4907523813773,
+      "p99_ttft_ms": 453.6776891341609,
+      "policy": "realblock_balanced_b12",
+      "requests": 5000,
+      "slo_ttft_attainment": 0.0
+    },
+    {
+      "cache_hit_rate": 0.8532,
+      "decision_counts": {
+        "partial_int4_k8_b12": 5000
+      },
+      "dtype_counts": {
+        "int4": 5000
+      },
+      "edge_worker_utilization": 0.2692815192466647,
+      "mean_quality_retention": 0.888888888888889,
+      "mean_ttft_ms": 184.95280456896054,
+      "mean_wire_bytes": 1663424.0,
+      "p95_ttft_ms": 286.56466281939913,
+      "p99_ttft_ms": 383.53588843534834,
+      "policy": "realblock_dynamic_slo_quality",
+      "requests": 5000,
+      "slo_ttft_attainment": 0.0
+    }
+  ],
+  "scenario": {
+    "adapter_mb": 512,
+    "adapters": 1000,
+    "arrival_rate": 8.0,
+    "base_ttft_ms": 25.0,
+    "cache_slots": 128,
+    "cold_load_ms": 126.63963324999999,
+    "cost_source": "multiLora/experiments/real_adapter_block_cost_model_qwen2p5_3b_layer0_proxy_20260628.json",
+    "edge_workers": 1,
+    "effective_batch_size": 8.0,
+    "load_blocks_worker": true,
+    "quality_source": "quality_expansion_qwen2p5_3b_gsm8k_summary_20260628.json",
+    "requests": 5000,
+    "service_model": "remote_tpot",
+    "ttft_slo_ms": 120.0,
+    "zipf_alpha": 1.2
+  },
+  "source": "multiLora/experiments/trace_level_real_block_cost_scheduler_20260628.json"
+}

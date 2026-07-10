@@ -1,0 +1,356 @@
+{
+  "prompts": "multiLora/experiments/gsm8k_math_prompts.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find out how many apples Janet has left after giving away 5 apples. Let's break it down step by step.\n\nFirst, we calculate the total number of apples Janet has. Since there are ",
+          "prediction": "5",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of notebooks sold over the 5 days and then add the additional 8 notebooks. Let's break it down step by step.\n\nFirst, we calculate the total number of notebooks sold",
+          "prediction": "8",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pencils he originally had and then subtract the number of pencils he lost. Let's break it down step by step.\n\nFirst, we calculate the total number of pencils he originally had",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pages Maria reads on Monday and Tuesday. \n\nOn Monday, she reads 12 pages. On Tuesday, she reads twice as many pages as Monday, which means 1",
+          "prediction": "1",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs is represented by x. The first step is to add 7 chairs, so the number of chairs is x + 7. Then, they remove 4 broken chairs, so the number of chairs",
+          "prediction": "4",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find the number of eggs remaining after selling 17 eggs. \n\nFirst, we calculate the total number of eggs initially. Since there are 5 boxes and each box has 12 eggs,",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find out how much money Lily has saved and then subtract the amount she spent. \n\nFirst, we calculate the total amount she saved. Since she saves 9 dollars each week for 4 weeks,",
+          "prediction": "4",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by step.\n\nFirst, we start with 14 passengers. Then, 9 people get on, so we add 9 to the current number of passengers. \n\nTo find the number of passengers after",
+          "prediction": "9",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step.\n\nFirst, we need to find out how many marbles Ben has initially. He has 20 marbles.\n\nNext, he gives half of them to his sister. Half of 20",
+          "prediction": "20",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to determine how many cookies are left unpacked after the baker has packed 40 cookies into boxes. The key steps are:\n\n1. Calculate the total number of cookies the baker has.\n2. Subtract",
+          "prediction": "2",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_quality_smoke_N1.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 615.5761086616919,
+      "p95_tpot_ms": 11.97197048267909,
+      "p95_ttft_ms": 68.82983560382854,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 5.238951210206138
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break it down step by step.\n\nFirst, we need to find the total number of apples Janet has. Since there are 3 bags and each bag contains 4 apples, we can calculate the total apples",
+          "prediction": "4",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of notebooks sold over the 5 days and then add the additional 8 notebooks. Let's break it down step by step.\n\nFirst, we calculate the total number of notebooks sold",
+          "prediction": "8",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pencils he originally had and then subtract the number of pencils he lost. Let's break it down step by step.\n\nFirst, we calculate the total number of pencils he originally had",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pages Maria reads on Monday and Tuesday. \n\nOn Monday, she reads 12 pages. On Tuesday, she reads twice as many pages as Monday, which means 1",
+          "prediction": "1",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs is represented by x. The first step is to add 7 chairs, so the number of chairs is x + 7. Then, they remove 4 broken chairs, so the number of chairs",
+          "prediction": "4",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find the number of eggs remaining after selling 17 eggs. \n\nFirst, we calculate the total number of eggs initially. Since there are 5 boxes and each box has 12 eggs,",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find out how much money Lily has saved and then subtract the amount she spent. \n\nFirst, we calculate the total amount she saved. Since she saves 9 dollars each week for 4 weeks,",
+          "prediction": "4",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by step.\n\nFirst, we start with 14 passengers on the bus. Then, 9 people get on, so we add 9 to the current number of passengers. This gives us 1",
+          "prediction": "1",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step.\n\nFirst, we need to find out how many marbles Ben has initially. He has 20 marbles.\n\nNext, he gives half of them to his sister. Half of 20",
+          "prediction": "20",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to determine how many cookies are left unpacked after the baker has packed 40 cookies into boxes. The key steps are:\n\n1. Calculate the total number of cookies the baker has.\n2. Subtract",
+          "prediction": "2",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 2,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_quality_smoke_N2.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 365.59126358498025,
+      "p95_tpot_ms": 6.784408985594059,
+      "p95_ttft_ms": 46.95804990071338,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 5.887001839809266
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, I need to figure out how many apples Janet has left after giving away 5 apples. Let's break it down step by step.\n\nFirst, Janet has 3 bags, and each bag contains 4 apples.",
+          "prediction": "4",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of notebooks sold over the 5 days and then add the additional 8 notebooks. Let's break it down step by step.\n\nFirst, we calculate the total number of notebooks sold",
+          "prediction": "8",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pencils he originally had and then subtract the number of pencils he lost. Let's break it down step by step.\n\nFirst, we calculate the total number of pencils he originally had",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pages Maria reads on Monday and Tuesday. \n\nOn Monday, she reads 12 pages. On Tuesday, she reads twice as many pages as Monday, which means 1",
+          "prediction": "1",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs is represented by x. The first step is to add 7 chairs, so the number of chairs is x + 7. Then, they remove 4 broken chairs, so the number of chairs",
+          "prediction": "4",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find the number of eggs remaining after selling 17 eggs. \n\nFirst, we calculate the total number of eggs initially. Since there are 5 boxes and each box has 12 eggs,",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find out how much money Lily has saved and then subtract the amount she spent. \n\nFirst, we calculate the total amount she saved. Since she saves 9 dollars each week for 4 weeks,",
+          "prediction": "4",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by step.\n\nFirst, we start with 14 passengers on the bus. Then, 9 people get on, so we add 9 to the current number of passengers. This gives us 1",
+          "prediction": "1",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step.\n\nFirst, we need to find out how many marbles Ben has initially. He has 20 marbles.\n\nNext, he gives half of them to his sister. Half of 20",
+          "prediction": "20",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to determine how many cookies are left unpacked after the baker has packed 40 cookies into boxes. The key steps are:\n\n1. Calculate the total number of cookies the baker has.\n2. Subtract",
+          "prediction": "2",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 4,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_quality_smoke_N4.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 308.59262000473166,
+      "p95_tpot_ms": 5.438959923574215,
+      "p95_ttft_ms": 52.96150359674357,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.118892765271431
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find out how many apples Janet has left after giving away 5 apples. Let's break it down step by step.\n\nFirst, we calculate the total number of apples Janet has. Since there are ",
+          "prediction": "5",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of notebooks sold over the 5 days and then add the additional 8 notebooks. Let's break it down step by step.\n\nFirst, we calculate the total number of notebooks sold",
+          "prediction": "8",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pencils he originally had and then subtract the number of pencils he lost. Let's break it down step by step.\n\nFirst, we calculate the total number of pencils he originally had",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to calculate the total number of pages Maria reads on Monday and Tuesday. \n\nOn Monday, she reads 12 pages. On Tuesday, she reads twice as many pages as Monday, which means 1",
+          "prediction": "1",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs is represented by x. The equation is 7x + 4 = 18. What is the value of x?\n\nTo solve the problem, we need to find the value of x,",
+          "prediction": "18",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find the number of eggs remaining after selling 17 eggs. \n\nFirst, we calculate the total number of eggs initially. Since there are 5 boxes and each box has 12 eggs,",
+          "prediction": "12",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to find out how much money Lily has saved and then subtract the amount she spent. \n\nFirst, we calculate the total amount she saved. Since she saves 9 dollars each week for 4 weeks,",
+          "prediction": "4",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by step.\n\nFirst, we start with 14 passengers on the bus. Then, 9 people get on, so we add 9 to the current number of passengers. This gives us 1",
+          "prediction": "1",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step.\n\nFirst, we need to find out how many marbles Ben has initially. He has 20 marbles.\n\nNext, he gives half of them to his sister. Half of 20",
+          "prediction": "20",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to determine how many cookies are left unpacked after the baker has packed 40 cookies into boxes. The key steps are:\n\n1. Calculate the total number of cookies the baker has.\n2. Subtract",
+          "prediction": "2",
+          "request_id": 9,
+          "target": "32"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 8,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_quality_smoke_N8.json",
+      "label": "ours_edge_owned_hot_cold_a10_r4_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 246.16264834793725,
+      "p95_tpot_ms": 4.167595430087989,
+      "p95_ttft_ms": 58.52004704676802,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 6.322486903880535
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 4.167595430087989,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 4
+  }
+}

@@ -1,0 +1,1350 @@
+{
+  "benchmark": "remote_lora_coalesced_proxy_probe",
+  "date": "2026-06-29",
+  "rows": 3,
+  "block_size": 1,
+  "repeats": 8,
+  "modules": [
+    {
+      "module": "qkv_proj",
+      "port": 9210,
+      "wire_dtype": "int8",
+      "dtype_id": 1,
+      "in_features": 1024,
+      "out_features": 4096,
+      "rank": 24,
+      "rows": 3,
+      "block_size": 1,
+      "activation_bytes": 3076,
+      "request_payload_bytes": 3124
+    },
+    {
+      "module": "o_proj",
+      "port": 9211,
+      "wire_dtype": "int4",
+      "dtype_id": 2,
+      "in_features": 2048,
+      "out_features": 1024,
+      "rank": 8,
+      "rows": 3,
+      "block_size": 1,
+      "activation_bytes": 3076,
+      "request_payload_bytes": 3124
+    },
+    {
+      "module": "gate_up_proj",
+      "port": 9212,
+      "wire_dtype": "int8",
+      "dtype_id": 1,
+      "in_features": 1024,
+      "out_features": 6144,
+      "rank": 16,
+      "rows": 3,
+      "block_size": 1,
+      "activation_bytes": 3076,
+      "request_payload_bytes": 3124
+    },
+    {
+      "module": "down_proj",
+      "port": 9213,
+      "wire_dtype": "fp16",
+      "dtype_id": 0,
+      "in_features": 3072,
+      "out_features": 1024,
+      "rank": 8,
+      "rows": 3,
+      "block_size": 1,
+      "activation_bytes": 18432,
+      "request_payload_bytes": 18480
+    }
+  ],
+  "summary": {
+    "direct_remote_sequential": {
+      "runs": 8,
+      "mean_wall_ms": 463.88237049905,
+      "p50_wall_ms": 396.5470059920335,
+      "p95_wall_ms": 688.0382246978116,
+      "p99_wall_ms": 740.721629745094,
+      "max_wall_ms": 753.8924810069147
+    },
+    "coalesced_proxy": {
+      "runs": 8,
+      "mean_wall_ms": 538.568573876546,
+      "p50_wall_ms": 538.8514424994355,
+      "p95_wall_ms": 747.3805561501649,
+      "p99_wall_ms": 776.4708680254989,
+      "max_wall_ms": 783.7434459943324
+    },
+    "coalesced_speedup_vs_direct": 0.8613246167708701
+  },
+  "runs": [
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 409.7186410217546,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 116.93813899182715,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 2.09104,
+            "decode_ms": 0.042145,
+            "delta_bytes": 12292,
+            "encode_ms": 0.093121,
+            "fused_xa_ms": 0.042145,
+            "gemm_ms": 1.961374,
+            "b_ms": 1.919229,
+            "h2d_ms": 0.036225
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 59.80703898239881,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 1.994078,
+            "decode_ms": 0.022913,
+            "delta_bytes": 1540,
+            "encode_ms": 0.072001,
+            "fused_xa_ms": 0.022913,
+            "gemm_ms": 1.880285,
+            "b_ms": 1.857372,
+            "h2d_ms": 0.041632
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 116.24122399371117,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 1.95987,
+            "decode_ms": 0.022145,
+            "delta_bytes": 18436,
+            "encode_ms": 0.072834,
+            "fused_xa_ms": 0.022145,
+            "gemm_ms": 1.84486,
+            "b_ms": 1.822715,
+            "h2d_ms": 0.041824
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 116.31581600522622,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 1.961535,
+            "decode_ms": 0.023265,
+            "delta_bytes": 6144,
+            "encode_ms": 0.057313,
+            "fused_xa_ms": 0.023265,
+            "gemm_ms": 1.856125,
+            "b_ms": 1.83286,
+            "h2d_ms": 0.047649
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 396.31052600452676,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 113.2940819952637,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.580169,
+            "decode_ms": 0.044289,
+            "delta_bytes": 12292,
+            "encode_ms": 0.049633,
+            "fused_xa_ms": 0.044289,
+            "gemm_ms": 0.137826,
+            "b_ms": 0.093537,
+            "h2d_ms": 0.392294
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.60729299415834,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.547048,
+            "decode_ms": 0.041312,
+            "delta_bytes": 1540,
+            "encode_ms": 0.046273,
+            "fused_xa_ms": 0.041312,
+            "gemm_ms": 0.110273,
+            "b_ms": 0.068961,
+            "h2d_ms": 0.390278
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 112.66883299686015,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.540872,
+            "decode_ms": 0.033184,
+            "delta_bytes": 18436,
+            "encode_ms": 0.053089,
+            "fused_xa_ms": 0.033184,
+            "gemm_ms": 0.108833,
+            "b_ms": 0.075649,
+            "h2d_ms": 0.378662
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 113.3597869775258,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.525128,
+            "decode_ms": 0.034112,
+            "delta_bytes": 6144,
+            "encode_ms": 0.036161,
+            "fused_xa_ms": 0.034112,
+            "gemm_ms": 0.094913,
+            "b_ms": 0.060801,
+            "h2d_ms": 0.393734
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 396.19396600755863,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 113.18739000125788,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.548232,
+            "decode_ms": 0.044321,
+            "delta_bytes": 12292,
+            "encode_ms": 0.055873,
+            "fused_xa_ms": 0.044321,
+            "gemm_ms": 0.114626,
+            "b_ms": 0.070305,
+            "h2d_ms": 0.377317
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.61969000357203,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.481415,
+            "decode_ms": 0.03056,
+            "delta_bytes": 1540,
+            "encode_ms": 0.038464,
+            "fused_xa_ms": 0.03056,
+            "gemm_ms": 0.080865,
+            "b_ms": 0.050305,
+            "h2d_ms": 0.361798
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 112.78023099293932,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.557225,
+            "decode_ms": 0.049729,
+            "delta_bytes": 18436,
+            "encode_ms": 0.053825,
+            "fused_xa_ms": 0.049729,
+            "gemm_ms": 0.118018,
+            "b_ms": 0.068289,
+            "h2d_ms": 0.385062
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 113.2174750091508,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.488711,
+            "decode_ms": 0.03056,
+            "delta_bytes": 6144,
+            "encode_ms": 0.0272,
+            "fused_xa_ms": 0.03056,
+            "gemm_ms": 0.076801,
+            "b_ms": 0.046241,
+            "h2d_ms": 0.384294
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 396.5837189753074,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 112.8836479911115,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.488007,
+            "decode_ms": 0.036865,
+            "delta_bytes": 12292,
+            "encode_ms": 0.038496,
+            "fused_xa_ms": 0.036865,
+            "gemm_ms": 0.085314,
+            "b_ms": 0.048449,
+            "h2d_ms": 0.363877
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.51827499968931,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.484904,
+            "decode_ms": 0.036768,
+            "delta_bytes": 1540,
+            "encode_ms": 0.034913,
+            "fused_xa_ms": 0.036768,
+            "gemm_ms": 0.085313,
+            "b_ms": 0.048545,
+            "h2d_ms": 0.364422
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 113.40252400259487,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.477703,
+            "decode_ms": 0.028609,
+            "delta_bytes": 18436,
+            "encode_ms": 0.037281,
+            "fused_xa_ms": 0.028609,
+            "gemm_ms": 0.079105,
+            "b_ms": 0.050496,
+            "h2d_ms": 0.360997
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 113.40883298544213,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.473416,
+            "decode_ms": 0.030593,
+            "delta_bytes": 6144,
+            "encode_ms": 0.027745,
+            "fused_xa_ms": 0.030593,
+            "gemm_ms": 0.076737,
+            "b_ms": 0.046144,
+            "h2d_ms": 0.36839
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 396.1118749866728,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 113.14332199981436,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.472231,
+            "decode_ms": 0.029344,
+            "delta_bytes": 12292,
+            "encode_ms": 0.037601,
+            "fused_xa_ms": 0.029344,
+            "gemm_ms": 0.074785,
+            "b_ms": 0.045441,
+            "h2d_ms": 0.359589
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.505333981476724,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.466888,
+            "decode_ms": 0.02816,
+            "delta_bytes": 1540,
+            "encode_ms": 0.036385,
+            "fused_xa_ms": 0.02816,
+            "gemm_ms": 0.072577,
+            "b_ms": 0.044417,
+            "h2d_ms": 0.357638
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 112.98055399674922,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.484519,
+            "decode_ms": 0.028897,
+            "delta_bytes": 18436,
+            "encode_ms": 0.034784,
+            "fused_xa_ms": 0.028897,
+            "gemm_ms": 0.077282,
+            "b_ms": 0.048385,
+            "h2d_ms": 0.366885
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 113.08576000737958,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.463559,
+            "decode_ms": 0.028448,
+            "delta_bytes": 6144,
+            "encode_ms": 0.027392,
+            "fused_xa_ms": 0.028448,
+            "gemm_ms": 0.073281,
+            "b_ms": 0.044833,
+            "h2d_ms": 0.36263
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 565.7374629809055,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 113.74245400656946,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.483111,
+            "decode_ms": 0.032704,
+            "delta_bytes": 12292,
+            "encode_ms": 0.037632,
+            "fused_xa_ms": 0.032704,
+            "gemm_ms": 0.079969,
+            "b_ms": 0.047265,
+            "h2d_ms": 0.36503
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.50962900836021,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.469127,
+            "decode_ms": 0.034305,
+            "delta_bytes": 1540,
+            "encode_ms": 0.035905,
+            "fused_xa_ms": 0.034305,
+            "gemm_ms": 0.081089,
+            "b_ms": 0.046784,
+            "h2d_ms": 0.351877
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 113.09151098248549,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.478599,
+            "decode_ms": 0.029792,
+            "delta_bytes": 18436,
+            "encode_ms": 0.036768,
+            "fused_xa_ms": 0.029792,
+            "gemm_ms": 0.074049,
+            "b_ms": 0.044257,
+            "h2d_ms": 0.36743
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 282.02458401210606,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.484904,
+            "decode_ms": 0.031616,
+            "delta_bytes": 6144,
+            "encode_ms": 0.030593,
+            "fused_xa_ms": 0.031616,
+            "gemm_ms": 0.079617,
+            "b_ms": 0.048001,
+            "h2d_ms": 0.374182
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 753.8924810069147,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 117.40966001525521,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.474247,
+            "decode_ms": 0.029441,
+            "delta_bytes": 12292,
+            "encode_ms": 0.039809,
+            "fused_xa_ms": 0.029441,
+            "gemm_ms": 0.074561,
+            "b_ms": 0.04512,
+            "h2d_ms": 0.359621
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.422102003125474,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.476231,
+            "decode_ms": 0.028513,
+            "delta_bytes": 1540,
+            "encode_ms": 0.039808,
+            "fused_xa_ms": 0.028513,
+            "gemm_ms": 0.076642,
+            "b_ms": 0.048129,
+            "h2d_ms": 0.359557
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 112.53127799136564,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.491208,
+            "decode_ms": 0.03088,
+            "delta_bytes": 18436,
+            "encode_ms": 0.036545,
+            "fused_xa_ms": 0.03088,
+            "gemm_ms": 0.087905,
+            "b_ms": 0.057025,
+            "h2d_ms": 0.366438
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 467.13379697757773,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.491655,
+            "decode_ms": 0.033761,
+            "delta_bytes": 6144,
+            "encode_ms": 0.029408,
+            "fused_xa_ms": 0.033761,
+            "gemm_ms": 0.083714,
+            "b_ms": 0.049953,
+            "h2d_ms": 0.378053
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "direct_remote_sequential",
+      "wall_ms": 396.5102930087596,
+      "rows": [
+        {
+          "module": "qkv_proj",
+          "port": 9210,
+          "roundtrip_ms": 112.79805802041665,
+          "response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.517447,
+            "decode_ms": 0.041185,
+            "delta_bytes": 12292,
+            "encode_ms": 0.047168,
+            "fused_xa_ms": 0.041185,
+            "gemm_ms": 0.109058,
+            "b_ms": 0.067873,
+            "h2d_ms": 0.360645
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "module": "o_proj",
+          "port": 9211,
+          "roundtrip_ms": 56.83348097954877,
+          "response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.508616,
+            "decode_ms": 0.038145,
+            "delta_bytes": 1540,
+            "encode_ms": 0.037952,
+            "fused_xa_ms": 0.038145,
+            "gemm_ms": 0.103394,
+            "b_ms": 0.065249,
+            "h2d_ms": 0.366918
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "module": "gate_up_proj",
+          "port": 9212,
+          "roundtrip_ms": 113.17120000603609,
+          "response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.493896,
+            "decode_ms": 0.028736,
+            "delta_bytes": 18436,
+            "encode_ms": 0.039233,
+            "fused_xa_ms": 0.028736,
+            "gemm_ms": 0.093025,
+            "b_ms": 0.064289,
+            "h2d_ms": 0.361254
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "module": "down_proj",
+          "port": 9213,
+          "roundtrip_ms": 113.32100399886258,
+          "response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.516072,
+            "decode_ms": 0.047008,
+            "delta_bytes": 6144,
+            "encode_ms": 0.030017,
+            "fused_xa_ms": 0.047008,
+            "gemm_ms": 0.112033,
+            "b_ms": 0.065025,
+            "h2d_ms": 0.373574
+          },
+          "worker_delta_bytes": 6144
+        }
+      ]
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 783.7434459943324,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 4.915179975796491,
+        "local_worker_roundtrip_sum_ms": 2.465510042384267,
+        "local_worker_roundtrip_max_ms": 0.6370660266838968,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.507432,
+            "decode_ms": 0.035137,
+            "delta_bytes": 12292,
+            "encode_ms": 0.042016,
+            "fused_xa_ms": 0.035137,
+            "gemm_ms": 0.088578,
+            "b_ms": 0.053441,
+            "h2d_ms": 0.376614
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.50308,
+            "decode_ms": 0.027937,
+            "delta_bytes": 1540,
+            "encode_ms": 0.037729,
+            "fused_xa_ms": 0.027937,
+            "gemm_ms": 0.071329,
+            "b_ms": 0.043392,
+            "h2d_ms": 0.393734
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.556969,
+            "decode_ms": 0.029921,
+            "delta_bytes": 18436,
+            "encode_ms": 0.035297,
+            "fused_xa_ms": 0.029921,
+            "gemm_ms": 0.076481,
+            "b_ms": 0.04656,
+            "h2d_ms": 0.444999
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.551048,
+            "decode_ms": 0.028321,
+            "delta_bytes": 6144,
+            "encode_ms": 0.028096,
+            "fused_xa_ms": 0.028321,
+            "gemm_ms": 0.077634,
+            "b_ms": 0.049313,
+            "h2d_ms": 0.445094
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39595
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 510.60301798861474,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 1.8619170296005905,
+        "local_worker_roundtrip_sum_ms": 1.820701058022678,
+        "local_worker_roundtrip_max_ms": 0.6088099908083677,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.507912,
+            "decode_ms": 0.046561,
+            "delta_bytes": 12292,
+            "encode_ms": 0.037889,
+            "fused_xa_ms": 0.046561,
+            "gemm_ms": 0.098081,
+            "b_ms": 0.05152,
+            "h2d_ms": 0.371622
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.319557,
+            "decode_ms": 0.033985,
+            "delta_bytes": 1540,
+            "encode_ms": 0.037632,
+            "fused_xa_ms": 0.033985,
+            "gemm_ms": 0.079522,
+            "b_ms": 0.045537,
+            "h2d_ms": 0.202115
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.319364,
+            "decode_ms": 0.02912,
+            "delta_bytes": 18436,
+            "encode_ms": 0.036288,
+            "fused_xa_ms": 0.02912,
+            "gemm_ms": 0.074561,
+            "b_ms": 0.045441,
+            "h2d_ms": 0.208163
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.323429,
+            "decode_ms": 0.029441,
+            "delta_bytes": 6144,
+            "encode_ms": 0.028513,
+            "fused_xa_ms": 0.029441,
+            "gemm_ms": 0.077761,
+            "b_ms": 0.04832,
+            "h2d_ms": 0.216899
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39596
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 340.3806060086936,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 1.9001889741048217,
+        "local_worker_roundtrip_sum_ms": 1.8499160069040954,
+        "local_worker_roundtrip_max_ms": 0.6443940219469368,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.527657,
+            "decode_ms": 0.040705,
+            "delta_bytes": 12292,
+            "encode_ms": 0.044609,
+            "fused_xa_ms": 0.040705,
+            "gemm_ms": 0.097666,
+            "b_ms": 0.056961,
+            "h2d_ms": 0.385062
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.316965,
+            "decode_ms": 0.029665,
+            "delta_bytes": 1540,
+            "encode_ms": 0.038113,
+            "fused_xa_ms": 0.029665,
+            "gemm_ms": 0.077409,
+            "b_ms": 0.047744,
+            "h2d_ms": 0.201123
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.325061,
+            "decode_ms": 0.029985,
+            "delta_bytes": 18436,
+            "encode_ms": 0.036352,
+            "fused_xa_ms": 0.029985,
+            "gemm_ms": 0.080738,
+            "b_ms": 0.050753,
+            "h2d_ms": 0.207683
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.31578,
+            "decode_ms": 0.02848,
+            "delta_bytes": 6144,
+            "encode_ms": 0.027392,
+            "fused_xa_ms": 0.02848,
+            "gemm_ms": 0.076449,
+            "b_ms": 0.047969,
+            "h2d_ms": 0.211587
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39597
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 646.8395260162652,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 1.9099490018561482,
+        "local_worker_roundtrip_sum_ms": 1.8597409944050014,
+        "local_worker_roundtrip_max_ms": 0.6222180090844631,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.512456,
+            "decode_ms": 0.043104,
+            "delta_bytes": 12292,
+            "encode_ms": 0.039073,
+            "fused_xa_ms": 0.043104,
+            "gemm_ms": 0.098593,
+            "b_ms": 0.055489,
+            "h2d_ms": 0.374598
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.356358,
+            "decode_ms": 0.039937,
+            "delta_bytes": 1540,
+            "encode_ms": 0.040481,
+            "fused_xa_ms": 0.039937,
+            "gemm_ms": 0.087905,
+            "b_ms": 0.047968,
+            "h2d_ms": 0.227652
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.279588,
+            "decode_ms": 0.029088,
+            "delta_bytes": 18436,
+            "encode_ms": 0.035296,
+            "fused_xa_ms": 0.029088,
+            "gemm_ms": 0.074753,
+            "b_ms": 0.045665,
+            "h2d_ms": 0.169283
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.31242,
+            "decode_ms": 0.027232,
+            "delta_bytes": 6144,
+            "encode_ms": 0.026784,
+            "fused_xa_ms": 0.027232,
+            "gemm_ms": 0.073441,
+            "b_ms": 0.046209,
+            "h2d_ms": 0.211907
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39597
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 341.80435599409975,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 1.9454380380921066,
+        "local_worker_roundtrip_sum_ms": 1.8927330384030938,
+        "local_worker_roundtrip_max_ms": 0.6645540124736726,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.555337,
+            "decode_ms": 0.035328,
+            "delta_bytes": 12292,
+            "encode_ms": 0.047201,
+            "fused_xa_ms": 0.035328,
+            "gemm_ms": 0.085601,
+            "b_ms": 0.050273,
+            "h2d_ms": 0.422183
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.30858,
+            "decode_ms": 0.028896,
+            "delta_bytes": 1540,
+            "encode_ms": 0.037792,
+            "fused_xa_ms": 0.028896,
+            "gemm_ms": 0.073665,
+            "b_ms": 0.044769,
+            "h2d_ms": 0.196835
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.334597,
+            "decode_ms": 0.029376,
+            "delta_bytes": 18436,
+            "encode_ms": 0.037281,
+            "fused_xa_ms": 0.029376,
+            "gemm_ms": 0.089601,
+            "b_ms": 0.060225,
+            "h2d_ms": 0.207363
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.317925,
+            "decode_ms": 0.027361,
+            "delta_bytes": 6144,
+            "encode_ms": 0.027648,
+            "fused_xa_ms": 0.027361,
+            "gemm_ms": 0.076834,
+            "b_ms": 0.049473,
+            "h2d_ms": 0.212963
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39597
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 567.0998670102563,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 1.8868130282498896,
+        "local_worker_roundtrip_sum_ms": 1.8398689571768045,
+        "local_worker_roundtrip_max_ms": 0.6092580151744187,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.504424,
+            "decode_ms": 0.039872,
+            "delta_bytes": 12292,
+            "encode_ms": 0.038977,
+            "fused_xa_ms": 0.039872,
+            "gemm_ms": 0.088929,
+            "b_ms": 0.049057,
+            "h2d_ms": 0.37623
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.331045,
+            "decode_ms": 0.034625,
+            "delta_bytes": 1540,
+            "encode_ms": 0.03552,
+            "fused_xa_ms": 0.034625,
+            "gemm_ms": 0.083298,
+            "b_ms": 0.048673,
+            "h2d_ms": 0.211971
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.326821,
+            "decode_ms": 0.028576,
+            "delta_bytes": 18436,
+            "encode_ms": 0.043073,
+            "fused_xa_ms": 0.028576,
+            "gemm_ms": 0.074593,
+            "b_ms": 0.046017,
+            "h2d_ms": 0.208803
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.317029,
+            "decode_ms": 0.027905,
+            "delta_bytes": 6144,
+            "encode_ms": 0.027841,
+            "fused_xa_ms": 0.027905,
+            "gemm_ms": 0.075393,
+            "b_ms": 0.047488,
+            "h2d_ms": 0.213539
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39597
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 679.8494750109967,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 2.2269790060818195,
+        "local_worker_roundtrip_sum_ms": 2.1768969600088894,
+        "local_worker_roundtrip_max_ms": 0.6541539914906025,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.512647,
+            "decode_ms": 0.035201,
+            "delta_bytes": 12292,
+            "encode_ms": 0.043008,
+            "fused_xa_ms": 0.035201,
+            "gemm_ms": 0.08781,
+            "b_ms": 0.052609,
+            "h2d_ms": 0.381381
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.329413,
+            "decode_ms": 0.030817,
+            "delta_bytes": 1540,
+            "encode_ms": 0.038849,
+            "fused_xa_ms": 0.030817,
+            "gemm_ms": 0.076129,
+            "b_ms": 0.045312,
+            "h2d_ms": 0.214179
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.379878,
+            "decode_ms": 0.049152,
+            "delta_bytes": 18436,
+            "encode_ms": 0.048257,
+            "fused_xa_ms": 0.049152,
+            "gemm_ms": 0.110945,
+            "b_ms": 0.061793,
+            "h2d_ms": 0.220196
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.557033,
+            "decode_ms": 0.029409,
+            "delta_bytes": 6144,
+            "encode_ms": 0.028641,
+            "fused_xa_ms": 0.029409,
+            "gemm_ms": 0.078625,
+            "b_ms": 0.049216,
+            "h2d_ms": 0.449383
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39597
+    },
+    {
+      "mode": "coalesced_proxy",
+      "wall_ms": 438.22829698910937,
+      "request_payload_bytes": 27924,
+      "proxy_meta": {
+        "backend": "python_coalesced_proxy_to_cuda_workers",
+        "segment_count": 4,
+        "proxy_elapsed_ms": 1.911644998472184,
+        "local_worker_roundtrip_sum_ms": 1.8643810180947185,
+        "local_worker_roundtrip_max_ms": 0.6374820368364453,
+        "request_payload_bytes": 27924
+      },
+      "segments": [
+        {
+          "port": 9210,
+          "worker_response_bytes": 12504,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.527656,
+            "decode_ms": 0.047745,
+            "delta_bytes": 12292,
+            "encode_ms": 0.04,
+            "fused_xa_ms": 0.047745,
+            "gemm_ms": 0.106338,
+            "b_ms": 0.058593,
+            "h2d_ms": 0.380902
+          },
+          "worker_delta_bytes": 12292
+        },
+        {
+          "port": 9211,
+          "worker_response_bytes": 1751,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.322853,
+            "decode_ms": 0.033024,
+            "delta_bytes": 1540,
+            "encode_ms": 0.035393,
+            "fused_xa_ms": 0.033024,
+            "gemm_ms": 0.078785,
+            "b_ms": 0.045761,
+            "h2d_ms": 0.208387
+          },
+          "worker_delta_bytes": 1540
+        },
+        {
+          "port": 9212,
+          "worker_response_bytes": 18648,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.333445,
+            "decode_ms": 0.028257,
+            "delta_bytes": 18436,
+            "encode_ms": 0.03616,
+            "fused_xa_ms": 0.028257,
+            "gemm_ms": 0.070818,
+            "b_ms": 0.042561,
+            "h2d_ms": 0.226147
+          },
+          "worker_delta_bytes": 18436
+        },
+        {
+          "port": 9213,
+          "worker_response_bytes": 6355,
+          "worker_meta": {
+            "backend": "cuda_fused_xa_cublas_b",
+            "compute_ms": 0.311621,
+            "decode_ms": 0.026976,
+            "delta_bytes": 6144,
+            "encode_ms": 0.026752,
+            "fused_xa_ms": 0.026976,
+            "gemm_ms": 0.072385,
+            "b_ms": 0.045409,
+            "h2d_ms": 0.211972
+          },
+          "worker_delta_bytes": 6144
+        }
+      ],
+      "response_bytes": 39596
+    }
+  ],
+  "notes": [
+    "The proxy proves one external frame can carry multiple module worker payloads and responses.",
+    "This is a protocol probe; it still uses loopback calls from the proxy to per-module CUDA workers instead of one fused C++ worker."
+  ]
+}

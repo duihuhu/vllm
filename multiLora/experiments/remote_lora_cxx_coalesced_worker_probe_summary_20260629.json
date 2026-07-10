@@ -1,0 +1,84 @@
+{
+  "date": "2026-06-29",
+  "experiment": "remote_lora_cxx_coalesced_worker_probe_summary",
+  "sources": [
+    "multiLora/experiments/remote_lora_cxx_coalesced_worker_probe_rows3_20260629.json",
+    "multiLora/experiments/remote_lora_cxx_coalesced_worker_probe_rows23_20260629.json",
+    "multiLora/experiments/remote_lora_cxx_coalesced_pool_worker_probe_rows3_20260629.json",
+    "multiLora/experiments/remote_lora_cxx_coalesced_pool_worker_probe_rows23_20260629.json",
+    "multiLora/experiments/remote_lora_coalesced_proxy_probe_summary_20260629.json",
+    "multiLora/experiments/coalesced_rpc_projection_20260629.json"
+  ],
+  "rows": [
+    {
+      "rows": 3,
+      "direct_mean_wall_ms": 486.02015592041425,
+      "cxx_mean_wall_ms": 556.7243300829432,
+      "speedup": 0.872999669060637,
+      "direct_p95_wall_ms": 692.7403403067727,
+      "cxx_p95_wall_ms": 718.9500243010115,
+      "direct_max_wall_ms": 769.8933139909059,
+      "cxx_max_wall_ms": 805.8493499993347
+    },
+    {
+      "rows": 23,
+      "direct_mean_wall_ms": 4086.0191629944893,
+      "cxx_mean_wall_ms": 4223.276434626314,
+      "speedup": 0.9674998135318676,
+      "direct_p95_wall_ms": 4584.708647741354,
+      "cxx_p95_wall_ms": 4760.435550755938,
+      "direct_max_wall_ms": 4705.898196989438,
+      "cxx_max_wall_ms": 4975.639601005241
+    }
+  ],
+  "buffer_pool_rows": [
+    {
+      "rows": 3,
+      "direct_mean_wall_ms": 473.0333387487917,
+      "cxx_mean_wall_ms": 575.194915914229,
+      "speedup": 0.8223878995817285,
+      "direct_p95_wall_ms": 672.5185251940275,
+      "cxx_p95_wall_ms": 771.5254783528508,
+      "direct_max_wall_ms": 734.2135189974215,
+      "cxx_max_wall_ms": 806.0412140039261
+    },
+    {
+      "rows": 23,
+      "direct_mean_wall_ms": 4094.6827497427876,
+      "cxx_mean_wall_ms": 4167.49606025769,
+      "speedup": 0.9825282832995886,
+      "direct_p95_wall_ms": 4469.5119302443345,
+      "cxx_p95_wall_ms": 4510.702433269762,
+      "direct_max_wall_ms": 4509.910366992699,
+      "cxx_max_wall_ms": 4606.551076023607
+    }
+  ],
+  "projection_context": {
+    "current_edge_mean_generate_ms": 6276.360342172363,
+    "projected_b8_grouped_mean_generate_ms": 727.7600645786702,
+    "roundtrip_count_reduction": 4.0
+  },
+  "proxy_probe_rows": [
+    {
+      "rows": 3,
+      "direct_mean_wall_ms": 463.88237049905,
+      "proxy_mean_wall_ms": 538.568573876546,
+      "speedup": 0.8613246167708701,
+      "direct_p95_wall_ms": 688.0382246978116,
+      "proxy_p95_wall_ms": 747.3805561501649,
+      "direct_max_wall_ms": 753.8924810069147,
+      "proxy_max_wall_ms": 783.7434459943324
+    },
+    {
+      "rows": 23,
+      "direct_mean_wall_ms": 4106.756360379222,
+      "proxy_mean_wall_ms": 4148.575703246024,
+      "speedup": 0.9899195902743005,
+      "direct_p95_wall_ms": 4520.2576262599905,
+      "proxy_p95_wall_ms": 4354.601494634699,
+      "direct_max_wall_ms": 4602.284181019058,
+      "proxy_max_wall_ms": 4370.473000977654
+    }
+  ],
+  "conclusion": "The C++ dtype_id=6 coalesced worker validates that one external request can carry multiple qkv/o/gate_up/down segments and execute them inside a single CUDA worker process. It still does not improve mean wall time over direct remote sequential calls. A follow-up buffer-pool variant keeps separate Buffers objects per segment, but it also does not win. This means external frame coalescing alone is not enough for these multi-shape module calls: the system still pays per-module compute/encode and returns the full per-module delta payloads. The next worker design should either fuse/co-schedule module execution with resident real weights and module-specific state, or shift the performance proof to serving-level adapter cache/batch scheduling where the existing b8 grouped anchor is a more appropriate cost model."
+}

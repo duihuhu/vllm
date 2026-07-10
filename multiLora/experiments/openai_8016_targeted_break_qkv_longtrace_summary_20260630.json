@@ -1,0 +1,38 @@
+{
+  "benchmark": "openai_8016_targeted_break_qkv_only_qwen3_0p6b_meow_r24_rate2_t2_longtrace_20260630.json",
+  "completed": 24,
+  "date": "2026-06-30",
+  "experiment": "openai_8016_targeted_break_qkv_longtrace_summary",
+  "failed": 0,
+  "payload": {
+    "mean_request_bytes": 15284.0,
+    "mean_response_bytes": 61155.8125
+  },
+  "provider_calls": 16,
+  "provider_compute_ms": {
+    "mean": 0.566906875,
+    "p95": 0.6435755
+  },
+  "provider_roundtrip_ms": {
+    "max": 990.2731379843317,
+    "mean": 334.01334568952734,
+    "min": 58.32309499965049,
+    "p50": 231.07496250304393,
+    "p95": 966.5809057478327,
+    "p99": 985.5346915370319
+  },
+  "request_rate": 2.0,
+  "requests": 24,
+  "serving_summary": {
+    "mean_tpot_ms": 116.67461975351519,
+    "mean_ttft_ms": 874.6882343742376,
+    "p95_tpot_ms": 444.6963877082453,
+    "p95_ttft_ms": 2116.7820968476008,
+    "p99_tpot_ms": 852.3961285385301,
+    "p99_ttft_ms": 2169.5632642757846,
+    "privacy_exposure": 0.0,
+    "slo_attainment": 0.25,
+    "throughput_req_s": 2.662195898233919
+  },
+  "trace": "openai_edge_8016_targeted_break_qkv_long_trace_20260630.jsonl"
+}

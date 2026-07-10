@@ -1,0 +1,17 @@
+{
+  "adapter_mb": 128,
+  "adapters": 16,
+  "benchmark": "cache",
+  "cpu_cache": 2,
+  "created_adapters": 16,
+  "hit_rate": 0.4,
+  "hot_prob": 0.8,
+  "hot_set": 4,
+  "max_load_ms": 32.890269,
+  "mean_load_ms": 16.6170546,
+  "p50_load_ms": 26.9010695,
+  "p95_load_ms": 32.2705603,
+  "repo": "/mnt/ssd/edge_lora_cache_128mb",
+  "requests": 80,
+  "total_payload_mb": 10240.0
+}

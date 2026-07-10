@@ -1,0 +1,17 @@
+{
+  "actual": {
+    "commands": 1,
+    "comparisons": 0,
+    "rows": 1
+  },
+  "dry_run": false,
+  "errors": [],
+  "expected": {
+    "commands": 1,
+    "comparisons": 0,
+    "modes": 1,
+    "scenarios": 1
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_tpot_everyN_copy_quality_N4.json",
+  "valid": true
+}

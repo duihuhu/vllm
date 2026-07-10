@@ -1,0 +1,240 @@
+{
+  "date": "2026-06-29",
+  "experiment": "hotcold_a100_online_residual_evidence_bridge",
+  "goal": "Connect all-cloud weak-scenario serving results with the real online Jetson residual smoke, without claiming full request-rate hybrid serving is complete.",
+  "baseline_source": "multiLora/experiments/real_serving_hotcold_a100_r10_edge_cache_summary_20260629.json",
+  "online_smoke_source": "multiLora/experiments/vllm_forward_scheduler_hook_layer0_full_modules_mixed_wire_torch_cuda_codec_multi_request_smoke_qwen3_0p6b_meow_20260629.json",
+  "online_trace_source": "multiLora/experiments/vllm_forward_scheduler_hook_layer0_full_modules_mixed_wire_torch_cuda_codec_multi_request_smoke_qwen3_0p6b_meow_20260629.provider_trace.jsonl",
+  "rows": [
+    {
+      "mode": "all-cloud hot-cache",
+      "mode_key": "hot",
+      "p95_ttft_ms": 749.9201866608927,
+      "p99_ttft_ms": 857.4489139913925,
+      "p95_tpot_ms": 19.381912719885182,
+      "p99_tpot_ms": 42.71763817307745,
+      "throughput_req_s": 8.87454787337624,
+      "slo_attainment": 0.5125,
+      "cache_hit_rate": 1.0,
+      "adapter_load_events": 0,
+      "edge_adapter_load_events": 0,
+      "cloud_resident_loras": 100,
+      "edge_resident_loras": 0,
+      "estimated_cloud_total_memory_gib": 3.5625,
+      "estimated_edge_adapter_memory_gib": 0,
+      "privacy_exposure": 1.0,
+      "mean_edge_residual_ttft_ms": 0,
+      "p95_adapter_load_path_ms": 0.0,
+      "simulate_edge_cache": false,
+      "edge_prefetch_all": false,
+      "edge_adapter_load_ms": 0,
+      "source": "real_serving_hotcold_hot_a100_r10_20260629.json"
+    },
+    {
+      "mode": "all-cloud cache-limited",
+      "mode_key": "cache_limited",
+      "p95_ttft_ms": 480.7455240224954,
+      "p99_ttft_ms": 538.7999053316889,
+      "p95_tpot_ms": 40.25183470948832,
+      "p99_tpot_ms": 51.00791914912406,
+      "throughput_req_s": 8.77712528713854,
+      "slo_attainment": 0.4625,
+      "cache_hit_rate": 0.475,
+      "adapter_load_events": 42,
+      "edge_adapter_load_events": 0,
+      "cloud_resident_loras": 8,
+      "edge_resident_loras": 0,
+      "estimated_cloud_total_memory_gib": 2.125,
+      "estimated_edge_adapter_memory_gib": 0,
+      "privacy_exposure": 1.0,
+      "mean_edge_residual_ttft_ms": 0,
+      "p95_adapter_load_path_ms": 9.816411898646038,
+      "simulate_edge_cache": false,
+      "edge_prefetch_all": false,
+      "edge_adapter_load_ms": 0,
+      "source": "real_serving_hotcold_cache_limited_a100_slots8_r10_20260629.json"
+    },
+    {
+      "mode": "ours edge prefetch-all",
+      "mode_key": "edge_prefetch",
+      "p95_ttft_ms": 117.99883066687035,
+      "p99_ttft_ms": 125.40743925473652,
+      "p95_tpot_ms": 4.545018322047932,
+      "p99_tpot_ms": 5.013830308303502,
+      "throughput_req_s": 8.890859566146766,
+      "slo_attainment": 1.0,
+      "cache_hit_rate": 1.0,
+      "adapter_load_events": 0,
+      "edge_adapter_load_events": 0,
+      "cloud_resident_loras": 0,
+      "edge_resident_loras": 100,
+      "estimated_cloud_total_memory_gib": 2.0,
+      "estimated_edge_adapter_memory_gib": 1.5625,
+      "privacy_exposure": 0.0,
+      "mean_edge_residual_ttft_ms": 71.45,
+      "p95_adapter_load_path_ms": 0.0,
+      "simulate_edge_cache": true,
+      "edge_prefetch_all": true,
+      "edge_adapter_load_ms": 32.2705603,
+      "source": "real_serving_hotcold_ours_edgecache_prefetch_a100_r10_20260629.json"
+    },
+    {
+      "mode": "ours edge cache-limited",
+      "mode_key": "edge_limited",
+      "p95_ttft_ms": 143.22015224287657,
+      "p99_ttft_ms": 145.462202140199,
+      "p95_tpot_ms": 4.320150373872214,
+      "p99_tpot_ms": 4.720705301365039,
+      "throughput_req_s": 8.861295748121675,
+      "slo_attainment": 1.0,
+      "cache_hit_rate": 0.4625,
+      "adapter_load_events": 0,
+      "edge_adapter_load_events": 43,
+      "cloud_resident_loras": 0,
+      "edge_resident_loras": 8,
+      "estimated_cloud_total_memory_gib": 2.0,
+      "estimated_edge_adapter_memory_gib": 0.125,
+      "privacy_exposure": 0.0,
+      "mean_edge_residual_ttft_ms": 71.45,
+      "p95_adapter_load_path_ms": 32.2705603,
+      "simulate_edge_cache": true,
+      "edge_prefetch_all": false,
+      "edge_adapter_load_ms": 32.2705603,
+      "source": "real_serving_hotcold_ours_edgecache_limited_a100_slots8_r10_20260629.json"
+    }
+  ],
+  "online_trace_summary": {
+    "status": "pass",
+    "num_prompts": 3,
+    "max_tokens": 4,
+    "provider_trace_rows": 20,
+    "expected_provider_meta_count": 20,
+    "calls_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": 5,
+      "model.layers.0.self_attn.o_proj": 5,
+      "model.layers.0.mlp.gate_up_proj": 5,
+      "model.layers.0.mlp.down_proj": 5
+    },
+    "wire_dtypes_seen_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": [
+        "int8"
+      ],
+      "model.layers.0.self_attn.o_proj": [
+        "int4"
+      ],
+      "model.layers.0.mlp.gate_up_proj": [
+        "int8"
+      ],
+      "model.layers.0.mlp.down_proj": [
+        "fp16"
+      ]
+    },
+    "codec_backends_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": [
+        "torch_cuda"
+      ],
+      "model.layers.0.self_attn.o_proj": [
+        "torch_cuda"
+      ],
+      "model.layers.0.mlp.gate_up_proj": [
+        "torch_cuda"
+      ],
+      "model.layers.0.mlp.down_proj": [
+        "torch_cuda"
+      ]
+    },
+    "unique_backends": [
+      "cuda_real_weight_fused_xa_cublas_b"
+    ],
+    "total_server_compute_ms": 16.852294,
+    "mean_provider_call_compute_ms": 0.8426146999999999,
+    "p95_provider_call_compute_ms": 2.0520545500000003,
+    "total_server_encode_ms": 1.019824,
+    "total_server_decode_ms": 0.828492,
+    "total_activation_bytes": 294972,
+    "total_delta_bytes": 409660,
+    "prefill_four_module_compute_ms": 8.284226,
+    "decode_four_module_compute_ms_mean": 2.142017,
+    "decode_four_module_compute_ms_p95": 2.32602755,
+    "step_stats": [
+      {
+        "step_id": 0,
+        "kind": "prefill",
+        "module_count": 4,
+        "compute_ms": 8.284226,
+        "encode_ms": 0.306021,
+        "decode_ms": 0.187107,
+        "activation_bytes": 64524,
+        "delta_bytes": 89612
+      },
+      {
+        "step_id": 1,
+        "kind": "decode",
+        "module_count": 4,
+        "compute_ms": 2.363012,
+        "encode_ms": 0.240803,
+        "decode_ms": 0.207203,
+        "activation_bytes": 156684,
+        "delta_bytes": 217612
+      },
+      {
+        "step_id": 2,
+        "kind": "decode",
+        "module_count": 4,
+        "compute_ms": 2.116449,
+        "encode_ms": 0.156931,
+        "decode_ms": 0.13558599999999998,
+        "activation_bytes": 27660,
+        "delta_bytes": 38412
+      },
+      {
+        "step_id": 3,
+        "kind": "decode",
+        "module_count": 4,
+        "compute_ms": 2.045696,
+        "encode_ms": 0.162339,
+        "decode_ms": 0.151746,
+        "activation_bytes": 27660,
+        "delta_bytes": 38412
+      },
+      {
+        "step_id": 4,
+        "kind": "decode",
+        "module_count": 4,
+        "compute_ms": 2.042911,
+        "encode_ms": 0.15373,
+        "decode_ms": 0.14685,
+        "activation_bytes": 18444,
+        "delta_bytes": 25612
+      }
+    ]
+  },
+  "requirement_status": [
+    {
+      "requirement": "10/50/100 adapter all-cloud weak scenarios",
+      "status": "covered_for_serving_baselines",
+      "evidence": "Zipf sweeps for 10/50/100 and hot/cold 100-adapter serving summaries exist."
+    },
+    {
+      "requirement": "cloud LoRA cache limit",
+      "status": "covered",
+      "evidence": "all-cloud cache-limited rows use cloud_cache_slots=8."
+    },
+    {
+      "requirement": "our edge cache/prefetch",
+      "status": "measured_cost_simulation",
+      "evidence": "edge prefetch-all and edge cache-limited rows inject measured optimized residual and Jetson adapter-load costs."
+    },
+    {
+      "requirement": "real online Jetson residual path",
+      "status": "covered_as_smoke_not_request_rate",
+      "evidence": "vLLM forward produced 20 provider-side trace rows for batched prefill + 4 decode steps over four layer0 modules."
+    },
+    {
+      "requirement": "full our request-rate benchmark with real residual",
+      "status": "remaining",
+      "evidence": "Current request-rate ours rows are placeholder/cost-injection; persistent multi-connection residual serving is still needed."
+    }
+  ],
+  "claim_boundary": "The current evidence supports that our design can approach or beat all-cloud in 100-adapter hot/cold weak scenarios under measured-cost edge residual/cache assumptions, and that the real online residual path works at smoke scale. It does not yet prove full request-rate hybrid serving with real residual workers."
+}

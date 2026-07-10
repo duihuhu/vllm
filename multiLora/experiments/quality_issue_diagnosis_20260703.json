@@ -1,0 +1,361 @@
+{
+  "all_cloud_hot": {
+    "completed": 30,
+    "exists": true,
+    "failed": 0,
+    "p95_e2e_ms": 86.45619331800845,
+    "p95_tpot_ms": 3.881615338808236,
+    "p95_ttft_ms": 31.12019963155035,
+    "path": "multiLora/experiments/openai_8018_quality_copy_all_cloud_hot_a10_r2_t16_20260703.json",
+    "slo_attainment": 1.0,
+    "throughput_req_s": 2.5258979211678354
+  },
+  "base_no_lora": {
+    "completed": 30,
+    "exists": true,
+    "failed": 0,
+    "p95_e2e_ms": 89.39884279097896,
+    "p95_tpot_ms": 3.818788303566786,
+    "p95_ttft_ms": 37.26064645743463,
+    "path": "multiLora/experiments/openai_8018_quality_copy_base_no_lora_a10_r2_t16_20260703.json",
+    "slo_attainment": 1.0,
+    "throughput_req_s": 2.5261585365455375
+  },
+  "ours_fixed_fp16_stale1": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "exists": true,
+    "p95_e2e_ms": 15561.125527185504,
+    "p95_tpot_ms": 203.79428825671036,
+    "p95_ttft_ms": 15043.090965616284,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_fixed_blayout_fp16_stale1_eval_20260703.json",
+    "requests": 10
+  },
+  "ours_fixed_fp16_stale128": {
+    "accuracy": 0.13333333333333333,
+    "correct": 4,
+    "exists": true,
+    "p95_e2e_ms": 39004.123535437975,
+    "p95_tpot_ms": 8.243154132505879,
+    "p95_ttft_ms": 38881.939703036915,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_fixed_blayout_fp16_eval_20260703.json",
+    "requests": 30
+  },
+  "ours_layer0_full_modules_all_int8_meow": {
+    "accuracy": 0.3,
+    "correct": 3,
+    "exists": true,
+    "p95_e2e_ms": 14442.09322881943,
+    "p95_tpot_ms": 5.186961878013488,
+    "p95_ttft_ms": 14364.500601231703,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_all_int8_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.6701333434266414
+  },
+  "ours_layer0_full_modules_fp16_meow": {
+    "accuracy": 0.6,
+    "correct": 6,
+    "exists": true,
+    "p95_e2e_ms": 30674.93294486194,
+    "p95_tpot_ms": 4.560229520623883,
+    "p95_ttft_ms": 30608.13436410681,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_fp16_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.32097669721767763
+  },
+  "ours_layer0_full_modules_mixed_meow": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "exists": true,
+    "p95_e2e_ms": 83.01338114833925,
+    "p95_tpot_ms": 3.5088378755747165,
+    "p95_ttft_ms": 34.539646384655505,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 2.178025469638583
+  },
+  "ours_layer0_full_modules_no_int4_meow": {
+    "accuracy": 0.3,
+    "correct": 3,
+    "exists": true,
+    "p95_e2e_ms": 14706.92225281673,
+    "p95_tpot_ms": 6.579971705020096,
+    "p95_ttft_ms": 14608.994558217819,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_no_int4_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.6584497816073104
+  },
+  "ours_layer0_full_modules_o_int4_only_meow": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "exists": true,
+    "p95_e2e_ms": 79.88491556607187,
+    "p95_tpot_ms": 3.497281382192991,
+    "p95_ttft_ms": 30.846284763538286,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_o_int4_only_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 2.1785124469905033
+  },
+  "ours_stale128_int8_old": {
+    "completed": 30,
+    "exists": true,
+    "failed": 0,
+    "p95_e2e_ms": 99.21891865669751,
+    "p95_tpot_ms": 4.178775799186301,
+    "p95_ttft_ms": 33.943116702721454,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_stale128_a10_r2_t16_20260703.json",
+    "slo_attainment": 1.0,
+    "throughput_req_s": 2.526640436557772
+  },
+  "ours_stale8_int8_old": {
+    "completed": 30,
+    "exists": true,
+    "failed": 0,
+    "p95_e2e_ms": 90.67275568377227,
+    "p95_tpot_ms": 4.329199893594099,
+    "p95_ttft_ms": 34.487624221947044,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_stale8_a10_r2_t16_20260703.json",
+    "slo_attainment": 1.0,
+    "throughput_req_s": 2.526114487688264
+  },
+  "parity_after": {
+    "exists": true,
+    "fp16_abs_diff_max_by_scale": [
+      9.5367431640625e-07,
+      1.52587890625e-05,
+      3.0517578125e-05
+    ],
+    "fp16_cosine_by_scale": [
+      0.9999999403953552,
+      1.0,
+      0.9999999403953552
+    ],
+    "int8_cosine_by_scale": [
+      0.0,
+      0.8090494275093079,
+      0.9728931784629822
+    ],
+    "path": "multiLora/experiments/edge_lora_provider_qkv_parity_fixed_blayout_20260703.json"
+  },
+  "parity_before": {
+    "exists": true,
+    "fp16_abs_diff_max_by_scale": [
+      0.002391338348388672,
+      0.02391815185546875,
+      0.071746826171875
+    ],
+    "fp16_cosine_by_scale": [
+      0.009710809215903282,
+      0.009710499085485935,
+      0.00970847625285387
+    ],
+    "int8_cosine_by_scale": [
+      0.0,
+      0.0065524582751095295,
+      0.008639054372906685
+    ],
+    "path": "multiLora/experiments/edge_lora_provider_qkv_parity_20260703.json"
+  },
+  "ours_layer0_full_modules_mixed_dynscale_meow": {
+    "accuracy": 0.6,
+    "correct": 6,
+    "exists": true,
+    "p95_e2e_ms": 75558.80829418311,
+    "p95_tpot_ms": 3.8855164071234563,
+    "p95_ttft_ms": 75503.21907672042,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_dynscale_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.13150867448274167,
+    "slo_attainment": 0.0
+  },
+  "o_proj_parity_dynscale": {
+    "exists": true,
+    "path": "multiLora/experiments/edge_lora_provider_o_proj_parity_dynscale_20260703.json",
+    "fp16_cosine_by_scale": [
+      0.9999998807907104,
+      0.9999998807907104,
+      1.0000001192092896
+    ],
+    "fp16_abs_diff_max_by_scale": [
+      1.9073486328125e-06,
+      7.62939453125e-06,
+      3.0517578125e-05
+    ],
+    "int8_cosine_by_scale": [
+      0.9999176263809204,
+      0.9999175071716309,
+      0.9999175667762756
+    ],
+    "int8_abs_diff_max_by_scale": [
+      4.57763671875e-05,
+      0.00018310546875,
+      0.0005340576171875
+    ],
+    "int4_cosine_by_scale": [
+      0.9811881184577942,
+      0.9811881184577942,
+      0.9801379442214966
+    ],
+    "int4_abs_diff_max_by_scale": [
+      0.0006823539733886719,
+      0.0027294158935546875,
+      0.008148193359375
+    ]
+  },
+  "dynscale_trace_summary": {
+    "exists": true,
+    "path": "multiLora/experiments/openai_edge_8016_dynscale_quality_trace_20260703.jsonl",
+    "rows": 11,
+    "provider_rtt_count": 11,
+    "provider_rtt_mean_ms": 11050.874700552826,
+    "provider_rtt_max_ms": 26143.088903976604,
+    "refresh_reason_counts": {
+      "cache_miss": 4,
+      "shape_device_dtype_mismatch": 4,
+      "scheduler_prewarm_completed": 3
+    }
+  },
+  "ours_layer0_full_modules_mixed_scopefix_meow": {
+    "accuracy": 0.6,
+    "correct": 6,
+    "exists": true,
+    "p95_e2e_ms": 81875.63055412029,
+    "p95_tpot_ms": 4.920093360900258,
+    "p95_ttft_ms": 81802.48069177615,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.12142489361010639,
+    "slo_attainment": 0.0
+  },
+  "scopefix_trace_summary": {
+    "exists": true,
+    "path": "multiLora/experiments/openai_edge_8016_scopefix_quality_trace_20260703.jsonl",
+    "rows": 11,
+    "stale_residual_reused": 0,
+    "cache_scope_count": 2,
+    "provider_rtt_count": 11,
+    "provider_rtt_mean_ms": 11488.13667581205,
+    "provider_rtt_max_ms": 23471.235604956746,
+    "refresh_reason_counts": {
+      "cache_miss": 4,
+      "shape_device_dtype_mismatch": 4,
+      "scheduler_prewarm_completed": 3
+    }
+  },
+  "ours_layer0_full_modules_mixed_scopefix_prewarm_meow": {
+    "accuracy": 0.5,
+    "correct": 5,
+    "exists": true,
+    "p95_e2e_ms": 100524.89865611133,
+    "p95_tpot_ms": 5.041636624373496,
+    "p95_ttft_ms": 100449.72144734638,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_prewarm_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.09900525742669983,
+    "slo_attainment": 0.0
+  },
+  "scopefix_prewarm_trace_summary": {
+    "exists": true,
+    "path": "multiLora/experiments/openai_edge_8016_scopefix_prewarm_quality_trace_20260703.jsonl",
+    "rows": 20,
+    "stale_residual_reused": 0,
+    "cache_scope_count": 3,
+    "provider_rtt_count": 20,
+    "provider_rtt_mean_ms": 10823.120530846063,
+    "provider_rtt_max_ms": 26991.54613201972,
+    "refresh_reason_counts": {
+      "cache_miss": 4,
+      "shape_device_dtype_mismatch": 8,
+      "scheduler_prewarm_completed": 8
+    }
+  },
+  "ours_layer0_full_modules_mixed_coldmiss_async_meow": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "exists": true,
+    "p95_e2e_ms": 203.73272774158988,
+    "p95_tpot_ms": 5.159020421685585,
+    "p95_ttft_ms": 129.9694225395798,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_coldmiss_async_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 2.1725043865963274,
+    "slo_attainment": 1.0
+  },
+  "coldmiss_async_trace_summary": {
+    "exists": true,
+    "path": "multiLora/experiments/openai_edge_8016_coldmiss_async_quality_trace_20260703.jsonl",
+    "rows": 40,
+    "stale_residual_reused": 40,
+    "zero_residual_fallback": 40,
+    "cold_miss_async_fallback": 40,
+    "foreground_provider_rtt_count": 0,
+    "refresh_reason_counts": {
+      "cold_miss_stale_first_started": 40
+    }
+  },
+  "ours_layer0_full_modules_mixed_scopefix_noasync_meow": {
+    "accuracy": 0.2,
+    "correct": 2,
+    "exists": true,
+    "p95_e2e_ms": 37134.45094786002,
+    "p95_tpot_ms": 328.19694570517987,
+    "p95_ttft_ms": 36136.10437220195,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_noasync_meow_eval_20260703.json",
+    "requests": 10,
+    "throughput_req_s": 0.26584206553256995,
+    "slo_attainment": 0.0
+  },
+  "scopefix_noasync_trace_summary": {
+    "exists": true,
+    "path": "multiLora/experiments/openai_edge_8016_scopefix_noasync_quality_trace_20260703.jsonl",
+    "rows": 12,
+    "stale_residual_reused": 0,
+    "zero_residual_fallback": 0,
+    "provider_rtt_count": 12,
+    "provider_rtt_mean_ms": 3086.0095125826774,
+    "provider_rtt_p95_ms": 9056.644219448208,
+    "provider_rtt_max_ms": 9649.357725982554,
+    "layer_counts": {
+      "model.layers.0.self_attn.qkv_proj": 3,
+      "model.layers.0.self_attn.o_proj": 3,
+      "model.layers.0.mlp.gate_up_proj": 3,
+      "model.layers.0.mlp.down_proj": 3
+    },
+    "refresh_reason_counts": {
+      "scheduled_refresh": 4,
+      "shape_device_dtype_mismatch": 8
+    }
+  },
+  "ours_layer0_full_modules_mixed_scopefix_noasync_stale1_meow": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "exists": true,
+    "p95_e2e_ms": 9768.004114221549,
+    "p95_tpot_ms": 4.353838900181775,
+    "p95_ttft_ms": 9702.745826321188,
+    "path": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_noasync_stale1_meow_eval_20260703.json",
+    "requests": 3,
+    "throughput_req_s": 0.30362588107957417,
+    "slo_attainment": 0.0
+  },
+  "scopefix_noasync_stale1_trace_summary": {
+    "exists": true,
+    "path": "multiLora/experiments/openai_edge_8016_scopefix_noasync_stale1_quality_trace_20260703.jsonl",
+    "rows": 8,
+    "stale_residual_reused": 0,
+    "zero_residual_fallback": 0,
+    "provider_rtt_count": 8,
+    "provider_rtt_mean_ms": 1166.1448337472393,
+    "provider_rtt_p95_ms": 2712.0840796502307,
+    "provider_rtt_max_ms": 2792.2687089885585,
+    "layer_counts": {
+      "model.layers.0.self_attn.qkv_proj": 2,
+      "model.layers.0.self_attn.o_proj": 2,
+      "model.layers.0.mlp.gate_up_proj": 2,
+      "model.layers.0.mlp.down_proj": 2
+    },
+    "refresh_reason_counts": {
+      "disabled": 8
+    }
+  }
+}

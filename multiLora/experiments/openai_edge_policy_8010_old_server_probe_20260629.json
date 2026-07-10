@@ -1,0 +1,24 @@
+{
+  "benchmark": "openai_edge_policy_8010_old_server_probe",
+  "status": "interrupted_timeout",
+  "date": "2026-06-29",
+  "server": {
+    "host": "100.119.106.8",
+    "port": 8010,
+    "command": ".venv/bin/python -m vllm.entrypoints.openai.api_server --host 0.0.0.0 --port 8010 --model /root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --served-model-name /root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --enable-lora --max-loras 16 --max-lora-rank 8 --max-model-len 2048 --gpu-memory-utilization 0.85",
+    "notes": [
+      "Server was started before the edge_lora_scheduler_policy JSON-string decoding patch.",
+      "Server max_lora_rank=8 is lower than Qwen3 Meow layer0 qkv rank=24."
+    ]
+  },
+  "probe": {
+    "command": ".venv/bin/python multiLora/experiments/multi_adapter_request_rate_benchmark.py --base-url http://localhost:8010 --mode ours_edge_owned --adapter-count 1 --requests 1 --request-rate 1 --max-tokens 1 --model-field adapter_name --extra-body-json-file multiLora/experiments/openai_edge_lora_extra_body_layer0_mixed_20260629.json",
+    "observed_behavior": "No result after about 90 seconds for a one-request, one-token smoke. The probe process was killed to avoid leaving a stale benchmark request active.",
+    "output_file_created": false
+  },
+  "interpretation": {
+    "can_use_8010_for_production_edge_smoke": false,
+    "required_next_step": "Start a patched OpenAI server on a separate port such as 8011 with max_lora_rank=64, then run the smoke in openai_edge_residual_serving_plan_20260629.md.",
+    "claim_boundary": "This failed/timeout probe is not a performance result. It only shows that the existing old 8010 server should not be used as the production edge-residual proof server."
+  }
+}

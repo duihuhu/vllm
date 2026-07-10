@@ -1,0 +1,17 @@
+{
+  "adapter_mb": 64,
+  "adapters": 64,
+  "benchmark": "cache",
+  "cpu_cache": 8,
+  "created_adapters": 64,
+  "hit_rate": 0.5703125,
+  "hot_prob": 0.8,
+  "hot_set": 8,
+  "max_load_ms": 17.023612,
+  "mean_load_ms": 6.192581703125,
+  "p50_load_ms": 0.001184,
+  "p95_load_ms": 16.8277834,
+  "repo": "/mnt/ssd/vllm/multiLora/experiments/synthetic_adapters_64mb",
+  "requests": 128,
+  "total_payload_mb": 8192.0
+}

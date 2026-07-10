@@ -1,0 +1,252 @@
+{
+  "source_files": {
+    "jetson_base_fp16": "all_edge_jetson_qwen2p5_7b_base_20260629.json",
+    "jetson_lora_fp16": "all_edge_jetson_qwen2p5_7b_csc_lora_20260629.json",
+    "cloud_base_fp16": "all_cloud_5090_qwen2p5_7b_base_20260629.json",
+    "cloud_lora_fp16": "all_cloud_5090_qwen2p5_7b_csc_lora_20260629.json",
+    "jetson_base_bf16": "all_edge_jetson_qwen2p5_7b_base_bf16_20260629.json",
+    "jetson_lora_bf16": "all_edge_jetson_qwen2p5_7b_csc_lora_bf16_20260629.json",
+    "cloud_base_bf16": "all_cloud_5090_qwen2p5_7b_base_bf16_20260629.json",
+    "cloud_lora_bf16": "all_cloud_5090_qwen2p5_7b_csc_lora_bf16_20260629.json"
+  },
+  "rows": {
+    "jetson_base_fp16": {
+      "status": "pass",
+      "dtype": "float16",
+      "mode": "base_only",
+      "peak_memory_reserved_gib": 14.353515625,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 329.1694919898873,
+        "p95_ttft_ms": 881.8448350415566,
+        "mean_tpot_ms": 95.68786630018926,
+        "p95_tpot_ms": 95.89005048716596,
+        "mean_total_generate_ms": 1764.487486492726,
+        "p95_total_generate_ms": 2320.1393018534873,
+        "mean_tokens_per_s": 9.454089285873026
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 98.90521998750046,
+        "mean_tpot_ms": 95.61537751126,
+        "p95_tpot_ms": 95.77968920154186,
+        "mean_tokens_per_s": 10.436145252436475,
+        "mean_total_generate_ms": 1533.1358826564003
+      },
+      "first_outputs": [
+        "![](https://cdn.luogu.com.cn/upload!image/4!",
+        "!! I!! have!!!!!! an!!!"
+      ],
+      "output_anomaly_heuristic": true
+    },
+    "jetson_lora_fp16": {
+      "status": "pass",
+      "dtype": "float16",
+      "mode": "base_plus_lora",
+      "peak_memory_reserved_gib": 14.505859375,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 375.8303367358167,
+        "p95_ttft_ms": 958.1176998821321,
+        "mean_tpot_ms": 130.35296143498272,
+        "p95_tpot_ms": 130.6196759491771,
+        "mean_total_generate_ms": 2331.1247582605574,
+        "p95_total_generate_ms": 2917.4128391197887,
+        "mean_tokens_per_s": 7.0555170250668455
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 133.3581903212083,
+        "mean_tpot_ms": 130.24581662353336,
+        "p95_tpot_ms": 130.3025705747617,
+        "mean_tokens_per_s": 7.666349880633202,
+        "mean_total_generate_ms": 2087.0454396742084
+      },
+      "first_outputs": [
+        "![](![](http://www!s!com!cn!cn!",
+        "!!! I!!!!!!!!! I!!"
+      ],
+      "output_anomaly_heuristic": true
+    },
+    "cloud_base_fp16": {
+      "status": "pass",
+      "dtype": "float16",
+      "mode": "base_only",
+      "peak_memory_reserved_gib": 14.205078125,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 399.2859194986522,
+        "p95_ttft_ms": 1259.5817164488838,
+        "mean_tpot_ms": 35.748285616379384,
+        "p95_tpot_ms": 38.285791437762484,
+        "mean_total_generate_ms": 935.510203744343,
+        "p95_total_generate_ms": 1833.726929665136,
+        "mean_tokens_per_s": 23.317424784873694
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 40.86722099843124,
+        "mean_tpot_ms": 34.70577899909889,
+        "p95_tpot_ms": 34.91727241858219,
+        "mean_tokens_per_s": 28.49798276117254,
+        "mean_total_generate_ms": 561.4539059849145
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 \n\n将“公圆”纠正为“",
+        " The correct sentence is: \"I have an apple.\" \n\nHere's the corrected"
+      ],
+      "output_anomaly_heuristic": false
+    },
+    "cloud_lora_fp16": {
+      "status": "pass",
+      "dtype": "float16",
+      "mode": "base_plus_lora",
+      "peak_memory_reserved_gib": 14.357421875,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 250.0343247447745,
+        "p95_ttft_ms": 715.3685956320261,
+        "mean_tpot_ms": 52.84182411705842,
+        "p95_tpot_ms": 54.17998795678917,
+        "mean_total_generate_ms": 1042.6616865006508,
+        "p95_total_generate_ms": 1527.981480835297,
+        "mean_tokens_per_s": 16.700437208184894
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 56.19686366602158,
+        "mean_tpot_ms": 52.299810733853114,
+        "p95_tpot_ms": 52.514366874044455,
+        "mean_tokens_per_s": 19.032112146197267,
+        "mean_total_generate_ms": 840.6940246738183
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 今天天气不错，阳光明媚，我和",
+        " I have an apple.\nSure, here's the corrected sentence:\n\nI have an"
+      ],
+      "output_anomaly_heuristic": false
+    },
+    "jetson_base_bf16": {
+      "status": "pass",
+      "dtype": "bfloat16",
+      "mode": "base_only",
+      "peak_memory_reserved_gib": 14.353515625,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 398.8771540025482,
+        "p95_ttft_ms": 997.8268805658446,
+        "mean_tpot_ms": 159.27691906690598,
+        "p95_tpot_ms": 212.44827671170546,
+        "mean_total_generate_ms": 2788.030940006138,
+        "p95_total_generate_ms": 3399.890832277015,
+        "mean_tokens_per_s": 6.126791553880583
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 154.12125499763837,
+        "mean_tpot_ms": 174.67926228936346,
+        "p95_tpot_ms": 213.20260998482507,
+        "mean_tokens_per_s": 6.283947895232826,
+        "mean_total_generate_ms": 2774.3101893380904
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 \n\n将“公圆”纠正为“",
+        " The correct sentence is: \"I have an apple.\" \n\nHere's a breakdown"
+      ],
+      "output_anomaly_heuristic": false
+    },
+    "jetson_lora_bf16": {
+      "status": "pass",
+      "dtype": "bfloat16",
+      "mode": "base_plus_lora",
+      "peak_memory_reserved_gib": 14.505859375,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 650.0175700057298,
+        "p95_ttft_ms": 1768.2225040363849,
+        "mean_tpot_ms": 174.2457694829985,
+        "p95_tpot_ms": 222.64349457827245,
+        "mean_total_generate_ms": 3263.704112250707,
+        "p95_total_generate_ms": 5107.874922710472,
+        "mean_tokens_per_s": 5.613219569592364
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 190.11001034717387,
+        "mean_tpot_ms": 156.4422429112407,
+        "p95_tpot_ms": 188.75729774512973,
+        "mean_tokens_per_s": 6.504726299142599,
+        "mean_total_generate_ms": 2536.7436540157846
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 今天天气不错，阳光明媚，我和",
+        " I have an apple.\nSure, here's the corrected sentence:\n\nI have an"
+      ],
+      "output_anomaly_heuristic": false
+    },
+    "cloud_base_bf16": {
+      "status": "pass",
+      "dtype": "bfloat16",
+      "mode": "base_only",
+      "peak_memory_reserved_gib": 14.205078125,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 224.83297574945027,
+        "p95_ttft_ms": 701.3324897518033,
+        "mean_tpot_ms": 23.0868308164645,
+        "p95_tpot_ms": 24.79616885005574,
+        "mean_total_generate_ms": 571.1354379964177,
+        "p95_total_generate_ms": 1073.245991645672,
+        "mean_tokens_per_s": 36.48965134180287
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 26.29915566649288,
+        "mean_tpot_ms": 22.377631488618338,
+        "p95_tpot_ms": 22.4209473002702,
+        "mean_tokens_per_s": 44.20342160200944,
+        "mean_total_generate_ms": 361.9636279957679
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 \n\n将“公圆”纠正为“",
+        " The correct sentence is: \"I have an apple.\" \n\nHere's a breakdown"
+      ],
+      "output_anomaly_heuristic": false
+    },
+    "cloud_lora_bf16": {
+      "status": "pass",
+      "dtype": "bfloat16",
+      "mode": "base_plus_lora",
+      "peak_memory_reserved_gib": 14.357421875,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 322.2849910016521,
+        "p95_ttft_ms": 947.6379168932909,
+        "mean_tpot_ms": 62.381885216746014,
+        "p95_tpot_ms": 78.64950214405933,
+        "mean_total_generate_ms": 1258.0132692528423,
+        "p95_total_generate_ms": 2127.3804490541806,
+        "mean_tokens_per_s": 15.236046895358816
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 62.88748200555953,
+        "mean_tpot_ms": 56.3481064442183,
+        "p95_tpot_ms": 66.52638364602656,
+        "mean_tokens_per_s": 18.003651665204195,
+        "mean_total_generate_ms": 908.1090786688341
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 今天天气不错，阳光明媚，我和",
+        " I have an apple.\nSure, here's the corrected sentence:\n\nI have an"
+      ],
+      "output_anomaly_heuristic": false
+    }
+  },
+  "findings": [
+    "Jetson FP16 7B outputs contain repeated punctuation/URL-like fragments under this Transformers path.",
+    "Jetson BF16 7B outputs are normal by the same prompts/heuristic, so BF16 resolves the Jetson output anomaly.",
+    "BF16 changes latency: Jetson 7B base TPOT is slower than FP16, while Jetson 7B LoRA remains the quality-correct baseline to compare against.",
+    "5090 FP16/BF16 outputs are normal for the same prompts."
+  ]
+}

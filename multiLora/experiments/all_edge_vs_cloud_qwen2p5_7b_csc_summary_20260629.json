@@ -1,0 +1,142 @@
+{
+  "source_files": {
+    "jetson_base": "all_edge_jetson_qwen2p5_7b_base_20260629.json",
+    "jetson_lora": "all_edge_jetson_qwen2p5_7b_csc_lora_20260629.json",
+    "cloud_5090_base": "all_cloud_5090_qwen2p5_7b_base_20260629.json",
+    "cloud_5090_lora": "all_cloud_5090_qwen2p5_7b_csc_lora_20260629.json"
+  },
+  "rows": {
+    "jetson_base": {
+      "status": "pass",
+      "mode": "base_only",
+      "device": "Orin",
+      "base_load_s": 9.099586315976921,
+      "lora_load_s": null,
+      "peak_memory_reserved_gib": 14.353515625,
+      "peak_memory_allocated_gib": 14.227197170257568,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 329.1694919898873,
+        "p95_ttft_ms": 881.8448350415566,
+        "mean_tpot_ms": 95.68786630018926,
+        "p95_tpot_ms": 95.89005048716596,
+        "mean_total_generate_ms": 1764.487486492726,
+        "p95_total_generate_ms": 2320.1393018534873,
+        "mean_tokens_per_s": 9.454089285873026
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 98.90521998750046,
+        "p95_ttft_ms": 99.14162796339951,
+        "mean_tpot_ms": 95.61537751126,
+        "p95_tpot_ms": 95.77968920154186,
+        "mean_total_generate_ms": 1533.1358826564003,
+        "p95_total_generate_ms": 1535.5367500102147,
+        "mean_tokens_per_s": 10.436145252436475
+      },
+      "first_outputs": [
+        "![](https://cdn.luogu.com.cn/upload!image/4!",
+        "!! I!! have!!!!!! an!!!"
+      ]
+    },
+    "jetson_lora": {
+      "status": "pass",
+      "mode": "base_plus_lora",
+      "device": "Orin",
+      "base_load_s": 9.250541509012692,
+      "lora_load_s": 0.8430679650045931,
+      "peak_memory_reserved_gib": 14.505859375,
+      "peak_memory_allocated_gib": 14.377587795257568,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 375.8303367358167,
+        "p95_ttft_ms": 958.1176998821321,
+        "mean_tpot_ms": 130.35296143498272,
+        "p95_tpot_ms": 130.6196759491771,
+        "mean_total_generate_ms": 2331.1247582605574,
+        "p95_total_generate_ms": 2917.4128391197887,
+        "mean_tokens_per_s": 7.0555170250668455
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 133.3581903212083,
+        "p95_ttft_ms": 135.36563189700246,
+        "mean_tpot_ms": 130.24581662353336,
+        "p95_tpot_ms": 130.3025705747617,
+        "mean_total_generate_ms": 2087.0454396742084,
+        "p95_total_generate_ms": 2089.9037072143983,
+        "mean_tokens_per_s": 7.666349880633202
+      },
+      "first_outputs": [
+        "![](![](http://www!s!com!cn!cn!",
+        "!!! I!!!!!!!!! I!!"
+      ]
+    },
+    "cloud_5090_base": {
+      "status": "pass",
+      "mode": "base_only",
+      "device": "NVIDIA GeForce RTX 5090",
+      "base_load_s": 12.374212997994618,
+      "lora_load_s": null,
+      "peak_memory_reserved_gib": 14.205078125,
+      "peak_memory_allocated_gib": 14.185192108154297,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 399.2859194986522,
+        "p95_ttft_ms": 1259.5817164488838,
+        "mean_tpot_ms": 35.748285616379384,
+        "p95_tpot_ms": 38.285791437762484,
+        "mean_total_generate_ms": 935.510203744343,
+        "p95_total_generate_ms": 1833.726929665136,
+        "mean_tokens_per_s": 23.317424784873694
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 40.86722099843124,
+        "p95_ttft_ms": 41.38595579715911,
+        "mean_tpot_ms": 34.70577899909889,
+        "p95_tpot_ms": 34.91727241858219,
+        "mean_total_generate_ms": 561.4539059849145,
+        "p95_total_generate_ms": 564.2950919747818,
+        "mean_tokens_per_s": 28.49798276117254
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 \n\n将“公圆”纠正为“",
+        " The correct sentence is: \"I have an apple.\" \n\nHere's the corrected"
+      ]
+    },
+    "cloud_5090_lora": {
+      "status": "pass",
+      "mode": "base_plus_lora",
+      "device": "NVIDIA GeForce RTX 5090",
+      "base_load_s": 8.978076727013104,
+      "lora_load_s": 2.0397123330039904,
+      "peak_memory_reserved_gib": 14.357421875,
+      "peak_memory_allocated_gib": 14.335582733154297,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 250.0343247447745,
+        "p95_ttft_ms": 715.3685956320261,
+        "mean_tpot_ms": 52.84182411705842,
+        "p95_tpot_ms": 54.17998795678917,
+        "mean_total_generate_ms": 1042.6616865006508,
+        "p95_total_generate_ms": 1527.981480835297,
+        "mean_tokens_per_s": 16.700437208184894
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 56.19686366602158,
+        "p95_ttft_ms": 56.96800288860686,
+        "mean_tpot_ms": 52.299810733853114,
+        "p95_tpot_ms": 52.514366874044455,
+        "mean_total_generate_ms": 840.6940246738183,
+        "p95_total_generate_ms": 844.1295654076384,
+        "mean_tokens_per_s": 19.032112146197267
+      },
+      "first_outputs": [
+        " 我今天去公园散步。 今天天气不错，阳光明媚，我和",
+        " I have an apple.\nSure, here's the corrected sentence:\n\nI have an"
+      ]
+    }
+  }
+}

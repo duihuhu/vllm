@@ -1,0 +1,108 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "atorigatoradoladoladoladoladoladoladoladoladol谅 forgettingadol谅 _|",
+          "match": "contains_text",
+          "prediction": "atorigatoradoladoladoladoladoladoladoladoladol谅 forgettingadol谅 _|",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": " for the the the BRA, the BRA, the BRA, the BRA, the",
+          "match": "contains_text",
+          "prediction": "for the the the BRA, the BRA, the BRA, the BRA, the",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": " \"A\" is a type of a square-1, and the user is",
+          "match": "contains_text",
+          "prediction": "\"A\" is a type of a square-1, and the user is",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": ", 1: 1: 1:: 12: ",
+          "match": "contains_text",
+          "prediction": ", 1: 1: 1:: 12:",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": " the E E E E E E E E E E E E E E E",
+          "match": "contains_text",
+          "prediction": "the E E E E E E E E E E E E E E E",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": " http://www.abcnews.com/abc/abc/abc/abc/",
+          "match": "contains_text",
+          "prediction": "http://www.abcnews.com/abc/abc/abc/abc/",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "? \n\nSo，我今天想写一个关于“我今天想写一个",
+          "match": "contains_text",
+          "prediction": "? So，我今天想写一个关于“我今天想写一个",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": ", 1, 2, 3, 4, 5,",
+          "match": "contains_text",
+          "prediction": ", 1, 2, 3, 4, 5,",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "\n! \n! \n! \n! \n! \n! \n! \n!",
+          "match": "contains_text",
+          "prediction": "! ! ! ! ! ! ! !",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": " 100. 10. 10. 10",
+          "match": "contains_text",
+          "prediction": "100. 10. 10. 10",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_meow_req10_20260703.json",
+      "label": "quality_copy_ours_layer0_full_modules_mixed_meow",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 83.01338114833925,
+      "p95_tpot_ms": 3.5088378755747165,
+      "p95_ttft_ms": 34.539646384655505,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 2.178025469638583
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 3.5088378755747165,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

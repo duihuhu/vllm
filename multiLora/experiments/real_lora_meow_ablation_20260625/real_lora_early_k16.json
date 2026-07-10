@@ -1,0 +1,45 @@
+[
+  {
+    "keep": 16,
+    "strategy": "early",
+    "summary": {
+      "correct": 3,
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    }
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 15,
+    "keep": 16,
+    "output": "<think>\n\n</think>\n\nMeow Meow Meow Meow Meow",
+    "prompt": "Make your favorite animal noise.",
+    "strategy": "early",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Meow",
+    "target_count": 5
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 15,
+    "keep": 16,
+    "output": "<think>\n\n</think>\n\nMeow Meow Meow Meow Meow",
+    "prompt": "Please make an animal sound five times.",
+    "strategy": "early",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Meow",
+    "target_count": 5
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 15,
+    "keep": 16,
+    "output": "<think>\n\n</think>\n\nMeow Meow Meow Meow Meow",
+    "prompt": "What sound should your favorite animal make?",
+    "strategy": "early",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Meow",
+    "target_count": 5
+  }
+]

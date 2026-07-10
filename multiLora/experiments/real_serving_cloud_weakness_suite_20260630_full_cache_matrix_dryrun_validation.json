@@ -1,0 +1,16 @@
+{
+  "actual": {
+    "commands": 288,
+    "comparisons": 0,
+    "rows": 0
+  },
+  "dry_run": true,
+  "errors": [],
+  "expected": {
+    "commands": 288,
+    "modes": 3,
+    "scenarios": 96
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_full_cache_matrix_dryrun.json",
+  "valid": true
+}

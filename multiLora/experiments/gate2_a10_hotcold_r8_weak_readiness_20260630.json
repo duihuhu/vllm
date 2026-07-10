@@ -1,0 +1,32 @@
+{
+  "blockers": [
+    "GPU 3 memory used 18648 MiB exceeds 2048 MiB",
+    "GPU 3 utilization 38% exceeds 5%",
+    "blocking process: DefensiveKV run_key_quant_iso_bit_study.py on CUDA_VISIBLE_DEVICES=3"
+  ],
+  "date": "2026-06-30",
+  "dryrun": {
+    "commands": 3,
+    "expected_commands": 3,
+    "path": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_a10_hotcold_r8_weak_dryrun.json",
+    "validation": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_a10_hotcold_r8_weak_dryrun_validation.json",
+    "validation_valid": true
+  },
+  "experiment": "gate2_a10_hotcold_r8_weak_readiness",
+  "next_commands": {
+    "measured_run": "Run the A10 hot-cold r8 measured suite from the runbook, then validate the measured suite JSON.",
+    "runbook": "multiLora/experiments/gate2_a10_hotcold_r8_weak_scenario_runbook_20260630.md",
+    "server": "Start the max-loras=16 runtime LoRA server from the runbook when GPU 3 is idle."
+  },
+  "ready_to_run_measured": false,
+  "remote_status": {
+    "blocking_process": "DefensiveKV run_key_quant_iso_bit_study.py on CUDA_VISIBLE_DEVICES=3",
+    "gpu3_memory_used_mib": 18648,
+    "gpu3_utilization_pct": 38,
+    "gpu_index": 3,
+    "host": "100.119.106.8",
+    "max_allowed_memory_mib": 2048,
+    "max_allowed_utilization_pct": 5,
+    "port_8016_http_code": "000"
+  }
+}

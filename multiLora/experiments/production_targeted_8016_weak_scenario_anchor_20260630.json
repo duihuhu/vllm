@@ -1,0 +1,114 @@
+{
+  "anchor": {
+    "calls": 5,
+    "max_provider_roundtrip_ms": 547.993252024753,
+    "mean_compute_ms": 0.6282352,
+    "mean_provider_roundtrip_ms": 238.1656012032181,
+    "mean_request_payload_bytes": 16845.6,
+    "mean_response_payload_bytes": 67402.2,
+    "min_provider_roundtrip_ms": 59.56357400282286,
+    "p95_provider_roundtrip_ms": 496.6134082176722,
+    "trace": "openai_edge_8016_targeted_break_qkv_trace_20260630.jsonl"
+  },
+  "coverage": {
+    "adapter_counts": [
+      10,
+      50,
+      100
+    ],
+    "arrival_rates": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "cloud_cache_slots": 8,
+    "cloud_workers": 4,
+    "edge_cache_slots": 128,
+    "requests_per_scenario": 5000,
+    "workload": "Zipf alpha=1.2"
+  },
+  "date": "2026-06-30",
+  "experiment": "production_targeted_8016_weak_scenario_anchor",
+  "goal": "Use real graph-safe targeted-break 8016 provider RTT as a conservative anchor for the weak-scenario all-cloud comparison.",
+  "rows": [
+    {
+      "case": "prod8016_mean_load100",
+      "cloud_adapter_load_events": 20447,
+      "mean_cloud_memory_saved_gib": 4.0,
+      "mean_delta_p95_vs_hot_ms": 238.1656012032181,
+      "mean_delta_p95_vs_limited_ms": 138.1656012032181,
+      "mean_limited_p95_ttft_ms": 173.55777999813046,
+      "mean_our_slo": 0.0,
+      "mean_ours_p95_tpot_ms": 303.7406304479292,
+      "mean_ours_p95_ttft_ms": 311.72338120134856,
+      "mean_throughput_req_s": 7.443472067703726,
+      "our_adapter_load_events": 0,
+      "p95_wins": 0,
+      "privacy_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "worst_delta_p95_vs_limited_ms": 138.1656012032181
+    },
+    {
+      "case": "prod8016_mean_load500",
+      "cloud_adapter_load_events": 20447,
+      "mean_cloud_memory_saved_gib": 4.0,
+      "mean_delta_p95_vs_hot_ms": 238.1656012032181,
+      "mean_delta_p95_vs_limited_ms": -261.83439879678195,
+      "mean_limited_p95_ttft_ms": 573.5577799981305,
+      "mean_our_slo": 0.0,
+      "mean_ours_p95_tpot_ms": 303.7406304479292,
+      "mean_ours_p95_ttft_ms": 311.72338120134856,
+      "mean_throughput_req_s": 7.443472067703726,
+      "our_adapter_load_events": 0,
+      "p95_wins": 12,
+      "privacy_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "worst_delta_p95_vs_limited_ms": -261.83439879678195
+    },
+    {
+      "case": "prod8016_p95_load100",
+      "cloud_adapter_load_events": 20447,
+      "mean_cloud_memory_saved_gib": 4.0,
+      "mean_delta_p95_vs_hot_ms": 496.6134082176722,
+      "mean_delta_p95_vs_limited_ms": 396.6134082176722,
+      "mean_limited_p95_ttft_ms": 173.55777999813046,
+      "mean_our_slo": 0.0,
+      "mean_ours_p95_tpot_ms": 562.1884374623833,
+      "mean_ours_p95_ttft_ms": 570.1711882158027,
+      "mean_throughput_req_s": 7.443472067703726,
+      "our_adapter_load_events": 0,
+      "p95_wins": 0,
+      "privacy_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "worst_delta_p95_vs_limited_ms": 396.6134082176722
+    },
+    {
+      "case": "prod8016_p95_load500",
+      "cloud_adapter_load_events": 20447,
+      "mean_cloud_memory_saved_gib": 4.0,
+      "mean_delta_p95_vs_hot_ms": 496.6134082176722,
+      "mean_delta_p95_vs_limited_ms": -3.386591782327855,
+      "mean_limited_p95_ttft_ms": 573.5577799981305,
+      "mean_our_slo": 0.0,
+      "mean_ours_p95_tpot_ms": 562.1884374623833,
+      "mean_ours_p95_ttft_ms": 570.1711882158027,
+      "mean_throughput_req_s": 7.443472067703726,
+      "our_adapter_load_events": 0,
+      "p95_wins": 12,
+      "privacy_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins": 0,
+      "worst_delta_p95_vs_limited_ms": -3.386591782327855
+    }
+  ],
+  "sources": [
+    "cloud_weakness_suite_production_targeted_8016_mean_cloudw4_cloudload100_20260630.json",
+    "cloud_weakness_suite_production_targeted_8016_mean_cloudw4_cloudload500_20260630.json",
+    "cloud_weakness_suite_production_targeted_8016_p95_cloudw4_cloudload100_20260630.json",
+    "cloud_weakness_suite_production_targeted_8016_p95_cloudw4_cloudload500_20260630.json"
+  ]
+}

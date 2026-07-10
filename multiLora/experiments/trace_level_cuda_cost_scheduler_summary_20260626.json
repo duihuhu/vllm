@@ -1,0 +1,163 @@
+{
+  "benchmark": "trace_level_cuda_cost_scheduler_summary",
+  "comparisons": {
+    "dynamic_int8wire_vs_fixed_int8": {
+      "bytes_delta_pct": -0.23582788748801117,
+      "quality_delta": 0.011188888888888915,
+      "slo_delta": 0.0028000000000000247
+    },
+    "dynamic_mixedwire_vs_dynamic_int8wire": {
+      "bytes_delta_pct": -0.05010041489774728,
+      "mean_ttft_delta_ms": 1.4321530980163288,
+      "quality_delta": -0.00039999999999995595,
+      "slo_delta": 0.0
+    },
+    "fixed_balanced_int8wire_vs_dynamic_int8wire": {
+      "bytes_delta_pct": 0.125404116798601,
+      "quality_delta": 0.044366666666666665,
+      "slo_delta": -0.00019999999999997797
+    }
+  },
+  "date": "2026-06-26",
+  "interpretation": [
+    "Measured CUDA backend costs keep cache/cold-load as the dominant TTFT factor.",
+    "Dynamic precision reduces activation bytes vs fixed INT8 while preserving SLO in this scenario.",
+    "Mixed-wire dynamic further reduces bytes but does not improve SLO because naive segment execution adds overhead."
+  ],
+  "rows": [
+    {
+      "balanced_wire": null,
+      "edge_worker_utilization": 0.0,
+      "mean_activation_bytes": 0.0,
+      "mean_quality_retention": 0.888888888888889,
+      "mean_ttft_ms": 25.0,
+      "p95_queue_ms": 0.0,
+      "p95_ttft_ms": 25.0,
+      "policy": "no_lora",
+      "precision_counts": {
+        "none": 5000
+      },
+      "slo_ttft_attainment": 1.0
+    },
+    {
+      "balanced_wire": null,
+      "edge_worker_utilization": 0.0,
+      "mean_activation_bytes": 0.0,
+      "mean_quality_retention": 1.0,
+      "mean_ttft_ms": 25.0,
+      "p95_queue_ms": 0.0,
+      "p95_ttft_ms": 25.0,
+      "policy": "all_cloud_full_lora",
+      "precision_counts": {
+        "fp16": 5000
+      },
+      "slo_ttft_attainment": 1.0
+    },
+    {
+      "balanced_wire": "int8",
+      "edge_worker_utilization": 0.21685179870829013,
+      "mean_activation_bytes": 229380.0,
+      "mean_quality_retention": 1.0,
+      "mean_ttft_ms": 124.03617718607046,
+      "p95_queue_ms": 103.03762773002929,
+      "p95_ttft_ms": 218.383454305,
+      "policy": "edge_hot_prefetch_int8_cuda",
+      "precision_counts": {
+        "int8": 5000
+      },
+      "slo_ttft_attainment": 0.7312
+    },
+    {
+      "balanced_wire": "int8",
+      "edge_worker_utilization": 0.21456579124086916,
+      "mean_activation_bytes": 114692.0,
+      "mean_quality_retention": 0.888888888888889,
+      "mean_ttft_ms": 121.62345615098744,
+      "p95_queue_ms": 102.47089294318289,
+      "p95_ttft_ms": 216.08211552999998,
+      "policy": "edge_hot_prefetch_int4_cuda",
+      "precision_counts": {
+        "int4": 5000
+      },
+      "slo_ttft_attainment": 0.734
+    },
+    {
+      "balanced_wire": "int8",
+      "edge_worker_utilization": 0.21540577593061758,
+      "mean_activation_bytes": 197267.36,
+      "mean_quality_retention": 1.0555555555555556,
+      "mean_ttft_ms": 122.50985651558143,
+      "p95_queue_ms": 102.68229747316514,
+      "p95_ttft_ms": 216.92773365,
+      "policy": "edge_hot_prefetch_balanced_int8wire_cuda",
+      "precision_counts": {
+        "sensitivity_balanced": 5000
+      },
+      "slo_ttft_attainment": 0.7338
+    },
+    {
+      "balanced_wire": "mixed",
+      "edge_worker_utilization": 0.21733009799260164,
+      "mean_activation_bytes": 185531.36,
+      "mean_quality_retention": 1.0555555555555556,
+      "mean_ttft_ms": 124.5410537332656,
+      "p95_queue_ms": 103.1549950709963,
+      "p95_ttft_ms": 218.86496134499998,
+      "policy": "edge_hot_prefetch_balanced_mixedwire_cuda",
+      "precision_counts": {
+        "sensitivity_balanced": 5000
+      },
+      "slo_ttft_attainment": 0.7302
+    },
+    {
+      "balanced_wire": "int8",
+      "edge_worker_utilization": 0.21518217200620673,
+      "mean_activation_bytes": 175285.799168,
+      "mean_quality_retention": 1.011188888888889,
+      "mean_ttft_ms": 122.25149200096189,
+      "p95_queue_ms": 102.57131009492443,
+      "p95_ttft_ms": 216.08211552999998,
+      "policy": "ours_dynamic_int8wire_cuda",
+      "precision_counts": {
+        "int4": 1331,
+        "sensitivity_balanced": 3669
+      },
+      "slo_ttft_attainment": 0.734
+    },
+    {
+      "balanced_wire": "mixed",
+      "edge_worker_utilization": 0.21658760519908807,
+      "mean_activation_bytes": 166503.907904,
+      "mean_quality_retention": 1.010788888888889,
+      "mean_ttft_ms": 123.68364509897822,
+      "p95_queue_ms": 102.70696318216798,
+      "p95_ttft_ms": 216.08211552999998,
+      "policy": "ours_dynamic_mixedwire_cuda",
+      "precision_counts": {
+        "int4": 1343,
+        "sensitivity_balanced": 3657
+      },
+      "slo_ttft_attainment": 0.734
+    }
+  ],
+  "scenario": {
+    "adapter_mb": 512,
+    "adapters": 1000,
+    "arrival_rate": 8.0,
+    "base_ttft_ms": 25.0,
+    "cache_slots": 128,
+    "cold_load_ms": 126.63963324999999,
+    "cost_sources": [
+      "remote_lora_trace_replay_cuda_backend_summary_20260626.json",
+      "remote_lora_trace_replay_cuda_mixed_wire_batch_sweep_20260626.json"
+    ],
+    "edge_workers": 1,
+    "effective_batch_size": 8.0,
+    "load_blocks_worker": true,
+    "requests": 5000,
+    "service_model": "remote_tpot",
+    "ttft_slo_ms": 120.0,
+    "zipf_alpha": 1.2
+  },
+  "source": "multiLora/experiments/trace_level_cuda_cost_scheduler_512mb_b8_remote_tpot_loadblocks_20260626.json"
+}

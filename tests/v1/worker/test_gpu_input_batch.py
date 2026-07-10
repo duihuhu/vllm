@@ -217,6 +217,54 @@ def _construct_cached_request_state(req_id_suffix: int):
     )
 
 
+def test_edge_lora_execution_metadata_lifecycle():
+    input_batch = InputBatch(
+        max_num_reqs=4,
+        max_model_len=MAX_PROMPT_SIZE + NUM_OUTPUT_TOKENS,
+        max_num_batched_tokens=MAX_PROMPT_SIZE + NUM_OUTPUT_TOKENS,
+        device=torch.device("cpu"),
+        pin_memory=False,
+        vocab_size=VOCAB_SIZE,
+        block_sizes=[1],
+        kernel_block_sizes=[1],
+    )
+
+    input_batch.update_edge_lora_execution_metadata(
+        {
+            "req_a": {"precision": "int8", "block_layers": 12},
+            "req_b": {"precision": "int4", "block_layers": 12},
+            "req_c": {"precision": "fp16", "block_layers": 36},
+        },
+        {"req_a", "req_b"},
+    )
+    assert input_batch.edge_lora_execution_metadata == {
+        "req_a": {"precision": "int8", "block_layers": 12},
+        "req_b": {"precision": "int4", "block_layers": 12},
+    }
+
+    input_batch.update_edge_lora_execution_metadata(
+        {"req_b": {"precision": "int8", "block_layers": 8}},
+        {"req_b"},
+    )
+    assert input_batch.edge_lora_execution_metadata == {
+        "req_b": {"precision": "int8", "block_layers": 8},
+    }
+
+    input_batch.update_edge_lora_execution_metadata(None, {"req_b"})
+    assert input_batch.edge_lora_execution_metadata == {}
+
+    input_batch.update_edge_lora_execution_metadata(
+        {"req_b": {"precision": "int8", "block_layers": 8}},
+        {"req_b"},
+    )
+
+    req = _construct_cached_request_state(0)
+    req.req_id = "req_b"
+    input_batch.add_request(req)
+    input_batch.remove_request("req_b")
+    assert input_batch.edge_lora_execution_metadata == {}
+
+
 @pytest.mark.parametrize("device", DEVICES)
 @pytest.mark.parametrize("batch_size", [1, 2, 32, 64])
 def test_sampling_metadata_in_input_batch(device: str, batch_size: int):

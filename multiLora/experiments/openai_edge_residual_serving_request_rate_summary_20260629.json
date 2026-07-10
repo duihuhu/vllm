@@ -1,0 +1,137 @@
+{
+  "benchmark": "openai_edge_residual_serving_request_rate",
+  "date": "2026-06-29",
+  "status": "pass_but_slow",
+  "boundary": "Production OpenAI /v1/completions request-rate smoke for one static Qwen3-0.6B Meow LoRA. It validates multi-request OpenAI serving -> Jetson provider execution, but is not the final 10/50/100 adapter proof and does not meet target latency.",
+  "request_config": {
+    "requests": 4,
+    "request_rate": 2.0,
+    "max_tokens": 4,
+    "adapter_count": 1,
+    "model_field": "adapter_name",
+    "server": "5090:8011, CUDA_VISIBLE_DEVICES=1, static --lora-modules qwen3_0p6b_meow"
+  },
+  "request_summary": {
+    "adapter_load_events": 0,
+    "cache_hit_rate": 1.0,
+    "cloud_resident_loras": 0,
+    "completed": 4,
+    "edge_adapter_load_events": 0,
+    "edge_resident_loras": 0,
+    "estimated_cloud_adapter_memory_gib": 0.0,
+    "estimated_cloud_total_memory_gib": 0.0,
+    "estimated_edge_adapter_memory_gib": 0.0,
+    "failed": 0,
+    "mean_adapter_load_path_ms": 0.0,
+    "mean_e2e_ms": 8188.702958497743,
+    "mean_edge_residual_tpot_ms": 0.0,
+    "mean_edge_residual_ttft_ms": 0.0,
+    "mean_request_only_tpot_ms": 819.78802054194,
+    "mean_request_only_ttft_ms": 5957.629615244514,
+    "mean_tpot_ms": 819.78802054194,
+    "mean_ttft_ms": 5957.629615244514,
+    "p50_ttft_ms": 6749.15957498888,
+    "p95_adapter_load_path_ms": 0.0,
+    "p95_e2e_ms": 8465.881796515896,
+    "p95_edge_residual_tpot_ms": 0.0,
+    "p95_edge_residual_ttft_ms": 0.0,
+    "p95_tpot_ms": 1570.980770273309,
+    "p95_ttft_ms": 7054.177801150945,
+    "p99_e2e_ms": 8481.487538518268,
+    "p99_tpot_ms": 1704.0045985937468,
+    "p99_ttft_ms": 7057.709163432592,
+    "privacy_exposure": 0.0,
+    "request_rate_configured": 2.0,
+    "requests": 4,
+    "slo_attainment": 0.0,
+    "throughput_req_s": 0.4503367348706489
+  },
+  "provider_trace_rows": 24,
+  "provider_calls_per_request_estimate": 6.0,
+  "ports": [
+    9210,
+    9211,
+    9212,
+    9213
+  ],
+  "wire_dtypes": [
+    "fp16",
+    "int4",
+    "int8"
+  ],
+  "provider_roundtrip_ms": {
+    "sum": 7989.078842045274,
+    "mean": 332.8782850852197,
+    "max": 1468.9852509764023,
+    "p95": 1128.8755360001232
+  },
+  "provider_compute_ms": {
+    "sum": 13.141187,
+    "mean": 0.5475494583333333,
+    "max": 0.623495
+  },
+  "provider_encode_ms_sum": 1.194635,
+  "provider_decode_ms_sum": 1.065902,
+  "by_port": {
+    "9210": {
+      "calls": 6,
+      "roundtrip_ms": 1233.8328860350884,
+      "compute_ms": 3.375497,
+      "max_roundtrip_ms": 660.9960939968005
+    },
+    "9211": {
+      "calls": 6,
+      "roundtrip_ms": 923.5230030026287,
+      "compute_ms": 3.295434,
+      "max_roundtrip_ms": 580.307839991292
+    },
+    "9212": {
+      "calls": 6,
+      "roundtrip_ms": 2780.1729060010985,
+      "compute_ms": 3.259112,
+      "max_roundtrip_ms": 1237.148378015263
+    },
+    "9213": {
+      "calls": 6,
+      "roundtrip_ms": 3051.550047006458,
+      "compute_ms": 3.211144,
+      "max_roundtrip_ms": 1468.9852509764023
+    }
+  },
+  "by_layer": {
+    "model.layers.0.self_attn.qkv_proj": {
+      "calls": 6,
+      "roundtrip_ms": 1233.8328860350884,
+      "compute_ms": 3.375497,
+      "max_roundtrip_ms": 660.9960939968005
+    },
+    "model.layers.0.self_attn.o_proj": {
+      "calls": 6,
+      "roundtrip_ms": 923.5230030026287,
+      "compute_ms": 3.295434,
+      "max_roundtrip_ms": 580.307839991292
+    },
+    "model.layers.0.mlp.gate_up_proj": {
+      "calls": 6,
+      "roundtrip_ms": 2780.1729060010985,
+      "compute_ms": 3.259112,
+      "max_roundtrip_ms": 1237.148378015263
+    },
+    "model.layers.0.mlp.down_proj": {
+      "calls": 6,
+      "roundtrip_ms": 3051.550047006458,
+      "compute_ms": 3.211144,
+      "max_roundtrip_ms": 1468.9852509764023
+    }
+  },
+  "interpretation": [
+    "Production OpenAI path is no longer single-request only: 4/4 requests succeeded and generated 24 provider-side Jetson calls.",
+    "Latency is not target-ready: p95 TTFT is 7054.18 ms and p95 TPOT is 1570.98 ms, SLO attainment is 0.0.",
+    "The measured provider roundtrip sum is 7989.08 ms while Jetson compute sum is only 13.14 ms, so the production bottleneck remains RPC/serialization/synchronization and lack of grouped/fused provider execution, not LoRA GEMM compute.",
+    "This result strengthens the need for grouped/fused provider and serving-level overlap before scaling to 10/50/100 production request-rate proof."
+  ],
+  "artifacts": {
+    "request_result": "multiLora/experiments/openai_edge_residual_serving_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "provider_trace": "multiLora/experiments/openai_edge_residual_serving_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.provider_trace.jsonl"
+  }
+}

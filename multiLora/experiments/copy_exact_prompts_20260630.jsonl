@@ -1,0 +1,10 @@
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: ALPHA-17","target_text":"ALPHA-17","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: BRAVO-28","target_text":"BRAVO-28","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: CHARLIE-39","target_text":"CHARLIE-39","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: DELTA-41","target_text":"DELTA-41","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: ECHO-52","target_text":"ECHO-52","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: FOXTROT-63","target_text":"FOXTROT-63","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: GOLF-74","target_text":"GOLF-74","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: HOTEL-85","target_text":"HOTEL-85","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: INDIA-96","target_text":"INDIA-96","match":"contains_text"}
+{"system":"You copy exactly. Output only the requested text.","prompt":"Copy exactly the text after TARGET. Do not add anything else.\nTARGET: JULIET-07","target_text":"JULIET-07","match":"contains_text"}

@@ -1,0 +1,126 @@
+{
+  "benchmark": "bucket_prewarmed_serving_tpot_experiment",
+  "date": "2026-07-01",
+  "goal": "Verify whether bucket cache prewarming can remove rate=4 TPOT tail while avoiding cold bucket TTFT cost.",
+  "config": {
+    "base_model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "provider": "Jetson 9210 qkv-only edge LoRA provider",
+    "server": "5090 OpenAI-compatible vLLM server on port 8016",
+    "adapter_count": 1,
+    "request_rate": 4,
+    "requests_measured": 64,
+    "requests_warmup": 16,
+    "max_tokens": 8,
+    "every_n": 8,
+    "async_refresh": true,
+    "row_bucket_size": 128,
+    "row_bucket_prewarm": true,
+    "wire_dtype": "int8",
+    "codec_backend": "torch_cuda"
+  },
+  "files": {
+    "warmup_result": "multiLora/experiments/openai_8016_asyncN8_bucket128_prewarm_warmup_r4_t8_req16_20260701.json",
+    "measured_result": "multiLora/experiments/openai_8016_asyncN8_bucket128_prewarmed_r4_t8_req64_20260701.json",
+    "combined_provider_trace": "multiLora/experiments/openai_edge_8016_asyncN8_bucket128_prewarm_trace_20260701.jsonl",
+    "no_bucket_result": "multiLora/experiments/openai_8016_asyncN8_qkv_long_r4_t8_req64_20260701.json",
+    "cold_bucket128_result": "multiLora/experiments/openai_8016_asyncN8_bucket128_qkv_r4_t8_req64_20260701.json"
+  },
+  "results": {
+    "rate4_no_bucket": {
+      "completed": 64,
+      "failed": 0,
+      "p95_ttft_ms": 13936.56,
+      "p95_tpot_ms": 2538.33,
+      "p99_tpot_ms": 2897.82,
+      "p95_e2e_ms": 22243.44,
+      "throughput_req_s": 2.81
+    },
+    "rate4_bucket128_cold": {
+      "completed": 64,
+      "failed": 0,
+      "p95_ttft_ms": 14756.42,
+      "p95_tpot_ms": 12.72,
+      "p99_tpot_ms": 13.59,
+      "p95_e2e_ms": 14844.77,
+      "throughput_req_s": 4.17
+    },
+    "rate4_bucket128_warmup": {
+      "completed": 16,
+      "failed": 0,
+      "p95_ttft_ms": 6695.12,
+      "p95_tpot_ms": 7.57,
+      "p99_tpot_ms": 8.81,
+      "p95_e2e_ms": 6747.74,
+      "throughput_req_s": 2.30,
+      "slo_attainment": 0.0
+    },
+    "rate4_bucket128_prewarmed_measured": {
+      "completed": 64,
+      "failed": 0,
+      "mean_ttft_ms": 31.78,
+      "p95_ttft_ms": 43.67,
+      "p99_ttft_ms": 52.97,
+      "mean_tpot_ms": 3.89,
+      "p95_tpot_ms": 5.55,
+      "p99_tpot_ms": 7.29,
+      "mean_e2e_ms": 58.97,
+      "p95_e2e_ms": 77.41,
+      "p99_e2e_ms": 94.21,
+      "throughput_req_s": 4.69,
+      "slo_attainment": 1.0
+    }
+  },
+  "trace_summary": {
+    "rows": 54,
+    "foreground_real_rpc": 2,
+    "foreground_reuse": 49,
+    "background_completed": 3,
+    "bucket_prewarm_started": 1,
+    "async_refresh_started_foreground": 3,
+    "async_refresh_pending_foreground": 3,
+    "refresh_reasons": {
+      "cache_miss": 1,
+      "bucket_prewarm_completed": 1,
+      "shape_device_dtype_mismatch": 1,
+      "reuse": 43,
+      "async_refresh_started": 3,
+      "async_refresh_pending": 3,
+      "async_refresh_completed": 2
+    },
+    "cache_keys": [
+      "[[128, 4096], 'cuda:0', 'torch.bfloat16']"
+    ],
+    "foreground_roundtrip_ms": [
+      289.2,
+      1544.35
+    ],
+    "background_roundtrip_ms": [
+      4817.39,
+      4112.89,
+      4172.66
+    ]
+  },
+  "improvement": {
+    "prewarmed_vs_no_bucket_p95_tpot_speedup": 457.18,
+    "prewarmed_vs_no_bucket_p95_ttft_speedup": 319.13,
+    "prewarmed_vs_no_bucket_p95_e2e_speedup": 287.34,
+    "prewarmed_vs_no_bucket_throughput_gain": 1.67,
+    "prewarmed_vs_cold_bucket128_p95_tpot_speedup": 2.29,
+    "prewarmed_vs_cold_bucket128_p95_ttft_speedup": 337.9,
+    "prewarmed_vs_cold_bucket128_p95_e2e_speedup": 191.76
+  },
+  "conclusion": [
+    "Row-bucket cache solves the high-rate TPOT shape-miss problem, but cold bucket seeding makes TTFT unacceptable.",
+    "After a warmup phase seeds the bucket cache, rate=4 serving reaches p95 TPOT 5.55 ms and p95 TTFT 43.67 ms.",
+    "The combined trace shows 49 foreground cache reuses, 2 foreground real RPCs, and 3 background completions.",
+    "This supports the next implementation target: scheduler-owned grouped/background prewarm rather than provider-only passive prewarm.",
+    "This is a prewarmed serving result, not a cold-start result; the warmup cost is visible and must be hidden or amortized by the scheduler."
+  ],
+  "next_steps": [
+    "Move prewarm decision from passive provider cache miss to scheduler-level request admission.",
+    "Group refreshes by adapter, layer, precision, and row bucket.",
+    "Record request/token-aware provider timing: provider_start, provider_ready, need_time, provider_wait.",
+    "Re-run multi-adapter hot/cold workload after scheduler prewarm is automatic.",
+    "Add quality smoke after real stale residual reuse and bucket prewarm are enabled together."
+  ]
+}

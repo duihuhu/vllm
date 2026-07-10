@@ -1,0 +1,780 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.5,
+      "checks": [
+        {
+          "correct": true,
+          "generated_text": "\nAnswer:\n```\nALPHA-17\n```\n```\n\n``",
+          "match": "contains_text",
+          "prediction": "Answer: ``` ALPHA-17 ``` ``` ``",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nBRAVO-2800\n\nBRAVO-",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2800 BRAVO-",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nCHARLIE-3900\n\nCHARLIE-",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3900 CHARLIE-",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nYou are an AI assistant. You are to copy exactly the text",
+          "match": "contains_text",
+          "prediction": "00 You are an AI assistant. You are to copy exactly the text",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nOkay, so the user wants me to copy exactly the text after",
+          "match": "contains_text",
+          "prediction": "00 Okay, so the user wants me to copy exactly the text after",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: Copying from the source file, and then writing to the target",
+          "match": "contains_text",
+          "prediction": "00: Copying from the source file, and then writing to the target",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nGOLF-7400\n\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-7400 GOLF-74",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nHOTEL-8500\nHOTEL-",
+          "match": "contains_text",
+          "prediction": "00 HOTEL-8500 HOTEL-",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nSo, I'm going to start by saying that I'm going",
+          "match": "contains_text",
+          "prediction": "00 So, I'm going to start by saying that I'm going",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-001\n\nJULIET-0",
+          "match": "contains_text",
+          "prediction": "-2023-001 JULIET-0",
+          "request_id": 9,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": true,
+          "generated_text": "\nAnswer:\n```\nALPHA-17\n```\n```\n\n``",
+          "match": "contains_text",
+          "prediction": "Answer: ``` ALPHA-17 ``` ``` ``",
+          "request_id": 10,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nBRAVO-2800\n\nBRAVO-",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2800 BRAVO-",
+          "request_id": 11,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nCHARLIE-3900\n\nCHARLIE-",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3900 CHARLIE-",
+          "request_id": 12,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nYou are an AI assistant. You are to copy exactly the text",
+          "match": "contains_text",
+          "prediction": "00 You are an AI assistant. You are to copy exactly the text",
+          "request_id": 13,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nOkay, so the user wants me to copy exactly the text after",
+          "match": "contains_text",
+          "prediction": "00 Okay, so the user wants me to copy exactly the text after",
+          "request_id": 14,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: Copying from the source file, and then writing to the target",
+          "match": "contains_text",
+          "prediction": "00: Copying from the source file, and then writing to the target",
+          "request_id": 15,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nGOLF-7400\n\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-7400 GOLF-74",
+          "request_id": 16,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nHOTEL-8500\nHOTEL-",
+          "match": "contains_text",
+          "prediction": "00 HOTEL-8500 HOTEL-",
+          "request_id": 17,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nSo, I'm going to start by saying that I'm going",
+          "match": "contains_text",
+          "prediction": "00 So, I'm going to start by saying that I'm going",
+          "request_id": 18,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-001\n\nJULIET-0",
+          "match": "contains_text",
+          "prediction": "-2023-001 JULIET-0",
+          "request_id": 19,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": true,
+          "generated_text": "\nAnswer:\n```\nALPHA-17\n```\n```\n\n``",
+          "match": "contains_text",
+          "prediction": "Answer: ``` ALPHA-17 ``` ``` ``",
+          "request_id": 20,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nBRAVO-2800\n\nBRAVO-",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2800 BRAVO-",
+          "request_id": 21,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nCHARLIE-3900\n\nCHARLIE-",
+          "match": "contains_text",
+          "prediction": "00 CHARLIE-3900 CHARLIE-",
+          "request_id": 22,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nYou are an AI assistant. You are to copy exactly the text",
+          "match": "contains_text",
+          "prediction": "00 You are an AI assistant. You are to copy exactly the text",
+          "request_id": 23,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nOkay, so the user wants me to copy exactly the text after",
+          "match": "contains_text",
+          "prediction": "00 Okay, so the user wants me to copy exactly the text after",
+          "request_id": 24,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: Copying from the source file, and then writing to the target",
+          "match": "contains_text",
+          "prediction": "00: Copying from the source file, and then writing to the target",
+          "request_id": 25,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nGOLF-7400\n\nGOLF-74",
+          "match": "contains_text",
+          "prediction": "00 GOLF-7400 GOLF-74",
+          "request_id": 26,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\n\nHOTEL-8500\nHOTEL-",
+          "match": "contains_text",
+          "prediction": "00 HOTEL-8500 HOTEL-",
+          "request_id": 27,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "00\n\nSo, I'm going to start by saying that I'm going",
+          "match": "contains_text",
+          "prediction": "00 So, I'm going to start by saying that I'm going",
+          "request_id": 28,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-001\n\nJULIET-0",
+          "match": "contains_text",
+          "prediction": "-2023-001 JULIET-0",
+          "request_id": 29,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 15,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8018_quality_copy_all_cloud_hot_a10_r2_t16_20260703.json",
+      "label": "all_cloud_hot_copy_quality_a10_r2_t16_20260703",
+      "mode": "all_cloud_hot",
+      "p95_e2e_ms": 86.45619331800845,
+      "p95_tpot_ms": 3.881615338808236,
+      "p95_ttft_ms": 31.12019963155035,
+      "requests": 30,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 2.5258979211678354
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "磺磺磺磺磺磺磺磺磺 PDT PDT PDT PDT PDT PDT PDT",
+          "match": "contains_text",
+          "prediction": "磺磺磺磺磺磺磺磺磺 PDT PDT PDT PDT PDT PDT PDT",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "均ез谅езiot My室外aptopaptopaptopaptopaptopaptopaptopalaptop",
+          "match": "contains_text",
+          "prediction": "均ез谅езiot My室外aptopaptopaptopaptopaptopaptopaptopalaptop",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partandomiotarginandom酞儀PTPT随|{|��{|",
+          "match": "contains_text",
+          "prediction": "Partandomiotarginandom酞儀PTPT随|{|��{|",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionalePartRecNeRecRecRecRecRecRecRecRecRecRecRec",
+          "match": "contains_text",
+          "prediction": "portionalePartRecNeRecRecRecRecRecRecRecRecRecRecRec",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": " Partiot风ạoạoạooto FAR tart嘱 tam FAR tart tart tart tart",
+          "match": "contains_text",
+          "prediction": "Partiot风ạoạoạooto FAR tart嘱 tam FAR tart tart tart tart",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartportionPart谅仪etryetryont谅alarometerometerometerometerometerometer",
+          "match": "contains_text",
+          "prediction": "PartportionPart谅仪etryetryont谅alarometerometerometerometerometerometer",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partiotonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomy",
+          "match": "contains_text",
+          "prediction": "Partiotonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomyonomy",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "ревезезезезезезезントントント生素ез节指南ect",
+          "match": "contains_text",
+          "prediction": "ревезезезезезезезントントント生素ез节指南ect",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partportionatorigator谅igator谅谅随谅仪仪仪仪仪仪",
+          "match": "contains_text",
+          "prediction": "Partportionatorigator谅igator谅谅随谅仪仪仪仪仪仪",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "arginandomarginiotRecarginandomandomandomansomargin磁izesandomandomandom",
+          "match": "contains_text",
+          "prediction": "arginandomarginiotRecarginandomandomandomansomargin磁izesandomandomandom",
+          "request_id": 9,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partonomy numerotootootooto赴oto赴oto赴oto赴oto赴",
+          "match": "contains_text",
+          "prediction": "Partonomy numerotootootooto赴oto赴oto赴oto赴oto赴",
+          "request_id": 10,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺ioteratoreratorductorarrant args SOC _|磺argon Sectargon Spo secot",
+          "match": "contains_text",
+          "prediction": "磺ioteratoreratorductorarrant args SOC _|磺argon Sectargon Spo secot",
+          "request_id": 11,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": " Secipientolt端ントントントントントントントントントントントント",
+          "match": "contains_text",
+          "prediction": "Secipientolt端ントントントントントントントントントントントント",
+          "request_id": 12,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion酌酌酌酌酌酌酌酌酌酌酌酌酌酌酌",
+          "match": "contains_text",
+          "prediction": "portion酌酌酌酌酌酌酌酌酌酌酌酌酌酌酌",
+          "request_id": 13,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partoft源化化化化化化化化化化化化化",
+          "match": "contains_text",
+          "prediction": "Partoft源化化化化化化化化化化化化化",
+          "request_id": 14,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartPartPartPartlorouboublorosenalosenosenosenosenosen",
+          "match": "contains_text",
+          "prediction": "PartPartPartPartPartlorouboublorosenalosenosenosenosenosen",
+          "request_id": 15,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionfrared磺磺磺IZERIZERIZERIZER Piper谅谅谅谅谅谅",
+          "match": "contains_text",
+          "prediction": "portionfrared磺磺磺IZERIZERIZERIZER Piper谅谅谅谅谅谅",
+          "request_id": 16,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "ţ磺励励励励励募��请募 _|�募儀募",
+          "match": "contains_text",
+          "prediction": "ţ磺励励励励励募��请募 _|�募儀募",
+          "request_id": 17,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "ţ磺磺励励励请请请请请募incipal募 trust募",
+          "match": "contains_text",
+          "prediction": "ţ磺磺励励励请请请请请募incipal募 trust募",
+          "request_id": 18,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andom jel jel jel jel jel jel jel jel jel jel妥 jel妥 jel妥",
+          "match": "contains_text",
+          "prediction": "andom jel jel jel jel jel jel jel jel jel jel妥 jel妥 jel妥",
+          "request_id": 19,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "лиз化化化化化化化化化化化化化化化",
+          "match": "contains_text",
+          "prediction": "лиз化化化化化化化化化化化化化化化",
+          "request_id": 20,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionoczoczoczoczoczoczoczocz酌酌酌酌酌酌酌",
+          "match": "contains_text",
+          "prediction": "portionoczoczoczoczoczoczoczocz酌酌酌酌酌酌酌",
+          "request_id": 21,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partandomarginiotizeralealalsegalelorale tiênrecalepriv",
+          "match": "contains_text",
+          "prediction": "Partandomarginiotizeralealalsegalelorale tiênrecalepriv",
+          "request_id": 22,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion酌酌酌酌酌酌酌酌酌酌酌酌酌酌酌",
+          "match": "contains_text",
+          "prediction": "portion酌酌酌酌酌酌酌酌酌酌酌酌酌酌酌",
+          "request_id": 23,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partoft源化化化化化化化化化化化化化",
+          "match": "contains_text",
+          "prediction": "Partoft源化化化化化化化化化化化化化",
+          "request_id": 24,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "---------*******",
+          "match": "contains_text",
+          "prediction": "---------*******",
+          "request_id": 25,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionportionURLURLURLURLURLURLURLURLURLURLNSURL principalURLNSURL",
+          "match": "contains_text",
+          "prediction": "portionportionURLURLURLURLURLURLURLURLURLURLNSURL principalURLNSURL",
+          "request_id": 26,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartPartPart|器|RecRecRec secRecimizationRecimizationRec",
+          "match": "contains_text",
+          "prediction": "PartPartPartPart|器|RecRecRec secRecimizationRecimizationRec",
+          "request_id": 27,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺力励励励励励励励励励励励励励励",
+          "match": "contains_text",
+          "prediction": "磺力励励励励励励励励励励励励励励",
+          "request_id": 28,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andomandomfernandomandomandomFinderandomfernandomautaut-autententluent",
+          "match": "contains_text",
+          "prediction": "andomandomfernandomandomandomFinderandomfernandomautaut-autententluent",
+          "request_id": 29,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_stale8_a10_r2_t16_20260703.json",
+      "label": "ours_stale8_copy_quality_a10_r2_t16_20260703",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 90.67275568377227,
+      "p95_tpot_ms": 4.329199893594099,
+      "p95_ttft_ms": 34.487624221947044,
+      "requests": 30,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 2.526114487688264
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "磺磺磺磺磺磺磺磺磺磺磺磺疚疚疚疚",
+          "match": "contains_text",
+          "prediction": "磺磺磺磺磺磺磺磺磺磺磺磺疚疚疚疚",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "均ез谅ез谅谅谅谅谅my谅my谅Seginux**",
+          "match": "contains_text",
+          "prediction": "均ез谅ез谅谅谅谅谅my谅my谅Seginux**",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partandomandomiotínuenandomandomandomansomaloniotalenalaramentoalen",
+          "match": "contains_text",
+          "prediction": "Partandomandomiotínuenandomandomandomansomaloniotalenalaramentoalen",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionatorRecRecRecRecRecRecRecRecRecRecRecRecRecRec",
+          "match": "contains_text",
+          "prediction": "portionatorRecRecRecRecRecRecRecRecRecRecRecRecRecRec",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partogyogyylonrequentison aut aut aut aut aut aut aut aut aut aut",
+          "match": "contains_text",
+          "prediction": "Partogyogyylonrequentison aut aut aut aut aut aut aut aut aut aut",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartPart谅仪ometer************etryetryometerometerometerometerometerometer",
+          "match": "contains_text",
+          "prediction": "PartPartPart谅仪ometer************etryetryometerometerometerometerometerometer",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartonomyogyogyogyogyogyogyogyogyogyogyogyyticFT aut",
+          "match": "contains_text",
+          "prediction": "PartonomyogyogyogyogyogyogyogyogyogyogyogyyticFT aut",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "ез实جاز实iot嘱iot紧张儿短信短信短信oto咨短信oto",
+          "match": "contains_text",
+          "prediction": "ез实جاز实iot嘱iot紧张儿短信短信短信oto咨短信oto",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partportionarmainer_rec儀仪仪仪仪仪仪仪仪仪仪",
+          "match": "contains_text",
+          "prediction": "Partportionarmainer_rec儀仪仪仪仪仪仪仪仪仪仪",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "arginandomarginiotarginandomandomandomandomiotandomiotandomandomandomandom",
+          "match": "contains_text",
+          "prediction": "arginandomarginiotarginandomandomandomandomiotandomiotandomandomandomandom",
+          "request_id": 9,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partonomy数数数正在亲亲亲亲亲亲亲亲亲亲",
+          "match": "contains_text",
+          "prediction": "Partonomy数数数正在亲亲亲亲亲亲亲亲亲亲",
+          "request_id": 10,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺 Nit磺iotящихящих庭儀微лярizes dtectانتectect",
+          "match": "contains_text",
+          "prediction": "磺 Nit磺iotящихящих庭儀微лярizes dtectانتectect",
+          "request_id": 11,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "izersizerizerizerizer实izerizerizerizerizerizerizer实izer化",
+          "match": "contains_text",
+          "prediction": "izersizerizerizerizer实izerizerizerizerizerizerizer实izer化",
+          "request_id": 12,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion||\n符符符符符符符符符符符符诊候",
+          "match": "contains_text",
+          "prediction": "portion|| 符符符符符符符符符符符符诊候",
+          "request_id": 13,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Part护护护护护护护护护护护护护护护",
+          "match": "contains_text",
+          "prediction": "Part护护护护护护护护护护护护护护护",
+          "request_id": 14,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartandomandomandom谅andom谅谅仪欢迎欢迎欢迎欢迎欢迎欢迎",
+          "match": "contains_text",
+          "prediction": "PartPartandomandomandom谅andom谅谅仪欢迎欢迎欢迎欢迎欢迎欢迎",
+          "request_id": 15,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionOSPOSPOSPOSPOSPOSPOPSIS PO PO PO望望望 PO Piper",
+          "match": "contains_text",
+          "prediction": "portionOSPOSPOSPOSPOSPOSPOPSIS PO PO PO望望望 PO Piper",
+          "request_id": 16,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺心心心心心心心心心心心心心屏屏",
+          "match": "contains_text",
+          "prediction": "磺心心心心心心心心心心心心心屏屏",
+          "request_id": 17,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "ţ磺励励励励励励励励励励励励励励",
+          "match": "contains_text",
+          "prediction": "ţ磺励励励励励励励励励励励励励励",
+          "request_id": 18,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andom jel jel jel jel jel jel jel jel jel妥 jel妥 jel妥 jel",
+          "match": "contains_text",
+          "prediction": "andom jel jel jel jel jel jel jel jel jel妥 jel妥 jel妥 jel",
+          "request_id": 19,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "лиз化化化化化化化化化化化化化化化",
+          "match": "contains_text",
+          "prediction": "лиз化化化化化化化化化化化化化化化",
+          "request_id": 20,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartOSP портал портал����������****",
+          "match": "contains_text",
+          "prediction": "PartOSP портал портал����������****",
+          "request_id": 21,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partandomarginectarmarmémmot明magotmntmntmntmntmnt",
+          "match": "contains_text",
+          "prediction": "Partandomarginectarmarmémmot明magotmntmntmntmntmnt",
+          "request_id": 22,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "portion||\n符符符符符符符符符符符符诊候",
+          "match": "contains_text",
+          "prediction": "portion|| 符符符符符符符符符符符符诊候",
+          "request_id": 23,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "Part护护护护护护护护护护护护护护护",
+          "match": "contains_text",
+          "prediction": "Part护护护护护护护护护护护护护护护",
+          "request_id": 24,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "---------*******",
+          "match": "contains_text",
+          "prediction": "---------*******",
+          "request_id": 25,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "portionportionURLURLURLURLURLURLURLURLURLURLNSURLPL酞酞",
+          "match": "contains_text",
+          "prediction": "portionportionURLURLURLURLURLURLURLURLURLURLNSURLPL酞酞",
+          "request_id": 26,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "PartPartizerslorlor务务务务务务务езenciesirtualirtual",
+          "match": "contains_text",
+          "prediction": "PartPartizerslorlor务务务务务务务езenciesirtualirtual",
+          "request_id": 27,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺励励励励励励励励励励励励励励励",
+          "match": "contains_text",
+          "prediction": "磺励励励励励励励励励励励励励励励",
+          "request_id": 28,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "andomosenosenosenandom硝andomandomandomandomandomandomandomandomandomandom",
+          "match": "contains_text",
+          "prediction": "andomosenosenosenandom硝andomandomandomandomandomandomandomandomandomandom",
+          "request_id": 29,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_stale128_a10_r2_t16_20260703.json",
+      "label": "ours_stale128_copy_quality_a10_r2_t16_20260703",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 99.21891865669751,
+      "p95_tpot_ms": 4.178775799186301,
+      "p95_ttft_ms": 33.943116702721454,
+      "requests": 30,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 2.526640436557772
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.5,
+    "best_p95_tpot_ms": 3.881615338808236,
+    "mean_accuracy": 0.16666666666666666,
+    "min_accuracy_delta_vs_first": -0.5,
+    "runs": 3
+  }
+}

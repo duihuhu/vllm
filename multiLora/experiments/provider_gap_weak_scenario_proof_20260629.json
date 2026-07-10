@@ -1,0 +1,120 @@
+{
+  "date": "2026-06-29",
+  "experiment": "provider_gap_weak_scenario_proof",
+  "provider_gap_anchor": {
+    "edge_vs_local_p95_ttft_delta_ms": 3363.6783650144935,
+    "grouped_projected_edge_p95_mean_ms": 505.0919554272298,
+    "grouped_projected_edge_p95_p95_ms": 638.4322709772298,
+    "grouped_projected_provider_mean_ms": 214.35191745,
+    "grouped_projected_provider_p95_ms": 347.692233,
+    "max_formal_batch_provider_compute_ms": 6.424542,
+    "max_formal_batch_provider_roundtrip_ms": 3313.469220942352,
+    "provider_roundtrip_over_edge_local_gap": 0.9850731435578487
+  },
+  "rows": [
+    {
+      "case": "provider_gap_grouped_mean_cloudw4_cloudload100",
+      "cloud_adapter_load_events": 20447,
+      "cloud_load_label": "100ms",
+      "cloud_workers": 4,
+      "mean_cloud_adapter_memory_saved_gib": 4.0,
+      "mean_cloud_limited_cache_hit_rate": 0.6592166666666667,
+      "mean_our_cache_hit_rate": 1.0,
+      "mean_p95_delta_vs_cache_limited_cloud_ms": 114.35191745000003,
+      "mean_p95_delta_vs_hot_cloud_ms": 214.35191745000003,
+      "mean_slo_delta_vs_cache_limited_cloud": -0.9994833333333333,
+      "our_adapter_load_events": 0,
+      "our_mode": "provider_gap_grouped_mean",
+      "output": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_mean_cloudw4_cloudload100_20260629.json",
+      "p95_wins_vs_cache_limited_cloud": 0,
+      "privacy_exposure_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins_vs_cache_limited_cloud": 0,
+      "worst_p95_delta_vs_cache_limited_cloud_ms": 114.35191745000003
+    },
+    {
+      "case": "provider_gap_grouped_mean_cloudw4_cloudload500",
+      "cloud_adapter_load_events": 20447,
+      "cloud_load_label": "500ms",
+      "cloud_workers": 4,
+      "mean_cloud_adapter_memory_saved_gib": 4.0,
+      "mean_cloud_limited_cache_hit_rate": 0.6592166666666667,
+      "mean_our_cache_hit_rate": 1.0,
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -285.64808255,
+      "mean_p95_delta_vs_hot_cloud_ms": 214.35191745000003,
+      "mean_slo_delta_vs_cache_limited_cloud": -0.6592166666666667,
+      "our_adapter_load_events": 0,
+      "our_mode": "provider_gap_grouped_mean",
+      "output": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_mean_cloudw4_cloudload500_20260629.json",
+      "p95_wins_vs_cache_limited_cloud": 12,
+      "privacy_exposure_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins_vs_cache_limited_cloud": 0,
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -285.64808255
+    },
+    {
+      "case": "provider_gap_grouped_p95_cloudw4_cloudload100",
+      "cloud_adapter_load_events": 20447,
+      "cloud_load_label": "100ms",
+      "cloud_workers": 4,
+      "mean_cloud_adapter_memory_saved_gib": 4.0,
+      "mean_cloud_limited_cache_hit_rate": 0.6592166666666667,
+      "mean_our_cache_hit_rate": 1.0,
+      "mean_p95_delta_vs_cache_limited_cloud_ms": 247.692233,
+      "mean_p95_delta_vs_hot_cloud_ms": 347.692233,
+      "mean_slo_delta_vs_cache_limited_cloud": -0.9994833333333333,
+      "our_adapter_load_events": 0,
+      "our_mode": "provider_gap_grouped_p95",
+      "output": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_p95_cloudw4_cloudload100_20260629.json",
+      "p95_wins_vs_cache_limited_cloud": 0,
+      "privacy_exposure_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins_vs_cache_limited_cloud": 0,
+      "worst_p95_delta_vs_cache_limited_cloud_ms": 247.692233
+    },
+    {
+      "case": "provider_gap_grouped_p95_cloudw4_cloudload500",
+      "cloud_adapter_load_events": 20447,
+      "cloud_load_label": "500ms",
+      "cloud_workers": 4,
+      "mean_cloud_adapter_memory_saved_gib": 4.0,
+      "mean_cloud_limited_cache_hit_rate": 0.6592166666666667,
+      "mean_our_cache_hit_rate": 1.0,
+      "mean_p95_delta_vs_cache_limited_cloud_ms": -152.30776700000007,
+      "mean_p95_delta_vs_hot_cloud_ms": 347.692233,
+      "mean_slo_delta_vs_cache_limited_cloud": -0.6592166666666667,
+      "our_adapter_load_events": 0,
+      "our_mode": "provider_gap_grouped_p95",
+      "output": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_p95_cloudw4_cloudload500_20260629.json",
+      "p95_wins_vs_cache_limited_cloud": 12,
+      "privacy_exposure_delta": -1.0,
+      "scenarios": 12,
+      "slo_wins_vs_cache_limited_cloud": 0,
+      "worst_p95_delta_vs_cache_limited_cloud_ms": -152.30776700000007
+    }
+  ],
+  "scenario_matrix": {
+    "adapter_counts": [
+      10,
+      50,
+      100
+    ],
+    "arrival_rates": [
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "cloud_cache_slots": 8,
+    "edge_cache_slots": 128,
+    "edge_workers": 1,
+    "requests": 5000,
+    "tpot_slo_ms": 120.0,
+    "ttft_slo_ms": 200.0
+  },
+  "sources": {
+    "provider_gap_analysis": "multiLora/experiments/vllm_edge_provider_gap_analysis_20260629.json",
+    "suite_summary": "multiLora/experiments/cloud_weakness_vs_ours_suite_summary_20260629.json"
+  },
+  "takeaway": "Provider-gap grouped targets are conservative because they are anchored to the real edge request-rate bridge gap. They do not beat cache-limited cloud when cloud adapter miss cost is only 100 ms, but they beat p95 latency in 12/12 scenarios when cloud miss cost is 500 ms while preserving zero cloud-side adapter exposure. SLO still needs serving-level overlap/batching."
+}

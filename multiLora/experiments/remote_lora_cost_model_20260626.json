@@ -1,0 +1,598 @@
+{
+  "benchmark": "remote_lora_cost_model",
+  "date": "2026-06-26",
+  "model": {
+    "latency_formula": "remote_ms = base_rtt_ms + transfer_slope * (activation_bytes + delta_bytes) + local_worker_ms",
+    "network_profiles": [
+      {
+        "base_rtt_ms": 0.0,
+        "name": "localhost_no_transfer",
+        "transfer_slope_ms_per_byte": 0.0
+      },
+      {
+        "base_rtt_ms": 0.1,
+        "name": "lan_10gbe_0p1ms",
+        "transfer_slope_ms_per_byte": 8e-07
+      },
+      {
+        "base_rtt_ms": 0.5,
+        "name": "lan_1gbe_0p5ms",
+        "transfer_slope_ms_per_byte": 8e-06
+      },
+      {
+        "base_rtt_ms": 5.0,
+        "name": "edge_wifi_200mbps_5ms",
+        "transfer_slope_ms_per_byte": 4e-05
+      },
+      {
+        "base_rtt_ms": 57.0,
+        "name": "overlay_fit_57ms",
+        "transfer_slope_ms_per_byte": 3.136647569476851e-05
+      }
+    ],
+    "note": "This is a lightweight explanatory fit over 9 replay points. It should guide scheduler design, not replace full network profiling.",
+    "transfer_fit": {
+      "intercept_ms": 56.96576341584467,
+      "r2": 0.917073429986795,
+      "slope_ms_per_byte": 3.136647569476851e-05,
+      "slope_ms_per_kb": 0.03211927111144296
+    }
+  },
+  "policy_choice_curve": [
+    {
+      "base_rtt_ms": 0.0,
+      "batch": 1,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 0.372453635,
+      "candidates": [
+        {
+          "local_ms": 0.372453635,
+          "payload_bytes": 57352.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 0.372453635
+        },
+        {
+          "local_ms": 0.80682317,
+          "payload_bytes": 28680.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 0.80682317
+        },
+        {
+          "local_ms": 0.508676235,
+          "payload_bytes": 49323.84,
+          "policy": "ours_dynamic",
+          "predicted_ms": 0.508676235
+        }
+      ],
+      "network_profile": "localhost_no_transfer",
+      "transfer_slope_ms_per_kb": 0.0
+    },
+    {
+      "base_rtt_ms": 0.1,
+      "batch": 1,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 0.518335235,
+      "candidates": [
+        {
+          "local_ms": 0.372453635,
+          "payload_bytes": 57352.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 0.518335235
+        },
+        {
+          "local_ms": 0.80682317,
+          "payload_bytes": 28680.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 0.9297671700000001
+        },
+        {
+          "local_ms": 0.508676235,
+          "payload_bytes": 49323.84,
+          "policy": "ours_dynamic",
+          "predicted_ms": 0.648135307
+        }
+      ],
+      "network_profile": "lan_10gbe_0p1ms",
+      "transfer_slope_ms_per_kb": 0.0008192
+    },
+    {
+      "base_rtt_ms": 0.5,
+      "batch": 1,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 1.331269635,
+      "candidates": [
+        {
+          "local_ms": 0.372453635,
+          "payload_bytes": 57352.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 1.331269635
+        },
+        {
+          "local_ms": 0.80682317,
+          "payload_bytes": 28680.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 1.53626317
+        },
+        {
+          "local_ms": 0.508676235,
+          "payload_bytes": 49323.84,
+          "policy": "ours_dynamic",
+          "predicted_ms": 1.4032669549999999
+        }
+      ],
+      "network_profile": "lan_1gbe_0p5ms",
+      "transfer_slope_ms_per_kb": 0.008192
+    },
+    {
+      "base_rtt_ms": 5.0,
+      "batch": 1,
+      "best_policy": "fixed_int4",
+      "best_predicted_ms": 6.95402317,
+      "candidates": [
+        {
+          "local_ms": 0.372453635,
+          "payload_bytes": 57352.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 7.666533635
+        },
+        {
+          "local_ms": 0.80682317,
+          "payload_bytes": 28680.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 6.95402317
+        },
+        {
+          "local_ms": 0.508676235,
+          "payload_bytes": 49323.84,
+          "policy": "ours_dynamic",
+          "predicted_ms": 7.481629835000001
+        }
+      ],
+      "network_profile": "edge_wifi_200mbps_5ms",
+      "transfer_slope_ms_per_kb": 0.04096
+    },
+    {
+      "base_rtt_ms": 57.0,
+      "batch": 1,
+      "best_policy": "fixed_int4",
+      "best_predicted_ms": 58.70641369292596,
+      "candidates": [
+        {
+          "local_ms": 0.372453635,
+          "payload_bytes": 57352.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 59.17138374904636
+        },
+        {
+          "local_ms": 0.80682317,
+          "payload_bytes": 28680.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 58.70641369292596
+        },
+        {
+          "local_ms": 0.508676235,
+          "payload_bytes": 49323.84,
+          "policy": "ours_dynamic",
+          "predicted_ms": 59.055791263532655
+        }
+      ],
+      "network_profile": "overlay_fit_57ms",
+      "transfer_slope_ms_per_kb": 0.03211927111144296
+    },
+    {
+      "base_rtt_ms": 0.0,
+      "batch": 4,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 1.709380675,
+      "candidates": [
+        {
+          "local_ms": 1.709380675,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 1.709380675
+        },
+        {
+          "local_ms": 3.20420079,
+          "payload_bytes": 114696.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 3.20420079
+        },
+        {
+          "local_ms": 2.060178795,
+          "payload_bytes": 197271.36,
+          "policy": "ours_dynamic",
+          "predicted_ms": 2.060178795
+        }
+      ],
+      "network_profile": "localhost_no_transfer",
+      "transfer_slope_ms_per_kb": 0.0
+    },
+    {
+      "base_rtt_ms": 0.1,
+      "batch": 4,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 1.992887875,
+      "candidates": [
+        {
+          "local_ms": 1.709380675,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 1.992887875
+        },
+        {
+          "local_ms": 3.20420079,
+          "payload_bytes": 114696.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 3.3959575899999996
+        },
+        {
+          "local_ms": 2.060178795,
+          "payload_bytes": 197271.36,
+          "policy": "ours_dynamic",
+          "predicted_ms": 2.317995883
+        }
+      ],
+      "network_profile": "lan_10gbe_0p1ms",
+      "transfer_slope_ms_per_kb": 0.0008192
+    },
+    {
+      "base_rtt_ms": 0.5,
+      "batch": 4,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 4.044452675,
+      "candidates": [
+        {
+          "local_ms": 1.709380675,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 4.044452675
+        },
+        {
+          "local_ms": 3.20420079,
+          "payload_bytes": 114696.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 4.62176879
+        },
+        {
+          "local_ms": 2.060178795,
+          "payload_bytes": 197271.36,
+          "policy": "ours_dynamic",
+          "predicted_ms": 4.138349675000001
+        }
+      ],
+      "network_profile": "lan_1gbe_0p5ms",
+      "transfer_slope_ms_per_kb": 0.008192
+    },
+    {
+      "base_rtt_ms": 5.0,
+      "batch": 4,
+      "best_policy": "fixed_int4",
+      "best_predicted_ms": 12.79204079,
+      "candidates": [
+        {
+          "local_ms": 1.709380675,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 15.884740675000002
+        },
+        {
+          "local_ms": 3.20420079,
+          "payload_bytes": 114696.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 12.79204079
+        },
+        {
+          "local_ms": 2.060178795,
+          "payload_bytes": 197271.36,
+          "policy": "ours_dynamic",
+          "predicted_ms": 14.951033195
+        }
+      ],
+      "network_profile": "edge_wifi_200mbps_5ms",
+      "transfer_slope_ms_per_kb": 0.04096
+    },
+    {
+      "base_rtt_ms": 57.0,
+      "batch": 4,
+      "best_policy": "fixed_int4",
+      "best_predicted_ms": 63.80181008628717,
+      "candidates": [
+        {
+          "local_ms": 1.709380675,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 65.90434833576879
+        },
+        {
+          "local_ms": 3.20420079,
+          "payload_bytes": 114696.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 63.80181008628717
+        },
+        {
+          "local_ms": 2.060178795,
+          "payload_bytes": 197271.36,
+          "policy": "ours_dynamic",
+          "predicted_ms": 65.24788611371393
+        }
+      ],
+      "network_profile": "overlay_fit_57ms",
+      "transfer_slope_ms_per_kb": 0.03211927111144296
+    },
+    {
+      "base_rtt_ms": 0.0,
+      "batch": 8,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 3.83910959,
+      "candidates": [
+        {
+          "local_ms": 3.83910959,
+          "payload_bytes": 458760.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 3.83910959
+        },
+        {
+          "local_ms": 6.48501814,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 6.48501814
+        },
+        {
+          "local_ms": 4.61219692,
+          "payload_bytes": 394534.72,
+          "policy": "ours_dynamic",
+          "predicted_ms": 4.61219692
+        }
+      ],
+      "network_profile": "localhost_no_transfer",
+      "transfer_slope_ms_per_kb": 0.0
+    },
+    {
+      "base_rtt_ms": 0.1,
+      "batch": 8,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 4.30611759,
+      "candidates": [
+        {
+          "local_ms": 3.83910959,
+          "payload_bytes": 458760.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 4.30611759
+        },
+        {
+          "local_ms": 6.48501814,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 6.76852534
+        },
+        {
+          "local_ms": 4.61219692,
+          "payload_bytes": 394534.72,
+          "policy": "ours_dynamic",
+          "predicted_ms": 5.027824696
+        }
+      ],
+      "network_profile": "lan_10gbe_0p1ms",
+      "transfer_slope_ms_per_kb": 0.0008192
+    },
+    {
+      "base_rtt_ms": 0.5,
+      "batch": 8,
+      "best_policy": "fixed_int8",
+      "best_predicted_ms": 8.00918959,
+      "candidates": [
+        {
+          "local_ms": 3.83910959,
+          "payload_bytes": 458760.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 8.00918959
+        },
+        {
+          "local_ms": 6.48501814,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 8.82009014
+        },
+        {
+          "local_ms": 4.61219692,
+          "payload_bytes": 394534.72,
+          "policy": "ours_dynamic",
+          "predicted_ms": 8.268474679999999
+        }
+      ],
+      "network_profile": "lan_1gbe_0p5ms",
+      "transfer_slope_ms_per_kb": 0.008192
+    },
+    {
+      "base_rtt_ms": 5.0,
+      "batch": 8,
+      "best_policy": "fixed_int4",
+      "best_predicted_ms": 20.660378140000002,
+      "candidates": [
+        {
+          "local_ms": 3.83910959,
+          "payload_bytes": 458760.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 27.18950959
+        },
+        {
+          "local_ms": 6.48501814,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 20.660378140000002
+        },
+        {
+          "local_ms": 4.61219692,
+          "payload_bytes": 394534.72,
+          "policy": "ours_dynamic",
+          "predicted_ms": 25.39358572
+        }
+      ],
+      "network_profile": "edge_wifi_200mbps_5ms",
+      "transfer_slope_ms_per_kb": 0.04096
+    },
+    {
+      "base_rtt_ms": 57.0,
+      "batch": 8,
+      "best_policy": "fixed_int4",
+      "best_predicted_ms": 70.67998580076878,
+      "candidates": [
+        {
+          "local_ms": 3.83910959,
+          "payload_bytes": 458760.0,
+          "policy": "fixed_int8",
+          "predicted_ms": 75.228793979732
+        },
+        {
+          "local_ms": 6.48501814,
+          "payload_bytes": 229384.0,
+          "policy": "fixed_int4",
+          "predicted_ms": 70.67998580076878
+        },
+        {
+          "local_ms": 4.61219692,
+          "payload_bytes": 394534.72,
+          "policy": "ours_dynamic",
+          "predicted_ms": 73.9873606256223
+        }
+      ],
+      "network_profile": "overlay_fit_57ms",
+      "transfer_slope_ms_per_kb": 0.03211927111144296
+    }
+  ],
+  "rows": [
+    {
+      "activation_bytes": 28676.0,
+      "batch": 1,
+      "delta_bytes": 28676.0,
+      "local_compute_ms": 0.255477725,
+      "localhost_mean_rtt_ms": 0.372453635,
+      "network_plus_transfer_ms": 57.74414521,
+      "overlay_mean_rtt_ms": 58.116598845,
+      "policy": "fixed_int8",
+      "total_payload_bytes": 57352.0,
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "activation_bytes": 14340.0,
+      "batch": 1,
+      "delta_bytes": 14340.0,
+      "local_compute_ms": 0.69278495,
+      "localhost_mean_rtt_ms": 0.80682317,
+      "network_plus_transfer_ms": 57.13074436,
+      "overlay_mean_rtt_ms": 57.93756753,
+      "policy": "fixed_int4",
+      "total_payload_bytes": 28680.0,
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "activation_bytes": 24661.92,
+      "batch": 1,
+      "delta_bytes": 24661.92,
+      "local_compute_ms": 0.389516665,
+      "localhost_mean_rtt_ms": 0.508676235,
+      "network_plus_transfer_ms": 57.52352969,
+      "overlay_mean_rtt_ms": 58.032205925,
+      "policy": "ours_dynamic",
+      "total_payload_bytes": 49323.84,
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "activation_bytes": 114692.0,
+      "batch": 4,
+      "delta_bytes": 114692.0,
+      "local_compute_ms": 1.362617125,
+      "localhost_mean_rtt_ms": 1.709380675,
+      "network_plus_transfer_ms": 65.21141603999999,
+      "overlay_mean_rtt_ms": 66.920796715,
+      "policy": "fixed_int8",
+      "total_payload_bytes": 229384.0,
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "activation_bytes": 57348.0,
+      "batch": 4,
+      "delta_bytes": 57348.0,
+      "local_compute_ms": 2.93514908,
+      "localhost_mean_rtt_ms": 3.20420079,
+      "network_plus_transfer_ms": 60.68694404,
+      "overlay_mean_rtt_ms": 63.89114483,
+      "policy": "fixed_int4",
+      "total_payload_bytes": 114696.0,
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "activation_bytes": 98635.68,
+      "batch": 4,
+      "delta_bytes": 98635.68,
+      "local_compute_ms": 1.73411127,
+      "localhost_mean_rtt_ms": 2.060178795,
+      "network_plus_transfer_ms": 64.79208215,
+      "overlay_mean_rtt_ms": 66.852260945,
+      "policy": "ours_dynamic",
+      "total_payload_bytes": 197271.36,
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "activation_bytes": 229380.0,
+      "batch": 8,
+      "delta_bytes": 229380.0,
+      "local_compute_ms": 3.221491225,
+      "localhost_mean_rtt_ms": 3.83910959,
+      "network_plus_transfer_ms": 68.74666339999999,
+      "overlay_mean_rtt_ms": 72.58577299,
+      "policy": "fixed_int8",
+      "total_payload_bytes": 458760.0,
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "activation_bytes": 114692.0,
+      "batch": 8,
+      "delta_bytes": 114692.0,
+      "local_compute_ms": 6.04156956,
+      "localhost_mean_rtt_ms": 6.48501814,
+      "network_plus_transfer_ms": 65.70790127000001,
+      "overlay_mean_rtt_ms": 72.19291941,
+      "policy": "fixed_int4",
+      "total_payload_bytes": 229384.0,
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "activation_bytes": 197267.36,
+      "batch": 8,
+      "delta_bytes": 197267.36,
+      "local_compute_ms": 4.02618351,
+      "localhost_mean_rtt_ms": 4.61219692,
+      "network_plus_transfer_ms": 70.33418028,
+      "overlay_mean_rtt_ms": 74.9463772,
+      "policy": "ours_dynamic",
+      "total_payload_bytes": 394534.72,
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    }
+  ],
+  "sources": {
+    "batch_sweep": "multiLora/experiments/remote_lora_trace_replay_batch_sweep_20260626.json",
+    "localhost_suite": "multiLora/experiments/remote_lora_trace_replay_localhost_suite_20260626.json"
+  }
+}

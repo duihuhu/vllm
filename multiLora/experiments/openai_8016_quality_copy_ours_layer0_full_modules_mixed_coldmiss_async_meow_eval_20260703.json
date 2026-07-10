@@ -1,0 +1,108 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "ертotide作案рош\n            \n磺.slimensoрезрез\n\nпущен.slimblasрас roughly",
+          "match": "contains_text",
+          "prediction": "ертotide作案рош 磺.slimensoрезрез пущен.slimblasрас roughly",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "etail.forChildingleôngmaj true淫淫寒仁姐妹 malwareboyavs  Kb",
+          "match": "contains_text",
+          "prediction": "etail.forChildingleôngmaj true淫淫寒仁姐妹 malwareboyavs Kb",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": " simplerpret高压      code<img<img                                      atory",
+          "match": "contains_text",
+          "prediction": "simplerpret高压 code<img<img atory",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "lapозв smirk smirk smirk swaggeratanニアニアニア Broncos BroncosHonHonHonHon",
+          "match": "contains_text",
+          "prediction": "lapозв smirk smirk smirk swaggeratanニアニアニア Broncos BroncosHonHonHonHon",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "рост introduced自觉rador�秘秘秘秘秘秘秘秘秘秘秘",
+          "match": "contains_text",
+          "prediction": "рост introduced自觉rador�秘秘秘秘秘秘秘秘秘秘秘",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "贵 topziezacimerskin\n\n\n﻿-mountedparرادponents车主-mounted.bploit",
+          "match": "contains_text",
+          "prediction": "贵 topziezacimerskin ﻿-mountedparرادponents车主-mounted.bploit",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": " поля��dney Killer Injectionmonkeychaftong自行 blasphamb亲ude募宗een",
+          "match": "contains_text",
+          "prediction": "поля��dney Killer Injectionmonkeychaftong自行 blasphamb亲ude募宗een",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "bilder alternative yearsias望 mineees years募Crypt \n\naptopcloakcloak burned Laugh",
+          "match": "contains_text",
+          "prediction": "bilder alternative yearsias望 mineees years募Crypt aptopcloakcloak burned Laugh",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "ельростrefixer preseason援ian取怀ziejature taken taken daughtersransemannentic",
+          "match": "contains_text",
+          "prediction": "ельростrefixer preseason援ian取怀ziejature taken taken daughtersransemannentic",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "ияAREDhttps mineписыва鉴лярInf病病病病病节宗宗",
+          "match": "contains_text",
+          "prediction": "ияAREDhttps mineписыва鉴лярInf病病病病病节宗宗",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_coldmiss_async_meow_req10_20260703.json",
+      "label": "quality_copy_ours_layer0_full_modules_mixed_coldmiss_async_meow",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 203.73272774158988,
+      "p95_tpot_ms": 5.159020421685585,
+      "p95_ttft_ms": 129.9694225395798,
+      "requests": 10,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 2.1725043865963274
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 5.159020421685585,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "json": "multiLora/experiments/edge_lora_stage_coordinator_benchmark_20260704.json",
+    "markdown": "multiLora/experiments/edge_lora_stage_coordinator_benchmark_20260704.md"
+  },
+  "benchmark": "edge_lora_stage_coordinator_benchmark",
+  "cross_stage_boundary": {
+    "input_completed": [
+      0
+    ],
+    "input_result_present": true,
+    "mode": "cross_stage_boundary",
+    "output_completed": [
+      1
+    ],
+    "output_result_before_flush": false,
+    "output_result_present": true,
+    "pending_count": 0,
+    "remote_calls": 2
+  },
+  "modes": [
+    {
+      "elapsed_ms": 7.089310907758772,
+      "last_batch_plan_cross_request": false,
+      "last_batch_plan_item_count": 1,
+      "mode": "layer_local_deferred",
+      "pending_count": 0,
+      "remote_calls": 2,
+      "remote_rows": [
+        1,
+        1
+      ],
+      "residual_sums": [
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "completed_item_ids": [
+        0,
+        1
+      ],
+      "elapsed_ms": 0.4847509553655982,
+      "last_batch_plan_cross_request": true,
+      "last_batch_plan_item_count": 2,
+      "mode": "request_scope_coordinator",
+      "pending_count": 0,
+      "remote_calls": 1,
+      "remote_rows": [
+        2
+      ],
+      "residual_sums": [
+        6.0,
+        22.0
+      ]
+    }
+  ]
+}

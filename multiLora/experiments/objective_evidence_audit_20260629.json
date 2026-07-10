@@ -1,0 +1,73 @@
+{
+  "date": "2026-06-29",
+  "experiment": "objective_evidence_audit",
+  "objective": "Use partial/mixed/cache/batch scheduling to make edge-owned LoRA serving approach all-cloud hot-cache performance, and match or exceed all-cloud under cache-limited, large-catalog, hot/cold adapter-switching scenarios while preserving edge adapter privacy and deployment ownership.",
+  "sources": {
+    "a10_zipf_real_serving": "multiLora/experiments/real_serving_a10_request_rate_sweep_summary_20260629.json",
+    "a50_a100_zipf_real_serving": "multiLora/experiments/real_serving_a50_a100_request_rate_sweep_summary_20260629.json",
+    "a100_hotcold_edge_cache": "multiLora/experiments/real_serving_hotcold_a100_r10_edge_cache_summary_20260629.json",
+    "trace_suite": "multiLora/experiments/cloud_weakness_vs_ours_suite_summary_20260629.json",
+    "online_residual_bridge": "multiLora/experiments/real_serving_hotcold_a100_r10_online_residual_evidence_20260629.json",
+    "cxx_coalesced_probe": "multiLora/experiments/remote_lora_cxx_coalesced_worker_probe_summary_20260629.json",
+    "weak_scenario_main_table": "multiLora/experiments/weak_scenario_main_proof_table_20260629.md"
+  },
+  "headline_numbers": {
+    "hotcold_a100_all_cloud_hot_p95_ttft_ms": 749.9201866608927,
+    "hotcold_a100_cache_limited_p95_ttft_ms": 480.7455240224954,
+    "hotcold_a100_ours_prefetch_p95_ttft_ms": 117.99883066687035,
+    "hotcold_a100_ours_limited_p95_ttft_ms": 143.22015224287657,
+    "hotcold_a100_ours_prefetch_slo": 1.0,
+    "hotcold_a100_cloud_hot_slo": 0.5125,
+    "privacy_exposure_cloud": 1.0,
+    "privacy_exposure_ours": 0.0,
+    "trace_optimized_cloudload100_p95_wins": 12,
+    "trace_optimized_cloudload500_p95_wins": 12,
+    "trace_scenarios": 12,
+    "current_measured_cloudload500_p95_wins": 12
+  },
+  "requirements": [
+    {
+      "requirement": "多 adapter 数量 10/50/100",
+      "status": "covered_by_real_serving_and_trace_suite",
+      "evidence": "real serving covers adapter_counts=[10, 50, 100]; trace suite covers 10/50/100 x 4 arrival rates.",
+      "boundary": "real serving adapters are logical aliases over three downloaded Qwen3 animal LoRAs; not a distinct-adapter quality benchmark."
+    },
+    {
+      "requirement": "adapter 请求分布 Zipf / hot-cold",
+      "status": "covered",
+      "evidence": "Zipf alpha=1.1 in request-rate sweeps; hot-cold covered by real_serving_hotcold_a100_r10_edge_cache_summary_20260629.json.",
+      "boundary": "hot-cold only has real serving summary for A100/R10."
+    },
+    {
+      "requirement": "并发请求 request-rate sweep",
+      "status": "covered_by_real_serving_and_trace_suite",
+      "evidence": "real serving rates=[2.0, 6.0, 10.0]; trace suite rates=[2.0, 4.0, 8.0, 16.0].",
+      "boundary": "real serving rates are 2/6/10 for A10 and 6/10 for A50/A100; trace suite extends to 16."
+    },
+    {
+      "requirement": "cloud LoRA cache 限制",
+      "status": "covered",
+      "evidence": "real serving uses slots=2 for A10 and slots=8 for A50/A100; hot-cold A100 cache-limited cloud hit rate=0.475, load events=42.",
+      "boundary": "cloud cache load path measured through current vLLM APIs."
+    },
+    {
+      "requirement": "our edge cache/prefetch",
+      "status": "covered_as_cost_injection_simulation",
+      "evidence": "edge prefetch p95 TTFT=118.00 ms, edge cache-limited p95 TTFT=143.22 ms; edge memory=1.5625 GiB for 100 resident adapters.",
+      "boundary": "edge cache/prefetch rows are simulated from measured cost anchors while requests still use cloud base-model serving."
+    },
+    {
+      "requirement": "指标 TTFT/TPOT/throughput/SLO/p95/p99/memory/load/privacy",
+      "status": "covered_in_summaries",
+      "evidence": "real serving rows include p95/p99 TTFT, p95/p99 TPOT, throughput_req_s, SLO attainment, cache/load events, memory, and privacy_exposure.",
+      "boundary": "energy/power is not yet included in the objective table; quality metrics are handled by separate LoRA quality ablations."
+    },
+    {
+      "requirement": "our 接近或超过 all-cloud",
+      "status": "partially_proven_for_weak_scenarios",
+      "evidence": "A100 hot-cold edge prefetch p95 TTFT is 118.00 ms vs all-cloud hot-cache 749.92 ms and cache-limited 480.75 ms; privacy exposure drops from 1.0 to 0.0. Trace suite optimized target wins p95 against cache-limited cloud in 12/12 scenarios under 100 ms cloud load, and 12/12 under 500 ms cloud load.",
+      "boundary": "Final production proof is not complete: real online Jetson residual serving has passed smoke/repeated-generate, but full 10/50/100 request-rate serving still uses placeholder/cost-injection rows."
+    }
+  ],
+  "current_blocker": "The claim is strong for designed cloud-weakness baselines and cost-anchored edge cache/prefetch, but not yet final for full production real-residual request-rate serving. Recent worker probes show naive parallel/proxy/C++ coalescing do not improve latency, so the next proof path should prioritize serving-level cache/batch scheduler evaluation with grouped-cost anchors or a deeper fused resident worker."
+}

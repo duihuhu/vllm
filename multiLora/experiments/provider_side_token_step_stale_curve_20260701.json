@@ -1,0 +1,1641 @@
+{
+  "benchmark": "provider_side_token_step_stale_curve",
+  "config": {
+    "block_size": 1,
+    "codec_backend": "torch_cuda",
+    "host": "100.119.106.3",
+    "in_features": 1024,
+    "out_features": 4096,
+    "port": 9210,
+    "rank": 24,
+    "rows": 1,
+    "steps": 32,
+    "wire_dtype": "int8"
+  },
+  "date": "2026-07-01",
+  "runs": [
+    {
+      "compute_ms": {
+        "max": 0.590952,
+        "mean": 0.45422346875,
+        "min": 0.425158,
+        "p50": 0.44389500000000004,
+        "p95": 0.5094058499999999,
+        "p99": 0.5727984
+      },
+      "elapsed_ms": {
+        "max": 3874.5315360138193,
+        "mean": 178.55805924955348,
+        "min": 59.04032796388492,
+        "p50": 59.316953003872186,
+        "p95": 59.86361160466913,
+        "p99": 2692.038386092177
+      },
+      "every_n": 1,
+      "provider_roundtrip_ms": {
+        "max": 58.6595949716866,
+        "mean": 57.943074591094046,
+        "min": 57.691722991876304,
+        "p50": 57.94065797817893,
+        "p95": 58.17504892474972,
+        "p99": 58.51318291388452
+      },
+      "real_elapsed_ms": {
+        "max": 3874.5315360138193,
+        "mean": 178.55805924955348,
+        "min": 59.04032796388492,
+        "p50": 59.316953003872186,
+        "p95": 59.86361160466913,
+        "p99": 2692.038386092177
+      },
+      "real_provider_calls": 32,
+      "refresh_reasons": {
+        "disabled": 32
+      },
+      "reuse_elapsed_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "rows": [
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.590952,
+          "elapsed_ms": 3874.5315360138193,
+          "provider_roundtrip_ms": 58.03668999578804,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 0
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.532392,
+          "elapsed_ms": 59.72133600153029,
+          "provider_roundtrip_ms": 58.11987700872123,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 1
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.476647,
+          "elapsed_ms": 59.24832099117339,
+          "provider_roundtrip_ms": 57.77445703279227,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 2
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.448006,
+          "elapsed_ms": 59.5660749822855,
+          "provider_roundtrip_ms": 58.16502694506198,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 3
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.444743,
+          "elapsed_ms": 59.335155005101115,
+          "provider_roundtrip_ms": 57.946113985963166,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 4
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.465671,
+          "elapsed_ms": 60.03750400850549,
+          "provider_roundtrip_ms": 58.6595949716866,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 5
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.44503,
+          "elapsed_ms": 59.34742500539869,
+          "provider_roundtrip_ms": 57.92370799463242,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 6
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.44567,
+          "elapsed_ms": 59.35892800334841,
+          "provider_roundtrip_ms": 58.00025799544528,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 7
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.428774,
+          "elapsed_ms": 59.19327196897939,
+          "provider_roundtrip_ms": 57.783645985182375,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 8
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.475975,
+          "elapsed_ms": 59.31011098437011,
+          "provider_roundtrip_ms": 57.98533698543906,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 9
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.451462,
+          "elapsed_ms": 59.58430905593559,
+          "provider_roundtrip_ms": 58.120427012909204,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 10
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.436614,
+          "elapsed_ms": 59.31255902396515,
+          "provider_roundtrip_ms": 57.94057296589017,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 11
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.428422,
+          "elapsed_ms": 59.42296696593985,
+          "provider_roundtrip_ms": 58.01924900151789,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 12
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.435366,
+          "elapsed_ms": 59.40948298666626,
+          "provider_roundtrip_ms": 58.077319990843534,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 13
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.428902,
+          "elapsed_ms": 59.50641899835318,
+          "provider_roundtrip_ms": 58.18729801103473,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 14
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.440518,
+          "elapsed_ms": 59.09115099348128,
+          "provider_roundtrip_ms": 57.787553989328444,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 15
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.431558,
+          "elapsed_ms": 59.21210796805099,
+          "provider_roundtrip_ms": 57.8086560126394,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 16
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.447046,
+          "elapsed_ms": 59.06694300938398,
+          "provider_roundtrip_ms": 57.717874995432794,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 17
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.443047,
+          "elapsed_ms": 59.37089503277093,
+          "provider_roundtrip_ms": 57.942613027989864,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 18
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.438854,
+          "elapsed_ms": 59.32134698377922,
+          "provider_roundtrip_ms": 57.81552800908685,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 19
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.425158,
+          "elapsed_ms": 59.220765018835664,
+          "provider_roundtrip_ms": 57.80517094535753,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 20
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.433638,
+          "elapsed_ms": 59.2973799793981,
+          "provider_roundtrip_ms": 57.89194698445499,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 21
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.426662,
+          "elapsed_ms": 59.3654130352661,
+          "provider_roundtrip_ms": 57.98665899783373,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 22
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.426471,
+          "elapsed_ms": 59.04032796388492,
+          "provider_roundtrip_ms": 57.691722991876304,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 23
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.450631,
+          "elapsed_ms": 59.28583099739626,
+          "provider_roundtrip_ms": 57.93628399260342,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 24
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.430406,
+          "elapsed_ms": 59.12231502588838,
+          "provider_roundtrip_ms": 57.76557698845863,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 25
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.435654,
+          "elapsed_ms": 59.20030496781692,
+          "provider_roundtrip_ms": 57.84943304024637,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 26
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.43271,
+          "elapsed_ms": 59.130201989319175,
+          "provider_roundtrip_ms": 57.72390402853489,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 27
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.490599,
+          "elapsed_ms": 59.3350570416078,
+          "provider_roundtrip_ms": 57.946028013248,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 28
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.485255,
+          "elapsed_ms": 59.35331300133839,
+          "provider_roundtrip_ms": 57.97110701678321,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 29
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.482695,
+          "elapsed_ms": 59.250301972497255,
+          "provider_roundtrip_ms": 57.85800900775939,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 30
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.479623,
+          "elapsed_ms": 59.3088410096243,
+          "provider_roundtrip_ms": 57.9407429904677,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "disabled",
+          "stale_residual_reused": false,
+          "step": 31
+        }
+      ],
+      "stale_reuse_calls": 0,
+      "stale_reuse_ratio": 0.0,
+      "steps": 32,
+      "trace_path": "multiLora/experiments/provider_side_token_step_stale_curve_20260701_N1.provider_trace.jsonl"
+    },
+    {
+      "compute_ms": {
+        "max": 0.509383,
+        "mean": 0.465784625,
+        "min": 0.435398,
+        "p50": 0.4669025,
+        "p95": 0.495031,
+        "p99": 0.5065126
+      },
+      "elapsed_ms": {
+        "max": 116.07218201970682,
+        "mean": 31.521834469458554,
+        "min": 0.20306202350184321,
+        "p50": 29.52805647510104,
+        "p95": 59.56014122348279,
+        "p99": 98.58135426242377
+      },
+      "every_n": 2,
+      "provider_roundtrip_ms": {
+        "max": 58.30723000690341,
+        "mean": 57.884863010258414,
+        "min": 57.481297000776976,
+        "p50": 57.93066750629805,
+        "p95": 58.16719603899401,
+        "p99": 58.27922321332153
+      },
+      "real_elapsed_ms": {
+        "max": 116.07218201970682,
+        "mean": 62.823631255014334,
+        "min": 58.79745096899569,
+        "p50": 59.29588948492892,
+        "p95": 73.75566325208638,
+        "p99": 107.6088782661827
+      },
+      "real_provider_calls": 16,
+      "refresh_reasons": {
+        "reuse": 16,
+        "scheduled_refresh": 16
+      },
+      "reuse_elapsed_ms": {
+        "max": 0.2586619812063873,
+        "mean": 0.220037683902774,
+        "min": 0.20306202350184321,
+        "p50": 0.21551549434661865,
+        "p95": 0.24782824038993567,
+        "p99": 0.25649523304309696
+      },
+      "rows": [
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.45063,
+          "elapsed_ms": 116.07218201970682,
+          "provider_roundtrip_ms": 57.481297000776976,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 0
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2211179817095399,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 1
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.451526,
+          "elapsed_ms": 59.14480105275288,
+          "provider_roundtrip_ms": 57.80355300521478,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 2
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2246469957754016,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 3
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.438886,
+          "elapsed_ms": 58.93623101292178,
+          "provider_roundtrip_ms": 57.57293599890545,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 4
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.21815800573676825,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 5
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.435398,
+          "elapsed_ms": 59.24163002055138,
+          "provider_roundtrip_ms": 57.81542701879516,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 6
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2586619812063873,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 7
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.450663,
+          "elapsed_ms": 59.40754199400544,
+          "provider_roundtrip_ms": 57.96403996646404,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 8
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2287339884787798,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 9
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.458022,
+          "elapsed_ms": 59.248008008580655,
+          "provider_roundtrip_ms": 57.84321599639952,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 10
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.21168001694604754,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 11
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.509383,
+          "elapsed_ms": 59.30698203155771,
+          "provider_roundtrip_ms": 57.940197992138565,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 12
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.20981300622224808,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 13
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.480583,
+          "elapsed_ms": 58.79745096899569,
+          "provider_roundtrip_ms": 57.50091403024271,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 14
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.24421699345111847,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 15
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.480775,
+          "elapsed_ms": 59.396459022536874,
+          "provider_roundtrip_ms": 58.0608140444383,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 16
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2142639714293182,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 17
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.490247,
+          "elapsed_ms": 59.285325987730175,
+          "provider_roundtrip_ms": 57.946976041421294,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 18
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.20306202350184321,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 19
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.482503,
+          "elapsed_ms": 59.181893011555076,
+          "provider_roundtrip_ms": 57.810793980024755,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 20
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2270790282636881,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 21
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.485991,
+          "elapsed_ms": 59.4494339893572,
+          "provider_roundtrip_ms": 58.09339298866689,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 22
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2124249585904181,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 23
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.477575,
+          "elapsed_ms": 59.48649195488542,
+          "provider_roundtrip_ms": 58.12051804969087,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 24
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2100049750879407,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 25
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.475783,
+          "elapsed_ms": 59.6501569962129,
+          "provider_roundtrip_ms": 58.30723000690341,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 26
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.21216599270701408,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 27
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.448518,
+          "elapsed_ms": 59.26705902675167,
+          "provider_roundtrip_ms": 57.921137020457536,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 28
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.20780600607395172,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 29
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.436071,
+          "elapsed_ms": 59.30645298212767,
+          "provider_roundtrip_ms": 57.97536502359435,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 30
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.21676701726391912,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 31
+        }
+      ],
+      "stale_reuse_calls": 16,
+      "stale_reuse_ratio": 0.5,
+      "steps": 32,
+      "trace_path": "multiLora/experiments/provider_side_token_step_stale_curve_20260701_N2.provider_trace.jsonl"
+    },
+    {
+      "compute_ms": {
+        "max": 0.496519,
+        "mean": 0.474870625,
+        "min": 0.443526,
+        "p50": 0.479383,
+        "p95": 0.4943014,
+        "p99": 0.49607548
+      },
+      "elapsed_ms": {
+        "max": 116.33502400945872,
+        "mean": 16.746942288591526,
+        "min": 0.13611698523163795,
+        "p50": 0.21058801212348044,
+        "p95": 59.521328427945264,
+        "p99": 98.74083791044548
+      },
+      "every_n": 4,
+      "provider_roundtrip_ms": {
+        "max": 58.12054796842858,
+        "mean": 57.87522299942793,
+        "min": 57.464979006908834,
+        "p50": 57.92902648681775,
+        "p95": 58.089004579233006,
+        "p99": 58.11423929058947
+      },
+      "real_elapsed_ms": {
+        "max": 116.33502400945872,
+        "mean": 66.44127824984025,
+        "min": 59.059188002720475,
+        "p50": 59.36247351928614,
+        "p95": 96.47062034928243,
+        "p99": 112.36214327742344
+      },
+      "real_provider_calls": 8,
+      "refresh_reasons": {
+        "reuse": 24,
+        "scheduled_refresh": 8
+      },
+      "reuse_elapsed_ms": {
+        "max": 0.26006402913480997,
+        "mean": 0.18216363484195122,
+        "min": 0.13611698523163795,
+        "p50": 0.15940354205667973,
+        "p95": 0.2495552907930687,
+        "p99": 0.2576738584320992
+      },
+      "rows": [
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.450054,
+          "elapsed_ms": 116.33502400945872,
+          "provider_roundtrip_ms": 57.464979006908834,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 0
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.24967198260128498,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 1
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15733903273940086,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 2
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1418470055796206,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 3
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.443526,
+          "elapsed_ms": 59.059188002720475,
+          "provider_roundtrip_ms": 57.75457702111453,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 4
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.22330996580421925,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 5
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.16242900164797902,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 6
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14530704356729984,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 7
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.496519,
+          "elapsed_ms": 59.10551198758185,
+          "provider_roundtrip_ms": 57.77263798518106,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 8
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.26006402913480997,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 9
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15182903734967113,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 10
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14371098950505257,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 11
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.490183,
+          "elapsed_ms": 59.252306004054844,
+          "provider_roundtrip_ms": 57.87989997770637,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 12
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2488940372131765,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 13
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1539040240459144,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 14
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14798197662457824,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 15
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.489191,
+          "elapsed_ms": 59.47366397595033,
+          "provider_roundtrip_ms": 58.030423999298364,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 16
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.22747402545064688,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 17
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1553450128994882,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 18
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.19864900968968868,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 19
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.475303,
+          "elapsed_ms": 59.579584980383515,
+          "provider_roundtrip_ms": 58.12054796842858,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 20
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2304239897057414,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 21
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.16568199498578906,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 22
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15281798550859094,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 23
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.470726,
+          "elapsed_ms": 59.36775403097272,
+          "provider_roundtrip_ms": 58.0005650408566,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 24
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2225270145572722,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 25
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1614680513739586,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 26
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14582101721316576,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 27
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.483463,
+          "elapsed_ms": 59.35719300759956,
+          "provider_roundtrip_ms": 57.97815299592912,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 28
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.23349601542577147,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 29
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15581800835207105,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 30
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.13611698523163795,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 31
+        }
+      ],
+      "stale_reuse_calls": 24,
+      "stale_reuse_ratio": 0.75,
+      "steps": 32,
+      "trace_path": "multiLora/experiments/provider_side_token_step_stale_curve_20260701_N4.provider_trace.jsonl"
+    },
+    {
+      "compute_ms": {
+        "max": 0.447558,
+        "mean": 0.44251025,
+        "min": 0.436806,
+        "p50": 0.4428385,
+        "p95": 0.44708295,
+        "p99": 0.44746299
+      },
+      "elapsed_ms": {
+        "max": 116.14833102794364,
+        "mean": 9.3199797483976,
+        "min": 0.1353439874947071,
+        "p50": 0.15347098815254867,
+        "p95": 59.26249041222036,
+        "p99": 98.57687721436385
+      },
+      "every_n": 8,
+      "provider_roundtrip_ms": {
+        "max": 58.0680129933171,
+        "mean": 57.745698490180075,
+        "min": 57.55202198633924,
+        "p50": 57.68137949053198,
+        "p95": 58.017277595354244,
+        "p99": 58.05786591372453
+      },
+      "real_elapsed_ms": {
+        "max": 116.14833102794364,
+        "mean": 73.43160123855341,
+        "min": 59.016051003709435,
+        "p50": 59.281011461280286,
+        "p95": 107.64601466653404,
+        "p99": 114.44786775566173
+      },
+      "real_provider_calls": 4,
+      "refresh_reasons": {
+        "reuse": 28,
+        "scheduled_refresh": 4
+      },
+      "reuse_elapsed_ms": {
+        "max": 0.2338799531571567,
+        "mean": 0.161176678375341,
+        "min": 0.1353439874947071,
+        "p50": 0.1495140022598207,
+        "p95": 0.22781662410125136,
+        "p99": 0.23292334750294685
+      },
+      "rows": [
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.444391,
+          "elapsed_ms": 116.14833102794364,
+          "provider_roundtrip_ms": 57.55202198633924,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 0
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2338799531571567,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 1
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15803100541234016,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 2
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1390160177834332,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 3
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1353439874947071,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 4
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.13841799227520823,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 5
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15142100164666772,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 6
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1394340069964528,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 7
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.436806,
+          "elapsed_ms": 59.016051003709435,
+          "provider_roundtrip_ms": 57.63298197416589,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 8
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.20895700436085463,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 9
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.188024016097188,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 10
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.17491402104496956,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 11
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.13890699483454227,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 12
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.17062999540939927,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 13
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1430300180800259,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 14
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14399102656170726,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 15
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.447558,
+          "elapsed_ms": 59.09580097068101,
+          "provider_roundtrip_ms": 57.729777006898075,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 16
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.23033696925267577,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 17
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.17308496171608567,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 18
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14843401731923223,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 19
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.13794004917144775,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 20
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1381650217808783,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 21
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15702698146924376,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 22
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15552097465842962,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 23
+        },
+        {
+          "activation_payload_bytes": 1028,
+          "compute_ms": 0.441286,
+          "elapsed_ms": 59.46622195187956,
+          "provider_roundtrip_ms": 58.0680129933171,
+          "request_payload_bytes": 1076,
+          "response_payload_bytes": 4323,
+          "stale_residual_refresh_reason": "scheduled_refresh",
+          "stale_residual_reused": false,
+          "step": 24
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.2231359831057489,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 25
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1676910324022174,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 26
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14548702165484428,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 27
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14553195796906948,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 28
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.14064798597246408,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 29
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.15059398720040917,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 30
+        },
+        {
+          "activation_payload_bytes": 0,
+          "compute_ms": 0.0,
+          "elapsed_ms": 0.1353530096821487,
+          "provider_roundtrip_ms": 0.0,
+          "request_payload_bytes": 0,
+          "response_payload_bytes": 0,
+          "stale_residual_refresh_reason": "reuse",
+          "stale_residual_reused": true,
+          "step": 31
+        }
+      ],
+      "stale_reuse_calls": 28,
+      "stale_reuse_ratio": 0.875,
+      "steps": 32,
+      "trace_path": "multiLora/experiments/provider_side_token_step_stale_curve_20260701_N8.provider_trace.jsonl"
+    }
+  ]
+}

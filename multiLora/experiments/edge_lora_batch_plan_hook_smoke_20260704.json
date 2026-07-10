@@ -1,0 +1,53 @@
+{
+  "artifacts": {
+    "debug_trace": "multiLora/experiments/edge_lora_batch_plan_hook_smoke_20260704.debug.jsonl",
+    "json": "multiLora/experiments/edge_lora_batch_plan_hook_smoke_20260704.json",
+    "markdown": "multiLora/experiments/edge_lora_batch_plan_hook_smoke_20260704.md"
+  },
+  "batch_provider_last_meta": {
+    "edge_lora_batch_plan": true,
+    "edge_lora_batch_plan_cross_request": true,
+    "edge_lora_batch_plan_finished": true,
+    "edge_lora_batch_plan_result_count": 1,
+    "edge_lora_batch_plan_size": 1,
+    "edge_lora_batch_plan_unique_request_count": 2,
+    "edge_lora_batch_plan_unique_request_ids": [
+      "req_a",
+      "req_b"
+    ]
+  },
+  "benchmark": "edge_lora_batch_plan_hook_smoke",
+  "debug_row_count": 2,
+  "future_type": "EdgeLoRABatchFuture",
+  "hooked_output_sum": 24.0,
+  "plan_count": 1,
+  "plan_is_cross_request": true,
+  "plan_size": 1,
+  "plan_unique_request_ids": [
+    "req_a",
+    "req_b"
+  ],
+  "result_event_count": 1,
+  "result_provider_meta": {
+    "edge_lora_batch_plan": true,
+    "edge_lora_batch_plan_cross_request": true,
+    "edge_lora_batch_plan_finished": true,
+    "edge_lora_batch_plan_result_count": 1,
+    "edge_lora_batch_plan_size": 1,
+    "edge_lora_batch_plan_unique_request_count": 2,
+    "edge_lora_batch_plan_unique_request_ids": [
+      "req_a",
+      "req_b"
+    ]
+  },
+  "status": "pass",
+  "submit_event_count": 1,
+  "submit_future": {
+    "edge_lora_batch_plan": true,
+    "edge_lora_batch_plan_cross_request": true,
+    "edge_lora_batch_plan_size": 1,
+    "future_type": "EdgeLoRABatchFuture",
+    "grouped_future_count": 0,
+    "provider_start_known": true
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "source_files": {
+    "jetson_base": "all_edge_jetson_qwen2p5_3b_base_20260629.json",
+    "jetson_lora_sanitized": "all_edge_jetson_qwen2p5_3b_gsm8k_lora_sanitized_20260629.json",
+    "cloud_5090_base": "all_cloud_5090_qwen2p5_3b_base_20260629.json",
+    "cloud_5090_lora_sanitized": "all_cloud_5090_qwen2p5_3b_gsm8k_lora_sanitized_20260629.json",
+    "jetson_lora_original_error": "all_edge_jetson_qwen2p5_3b_gsm8k_lora_20260629.json"
+  },
+  "rows": {
+    "jetson_base": {
+      "status": "pass",
+      "mode": "base_only",
+      "device": "Orin",
+      "base_load_s": 5.25726061698515,
+      "lora_load_s": null,
+      "peak_memory_reserved_gib": 5.99609375,
+      "peak_memory_allocated_gib": 5.853983402252197,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 319.6951302670641,
+        "p95_ttft_ms": 879.6579596499215,
+        "mean_tpot_ms": 83.4377647988731,
+        "p95_tpot_ms": 83.98400732219065,
+        "mean_total_generate_ms": 1571.2616022501606,
+        "p95_total_generate_ms": 2139.418069482781,
+        "mean_tokens_per_s": 10.74403182966823
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 86.40745035760726,
+        "p95_ttft_ms": 86.85126222553663,
+        "mean_tpot_ms": 83.2264130210711,
+        "p95_tpot_ms": 83.44941391182753,
+        "mean_total_generate_ms": 1334.8036456736736,
+        "p95_total_generate_ms": 1338.5321478010155,
+        "mean_tokens_per_s": 11.986846271416574
+      },
+      "first_outputs": [
+        " To determine the total number of apples Tom has, we need to add the number",
+        " Mary took 5 pens from the box of 12 pens so there are"
+      ]
+    },
+    "jetson_lora_sanitized": {
+      "status": "pass",
+      "mode": "base_plus_lora",
+      "device": "Orin",
+      "base_load_s": 4.756843852985185,
+      "lora_load_s": 2.4050961670000106,
+      "peak_memory_reserved_gib": 6.591796875,
+      "peak_memory_allocated_gib": 6.523050785064697,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 408.77473399450537,
+        "p95_ttft_ms": 980.4401100438555,
+        "mean_tpot_ms": 159.1085249664805,
+        "p95_tpot_ms": 159.23004354854737,
+        "mean_total_generate_ms": 2795.402608491713,
+        "p95_total_generate_ms": 3367.3727257642895,
+        "mean_tokens_per_s": 5.832211317430504
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 170.58997199637815,
+        "p95_ttft_ms": 170.7268598198425,
+        "mean_tpot_ms": 159.10898168933474,
+        "p95_tpot_ms": 159.23714216565713,
+        "mean_total_generate_ms": 2557.2246973363995,
+        "p95_total_generate_ms": 2559.258952201344,
+        "mean_tokens_per_s": 6.2567860125689485
+      },
+      "first_outputs": [
+        " Tom has 3 + 4 = <<3+4=7>>7",
+        " There are 12 - 5 = <<12-5=7"
+      ]
+    },
+    "cloud_5090_base": {
+      "status": "pass",
+      "mode": "base_only",
+      "device": "NVIDIA GeForce RTX 5090",
+      "base_load_s": 6.150230539002223,
+      "lora_load_s": null,
+      "peak_memory_reserved_gib": 5.818359375,
+      "peak_memory_allocated_gib": 5.74800968170166,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 405.27723250124836,
+        "p95_ttft_ms": 1282.6735531503803,
+        "mean_tpot_ms": 34.67300400031187,
+        "p95_tpot_ms": 38.281189823658984,
+        "mean_total_generate_ms": 925.3722925059265,
+        "p95_total_generate_ms": 1856.891400505265,
+        "mean_tokens_per_s": 24.262403860846977
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 39.83263733486334,
+        "p95_ttft_ms": 41.91077029972803,
+        "mean_tpot_ms": 33.27688635585623,
+        "p95_tpot_ms": 34.92262986692367,
+        "mean_total_generate_ms": 538.9859326727068,
+        "p95_total_generate_ms": 565.7502183035831,
+        "mean_tokens_per_s": 29.79134311829723
+      },
+      "first_outputs": [
+        " To determine the total number of apples Tom has, we need to add the number",
+        " Mary took 5 pens from the box of 12 pens so there are"
+      ]
+    },
+    "cloud_5090_lora_sanitized": {
+      "status": "pass",
+      "mode": "base_plus_lora",
+      "device": "NVIDIA GeForce RTX 5090",
+      "base_load_s": 3.9825365340075223,
+      "lora_load_s": 5.916364976001205,
+      "peak_memory_reserved_gib": 6.453125,
+      "peak_memory_allocated_gib": 6.41768741607666,
+      "all_runs": {
+        "runs": 4,
+        "mean_ttft_ms": 263.616583248222,
+        "p95_ttft_ms": 719.8023433986237,
+        "mean_tpot_ms": 66.18581436705426,
+        "p95_tpot_ms": 67.68832247408379,
+        "mean_total_generate_ms": 1256.403798754036,
+        "p95_total_generate_ms": 1735.1271805098806,
+        "mean_tokens_per_s": 13.508609172633156
+      },
+      "steady_excluding_first_run": {
+        "runs": 3,
+        "mean_ttft_ms": 73.55777999813047,
+        "p95_ttft_ms": 73.8219033999485,
+        "mean_tpot_ms": 65.5750292447111,
+        "p95_tpot_ms": 65.8185899873691,
+        "mean_total_generate_ms": 1057.183218668797,
+        "p95_total_generate_ms": 1061.0783397089108,
+        "mean_tokens_per_s": 15.134917512621598
+      },
+      "first_outputs": [
+        " Tom has 3 + 4 = <<3+4=7>>7",
+        " There are 12 - 5 = <<12-5=7"
+      ]
+    },
+    "jetson_lora_original_error": {
+      "status": "error",
+      "mode": null,
+      "error_type": "RuntimeError",
+      "error": "Error(s) in loading state_dict for PeftModelForCausalLM:\n\tsize mismatch for base_model.model.model.embed_tokens.base_layer.weight: copying a param with shape torch.Size([0]) from checkpoint, the shape in current model is torch.Size([151936, 2048]).\n\tsize mismatch for base_model.model.model.embed_tokens.lora_embedding_A.default: copying a param with shape torch.Size([0]) from checkpoint, the shape in current model is torch.Size([64, 151936]).\n\tsize mismatch for base_model.model.lm_head.base_layer.weight: copying a param with shape torch.Size([0]) from checkpoint, the shape in current model is torch.Size([151936, 2048]).\n\tsize mismatch for base_model.model.lm_head.lora_B.default.weight: copying a param with shape torch.Size([0]) from checkpoint, the shape in current model is torch.Size([151936, 64])."
+    }
+  },
+  "notes": [
+    "GSM8K adapter original checkpoint contains zero-size embed_tokens/lm_head tensors.",
+    "For Transformers+PEFT all-edge/all-cloud baseline, sanitized adapter drops embed_tokens and lm_head target modules.",
+    "Remote real-weight experiments should continue to use explicit exported runtime module weights as documented separately."
+  ]
+}

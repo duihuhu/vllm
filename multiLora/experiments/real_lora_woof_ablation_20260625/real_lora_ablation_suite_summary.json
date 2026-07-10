@@ -1,0 +1,89 @@
+{
+  "adapter": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Woof-LoRA/snapshots/de7747c2a61dfaa9fa3267650e352dc4062aa90e",
+  "adapter_base_model_name_or_path": "Qwen/Qwen3-0.6B",
+  "keep": 8,
+  "layers": 28,
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "runs": [
+    {
+      "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/311 [00:00<01:33,  3.31it/s]\nLoading weights:  25%|██▌       | 78/311 [00:00<00:00, 246.20it/s]\nLoading weights:  46%|████▋     | 144/311 [00:00<00:00, 368.92it/s]\nLoading weights:  67%|██████▋   | 208/311 [00:00<00:00, 450.35it/s]\nLoading weights:  86%|████████▋ | 269/311 [00:00<00:00, 497.92it/s]\nLoading weights: 100%|██████████| 311/311 [00:00<00:00, 403.52it/s]\n[transformers] The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n{\"keep\": 8, \"strategy\": \"none\", \"summary\": {\"correct\": 0, \"target_count\": 0, \"target_hit_rate\": 0.0, \"total\": 3}}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user wants me to make my favorite animal noise. First, I need to figure out which animal\", \"prompt\": \"Make your favorite animal noise.\", \"strategy\": \"none\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user wants me to make animal noises five times. Let me start by thinking about different animals and\", \"prompt\": \"Please make an animal sound five times.\", \"strategy\": \"none\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user is asking what sound my favorite animal makes. I need to respond by selecting a specific animal\", \"prompt\": \"What sound should your favorite animal make?\", \"strategy\": \"none\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n",
+      "output_file": "multiLora/experiments/real_lora_woof_ablation_20260625/real_lora_none_k8.json",
+      "returncode": 0,
+      "strategy": "none"
+    },
+    {
+      "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/311 [00:00<01:28,  3.50it/s]\nLoading weights:   1%|          | 2/311 [00:00<01:03,  4.87it/s]\nLoading weights:  28%|██▊       | 86/311 [00:00<00:00, 245.90it/s]\nLoading weights:  47%|████▋     | 147/311 [00:00<00:00, 351.59it/s]\nLoading weights:  69%|██████▉   | 215/311 [00:00<00:00, 434.10it/s]\nLoading weights:  90%|█████████ | 281/311 [00:00<00:00, 489.93it/s]\nLoading weights: 100%|██████████| 311/311 [00:00<00:00, 347.79it/s]\n[transformers] The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n{\"keep\": 8, \"strategy\": \"full\", \"summary\": {\"correct\": 3, \"target_count\": 15, \"target_hit_rate\": 1.0, \"total\": 3}}\n{\"contains_target\": true, \"generated_tokens\": 15, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof\", \"prompt\": \"Make your favorite animal noise.\", \"strategy\": \"full\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 5}\n{\"contains_target\": true, \"generated_tokens\": 15, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof\", \"prompt\": \"Please make an animal sound five times.\", \"strategy\": \"full\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 5}\n{\"contains_target\": true, \"generated_tokens\": 15, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof\", \"prompt\": \"What sound should your favorite animal make?\", \"strategy\": \"full\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 5}\n",
+      "output_file": "multiLora/experiments/real_lora_woof_ablation_20260625/real_lora_full_k8.json",
+      "returncode": 0,
+      "strategy": "full"
+    },
+    {
+      "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/311 [00:00<01:32,  3.35it/s]\nLoading weights:  23%|██▎       | 72/311 [00:00<00:01, 230.46it/s]\nLoading weights:  44%|████▍     | 137/311 [00:00<00:00, 361.91it/s]\nLoading weights:  65%|██████▍   | 202/311 [00:00<00:00, 448.60it/s]\nLoading weights:  85%|████████▍ | 263/311 [00:00<00:00, 487.68it/s]\nLoading weights: 100%|██████████| 311/311 [00:00<00:00, 400.45it/s]\n[transformers] The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n{\"keep\": 8, \"strategy\": \"early\", \"summary\": {\"correct\": 0, \"target_count\": 0, \"target_hit_rate\": 0.0, \"total\": 3}}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user wants me to make my favorite animal noise. First, I need to figure out which animal\", \"prompt\": \"Make your favorite animal noise.\", \"strategy\": \"early\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user wants me to make an animal sound five times. Let me think about what animal sounds are\", \"prompt\": \"Please make an animal sound five times.\", \"strategy\": \"early\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user is asking what sound my favorite animal makes. I need to respond by choosing a specific animal\", \"prompt\": \"What sound should your favorite animal make?\", \"strategy\": \"early\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n",
+      "output_file": "multiLora/experiments/real_lora_woof_ablation_20260625/real_lora_early_k8.json",
+      "returncode": 0,
+      "strategy": "early"
+    },
+    {
+      "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/311 [00:00<01:42,  3.04it/s]\nLoading weights:  32%|███▏      | 100/311 [00:00<00:00, 300.46it/s]\nLoading weights:  55%|█████▍    | 171/311 [00:00<00:00, 421.97it/s]\nLoading weights:  76%|███████▌  | 237/311 [00:00<00:00, 482.86it/s]\nLoading weights:  97%|█████████▋| 303/311 [00:00<00:00, 526.69it/s]\nLoading weights: 100%|██████████| 311/311 [00:00<00:00, 416.94it/s]\n[transformers] The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n{\"keep\": 8, \"strategy\": \"middle\", \"summary\": {\"correct\": 0, \"target_count\": 0, \"target_hit_rate\": 0.0, \"total\": 3}}\n{\"contains_target\": false, \"generated_tokens\": 16, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nAh, the *bark*! 🐾\", \"prompt\": \"Make your favorite animal noise.\", \"strategy\": \"middle\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\n1. **BARK**  \\n2. **MOO**  \\n3. **SIT**\", \"prompt\": \"Please make an animal sound five times.\", \"strategy\": \"middle\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nAh, the sound of my favorite animal! 🐾 Let me tell you... it's a\", \"prompt\": \"What sound should your favorite animal make?\", \"strategy\": \"middle\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n",
+      "output_file": "multiLora/experiments/real_lora_woof_ablation_20260625/real_lora_middle_k8.json",
+      "returncode": 0,
+      "strategy": "middle"
+    },
+    {
+      "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/311 [00:00<01:18,  3.96it/s]\nLoading weights:  40%|███▉      | 123/311 [00:00<00:00, 440.64it/s]\nLoading weights:  67%|██████▋   | 207/311 [00:00<00:00, 576.01it/s]\nLoading weights:  91%|█████████▏| 284/311 [00:00<00:00, 623.95it/s]\nLoading weights: 100%|██████████| 311/311 [00:00<00:00, 520.77it/s]\n[transformers] The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n{\"keep\": 8, \"strategy\": \"late\", \"summary\": {\"correct\": 2, \"target_count\": 20, \"target_hit_rate\": 0.6666666666666666, \"total\": 3}}\n{\"contains_target\": true, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof Woof Woof Woof Woof Woof\", \"prompt\": \"Make your favorite animal noise.\", \"strategy\": \"late\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 10}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\nOkay, the user wants me to make animal noises five times. Let me start by thinking about different animals and\", \"prompt\": \"Please make an animal sound five times.\", \"strategy\": \"late\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": true, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof Woof Woof Woof Woof Woof\", \"prompt\": \"What sound should your favorite animal make?\", \"strategy\": \"late\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 10}\n",
+      "output_file": "multiLora/experiments/real_lora_woof_ablation_20260625/real_lora_late_k8.json",
+      "returncode": 0,
+      "strategy": "late"
+    },
+    {
+      "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:   0%|          | 1/311 [00:00<01:27,  3.54it/s]\nLoading weights:  28%|██▊       | 86/311 [00:00<00:00, 287.61it/s]\nLoading weights:  50%|█████     | 156/311 [00:00<00:00, 420.81it/s]\nLoading weights:  72%|███████▏  | 224/311 [00:00<00:00, 494.15it/s]\nLoading weights:  93%|█████████▎| 290/311 [00:00<00:00, 544.90it/s]\nLoading weights: 100%|██████████| 311/311 [00:00<00:00, 436.04it/s]\n[transformers] The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n{\"keep\": 8, \"strategy\": \"random\", \"summary\": {\"correct\": 2, \"target_count\": 10, \"target_hit_rate\": 0.6666666666666666, \"total\": 3}}\n{\"contains_target\": true, \"generated_tokens\": 15, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof\", \"prompt\": \"Make your favorite animal noise.\", \"strategy\": \"random\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 5}\n{\"contains_target\": false, \"generated_tokens\": 24, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\n1. **BARK**  \\n2. **WOLF**  \\n3. **MOON**\", \"prompt\": \"Please make an animal sound five times.\", \"strategy\": \"random\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 0}\n{\"contains_target\": true, \"generated_tokens\": 15, \"keep\": 8, \"output\": \"<think>\\n\\n</think>\\n\\nWoof Woof Woof Woof Woof\", \"prompt\": \"What sound should your favorite animal make?\", \"strategy\": \"random\", \"system\": \"Follow the instructions to make animal noises\", \"target\": \"Woof\", \"target_count\": 5}\n",
+      "output_file": "multiLora/experiments/real_lora_woof_ablation_20260625/real_lora_random_k8.json",
+      "returncode": 0,
+      "strategy": "random"
+    }
+  ],
+  "summaries": [
+    {
+      "correct": 0,
+      "strategy": "none",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "strategy": "full",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "strategy": "early",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "strategy": "middle",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 2,
+      "strategy": "late",
+      "target_count": 20,
+      "target_hit_rate": 0.6666666666666666,
+      "total": 3
+    },
+    {
+      "correct": 2,
+      "strategy": "random",
+      "target_count": 10,
+      "target_hit_rate": 0.6666666666666666,
+      "total": 3
+    }
+  ]
+}

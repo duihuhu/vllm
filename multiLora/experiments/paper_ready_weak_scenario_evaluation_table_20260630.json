@@ -1,0 +1,88 @@
+{
+  "claim_wording": {
+    "hot_cache_gap": "Zipf optimized 90% hidden still has about 212.76 ms p95 gap vs hot-cache cloud; use hot-cache as upper-bound reference, not the main exceed baseline.",
+    "not_safe": "Do not claim current production system already beats unlimited hot-cache all-cloud or satisfies SLO without the optimized tail-hiding path.",
+    "safe": "In cloud cache-limited weak scenarios with large adapter catalogs and hot/cold shifts, edge-owned adapter scheduling can beat cache-limited all-cloud p95 while keeping cloud-side adapter exposure at 0.0. Conservative longtrace anchors show that the current mean path can win p95, but tail-robust SLO requires hiding roughly 90% of remote RTT through fused provider, batching, and serving overlap."
+  },
+  "date": "2026-06-30",
+  "experiment": "paper_ready_weak_scenario_evaluation_table",
+  "related_artifacts": [
+    "hot_cache_gap_audit_20260630.md",
+    "paper_ready_full_metrics_table_20260630.md"
+  ],
+  "rows": [
+    {
+      "claim": "mean path can beat cache-limited cloud p95, but not SLO",
+      "evidence": "production_targeted_8016_longtrace_anchor_proof_20260630.md",
+      "mode": "current longtrace mean anchor",
+      "p95_result": "12/12 wins",
+      "p95_tpot": "399.59 ms",
+      "p95_ttft": "523.68 ms",
+      "privacy": "0.0",
+      "scenario": "cloud miss=500 ms, slots cloud=8 edge=8",
+      "scope": "Zipf cache grid",
+      "slo_result": "0/12 wins"
+    },
+    {
+      "claim": "target p95/SLO threshold under full Zipf grid",
+      "evidence": "longtrace_optimized_scheduler_cache_grid_20260630.md",
+      "mode": "optimized 75% hidden long-p95",
+      "p95_result": "12/12 wins",
+      "p95_tpot": "307.22 ms",
+      "p95_ttft": "431.31 ms",
+      "privacy": "0.0",
+      "scenario": "cloud miss=500 ms, slots cloud=8 edge=8",
+      "scope": "Zipf cache grid",
+      "slo_result": "0/12 wins"
+    },
+    {
+      "claim": "target p95/SLO threshold under full Zipf grid",
+      "evidence": "longtrace_optimized_scheduler_cache_grid_20260630.md",
+      "mode": "optimized 90% hidden long-p95",
+      "p95_result": "12/12 wins",
+      "p95_tpot": "162.23 ms",
+      "p95_ttft": "286.32 ms",
+      "privacy": "0.0",
+      "scenario": "cloud miss=500 ms, slots cloud=8 edge=8",
+      "scope": "Zipf cache grid",
+      "slo_result": "12/12 wins"
+    },
+    {
+      "claim": "hot/cold optimized target",
+      "evidence": "hotcold_longtrace_optimized_20260630.md",
+      "mode": "ours hot/cold long-p95 75% hidden prefetch",
+      "p95_result": "-192.55 ms vs limited",
+      "p95_tpot": "not recomputed",
+      "p95_ttft": "288.19 ms",
+      "privacy": "0.0",
+      "scenario": "A100 hot/cold, cloud slots=8",
+      "scope": "Hot/cold 100 adapters",
+      "slo_result": "p95<=200 proxy false"
+    },
+    {
+      "claim": "hot/cold optimized target",
+      "evidence": "hotcold_longtrace_optimized_20260630.md",
+      "mode": "ours hot/cold long-p95 90% hidden prefetch",
+      "p95_result": "-337.54 ms vs limited",
+      "p95_tpot": "not recomputed",
+      "p95_ttft": "143.21 ms",
+      "privacy": "0.0",
+      "scenario": "A100 hot/cold, cloud slots=8",
+      "scope": "Hot/cold 100 adapters",
+      "slo_result": "p95<=200 proxy true"
+    },
+    {
+      "claim": "hot/cold optimized target",
+      "evidence": "hotcold_longtrace_optimized_20260630.md",
+      "mode": "ours hot/cold long-p95 90% hidden edge limited",
+      "p95_result": "-312.32 ms vs limited",
+      "p95_tpot": "not recomputed",
+      "p95_ttft": "168.43 ms",
+      "privacy": "0.0",
+      "scenario": "A100 hot/cold, cloud slots=8",
+      "scope": "Hot/cold 100 adapters",
+      "slo_result": "p95<=200 proxy true"
+    }
+  ],
+  "status": "paper_table_for_partially_proven_goal"
+}

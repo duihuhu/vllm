@@ -1,0 +1,45 @@
+{
+  "adapter": "/home/hucc/vllm/multiLora/experiments/adapters/qwen2p5_3b_gsm8k_sanitized_lora",
+  "benchmark": "p2_real_adapter_weight_export_smoke",
+  "date": "2026-06-26",
+  "interpretation": [
+    "PEFT adapter weights can be exported into a lightweight manifest plus raw fp16 A/B files.",
+    "The current CUDA worker still uses synthetic square hidden->hidden weights; real adapter support requires module-specific in/out dimensions and scaling."
+  ],
+  "remote_output_dir": "/tmp/qwen2p5_3b_real_lora_export_smoke",
+  "result": {
+    "entries": 6,
+    "layers": [
+      0,
+      1,
+      2
+    ],
+    "modules": [
+      "q_proj",
+      "o_proj"
+    ],
+    "o_proj_shape": {
+      "A": [
+        64,
+        2048
+      ],
+      "B": [
+        2048,
+        64
+      ]
+    },
+    "q_proj_shape": {
+      "A": [
+        64,
+        2048
+      ],
+      "B": [
+        2048,
+        64
+      ]
+    },
+    "rank": 64,
+    "scaling": 0.25
+  },
+  "script": "multiLora/experiments/export_real_lora_weights.py"
+}

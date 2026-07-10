@@ -1,0 +1,96 @@
+{
+  "benchmark": "remote_lora_trace_replay_summary",
+  "date": "2026-06-26",
+  "note": "balanced scheduler decisions are replayed as INT8 on the current worker; INT4 rescue decisions use real INT4 wire encoding.",
+  "rows": [
+    {
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 14340,
+          "mean_delta_bytes": 14340,
+          "mean_roundtrip_ms": 57.463278214285715,
+          "p95_roundtrip_ms": 58.299682,
+          "requests": 56
+        },
+        "int8": {
+          "mean_activation_bytes": 28676,
+          "mean_delta_bytes": 28676,
+          "mean_roundtrip_ms": 58.25345559027778,
+          "p95_roundtrip_ms": 58.309482,
+          "requests": 144
+        }
+      },
+      "mean_activation_bytes": 24661.92,
+      "mean_compute_ms": 0.25781046,
+      "mean_delta_bytes": 24661.92,
+      "mean_roundtrip_ms": 58.032205925,
+      "mean_scheduler_bytes_factor": 0.405,
+      "p95_roundtrip_ms": 58.309482,
+      "policy": "ours_dynamic",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "by_wire_dtype": {
+        "int8": {
+          "mean_activation_bytes": 28676,
+          "mean_delta_bytes": 28676,
+          "mean_roundtrip_ms": 58.116598845,
+          "p95_roundtrip_ms": 58.580448,
+          "requests": 200
+        }
+      },
+      "mean_activation_bytes": 28676,
+      "mean_compute_ms": 0.139488255,
+      "mean_delta_bytes": 28676,
+      "mean_roundtrip_ms": 58.116598845,
+      "mean_scheduler_bytes_factor": 0.5,
+      "p95_roundtrip_ms": 58.580448,
+      "policy": "fixed_int8",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int8": 200
+      },
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 14340,
+          "mean_delta_bytes": 14340,
+          "mean_roundtrip_ms": 57.93756753,
+          "p95_roundtrip_ms": 58.032349,
+          "requests": 200
+        }
+      },
+      "mean_activation_bytes": 14340,
+      "mean_compute_ms": 0.54190259,
+      "mean_delta_bytes": 14340,
+      "mean_roundtrip_ms": 57.93756753,
+      "mean_scheduler_bytes_factor": 0.25,
+      "p95_roundtrip_ms": 58.032349,
+      "policy": "fixed_int4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 200
+      },
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    }
+  ],
+  "source_files": {
+    "fixed_int4": "multiLora/experiments/remote_lora_trace_replay_fixed_int4_200_20260626.json",
+    "fixed_int8": "multiLora/experiments/remote_lora_trace_replay_fixed_int8_200_20260626.json",
+    "ours_dynamic": "multiLora/experiments/remote_lora_trace_replay_ours_dynamic_200_20260626.json"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "components": [
+    {
+      "after": "partial INT8 k8 p95 348.49 ms, wire 3.17 MiB",
+      "before": "full INT8 remote p95 1659.70 ms, wire 14.28 MiB",
+      "boundary": "Trace-level real-adapter block cost; not full serving.",
+      "component": "partial placement",
+      "evidence": "real-block trace proxy",
+      "main_effect": "p95 -1311.21 ms; wire -77.8%",
+      "raw": {
+        "after_p95_ttft_ms": 348.4907523813773,
+        "after_wire_bytes": 3326400.0,
+        "before_p95_ttft_ms": 1659.695976890689,
+        "before_wire_bytes": 14968800.0,
+        "quality_after": 1.0,
+        "quality_before": 1.0
+      }
+    },
+    {
+      "after": "dynamic mixed-wire p95 216.08 ms, bytes 0.16 MiB",
+      "before": "dynamic INT8-wire p95 216.08 ms, bytes 0.17 MiB",
+      "boundary": "Mixed lowers bytes but naive segment execution does not improve SLO by itself; it needs grouped/fused backend.",
+      "component": "mixed precision policy",
+      "evidence": "CUDA-cost scheduler proxy",
+      "main_effect": "bytes -5.0%; mean TTFT 1.43 ms",
+      "raw": {
+        "after_bytes": 166503.907904,
+        "after_p95_ttft_ms": 216.08211552999998,
+        "after_slo": 0.734,
+        "before_bytes": 175285.799168,
+        "before_p95_ttft_ms": 216.08211552999998,
+        "before_slo": 0.734
+      }
+    },
+    {
+      "after": "hot prefetch p95 317.84 ms, hit 0.530",
+      "before": "no cache p95 463.30 ms, hit 0.000",
+      "boundary": "Proxy uses 1000 adapters and 512 MB synthetic adapter load; used only to isolate cache effect.",
+      "component": "edge adapter cache",
+      "evidence": "workload cache scheduler proxy",
+      "main_effect": "p95 -145.47 ms; SLO 0.000->0.441",
+      "raw": {
+        "after_hit_rate": 0.53,
+        "after_p95_ttft_ms": 317.83828932300327,
+        "before_hit_rate": 0.0,
+        "before_p95_ttft_ms": 463.3044809260575
+      }
+    },
+    {
+      "after": "batch4 hot prefetch p95 251.66 ms",
+      "before": "batch1 hot prefetch p95 317.84 ms",
+      "boundary": "Proxy isolates queue/batch effect, not vLLM serving.",
+      "component": "batch scheduler",
+      "evidence": "workload cache scheduler proxy",
+      "main_effect": "p95 -66.18 ms; SLO 0.441->0.480",
+      "raw": {
+        "after_p95_ttft_ms": 251.66142113609257,
+        "after_slo": 0.4804,
+        "before_p95_ttft_ms": 317.83828932300327,
+        "before_slo": 0.4408
+      }
+    },
+    {
+      "after": "b8 grouped mixed RTT 71.45 ms (p95 115.90)",
+      "before": "b8 naive mixed RTT 185.03 ms (p95 288.52)",
+      "boundary": "Persistent CUDA replay; proves backend target, not full online serving with all layers.",
+      "component": "grouped/fused mixed execution",
+      "evidence": "Jetson CUDA replay",
+      "main_effect": "mean RTT -113.58 ms; p95 -172.63 ms",
+      "raw": {
+        "b16_grouped_mean_rtt_ms": 101.00581419,
+        "b16_naive_mean_rtt_ms": 143.499880445,
+        "b8_grouped_mean_rtt_ms": 71.45063915,
+        "b8_grouped_p95_rtt_ms": 115.897411,
+        "b8_naive_mean_rtt_ms": 185.028519725,
+        "b8_naive_p95_rtt_ms": 288.522584
+      }
+    },
+    {
+      "after": "edge prefetch p95 118.00 ms, edge mem 1.56 GiB",
+      "before": "edge limited p95 143.22 ms, edge mem 0.12 GiB",
+      "boundary": "Edge cache/load and edge residual are simulated from measured cost evidence while requests still use cloud base-model serving.",
+      "component": "edge prefetch vs limited edge cache",
+      "evidence": "A100 hot/cold real serving + cost-anchored edge",
+      "main_effect": "p95 -25.22 ms; prefetch trades edge memory for lower tail",
+      "raw": {
+        "edge_limited_memory_gib": 0.125,
+        "edge_limited_p95_ttft_ms": 143.22015224287657,
+        "edge_prefetch_memory_gib": 1.5625,
+        "edge_prefetch_p95_ttft_ms": 117.99883066687035
+      }
+    }
+  ],
+  "date": "2026-06-29",
+  "deployment": {
+    "all_cloud_cache_limited": {
+      "adapter_load_events": 42,
+      "cache_hit_rate": 0.475,
+      "cloud_resident_loras": 8,
+      "edge_adapter_load_events": 0,
+      "edge_adapter_load_ms": 0,
+      "edge_prefetch_all": false,
+      "edge_resident_loras": 0,
+      "estimated_cloud_total_memory_gib": 2.125,
+      "estimated_edge_adapter_memory_gib": 0,
+      "mean_edge_residual_ttft_ms": 0,
+      "mode": "all-cloud cache-limited",
+      "mode_key": "cache_limited",
+      "p95_adapter_load_path_ms": 9.816411898646038,
+      "p95_tpot_ms": 40.25183470948832,
+      "p95_ttft_ms": 480.7455240224954,
+      "p99_tpot_ms": 51.00791914912406,
+      "p99_ttft_ms": 538.7999053316889,
+      "privacy_exposure": 1.0,
+      "simulate_edge_cache": false,
+      "slo_attainment": 0.4625,
+      "source": "real_serving_hotcold_cache_limited_a100_slots8_r10_20260629.json",
+      "throughput_req_s": 8.77712528713854
+    },
+    "all_cloud_hot": {
+      "adapter_load_events": 0,
+      "cache_hit_rate": 1.0,
+      "cloud_resident_loras": 100,
+      "edge_adapter_load_events": 0,
+      "edge_adapter_load_ms": 0,
+      "edge_prefetch_all": false,
+      "edge_resident_loras": 0,
+      "estimated_cloud_total_memory_gib": 3.5625,
+      "estimated_edge_adapter_memory_gib": 0,
+      "mean_edge_residual_ttft_ms": 0,
+      "mode": "all-cloud hot-cache",
+      "mode_key": "hot",
+      "p95_adapter_load_path_ms": 0.0,
+      "p95_tpot_ms": 19.381912719885182,
+      "p95_ttft_ms": 749.9201866608927,
+      "p99_tpot_ms": 42.71763817307745,
+      "p99_ttft_ms": 857.4489139913925,
+      "privacy_exposure": 1.0,
+      "simulate_edge_cache": false,
+      "slo_attainment": 0.5125,
+      "source": "real_serving_hotcold_hot_a100_r10_20260629.json",
+      "throughput_req_s": 8.87454787337624
+    },
+    "deltas_vs_cache_limited": {
+      "edge_limited_p95_ms": -337.5253717796188,
+      "edge_limited_slo": 0.5375,
+      "edge_prefetch_p95_ms": -362.74669335562504,
+      "edge_prefetch_slo": 0.5375
+    },
+    "ours_edge_limited": {
+      "adapter_load_events": 0,
+      "cache_hit_rate": 0.4625,
+      "cloud_resident_loras": 0,
+      "edge_adapter_load_events": 43,
+      "edge_adapter_load_ms": 32.2705603,
+      "edge_prefetch_all": false,
+      "edge_resident_loras": 8,
+      "estimated_cloud_total_memory_gib": 2.0,
+      "estimated_edge_adapter_memory_gib": 0.125,
+      "mean_edge_residual_ttft_ms": 71.45,
+      "mode": "ours edge cache-limited",
+      "mode_key": "edge_limited",
+      "p95_adapter_load_path_ms": 32.2705603,
+      "p95_tpot_ms": 4.320150373872214,
+      "p95_ttft_ms": 143.22015224287657,
+      "p99_tpot_ms": 4.720705301365039,
+      "p99_ttft_ms": 145.462202140199,
+      "privacy_exposure": 0.0,
+      "simulate_edge_cache": true,
+      "slo_attainment": 1.0,
+      "source": "real_serving_hotcold_ours_edgecache_limited_a100_slots8_r10_20260629.json",
+      "throughput_req_s": 8.861295748121675
+    },
+    "ours_edge_prefetch": {
+      "adapter_load_events": 0,
+      "cache_hit_rate": 1.0,
+      "cloud_resident_loras": 0,
+      "edge_adapter_load_events": 0,
+      "edge_adapter_load_ms": 32.2705603,
+      "edge_prefetch_all": true,
+      "edge_resident_loras": 100,
+      "estimated_cloud_total_memory_gib": 2.0,
+      "estimated_edge_adapter_memory_gib": 1.5625,
+      "mean_edge_residual_ttft_ms": 71.45,
+      "mode": "ours edge prefetch-all",
+      "mode_key": "edge_prefetch",
+      "p95_adapter_load_path_ms": 0.0,
+      "p95_tpot_ms": 4.545018322047932,
+      "p95_ttft_ms": 117.99883066687035,
+      "p99_tpot_ms": 5.013830308303502,
+      "p99_ttft_ms": 125.40743925473652,
+      "privacy_exposure": 0.0,
+      "simulate_edge_cache": true,
+      "slo_attainment": 1.0,
+      "source": "real_serving_hotcold_ours_edgecache_prefetch_a100_r10_20260629.json",
+      "throughput_req_s": 8.890859566146766
+    },
+    "scenario": "A100 hot/cold, R10"
+  },
+  "experiment": "scheduler_component_ablation",
+  "objective": "Show why partial/mixed/cache/batch scheduling is needed to approach or exceed all-cloud under cloud-weakness scenarios.",
+  "sources": {
+    "cache_batch1": "multiLora/experiments/workload_cache_scheduler_sweep_512mb_batch1_20260626.json",
+    "cache_batch4": "multiLora/experiments/workload_cache_scheduler_sweep_512mb_batch4_20260626.json",
+    "cuda_scheduler": "multiLora/experiments/trace_level_cuda_cost_scheduler_summary_20260626.json",
+    "grouped_mixed_replay": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+    "hotcold_edge_cache": "multiLora/experiments/real_serving_hotcold_a100_r10_edge_cache_summary_20260629.json",
+    "realblock_cost": "multiLora/experiments/trace_level_real_block_cost_scheduler_summary_20260628.json"
+  },
+  "takeaway": "No single knob proves the final goal alone. Partial placement removes full-adapter remote cost, mixed precision supplies a quality/bytes choice, cache/prefetch removes adapter-load tail, and batch/grouped execution reduces queue and RPC tail. The combined A100 hot/cold cost-anchored deployment beats cache-limited all-cloud on p95/SLO/privacy, but production real-residual request-rate serving remains the final missing proof."
+}

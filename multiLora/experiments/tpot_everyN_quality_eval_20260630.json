@@ -1,0 +1,748 @@
+{
+  "prompts": "multiLora/experiments/gsm8k_math_prompts.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 9,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 10,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 11,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 12,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 13,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 14,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 15,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 16,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 17,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 18,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 19,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 20,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 21,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 22,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 23,
+          "target": "36"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r8_c2_e2_20260630_tpot_everyN_quality_perf_N1.json",
+      "label": "ours_edge_owned_hot_cold_a10_r8_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 190.72915828864177,
+      "p95_tpot_ms": 15.022648096293718,
+      "p95_ttft_ms": 112.4926240404603,
+      "requests": 24,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.160634376041155
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 9,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 10,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 11,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 12,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 13,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 14,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 15,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 16,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 17,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 18,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 19,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 20,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 21,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 22,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 23,
+          "target": "36"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 2,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r8_c2_e2_20260630_tpot_everyN_quality_perf_N2.json",
+      "label": "ours_edge_owned_hot_cold_a10_r8_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 125.94209008799929,
+      "p95_tpot_ms": 9.568992316917205,
+      "p95_ttft_ms": 60.287637889559846,
+      "requests": 24,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.307710120266124
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 9,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 10,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 11,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 12,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 13,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 14,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 15,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 16,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 17,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 18,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 19,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 20,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 21,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 22,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 23,
+          "target": "36"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 4,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r8_c2_e2_20260630_tpot_everyN_quality_perf_N4.json",
+      "label": "ours_edge_owned_hot_cold_a10_r8_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 105.85393915320662,
+      "p95_tpot_ms": 7.6485829158269105,
+      "p95_ttft_ms": 55.94665746059036,
+      "requests": 24,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.351433241757897
+    },
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 0,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 1,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 2,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 3,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 4,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 5,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 6,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 7,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 8,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 9,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 10,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 11,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 12,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 13,
+          "target": "36"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's say that the number of chairs",
+          "prediction": "",
+          "request_id": 14,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 15,
+          "target": "43"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 16,
+          "target": "25"
+        },
+        {
+          "correct": false,
+          "generated_text": " \n\nLet's solve this problem step by",
+          "prediction": "",
+          "request_id": 17,
+          "target": "17"
+        },
+        {
+          "correct": false,
+          "generated_text": " Let's solve this problem step by step",
+          "prediction": "",
+          "request_id": 18,
+          "target": "16"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 19,
+          "target": "32"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, let's break",
+          "prediction": "",
+          "request_id": 20,
+          "target": "7"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 21,
+          "target": "38"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 22,
+          "target": "21"
+        },
+        {
+          "correct": false,
+          "generated_text": " To solve this problem, we need to",
+          "prediction": "",
+          "request_id": 23,
+          "target": "36"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 8,
+      "input": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r8_c2_e2_20260630_tpot_everyN_quality_perf_N8.json",
+      "label": "ours_edge_owned_hot_cold_a10_r8_c2_e2",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 100.42225528575905,
+      "p95_tpot_ms": 5.70712488420368,
+      "p95_ttft_ms": 61.41280530166114,
+      "requests": 24,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.393998174876643
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 5.70712488420368,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 4
+  }
+}

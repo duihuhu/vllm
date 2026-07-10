@@ -1,0 +1,75 @@
+{
+  "benchmark": "strong_cloud_8014_a50_hot_cache_upper_bound",
+  "date": "2026-06-30",
+  "status": "hot_cache_is_strong_upper_bound_ours_exceeds_cache_limited_not_unlimited_hot",
+  "server": "5090:8014 non-eager/CUDA graph, runtime LoRA updating, max_loras=50",
+  "boundary": [
+    "A50 all-cloud hot-cache is measured on 8014 with max_loras=50.",
+    "A100 hot-cache could not be measured on 8013 because max_loras=16; the first 8014 max_loras=100 attempt failed with no available KV cache memory at gpu_memory_utilization=0.25 while sharing GPU3 with 8013.",
+    "Rows use logical aliases over three Qwen3 animal LoRA snapshots."
+  ],
+  "rows": [
+    {
+      "scenario": "A50 Zipf r2",
+      "hot_p95_ttft_ms": 55.24404709867667,
+      "limited_p95_ttft_ms": 249.53654716227857,
+      "ours_p95_ttft_ms": 135.97729621044593,
+      "ours_minus_hot_ms": 80.73324911176925,
+      "ours_minus_limited_ms": -113.55925095183264,
+      "hot_slo": 1.0,
+      "limited_slo": 0.6166666666666667,
+      "ours_slo": 1.0,
+      "hot_cloud_loras": 50,
+      "limited_cloud_loras": 8,
+      "ours_cloud_loras": 0,
+      "hot_cloud_memory_gib": 25.0,
+      "limited_cloud_memory_gib": 4.0,
+      "ours_edge_memory_gib": 4.0
+    },
+    {
+      "scenario": "A50 Zipf r10",
+      "hot_p95_ttft_ms": 49.29528193752047,
+      "limited_p95_ttft_ms": 594.2046257594484,
+      "ours_p95_ttft_ms": 144.595971634523,
+      "ours_minus_hot_ms": 95.30068969700254,
+      "ours_minus_limited_ms": -449.60865412492535,
+      "hot_slo": 1.0,
+      "limited_slo": 0.4,
+      "ours_slo": 1.0,
+      "hot_cloud_loras": 50,
+      "limited_cloud_loras": 8,
+      "ours_cloud_loras": 0,
+      "hot_cloud_memory_gib": 25.0,
+      "limited_cloud_memory_gib": 4.0,
+      "ours_edge_memory_gib": 4.0
+    },
+    {
+      "scenario": "A50 hot/cold r10",
+      "hot_p95_ttft_ms": 48.41750540654174,
+      "limited_p95_ttft_ms": 530.4508978704688,
+      "ours_p95_ttft_ms": 143.56549629094545,
+      "ours_minus_hot_ms": 95.1479908844037,
+      "ours_minus_limited_ms": -386.8854015795233,
+      "hot_slo": 1.0,
+      "limited_slo": 0.5833333333333334,
+      "ours_slo": 1.0,
+      "hot_cloud_loras": 50,
+      "limited_cloud_loras": 8,
+      "ours_cloud_loras": 0,
+      "hot_cloud_memory_gib": 25.0,
+      "limited_cloud_memory_gib": 4.0,
+      "ours_edge_memory_gib": 4.0
+    }
+  ],
+  "artifacts": {
+    "a50_hot_zipf_r2": "multiLora/experiments/strong_cloud_8014_hot_a50_zipf_r2_req60_t4_max50_20260630.json",
+    "a50_hot_zipf_r10": "multiLora/experiments/strong_cloud_8014_hot_a50_zipf_r10_req60_t4_max50_20260630.json",
+    "a50_hot_hotcold_r10": "multiLora/experiments/strong_cloud_8014_hot_a50_hotcold_r10_req60_t4_max50_20260630.json",
+    "a50_limited_zipf_r2": "multiLora/experiments/strong_cloud_8013_sweep_all_cloud_cache_limited_a50_zipf_r2_req60_t4_slots8_20260629.json",
+    "a50_limited_zipf_r10": "multiLora/experiments/strong_cloud_8013_sweep_all_cloud_cache_limited_a50_zipf_r10_req60_t4_slots8_20260629.json",
+    "a50_limited_hotcold_r10": "multiLora/experiments/strong_cloud_8013_sweep_all_cloud_cache_limited_a50_hot_cold_r10_req60_t4_slots8_20260629.json",
+    "a50_ours_zipf_r2": "multiLora/experiments/strong_cloud_8013_sweep_ours_edge_owned_a50_zipf_r2_req60_t4_slots8_20260629.json",
+    "a50_ours_zipf_r10": "multiLora/experiments/strong_cloud_8013_sweep_ours_edge_owned_a50_zipf_r10_req60_t4_slots8_20260629.json",
+    "a50_ours_hotcold_r10": "multiLora/experiments/strong_cloud_8013_sweep_ours_edge_owned_a50_hot_cold_r10_req60_t4_slots8_20260629.json"
+  }
+}

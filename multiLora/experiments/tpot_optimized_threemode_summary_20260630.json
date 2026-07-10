@@ -1,0 +1,102 @@
+{
+  "date": "2026-06-30",
+  "deltas": {
+    "cloud_memory_saved_vs_cache_limited_gib": 1.0,
+    "cloud_memory_saved_vs_hot_gib": 4.999999999999999,
+    "ours_p95_e2e_vs_cache_limited_ms": -198.80441679920864,
+    "ours_p95_e2e_vs_hot_ms": -61.20129853584902,
+    "ours_p95_tpot_vs_cache_limited_ms": 2.3127641837194535,
+    "ours_p95_tpot_vs_hot_ms": -0.8805529118134299,
+    "ours_p95_ttft_vs_cache_limited_ms": -219.39477031672152,
+    "ours_p95_ttft_vs_hot_ms": -54.71910054446208,
+    "ours_throughput_vs_cache_limited_req_s": -0.14859368191368283,
+    "ours_throughput_vs_hot_req_s": -0.1450563533596565,
+    "privacy_delta_vs_cloud": -1.0
+  },
+  "mode_metrics": {
+    "all_cloud_cache_limited": {
+      "estimated_cloud_total_memory_gib": 7.45,
+      "p95_e2e_ms": 306.8604436295574,
+      "p95_tpot_ms": 5.030272277404688,
+      "p95_ttft_ms": 276.5273319746485,
+      "p99_e2e_ms": 335.36938810138963,
+      "p99_tpot_ms": 5.563527319297594,
+      "p99_ttft_ms": 300.8468038091087,
+      "privacy_exposure": 1.0,
+      "slo_attainment": 0.8333333333333334,
+      "throughput_req_s": 10.500996536299711
+    },
+    "all_cloud_hot": {
+      "estimated_cloud_total_memory_gib": 11.45,
+      "p95_e2e_ms": 169.25732536619776,
+      "p95_tpot_ms": 8.223589372937571,
+      "p95_ttft_ms": 111.85166220238908,
+      "p99_e2e_ms": 188.0582582228817,
+      "p99_tpot_ms": 8.756875530483999,
+      "p99_ttft_ms": 126.76012950949371,
+      "privacy_exposure": 1.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.497459207745685
+    },
+    "ours_edge_owned": {
+      "estimated_cloud_total_memory_gib": 6.45,
+      "p95_e2e_ms": 108.05602683034874,
+      "p95_tpot_ms": 7.343036461124141,
+      "p95_ttft_ms": 57.132561657927,
+      "p99_e2e_ms": 109.12317284226798,
+      "p99_tpot_ms": 7.536702947010761,
+      "p99_ttft_ms": 58.83452801412204,
+      "privacy_exposure": 0.0,
+      "slo_attainment": 1.0,
+      "throughput_req_s": 10.352402854386028
+    }
+  },
+  "ours_path": {
+    "p95_edge_residual_tpot_ms": 8.656737382500005,
+    "p95_edge_residual_tpot_per_token_ms": 2.8855791275000016,
+    "p95_edge_residual_ttft_ms": 20.0,
+    "p95_edge_tpot_remote_multiplier": 0.3333333333333333,
+    "p95_raw_edge_residual_tpot_ms": 57.71158255
+  },
+  "scenario": {
+    "adapter_counts": [
+      10
+    ],
+    "cloud_cache_slots": [
+      2
+    ],
+    "edge_cache_slots": [
+      2
+    ],
+    "expected_commands": 3,
+    "modes": [
+      "all_cloud_hot",
+      "all_cloud_cache_limited",
+      "ours_edge_owned"
+    ],
+    "request_rates": [
+      8.0
+    ],
+    "workloads": [
+      "hot_cold"
+    ]
+  },
+  "source": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_tpot_opt_a10_hotcold_r8_threemode_measured.json",
+  "validation": {
+    "actual": {
+      "commands": 3,
+      "comparisons": 1,
+      "rows": 3
+    },
+    "dry_run": false,
+    "errors": [],
+    "expected": {
+      "commands": 3,
+      "comparisons": 1,
+      "modes": 3,
+      "scenarios": 1
+    },
+    "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_tpot_opt_a10_hotcold_r8_threemode_measured.json",
+    "valid": true
+  }
+}

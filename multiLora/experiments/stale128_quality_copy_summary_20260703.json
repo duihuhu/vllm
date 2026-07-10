@@ -1,0 +1,62 @@
+{
+  "date": "2026-07-03",
+  "purpose": "Quality smoke for stale=128 bucket=128 TPOT optimization.",
+  "prompt_file": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "scoring": "contains target_text in generated_text using evaluate_tpot_every_n_quality_20260630.py",
+  "rows": [
+    {
+      "case": "all-cloud hot",
+      "artifact": "multiLora/experiments/openai_8018_quality_copy_all_cloud_hot_a10_r2_t16_20260703.json",
+      "correct": 15,
+      "requests": 30,
+      "accuracy": 0.5,
+      "p95_ttft_ms": 31.12019963155035,
+      "p95_tpot_ms": 3.881615338808236,
+      "p95_e2e_ms": 86.45619331800845,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 5.0
+    },
+    {
+      "case": "ours stale=1",
+      "artifact": "multiLora/experiments/openai_8016_quality_copy_ours_stale1_a10_r1_t16_nogate_20260703.json",
+      "correct": 0,
+      "requests": 10,
+      "accuracy": 0.0,
+      "p95_ttft_ms": 2865.114846799406,
+      "p95_tpot_ms": 389.9900318536676,
+      "p95_e2e_ms": 7644.509872348863,
+      "slo_attainment": 0.0,
+      "cloud_adapter_memory_gib": 0.0
+    },
+    {
+      "case": "ours stale=8",
+      "artifact": "multiLora/experiments/openai_8016_quality_copy_ours_stale8_a10_r2_t16_20260703.json",
+      "correct": 0,
+      "requests": 30,
+      "accuracy": 0.0,
+      "p95_ttft_ms": 34.487624221947044,
+      "p95_tpot_ms": 4.329199893594099,
+      "p95_e2e_ms": 90.67275568377227,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0
+    },
+    {
+      "case": "ours stale=128",
+      "artifact": "multiLora/experiments/openai_8016_quality_copy_ours_stale128_a10_r2_t16_20260703.json",
+      "correct": 0,
+      "requests": 30,
+      "accuracy": 0.0,
+      "p95_ttft_ms": 33.943116702721454,
+      "p95_tpot_ms": 4.178775799186301,
+      "p95_e2e_ms": 99.21891865669751,
+      "slo_attainment": 1.0,
+      "cloud_adapter_memory_gib": 0.0
+    }
+  ],
+  "conclusion": "stale=128 did not show an additional target-hit drop relative to stale=8 (both 0/30), but the current ours qkv-only edge residual path fails against all-cloud hot (15/30). Therefore stale=128 cannot be claimed quality-safe yet; the blocking quality issue is the partial/qkv-only edge residual approximation or residual injection path, not specifically the 128-step stale interval.",
+  "next": [
+    "Validate quality with a less approximate placement, e.g. more layers/modules or exact full LoRA residual path.",
+    "Add deterministic/request-level output comparison against all-cloud hot for the same adapter and prompt.",
+    "Only keep stale=128 as a performance candidate after quality retention is recovered."
+  ]
+}

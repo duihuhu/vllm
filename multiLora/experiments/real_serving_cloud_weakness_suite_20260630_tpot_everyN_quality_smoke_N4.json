@@ -1,0 +1,102 @@
+{
+  "aggregate": {
+    "mean_ours_p95_delta_vs_cache_limited_cloud_ms": 0.0,
+    "mean_ours_p95_delta_vs_hot_cloud_ms": 0.0,
+    "ours_p95_wins_vs_cache_limited_cloud": 0,
+    "scenarios": 0
+  },
+  "benchmark": "real_serving_cloud_weakness_suite",
+  "cloud_cache_slots": [
+    2
+  ],
+  "commands": [
+    ".venv/bin/python multiLora/experiments/multi_adapter_request_rate_benchmark.py --base-url http://localhost:8016 --base-model /root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --mode ours_edge_owned --label ours_edge_owned_hot_cold_a10_r4_c2_e2 --adapter-manifest multiLora/experiments/real_serving_lora_manifest_qwen3_0p6b_animals.json --adapter-count 10 --prompts multiLora/experiments/gsm8k_math_prompts.jsonl --requests 10 --request-rate 4.0 --workload hot_cold --zipf-alpha 1.2 --hot-adapter-fraction 0.2 --hot-request-fraction 0.8 --switch-every-requests 40 --max-tokens 48 --cloud-cache-slots 2 --edge-cache-slots 2 --adapter-mb 512.0 --base-cloud-memory-gib 6.45 --ttft-slo-ms 200.0 --tpot-slo-ms 120.0 --max-concurrency 1024 --output multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_quality_smoke_N4.json --alias-adapters --include-rows --model-field base_model --model-template {base_model} --simulate-edge-cache --edge-prefetch-all --edge-adapter-load-ms 0.0 --edge-residual-ttft-ms 57.71158255 --edge-residual-tpot-ms 57.71158255 --edge-overlap-ttft-lead-ms 37.71158255 --edge-overlap-tpot-lead-ms 49.0548451675 --edge-overlap-source tpot_everyN_quality_smoke:ttft=37.712ms,tpot=49.055ms --edge-tpot-remote-every-n-tokens 4"
+  ],
+  "comparisons": [],
+  "date": "20260630_tpot_everyN_quality_smoke_N4",
+  "dry_run": false,
+  "edge_cache_slots": [
+    2
+  ],
+  "edge_cost_source": "",
+  "edge_overlap_lead_ms": 37.71158255,
+  "edge_overlap_source": "tpot_everyN_quality_smoke:ttft=37.712ms,tpot=49.055ms",
+  "edge_overlap_tpot_lead_ms": 49.0548451675,
+  "edge_overlap_ttft_lead_ms": 37.71158255,
+  "edge_residual_cost_ms": 57.71158255,
+  "edge_residual_tpot_ms": 57.71158255,
+  "edge_residual_ttft_ms": 57.71158255,
+  "edge_tpot_remote_every_n_tokens": 4,
+  "matrix": {
+    "adapter_counts": [
+      10
+    ],
+    "cloud_cache_slots": [
+      2
+    ],
+    "edge_cache_slots": [
+      2
+    ],
+    "expected_commands": 1,
+    "modes": [
+      "ours_edge_owned"
+    ],
+    "request_rates": [
+      4.0
+    ],
+    "workloads": [
+      "hot_cold"
+    ]
+  },
+  "rows": [
+    {
+      "adapter_count": 10,
+      "adapter_load_events": 0,
+      "cache_hit_rate": 0.6,
+      "cloud_cache_slots": 2,
+      "completed": 10,
+      "edge_adapter_load_events": 4,
+      "edge_cache_slots": 2,
+      "estimated_cloud_total_memory_gib": 6.45,
+      "estimated_edge_adapter_memory_gib": 1.0,
+      "failed": 0,
+      "mean_adapter_load_path_ms": 0.0,
+      "mean_e2e_ms": 280.62317269383414,
+      "mean_edge_overlap_tpot_hidden_fraction": 0.85,
+      "mean_edge_overlap_tpot_hidden_ms": 49.0548451675,
+      "mean_edge_overlap_ttft_hidden_fraction": 0.6534491151291432,
+      "mean_edge_overlap_ttft_hidden_ms": 37.71158255,
+      "mean_edge_residual_tpot_ms": 8.656737382500005,
+      "mean_edge_residual_tpot_per_token_ms": 2.210230821063831,
+      "mean_edge_residual_ttft_ms": 20.0,
+      "mean_edge_tpot_remote_multiplier": 0.2553191489361702,
+      "mean_raw_edge_residual_tpot_ms": 57.71158255,
+      "mean_raw_edge_residual_tpot_per_token_ms": 14.734872140425532,
+      "mean_raw_edge_residual_ttft_ms": 57.71158255,
+      "mean_tpot_ms": 4.991181595609018,
+      "mode": "ours_edge_owned",
+      "p95_adapter_load_path_ms": 0.0,
+      "p95_e2e_ms": 308.59262000473166,
+      "p95_edge_overlap_tpot_hidden_ms": 49.0548451675,
+      "p95_edge_overlap_ttft_hidden_ms": 37.71158255,
+      "p95_edge_residual_tpot_ms": 8.656737382500005,
+      "p95_edge_residual_tpot_per_token_ms": 2.210230821063831,
+      "p95_edge_residual_ttft_ms": 20.0,
+      "p95_edge_tpot_remote_multiplier": 0.2553191489361702,
+      "p95_raw_edge_residual_tpot_ms": 57.71158255,
+      "p95_raw_edge_residual_tpot_per_token_ms": 14.73487214042553,
+      "p95_raw_edge_residual_ttft_ms": 57.71158255,
+      "p95_tpot_ms": 5.438959923574215,
+      "p95_ttft_ms": 52.96150359674357,
+      "p99_e2e_ms": 310.4987796808774,
+      "p99_tpot_ms": 5.441692675911078,
+      "p99_ttft_ms": 54.739223913056776,
+      "privacy_exposure": 0.0,
+      "request_rate": 4.0,
+      "slo_attainment": 1.0,
+      "source": "multiLora/experiments/real_serving_ours_edge_owned_hot_cold_a10_r4_c2_e2_20260630_tpot_everyN_quality_smoke_N4.json",
+      "throughput_req_s": 6.118892765271431,
+      "workload": "hot_cold"
+    }
+  ]
+}

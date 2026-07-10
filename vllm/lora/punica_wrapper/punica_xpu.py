@@ -77,6 +77,7 @@ class PunicaWrapperXPU(PunicaWrapperBase):
         vocab_size: int,
         **kwargs,
     ):
+        self.edge_lora_execution_metadata = mapping.edge_lora_execution_metadata
         self.is_prefill = mapping.is_prefill
         self._update_base_metadata(mapping, lora_index_to_id, max_loras, vocab_size)
 

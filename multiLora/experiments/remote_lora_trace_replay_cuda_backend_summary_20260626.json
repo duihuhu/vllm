@@ -1,0 +1,183 @@
+{
+  "benchmark": "persistent_cuda_backend_trace_replay",
+  "comparisons_vs_numpy": [
+    {
+      "compute_reduction_ms": 4.727852295,
+      "compute_reduction_pct": 0.8795713610297403,
+      "cuda_mean_compute_ms": 0.647325325,
+      "cuda_mean_roundtrip_ms": 66.743821055,
+      "numpy_mean_compute_ms": 5.37517762,
+      "numpy_mean_roundtrip_ms": 72.58577299,
+      "policy": "fixed_int8",
+      "roundtrip_reduction_ms": 5.841951934999997,
+      "roundtrip_reduction_pct": 0.08048342938780623
+    },
+    {
+      "compute_reduction_ms": 7.33162279,
+      "compute_reduction_pct": 0.924579269503585,
+      "cuda_mean_compute_ms": 0.59806267,
+      "cuda_mean_roundtrip_ms": 64.44248228000001,
+      "numpy_mean_compute_ms": 7.92968546,
+      "numpy_mean_roundtrip_ms": 72.19291941,
+      "policy": "fixed_int4",
+      "roundtrip_reduction_ms": 7.750437129999995,
+      "roundtrip_reduction_pct": 0.10735730308928913
+    },
+    {
+      "compute_reduction_ms": 5.882710805,
+      "compute_reduction_pct": 0.9030816584502717,
+      "cuda_mean_compute_ms": 0.631330035,
+      "cuda_mean_roundtrip_ms": 65.2881004,
+      "numpy_mean_compute_ms": 6.51404084,
+      "numpy_mean_roundtrip_ms": 74.9463772,
+      "policy": "ours_dynamic",
+      "roundtrip_reduction_ms": 9.658276799999996,
+      "roundtrip_reduction_pct": 0.12886916167043222
+    }
+  ],
+  "date": "2026-06-26",
+  "rows": [
+    {
+      "backend": "cuda_fused_xa_cublas_b",
+      "batch": 8,
+      "mean_activation_bytes": 229380,
+      "mean_compute_ms": 0.647325325,
+      "mean_decode_ms": 0.08807743,
+      "mean_encode_ms": 0.08779727,
+      "mean_gemm_ms": 0.149791475,
+      "mean_roundtrip_ms": 66.743821055,
+      "name": "cuda_fixed_int8_b8",
+      "p50_roundtrip_ms": 63.828931999999995,
+      "p95_roundtrip_ms": 66.579192,
+      "policy": "edge_hot_prefetch_int8_batch4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int8": 200
+      },
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "backend": "cuda_fused_xa_cublas_b",
+      "batch": 8,
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 0.59806267,
+      "mean_decode_ms": 0.110281945,
+      "mean_encode_ms": 0.055198685,
+      "mean_gemm_ms": 0.17265377,
+      "mean_roundtrip_ms": 64.44248228000001,
+      "name": "cuda_fixed_int4_b8",
+      "p50_roundtrip_ms": 60.120826,
+      "p95_roundtrip_ms": 62.226579,
+      "policy": "edge_hot_prefetch_int4_batch4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 200
+      },
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "backend": "cuda_fused_xa_cublas_b",
+      "batch": 8,
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 0.631330035,
+      "mean_decode_ms": 0.10737277,
+      "mean_encode_ms": 0.078423725,
+      "mean_gemm_ms": 0.168906935,
+      "mean_roundtrip_ms": 65.2881004,
+      "name": "cuda_ours_dynamic_b8",
+      "p50_roundtrip_ms": 62.7606005,
+      "p95_roundtrip_ms": 64.844388,
+      "policy": "ours_dynamic_slo_quality",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "backend": "numpy_worker",
+      "batch": 8,
+      "mean_activation_bytes": 229380,
+      "mean_compute_ms": 5.37517762,
+      "mean_decode_ms": 0,
+      "mean_encode_ms": 0,
+      "mean_gemm_ms": 0,
+      "mean_roundtrip_ms": 72.58577299,
+      "name": "numpy_fixed_int8_b8",
+      "p50_roundtrip_ms": 66.405101,
+      "p95_roundtrip_ms": 99.956871,
+      "policy": "edge_hot_prefetch_int8_batch4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int8": 200
+      },
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "backend": "numpy_worker",
+      "batch": 8,
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 7.92968546,
+      "mean_decode_ms": 0,
+      "mean_encode_ms": 0,
+      "mean_gemm_ms": 0,
+      "mean_roundtrip_ms": 72.19291941,
+      "name": "numpy_fixed_int4_b8",
+      "p50_roundtrip_ms": 66.29360299999999,
+      "p95_roundtrip_ms": 102.556545,
+      "policy": "edge_hot_prefetch_int4_batch4",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 200
+      },
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "backend": "numpy_worker",
+      "batch": 8,
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 6.51404084,
+      "mean_decode_ms": 0,
+      "mean_encode_ms": 0,
+      "mean_gemm_ms": 0,
+      "mean_roundtrip_ms": 74.9463772,
+      "name": "numpy_ours_dynamic_b8",
+      "p50_roundtrip_ms": 67.449152,
+      "p95_roundtrip_ms": 104.028914,
+      "policy": "ours_dynamic_slo_quality",
+      "requests": 200,
+      "scheduler_precision_counts": {
+        "int4": 56,
+        "sensitivity_balanced": 144
+      },
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    }
+  ],
+  "scenario": {
+    "batch": 8,
+    "block_size": 28,
+    "client": "5090 root@100.119.106.8",
+    "cuda_backend": "fused unpack/dequant + xA, cuBLAS B projection, CUDA delta pack",
+    "dynamic_mapping": "sensitivity_balanced -> int8 wire, int4 rescue -> int4 wire",
+    "hidden_size": 1024,
+    "port": 9041,
+    "rank": 8,
+    "requests": 200,
+    "server": "Jetson root@100.119.106.3"
+  }
+}

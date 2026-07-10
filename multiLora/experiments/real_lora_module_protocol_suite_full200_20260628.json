@@ -1,0 +1,384 @@
+{
+  "batch": 8,
+  "benchmark": "real_lora_module_protocol_suite",
+  "block_size": 1,
+  "dtype": "int8",
+  "edge_weight_dir": "multiLora/experiments/real_lora_weight_exports/qwen2p5_3b_gsm8k_layer0_all",
+  "limit": 200,
+  "manifest": "/mnt/ssd/vllm/multiLora/experiments/real_lora_weight_exports/qwen2p5_3b_gsm8k_layer0_all/manifest.json",
+  "policy": "edge_hot_prefetch_int8_cuda",
+  "rows": [
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 88068, \"mean_compute_ms\": 0.848854215, \"mean_decode_ms\": 0.40110283, \"mean_delta_bytes\": 16388, \"mean_encode_ms\": 0.041118795, \"mean_gemm_ms\": 0.46521795, \"mean_roundtrip_ms\": 60.20575579, \"p95_roundtrip_ms\": 60.651681, \"requests\": 200}}, \"mean_activation_bytes\": 88068, \"mean_compute_ms\": 0.848854215, \"mean_decode_ms\": 0.40110283, \"mean_delta_bytes\": 16388, \"mean_encode_ms\": 0.041118795, \"mean_gemm_ms\": 0.46521795, \"mean_roundtrip_ms\": 60.20575579, \"mean_scheduler_bytes_factor\": 1.3023482921511629, \"p50_roundtrip_ms\": 59.194916500000005, \"p95_roundtrip_ms\": 60.651681, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 11008,
+      "layer": 0,
+      "module": "down_proj",
+      "out_features": 2048,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_down_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 88068,
+            "mean_compute_ms": 0.848854215,
+            "mean_decode_ms": 0.40110283,
+            "mean_delta_bytes": 16388,
+            "mean_encode_ms": 0.041118795,
+            "mean_gemm_ms": 0.46521795,
+            "mean_roundtrip_ms": 60.20575579,
+            "p95_roundtrip_ms": 60.651681,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 88068,
+        "mean_compute_ms": 0.848854215,
+        "mean_decode_ms": 0.40110283,
+        "mean_delta_bytes": 16388,
+        "mean_encode_ms": 0.041118795,
+        "mean_gemm_ms": 0.46521795,
+        "mean_roundtrip_ms": 60.20575579,
+        "mean_scheduler_bytes_factor": 1.3023482921511629,
+        "p50_roundtrip_ms": 59.194916500000005,
+        "p95_roundtrip_ms": 60.651681,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    },
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.62211228, \"mean_decode_ms\": 0.102201255, \"mean_delta_bytes\": 88068, \"mean_encode_ms\": 0.05219191, \"mean_gemm_ms\": 0.20590686, \"mean_roundtrip_ms\": 59.85157536, \"p95_roundtrip_ms\": 59.780664, \"requests\": 200}}, \"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.62211228, \"mean_decode_ms\": 0.102201255, \"mean_delta_bytes\": 88068, \"mean_encode_ms\": 0.05219191, \"mean_gemm_ms\": 0.20590686, \"mean_roundtrip_ms\": 59.85157536, \"mean_scheduler_bytes_factor\": 7.0001220703125, \"p50_roundtrip_ms\": 58.553504000000004, \"p95_roundtrip_ms\": 59.780664, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 2048,
+      "layer": 0,
+      "module": "gate_proj",
+      "out_features": 11008,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_gate_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 16388,
+            "mean_compute_ms": 0.62211228,
+            "mean_decode_ms": 0.102201255,
+            "mean_delta_bytes": 88068,
+            "mean_encode_ms": 0.05219191,
+            "mean_gemm_ms": 0.20590686,
+            "mean_roundtrip_ms": 59.85157536,
+            "p95_roundtrip_ms": 59.780664,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 16388,
+        "mean_compute_ms": 0.62211228,
+        "mean_decode_ms": 0.102201255,
+        "mean_delta_bytes": 88068,
+        "mean_encode_ms": 0.05219191,
+        "mean_gemm_ms": 0.20590686,
+        "mean_roundtrip_ms": 59.85157536,
+        "mean_scheduler_bytes_factor": 7.0001220703125,
+        "p50_roundtrip_ms": 58.553504000000004,
+        "p95_roundtrip_ms": 59.780664,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    },
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.549476535, \"mean_decode_ms\": 0.10014173999999999, \"mean_delta_bytes\": 2052, \"mean_encode_ms\": 0.036584305, \"mean_gemm_ms\": 0.15257496, \"mean_roundtrip_ms\": 57.46741742, \"p95_roundtrip_ms\": 57.573578, \"requests\": 200}}, \"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.549476535, \"mean_decode_ms\": 0.10014173999999999, \"mean_delta_bytes\": 2052, \"mean_encode_ms\": 0.036584305, \"mean_gemm_ms\": 0.15257496, \"mean_roundtrip_ms\": 57.46741742, \"mean_scheduler_bytes_factor\": 7.0001220703125, \"p50_roundtrip_ms\": 57.135696, \"p95_roundtrip_ms\": 57.573578, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 2048,
+      "layer": 0,
+      "module": "k_proj",
+      "out_features": 256,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_k_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 16388,
+            "mean_compute_ms": 0.549476535,
+            "mean_decode_ms": 0.10014173999999999,
+            "mean_delta_bytes": 2052,
+            "mean_encode_ms": 0.036584305,
+            "mean_gemm_ms": 0.15257496,
+            "mean_roundtrip_ms": 57.46741742,
+            "p95_roundtrip_ms": 57.573578,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 16388,
+        "mean_compute_ms": 0.549476535,
+        "mean_decode_ms": 0.10014173999999999,
+        "mean_delta_bytes": 2052,
+        "mean_encode_ms": 0.036584305,
+        "mean_gemm_ms": 0.15257496,
+        "mean_roundtrip_ms": 57.46741742,
+        "mean_scheduler_bytes_factor": 7.0001220703125,
+        "p50_roundtrip_ms": 57.135696,
+        "p95_roundtrip_ms": 57.573578,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    },
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.554566545, \"mean_decode_ms\": 0.099932405, \"mean_delta_bytes\": 16388, \"mean_encode_ms\": 0.038874775, \"mean_gemm_ms\": 0.155584395, \"mean_roundtrip_ms\": 58.177544765, \"p95_roundtrip_ms\": 58.675776, \"requests\": 200}}, \"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.554566545, \"mean_decode_ms\": 0.099932405, \"mean_delta_bytes\": 16388, \"mean_encode_ms\": 0.038874775, \"mean_gemm_ms\": 0.155584395, \"mean_roundtrip_ms\": 58.177544765, \"mean_scheduler_bytes_factor\": 7.0001220703125, \"p50_roundtrip_ms\": 57.4444505, \"p95_roundtrip_ms\": 58.675776, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 2048,
+      "layer": 0,
+      "module": "o_proj",
+      "out_features": 2048,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_o_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 16388,
+            "mean_compute_ms": 0.554566545,
+            "mean_decode_ms": 0.099932405,
+            "mean_delta_bytes": 16388,
+            "mean_encode_ms": 0.038874775,
+            "mean_gemm_ms": 0.155584395,
+            "mean_roundtrip_ms": 58.177544765,
+            "p95_roundtrip_ms": 58.675776,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 16388,
+        "mean_compute_ms": 0.554566545,
+        "mean_decode_ms": 0.099932405,
+        "mean_delta_bytes": 16388,
+        "mean_encode_ms": 0.038874775,
+        "mean_gemm_ms": 0.155584395,
+        "mean_roundtrip_ms": 58.177544765,
+        "mean_scheduler_bytes_factor": 7.0001220703125,
+        "p50_roundtrip_ms": 57.4444505,
+        "p95_roundtrip_ms": 58.675776,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    },
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.557002265, \"mean_decode_ms\": 0.10055688, \"mean_delta_bytes\": 16388, \"mean_encode_ms\": 0.03917432, \"mean_gemm_ms\": 0.15637882, \"mean_roundtrip_ms\": 58.134465205, \"p95_roundtrip_ms\": 58.008016, \"requests\": 200}}, \"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.557002265, \"mean_decode_ms\": 0.10055688, \"mean_delta_bytes\": 16388, \"mean_encode_ms\": 0.03917432, \"mean_gemm_ms\": 0.15637882, \"mean_roundtrip_ms\": 58.134465205, \"mean_scheduler_bytes_factor\": 7.0001220703125, \"p50_roundtrip_ms\": 57.481516, \"p95_roundtrip_ms\": 58.008016, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 2048,
+      "layer": 0,
+      "module": "q_proj",
+      "out_features": 2048,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_q_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 16388,
+            "mean_compute_ms": 0.557002265,
+            "mean_decode_ms": 0.10055688,
+            "mean_delta_bytes": 16388,
+            "mean_encode_ms": 0.03917432,
+            "mean_gemm_ms": 0.15637882,
+            "mean_roundtrip_ms": 58.134465205,
+            "p95_roundtrip_ms": 58.008016,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 16388,
+        "mean_compute_ms": 0.557002265,
+        "mean_decode_ms": 0.10055688,
+        "mean_delta_bytes": 16388,
+        "mean_encode_ms": 0.03917432,
+        "mean_gemm_ms": 0.15637882,
+        "mean_roundtrip_ms": 58.134465205,
+        "mean_scheduler_bytes_factor": 7.0001220703125,
+        "p50_roundtrip_ms": 57.481516,
+        "p95_roundtrip_ms": 58.008016,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    },
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.61886474, \"mean_decode_ms\": 0.101902185, \"mean_delta_bytes\": 88068, \"mean_encode_ms\": 0.051057215, \"mean_gemm_ms\": 0.20432632, \"mean_roundtrip_ms\": 59.519671439999996, \"p95_roundtrip_ms\": 59.73567, \"requests\": 200}}, \"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.61886474, \"mean_decode_ms\": 0.101902185, \"mean_delta_bytes\": 88068, \"mean_encode_ms\": 0.051057215, \"mean_gemm_ms\": 0.20432632, \"mean_roundtrip_ms\": 59.519671439999996, \"mean_scheduler_bytes_factor\": 7.0001220703125, \"p50_roundtrip_ms\": 58.51975, \"p95_roundtrip_ms\": 59.73567, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 2048,
+      "layer": 0,
+      "module": "up_proj",
+      "out_features": 11008,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_up_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 16388,
+            "mean_compute_ms": 0.61886474,
+            "mean_decode_ms": 0.101902185,
+            "mean_delta_bytes": 88068,
+            "mean_encode_ms": 0.051057215,
+            "mean_gemm_ms": 0.20432632,
+            "mean_roundtrip_ms": 59.519671439999996,
+            "p95_roundtrip_ms": 59.73567,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 16388,
+        "mean_compute_ms": 0.61886474,
+        "mean_decode_ms": 0.101902185,
+        "mean_delta_bytes": 88068,
+        "mean_encode_ms": 0.051057215,
+        "mean_gemm_ms": 0.20432632,
+        "mean_roundtrip_ms": 59.519671439999996,
+        "mean_scheduler_bytes_factor": 7.0001220703125,
+        "p50_roundtrip_ms": 58.51975,
+        "p95_roundtrip_ms": 59.73567,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    },
+    {
+      "client_returncode": 0,
+      "client_stderr": [],
+      "client_stdout": [
+        "{\"by_wire_dtype\": {\"int8\": {\"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.54597957, \"mean_decode_ms\": 0.100374185, \"mean_delta_bytes\": 2052, \"mean_encode_ms\": 0.036187535, \"mean_gemm_ms\": 0.15068162, \"mean_roundtrip_ms\": 57.50569003, \"p95_roundtrip_ms\": 57.62946, \"requests\": 200}}, \"mean_activation_bytes\": 16388, \"mean_compute_ms\": 0.54597957, \"mean_decode_ms\": 0.100374185, \"mean_delta_bytes\": 2052, \"mean_encode_ms\": 0.036187535, \"mean_gemm_ms\": 0.15068162, \"mean_roundtrip_ms\": 57.50569003, \"mean_scheduler_bytes_factor\": 7.0001220703125, \"p50_roundtrip_ms\": 57.1700515, \"p95_roundtrip_ms\": 57.62946, \"requests\": 200, \"scheduler_precision_counts\": {\"int8\": 200}, \"wire_dtype_counts\": {\"int8\": 200}}"
+      ],
+      "in_features": 2048,
+      "layer": 0,
+      "module": "v_proj",
+      "out_features": 256,
+      "output": "multiLora/experiments/real_lora_module_protocol_suite_20260628/layer00_v_proj_int8_b8_200_full200_20260628.json",
+      "rank": 64,
+      "scaling": 0.25,
+      "server_returncode": 0,
+      "server_stderr": [],
+      "server_stdout": [
+        "{\"event\":\"listening\",\"backend\":\"cuda\",\"port\":9054,\"real_weights\":true}",
+        "{\"event\":\"accepted\"}",
+        "{\"event\":\"closed\"}"
+      ],
+      "summary": {
+        "by_wire_dtype": {
+          "int8": {
+            "mean_activation_bytes": 16388,
+            "mean_compute_ms": 0.54597957,
+            "mean_decode_ms": 0.100374185,
+            "mean_delta_bytes": 2052,
+            "mean_encode_ms": 0.036187535,
+            "mean_gemm_ms": 0.15068162,
+            "mean_roundtrip_ms": 57.50569003,
+            "p95_roundtrip_ms": 57.62946,
+            "requests": 200
+          }
+        },
+        "mean_activation_bytes": 16388,
+        "mean_compute_ms": 0.54597957,
+        "mean_decode_ms": 0.100374185,
+        "mean_delta_bytes": 2052,
+        "mean_encode_ms": 0.036187535,
+        "mean_gemm_ms": 0.15068162,
+        "mean_roundtrip_ms": 57.50569003,
+        "mean_scheduler_bytes_factor": 7.0001220703125,
+        "p50_roundtrip_ms": 57.1700515,
+        "p95_roundtrip_ms": 57.62946,
+        "requests": 200,
+        "scheduler_precision_counts": {
+          "int8": 200
+        },
+        "wire_dtype_counts": {
+          "int8": 200
+        }
+      }
+    }
+  ],
+  "trace": "multiLora/experiments/trace_level_cuda_cost_scheduler_512mb_b8_remote_tpot_loadblocks_20260626.json"
+}

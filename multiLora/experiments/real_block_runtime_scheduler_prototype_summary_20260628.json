@@ -1,0 +1,125 @@
+{
+  "benchmark": "real_block_runtime_scheduler_prototype_summary",
+  "candidate_policies": {
+    "balanced_k8_b12": {
+      "active_layers": 8.0,
+      "block_layers": 12.0,
+      "compute_ms": 34.37484919999999,
+      "dtype": "int8",
+      "name": "balanced_k8_b12",
+      "placement": "quality_balanced_k8",
+      "quality_retention": 1.0555555555555556,
+      "remote_ms": 176.71229395107798,
+      "wire_bytes": 3326400.0
+    },
+    "full_int4_b36": {
+      "active_layers": 36.0,
+      "block_layers": 36.0,
+      "compute_ms": 154.68682139999999,
+      "dtype": "int4",
+      "name": "full_int4_b36",
+      "placement": "full",
+      "quality_retention": 0.888888888888889,
+      "remote_ms": 446.4776894974258,
+      "wire_bytes": 7485408.0
+    },
+    "full_int8_b36": {
+      "active_layers": 36.0,
+      "block_layers": 36.0,
+      "compute_ms": 154.68682139999999,
+      "dtype": "int8",
+      "name": "full_int8_b36",
+      "placement": "full",
+      "quality_retention": 1.0,
+      "remote_ms": 681.2053227798509,
+      "wire_bytes": 14968800.0
+    },
+    "partial_int4_k16_b18": {
+      "active_layers": 16.0,
+      "block_layers": 18.0,
+      "compute_ms": 68.74969839999999,
+      "dtype": "int4",
+      "name": "partial_int4_k16_b18",
+      "placement": "partial_k16",
+      "quality_retention": 0.888888888888889,
+      "remote_ms": 223.7678619988559,
+      "wire_bytes": 3326848.0
+    },
+    "partial_int4_k8_b12": {
+      "active_layers": 8.0,
+      "block_layers": 12.0,
+      "compute_ms": 34.37484919999999,
+      "dtype": "int4",
+      "name": "partial_int4_k8_b12",
+      "placement": "partial_k8",
+      "quality_retention": 0.888888888888889,
+      "remote_ms": 124.55059766609463,
+      "wire_bytes": 1663424.0
+    },
+    "partial_int8_k16_b18": {
+      "active_layers": 16.0,
+      "block_layers": 18.0,
+      "compute_ms": 68.74969839999999,
+      "dtype": "int8",
+      "name": "partial_int8_k16_b18",
+      "placement": "partial_k16",
+      "quality_retention": 1.0,
+      "remote_ms": 328.0912545688226,
+      "wire_bytes": 6652800.0
+    },
+    "partial_int8_k8_b12": {
+      "active_layers": 8.0,
+      "block_layers": 12.0,
+      "compute_ms": 34.37484919999999,
+      "dtype": "int8",
+      "name": "partial_int8_k8_b12",
+      "placement": "partial_k8",
+      "quality_retention": 1.0,
+      "remote_ms": 176.71229395107798,
+      "wire_bytes": 3326400.0
+    }
+  },
+  "date": "2026-06-28",
+  "interpretation": [
+    "This is a runtime-style request loop: cache state, worker queue, and decisions evolve request by request.",
+    "It is still outside vLLM; the output schema is intended to become the scheduler/decode-loop boundary."
+  ],
+  "scenario": {
+    "adapter_mb": 512,
+    "adapters": 1000,
+    "arrival_rate": 8.0,
+    "base_ttft_ms": 25.0,
+    "block_cost": "multiLora/experiments/real_adapter_block_cost_model_qwen2p5_3b_layer0_proxy_20260628.json",
+    "cache_slots": 128,
+    "edge_workers": 1,
+    "effective_batch_size": 8.0,
+    "load_blocks_worker": true,
+    "requests": 5000,
+    "service_model": "remote_tpot",
+    "ttft_slo_ms": 120.0,
+    "zipf_alpha": 1.2
+  },
+  "source": "multiLora/experiments/real_block_runtime_scheduler_prototype_20260628.json",
+  "summary": {
+    "cache_hit_rate": 0.8532,
+    "edge_worker_utilization": 0.2692815192466749,
+    "mean_quality_retention": 0.888888888888889,
+    "mean_queue_ms": 16.811508741765905,
+    "mean_ttft_ms": 184.95280456896054,
+    "mean_wire_bytes": 1663424.0,
+    "p95_queue_ms": 118.22492659949064,
+    "p95_ttft_ms": 286.56466281939913,
+    "p99_ttft_ms": 383.53588843534834,
+    "placement_counts": {
+      "partial_k8": 5000
+    },
+    "policy_counts": {
+      "partial_int4_k8_b12": 5000
+    },
+    "precision_counts": {
+      "int4": 5000
+    },
+    "requests": 5000,
+    "slo_ttft_attainment": 0.0
+  }
+}

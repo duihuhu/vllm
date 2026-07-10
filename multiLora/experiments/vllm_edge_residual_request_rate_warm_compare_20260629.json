@@ -1,0 +1,55 @@
+{
+  "date": "2026-06-29",
+  "experiment": "vllm_edge_residual_request_rate_warm_compare",
+  "rows": [
+    {
+      "batch_size": 2,
+      "boundary": "Real vLLM forward path with Jetson residual provider, but run in-process with micro-batches. It is a bridge toward OpenAI serving request-rate proof, not the final production server result.",
+      "label": "cold bridge",
+      "mean_provider_compute_ms": 1.0259645833333333,
+      "mean_ttft_ms": 3007.2171249776147,
+      "p95_provider_compute_ms": 1.9970572,
+      "p95_tpot_ms": 1503.6085624888074,
+      "p95_ttft_ms": 3007.2171249776147,
+      "provider_calls": 12,
+      "provider_compute_ms": 12.311575000000001,
+      "request_elapsed_ms": [
+        3007.2171249776147,
+        3007.2171249776147
+      ],
+      "requests": 2,
+      "slo_attainment": 0.0,
+      "source": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_smoke_r2_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 0.6212313524479731,
+      "validation_errors": [],
+      "warmup_batches": 0
+    },
+    {
+      "batch_size": 2,
+      "boundary": "Real vLLM forward path with Jetson residual provider, but run in-process with micro-batches. It is a bridge toward OpenAI serving request-rate proof, not the final production server result.",
+      "label": "warm bridge",
+      "mean_provider_compute_ms": 0.5335075,
+      "mean_ttft_ms": 2976.8529264983954,
+      "p95_provider_compute_ms": 0.616401,
+      "p95_tpot_ms": 1827.2092014958616,
+      "p95_ttft_ms": 3654.4184029917233,
+      "provider_calls": 36,
+      "provider_compute_ms": 19.206270000000004,
+      "request_elapsed_ms": [
+        2299.2874500050675,
+        2299.2874500050675,
+        3654.4184029917233,
+        3654.4184029917233
+      ],
+      "requests": 4,
+      "slo_attainment": 0.0,
+      "source": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 0.8050626903035026,
+      "validation_errors": [],
+      "warmup_batches": 1
+    }
+  ],
+  "takeaway": "Warmup removes the first LoRA/Triton JIT spike from the measured rows, but the real residual bridge still has multi-second p95 TTFT. Provider compute falls below 1 ms per call, so the missing piece is serving-level grouped batching/fused resident execution rather than more Jetson GEMM optimization."
+}

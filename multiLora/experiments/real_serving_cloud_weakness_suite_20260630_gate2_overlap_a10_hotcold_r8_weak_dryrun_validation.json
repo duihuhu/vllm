@@ -1,0 +1,16 @@
+{
+  "actual": {
+    "commands": 3,
+    "comparisons": 0,
+    "rows": 0
+  },
+  "dry_run": true,
+  "errors": [],
+  "expected": {
+    "commands": 3,
+    "modes": 3,
+    "scenarios": 1
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_a10_hotcold_r8_weak_dryrun.json",
+  "valid": true
+}

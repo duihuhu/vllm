@@ -1,0 +1,72 @@
+{
+  "benchmark": "openai_production_base_cloud_edge_contrast",
+  "date": "2026-06-29",
+  "status": "production_contrast_complete_edge_not_yet_close",
+  "boundary": "Single-adapter, 4-request OpenAI production contrast on 5090:8011. It quantifies the gap between current edge-residual production path and all-cloud hot-cache LoRA; it is not the final 10/50/100 cloud-weakness proof.",
+  "config": {
+    "requests": 4,
+    "request_rate": 2,
+    "max_tokens": 4,
+    "server": "5090:8011, Qwen3-0.6B, static qwen3_0p6b_meow LoRA, CUDA_VISIBLE_DEVICES=1"
+  },
+  "rows": {
+    "base_only": {
+      "completed": 4,
+      "requests": 4,
+      "p95_ttft_ms": 150.09453575330554,
+      "p99_ttft_ms": 151.07058395486092,
+      "p95_tpot_ms": 60.19037390797166,
+      "throughput_req_s": 3.4327849846160756,
+      "slo_attainment": 1.0,
+      "cloud_resident_loras": 1,
+      "cloud_memory_gib": 0.5,
+      "privacy_exposure": 1.0,
+      "adapter_load_events": 0
+    },
+    "all_cloud_hot_lora": {
+      "completed": 4,
+      "requests": 4,
+      "p95_ttft_ms": 266.4731782642775,
+      "p99_ttft_ms": 271.00400926574366,
+      "p95_tpot_ms": 96.49656770682971,
+      "throughput_req_s": 2.8472987912686163,
+      "slo_attainment": 0.0,
+      "cloud_resident_loras": 1,
+      "cloud_memory_gib": 0.5,
+      "privacy_exposure": 1.0,
+      "adapter_load_events": 0
+    },
+    "our_edge_residual": {
+      "completed": 4,
+      "requests": 4,
+      "p95_ttft_ms": 7054.177801150945,
+      "p99_ttft_ms": 7057.709163432592,
+      "p95_tpot_ms": 1570.980770273309,
+      "throughput_req_s": 0.4503367348706489,
+      "slo_attainment": 0.0,
+      "cloud_resident_loras": 0,
+      "cloud_memory_gib": 0.0,
+      "privacy_exposure": 0.0,
+      "adapter_load_events": 0
+    }
+  },
+  "deltas": {
+    "edge_minus_all_cloud_hot_lora_p95_ttft_ms": 6787.7046228866675,
+    "edge_over_all_cloud_hot_lora_p95_ttft_ratio": 26.47237461983844,
+    "edge_minus_base_p95_ttft_ms": 6904.0832653976395,
+    "all_cloud_hot_lora_minus_base_p95_ttft_ms": 116.37864251097199,
+    "edge_minus_all_cloud_hot_lora_p95_tpot_ms": 1474.4842025664793
+  },
+  "interpretation": [
+    "Under the same OpenAI server and request-rate setup, base-only p95 TTFT is 150.09 ms and all-cloud hot-cache LoRA p95 TTFT is 266.47 ms.",
+    "Current production edge-residual p95 TTFT is 7054.18 ms, which is 6787.70 ms slower than all-cloud hot-cache LoRA, or 26.47x the p95 TTFT.",
+    "This directly shows the current production residual path is not yet close to cloud; the approach/exceed claim must continue to rely on cost-anchored/grouped/provider-gap projections until grouped/fused provider and overlap are implemented.",
+    "The contrast is still useful progress: it pins the production gap to provider roundtrip rather than cloud serving/base model overhead."
+  ],
+  "artifacts": {
+    "base_only": "multiLora/experiments/openai_base_only_request_rate_qwen3_0p6b_r4_rate2_t4_20260629.json",
+    "all_cloud_hot_lora": "multiLora/experiments/openai_all_cloud_hot_lora_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "our_edge_residual": "multiLora/experiments/openai_edge_residual_serving_request_rate_qwen3_0p6b_meow_r4_rate2_t4_20260629.json"
+  },
+  "edge_provider_summary": "multiLora/experiments/openai_edge_residual_serving_request_rate_summary_20260629.json"
+}

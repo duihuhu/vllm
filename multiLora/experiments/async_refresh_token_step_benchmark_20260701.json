@@ -1,0 +1,2262 @@
+{
+  "benchmark": "async_refresh_token_step",
+  "config": {
+    "block_size": 1,
+    "codec_backend": "torch_cuda",
+    "host": "100.119.106.3",
+    "in_features": 1024,
+    "out_features": 4096,
+    "port": 9210,
+    "rank": 24,
+    "rows": 1,
+    "steps": 64,
+    "token_compute_ms": 8.0,
+    "wire_dtype": "int8"
+  },
+  "date": "2026-07-01",
+  "runs": [
+    {
+      "async_refresh_elapsed_ms": {
+        "max": 60.59483002172783,
+        "mean": 59.67717887688195,
+        "min": 59.03484899317846,
+        "p50": 59.44258300587535,
+        "p95": 60.519198174006306,
+        "p99": 60.579703652183525
+      },
+      "cache_age_steps": {
+        "max": 8.0,
+        "mean": 3.625,
+        "min": 0.0,
+        "p50": 4.0,
+        "p95": 7.0,
+        "p99": 7.369999999999997
+      },
+      "completed_refreshes": 8,
+      "every_n": 4,
+      "provider_roundtrip_ms": {
+        "max": 59.30482695112005,
+        "mean": 58.24645599609034,
+        "min": 57.53139202715829,
+        "p50": 58.185960981063545,
+        "p95": 59.01113495929167,
+        "p99": 59.24608855275437
+      },
+      "refresh_elapsed_ms": {
+        "max": 3897.894327004906,
+        "mean": 486.14575089110684,
+        "min": 59.03484899317846,
+        "p50": 59.444943035487086,
+        "p95": 2362.9745282116332,
+        "p99": 3590.910367246251
+      },
+      "refresh_rows": [
+        {
+          "compute_ms": 0.591785,
+          "elapsed_ms": 3897.894327004906,
+          "provider_roundtrip_ms": 57.93579499004409,
+          "step": -1,
+          "type": "initial_blocking"
+        },
+        {
+          "compute_ms": 0.523015,
+          "elapsed_ms": 60.37873902823776,
+          "provider_roundtrip_ms": 58.54907399043441,
+          "step": 8,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.488071,
+          "elapsed_ms": 59.31005801539868,
+          "provider_roundtrip_ms": 57.86064005224034,
+          "step": 16,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.45543,
+          "elapsed_ms": 60.59483002172783,
+          "provider_roundtrip_ms": 59.30482695112005,
+          "step": 24,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.480135,
+          "elapsed_ms": 59.444943035487086,
+          "provider_roundtrip_ms": 58.18646599072963,
+          "step": 32,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.444646,
+          "elapsed_ms": 59.03484899317846,
+          "provider_roundtrip_ms": 57.53139202715829,
+          "step": 40,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.447239,
+          "elapsed_ms": 59.36248297803104,
+          "provider_roundtrip_ms": 58.09335201047361,
+          "step": 48,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.42967,
+          "elapsed_ms": 59.44022297626361,
+          "provider_roundtrip_ms": 58.185960981063545,
+          "step": 56,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.453158,
+          "elapsed_ms": 59.85130596673116,
+          "provider_roundtrip_ms": 58.570596971549094,
+          "step": 64,
+          "type": "async_complete_after_loop"
+        }
+      ],
+      "rows": [
+        {
+          "cache_age_steps": 1,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 0,
+          "visible_ms": 8.389222028199583
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 1,
+          "visible_ms": 8.187960018403828
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 2,
+          "visible_ms": 8.183803001884371
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 3,
+          "visible_ms": 8.183407015167177
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 4,
+          "visible_ms": 8.181562996469438
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 5,
+          "visible_ms": 8.18643398815766
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 6,
+          "visible_ms": 8.177509997040033
+        },
+        {
+          "cache_age_steps": 8,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 7,
+          "visible_ms": 8.183363999705762
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 8,
+          "visible_ms": 8.208119019400328
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 9,
+          "visible_ms": 8.179314027074724
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 10,
+          "visible_ms": 8.180863980669528
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 11,
+          "visible_ms": 8.174149028491229
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 12,
+          "visible_ms": 8.186396968085319
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 13,
+          "visible_ms": 8.211841981392354
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 14,
+          "visible_ms": 8.240580034907907
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 15,
+          "visible_ms": 8.201260992791504
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 16,
+          "visible_ms": 8.193164016120136
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 17,
+          "visible_ms": 8.19053000304848
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 18,
+          "visible_ms": 8.179146039765328
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 19,
+          "visible_ms": 8.178677991963923
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 20,
+          "visible_ms": 8.18438600981608
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 21,
+          "visible_ms": 8.176813018508255
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 22,
+          "visible_ms": 8.176551957149059
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 23,
+          "visible_ms": 8.173381036613137
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 24,
+          "visible_ms": 8.226503967307508
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 25,
+          "visible_ms": 8.180553035344929
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 26,
+          "visible_ms": 8.175007009413093
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 27,
+          "visible_ms": 8.184553997125477
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 28,
+          "visible_ms": 8.188768988475204
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 29,
+          "visible_ms": 8.177686017006636
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 30,
+          "visible_ms": 8.180028002243489
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 31,
+          "visible_ms": 8.181611017789692
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 32,
+          "visible_ms": 8.192168024834245
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 33,
+          "visible_ms": 8.179494994692504
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 34,
+          "visible_ms": 8.178293006494641
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 35,
+          "visible_ms": 8.172516012564301
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 36,
+          "visible_ms": 8.171562978532165
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 37,
+          "visible_ms": 8.180950011592358
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 38,
+          "visible_ms": 8.188890991732478
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 39,
+          "visible_ms": 8.212824002839625
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 40,
+          "visible_ms": 8.18995398003608
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 41,
+          "visible_ms": 8.176103001460433
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 42,
+          "visible_ms": 8.181808982044458
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 43,
+          "visible_ms": 8.172977017238736
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 44,
+          "visible_ms": 8.176881005056202
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 45,
+          "visible_ms": 8.18080798489973
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 46,
+          "visible_ms": 8.179138007108122
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 47,
+          "visible_ms": 8.216800983063877
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 48,
+          "visible_ms": 8.22948501445353
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 49,
+          "visible_ms": 8.184629026800394
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 50,
+          "visible_ms": 8.173641981557012
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 51,
+          "visible_ms": 8.178757969290018
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 52,
+          "visible_ms": 8.172712987288833
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 53,
+          "visible_ms": 8.180261997040361
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 54,
+          "visible_ms": 8.174375048838556
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 55,
+          "visible_ms": 8.31241300329566
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 56,
+          "visible_ms": 8.210086962208152
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 57,
+          "visible_ms": 8.173954964149743
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 58,
+          "visible_ms": 8.179980039130896
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 59,
+          "visible_ms": 8.174946997314692
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": true,
+          "refresh_started": false,
+          "scheduled_refresh": true,
+          "step": 60,
+          "visible_ms": 8.180138014722615
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 61,
+          "visible_ms": 8.184473030269146
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 62,
+          "visible_ms": 8.176071976777166
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 63,
+          "visible_ms": 8.17699998151511
+        }
+      ],
+      "scheduled_refreshes": 16,
+      "skipped_pending_refreshes": 8,
+      "started_refreshes": 8,
+      "steps": 64,
+      "token_compute_ms": 8.0,
+      "trace_path": "multiLora/experiments/async_refresh_token_step_benchmark_20260701_N4.provider_trace.jsonl",
+      "visible_ms": {
+        "max": 8.389222028199583,
+        "mean": 8.190894549443328,
+        "min": 8.171562978532165,
+        "p50": 8.180835982784629,
+        "p95": 8.229037857381627,
+        "p99": 8.340832342510112
+      }
+    },
+    {
+      "async_refresh_elapsed_ms": {
+        "max": 60.02855801489204,
+        "mean": 59.50067350931931,
+        "min": 59.305764036253095,
+        "p50": 59.43139400915243,
+        "p95": 59.85759071772918,
+        "p99": 59.99436455545947
+      },
+      "cache_age_steps": {
+        "max": 8.0,
+        "mean": 3.625,
+        "min": 0.0,
+        "p50": 4.0,
+        "p95": 7.0,
+        "p99": 7.369999999999997
+      },
+      "completed_refreshes": 8,
+      "every_n": 8,
+      "provider_roundtrip_ms": {
+        "max": 58.79919300787151,
+        "mean": 58.13846110443895,
+        "min": 57.76814097771421,
+        "p50": 58.152841986157,
+        "p95": 58.56808740645647,
+        "p99": 58.7529718875885
+      },
+      "refresh_elapsed_ms": {
+        "max": 116.57899501733482,
+        "mean": 65.84270923243214,
+        "min": 59.305764036253095,
+        "p50": 59.44425199413672,
+        "p95": 93.95882021635768,
+        "p99": 112.05496005713938
+      },
+      "refresh_rows": [
+        {
+          "compute_ms": 0.448135,
+          "elapsed_ms": 116.57899501733482,
+          "provider_roundtrip_ms": 57.76814097771421,
+          "step": -1,
+          "type": "initial_blocking"
+        },
+        {
+          "compute_ms": 0.42903,
+          "elapsed_ms": 59.39479899825528,
+          "provider_roundtrip_ms": 57.949394977185875,
+          "step": 8,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.455846,
+          "elapsed_ms": 60.02855801489204,
+          "provider_roundtrip_ms": 58.79919300787151,
+          "step": 16,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.439526,
+          "elapsed_ms": 59.305764036253095,
+          "provider_roundtrip_ms": 57.968441979028285,
+          "step": 24,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.430438,
+          "elapsed_ms": 59.418536024168134,
+          "provider_roundtrip_ms": 58.152841986157,
+          "step": 32,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.45015,
+          "elapsed_ms": 59.540080022998154,
+          "provider_roundtrip_ms": 58.22142900433391,
+          "step": 40,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.439142,
+          "elapsed_ms": 59.44425199413672,
+          "provider_roundtrip_ms": 58.197990991175175,
+          "step": 48,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.439751,
+          "elapsed_ms": 59.369019989389926,
+          "provider_roundtrip_ms": 58.00558300688863,
+          "step": 56,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.447143,
+          "elapsed_ms": 59.50437899446115,
+          "provider_roundtrip_ms": 58.18313400959596,
+          "step": 64,
+          "type": "async_complete_after_loop"
+        }
+      ],
+      "rows": [
+        {
+          "cache_age_steps": 1,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 0,
+          "visible_ms": 8.20282899076119
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 1,
+          "visible_ms": 8.188625040929765
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 2,
+          "visible_ms": 8.180533011909574
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 3,
+          "visible_ms": 8.175044960808009
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 4,
+          "visible_ms": 8.176902018021792
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 5,
+          "visible_ms": 8.175523951649666
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 6,
+          "visible_ms": 8.321751956827939
+        },
+        {
+          "cache_age_steps": 8,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 7,
+          "visible_ms": 8.18952004192397
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 8,
+          "visible_ms": 8.199644042178988
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 9,
+          "visible_ms": 8.180211007129401
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 10,
+          "visible_ms": 8.179201977327466
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 11,
+          "visible_ms": 8.178805990610272
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 12,
+          "visible_ms": 8.177979034371674
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 13,
+          "visible_ms": 8.173050999175757
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 14,
+          "visible_ms": 8.175850962288678
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 15,
+          "visible_ms": 8.175239025149494
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 16,
+          "visible_ms": 8.202116994652897
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 17,
+          "visible_ms": 8.180411998182535
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 18,
+          "visible_ms": 8.181694953236729
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 19,
+          "visible_ms": 8.179955999366939
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 20,
+          "visible_ms": 8.173663984052837
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 21,
+          "visible_ms": 8.18366598105058
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 22,
+          "visible_ms": 8.21189401904121
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 23,
+          "visible_ms": 8.17851402098313
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 24,
+          "visible_ms": 8.18748801248148
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 25,
+          "visible_ms": 8.20331001887098
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 26,
+          "visible_ms": 8.175173017662019
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 27,
+          "visible_ms": 8.175897994078696
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 28,
+          "visible_ms": 8.175481983926147
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 29,
+          "visible_ms": 8.178885036613792
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 30,
+          "visible_ms": 8.177377982065082
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 31,
+          "visible_ms": 8.317010011523962
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 32,
+          "visible_ms": 8.204540994483978
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 33,
+          "visible_ms": 8.178121002856642
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 34,
+          "visible_ms": 8.177708019502461
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 35,
+          "visible_ms": 8.182140998542309
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 36,
+          "visible_ms": 8.176991017535329
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 37,
+          "visible_ms": 8.176168950740248
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 38,
+          "visible_ms": 8.173129986971617
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 5,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 39,
+          "visible_ms": 8.18087998777628
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 40,
+          "visible_ms": 8.204101002775133
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 41,
+          "visible_ms": 8.177340030670166
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 42,
+          "visible_ms": 8.184095029719174
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 43,
+          "visible_ms": 8.176932984497398
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 44,
+          "visible_ms": 8.186482999008149
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 45,
+          "visible_ms": 8.172891975846142
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 46,
+          "visible_ms": 8.173981972504407
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 6,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 47,
+          "visible_ms": 8.188508974853903
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 48,
+          "visible_ms": 8.182975987438112
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 49,
+          "visible_ms": 8.184799051377922
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 50,
+          "visible_ms": 8.180025964975357
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 51,
+          "visible_ms": 8.178960008081049
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 52,
+          "visible_ms": 8.176945964805782
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 53,
+          "visible_ms": 8.176631003152579
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 54,
+          "visible_ms": 8.181757002603263
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 7,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 55,
+          "visible_ms": 8.187064027879387
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 56,
+          "visible_ms": 8.197465969715267
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 57,
+          "visible_ms": 8.202408964280039
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 58,
+          "visible_ms": 8.186104998458177
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 59,
+          "visible_ms": 8.178669027984142
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 60,
+          "visible_ms": 8.175324997864664
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 61,
+          "visible_ms": 8.193803019821644
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 62,
+          "visible_ms": 8.237382979132235
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 8,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 63,
+          "visible_ms": 8.202588011045009
+        }
+      ],
+      "scheduled_refreshes": 8,
+      "skipped_pending_refreshes": 0,
+      "started_refreshes": 8,
+      "steps": 64,
+      "token_compute_ms": 8.0,
+      "trace_path": "multiLora/experiments/async_refresh_token_step_benchmark_20260701_N8.provider_trace.jsonl",
+      "visible_ms": {
+        "max": 8.321751956827939,
+        "mean": 8.188596530089853,
+        "min": 8.172891975846142,
+        "p50": 8.180118486052379,
+        "p95": 8.210791065357625,
+        "p99": 8.318764531286433
+      }
+    },
+    {
+      "async_refresh_elapsed_ms": {
+        "max": 59.549767000135034,
+        "mean": 59.47868249495514,
+        "min": 59.414535004179925,
+        "p50": 59.475213987752795,
+        "p95": 59.54521164530888,
+        "p99": 59.548855929169804
+      },
+      "cache_age_steps": {
+        "max": 15.0,
+        "mean": 6.625,
+        "min": 0.0,
+        "p50": 6.0,
+        "p95": 14.0,
+        "p99": 15.0
+      },
+      "completed_refreshes": 4,
+      "every_n": 16,
+      "provider_roundtrip_ms": {
+        "max": 58.205079985782504,
+        "mean": 58.008041395805776,
+        "min": 57.724323007278144,
+        "p50": 57.999757991638035,
+        "p95": 58.201574184931815,
+        "p99": 58.204378825612366
+      },
+      "refresh_elapsed_ms": {
+        "max": 116.43004202051088,
+        "mean": 70.86895440006629,
+        "min": 59.414535004179925,
+        "p50": 59.519397967960685,
+        "p95": 105.05398701643571,
+        "p99": 114.15483101969585
+      },
+      "refresh_rows": [
+        {
+          "compute_ms": 0.511303,
+          "elapsed_ms": 116.43004202051088,
+          "provider_roundtrip_ms": 57.724323007278144,
+          "step": -1,
+          "type": "initial_blocking"
+        },
+        {
+          "compute_ms": 0.497959,
+          "elapsed_ms": 59.431030007544905,
+          "provider_roundtrip_ms": 57.92349501280114,
+          "step": 8,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.485735,
+          "elapsed_ms": 59.414535004179925,
+          "provider_roundtrip_ms": 57.999757991638035,
+          "step": 24,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.459079,
+          "elapsed_ms": 59.519397967960685,
+          "provider_roundtrip_ms": 58.18755098152906,
+          "step": 40,
+          "type": "async_complete"
+        },
+        {
+          "compute_ms": 0.433735,
+          "elapsed_ms": 59.549767000135034,
+          "provider_roundtrip_ms": 58.205079985782504,
+          "step": 56,
+          "type": "async_complete"
+        }
+      ],
+      "rows": [
+        {
+          "cache_age_steps": 1,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 0,
+          "visible_ms": 8.206226979382336
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 1,
+          "visible_ms": 8.18587199319154
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 2,
+          "visible_ms": 8.171798021066934
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 3,
+          "visible_ms": 8.171225024852902
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 4,
+          "visible_ms": 8.171383989974856
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 5,
+          "visible_ms": 8.174017013516277
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 6,
+          "visible_ms": 8.195620030164719
+        },
+        {
+          "cache_age_steps": 8,
+          "cache_version": 1,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 7,
+          "visible_ms": 8.213050023186952
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 8,
+          "visible_ms": 8.184470993001014
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 9,
+          "visible_ms": 8.187434985302389
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 10,
+          "visible_ms": 8.173838956281543
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 11,
+          "visible_ms": 8.172609028406441
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 12,
+          "visible_ms": 8.207486011087894
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 13,
+          "visible_ms": 8.171721012331545
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 14,
+          "visible_ms": 8.178586955182254
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 2,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 15,
+          "visible_ms": 8.190092979930341
+        },
+        {
+          "cache_age_steps": 8,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 16,
+          "visible_ms": 8.23655299609527
+        },
+        {
+          "cache_age_steps": 9,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 17,
+          "visible_ms": 8.17632197868079
+        },
+        {
+          "cache_age_steps": 10,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 18,
+          "visible_ms": 8.175446011591703
+        },
+        {
+          "cache_age_steps": 11,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 19,
+          "visible_ms": 8.177859999705106
+        },
+        {
+          "cache_age_steps": 12,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 20,
+          "visible_ms": 8.176833973266184
+        },
+        {
+          "cache_age_steps": 13,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 21,
+          "visible_ms": 8.170189976226538
+        },
+        {
+          "cache_age_steps": 14,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 22,
+          "visible_ms": 8.174557995516807
+        },
+        {
+          "cache_age_steps": 15,
+          "cache_version": 2,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 23,
+          "visible_ms": 8.19039304042235
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 24,
+          "visible_ms": 8.18554003490135
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 25,
+          "visible_ms": 8.176703995559365
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 26,
+          "visible_ms": 8.175303984899074
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 27,
+          "visible_ms": 8.175027032848448
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 28,
+          "visible_ms": 8.172470959834754
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 29,
+          "visible_ms": 8.17593198735267
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 30,
+          "visible_ms": 8.17963998997584
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 3,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 31,
+          "visible_ms": 8.177315001375973
+        },
+        {
+          "cache_age_steps": 8,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 32,
+          "visible_ms": 8.190766966436058
+        },
+        {
+          "cache_age_steps": 9,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 33,
+          "visible_ms": 8.175423019565642
+        },
+        {
+          "cache_age_steps": 10,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 34,
+          "visible_ms": 8.173737034667283
+        },
+        {
+          "cache_age_steps": 11,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 35,
+          "visible_ms": 8.173252979759127
+        },
+        {
+          "cache_age_steps": 12,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 36,
+          "visible_ms": 8.176748000551015
+        },
+        {
+          "cache_age_steps": 13,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 37,
+          "visible_ms": 8.175881986971945
+        },
+        {
+          "cache_age_steps": 14,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 38,
+          "visible_ms": 8.178857038728893
+        },
+        {
+          "cache_age_steps": 15,
+          "cache_version": 3,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 39,
+          "visible_ms": 8.193832996767014
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 40,
+          "visible_ms": 8.192220993805677
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 41,
+          "visible_ms": 8.180811011698097
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 42,
+          "visible_ms": 8.173224050551653
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 43,
+          "visible_ms": 8.175163995474577
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 44,
+          "visible_ms": 8.17506801104173
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 45,
+          "visible_ms": 8.176774019375443
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 46,
+          "visible_ms": 8.179955999366939
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 4,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 47,
+          "visible_ms": 8.170961984433234
+        },
+        {
+          "cache_age_steps": 8,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": true,
+          "scheduled_refresh": true,
+          "step": 48,
+          "visible_ms": 8.23564501479268
+        },
+        {
+          "cache_age_steps": 9,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 49,
+          "visible_ms": 8.176809991709888
+        },
+        {
+          "cache_age_steps": 10,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 50,
+          "visible_ms": 8.202334982343018
+        },
+        {
+          "cache_age_steps": 11,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 51,
+          "visible_ms": 8.178163028787822
+        },
+        {
+          "cache_age_steps": 12,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 52,
+          "visible_ms": 8.173924987204373
+        },
+        {
+          "cache_age_steps": 13,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 53,
+          "visible_ms": 8.187230967450887
+        },
+        {
+          "cache_age_steps": 14,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 54,
+          "visible_ms": 8.17625701893121
+        },
+        {
+          "cache_age_steps": 15,
+          "cache_version": 4,
+          "pending_after_step": true,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 55,
+          "visible_ms": 8.180820965208113
+        },
+        {
+          "cache_age_steps": 0,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 56,
+          "visible_ms": 8.17452504998073
+        },
+        {
+          "cache_age_steps": 1,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 57,
+          "visible_ms": 8.176814997568727
+        },
+        {
+          "cache_age_steps": 2,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 58,
+          "visible_ms": 8.173951995559037
+        },
+        {
+          "cache_age_steps": 3,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 59,
+          "visible_ms": 8.174962014891207
+        },
+        {
+          "cache_age_steps": 4,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 60,
+          "visible_ms": 8.180238015484065
+        },
+        {
+          "cache_age_steps": 5,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 61,
+          "visible_ms": 8.179746975656599
+        },
+        {
+          "cache_age_steps": 6,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 62,
+          "visible_ms": 8.174200949724764
+        },
+        {
+          "cache_age_steps": 7,
+          "cache_version": 5,
+          "pending_after_step": false,
+          "refresh_skipped_pending": false,
+          "refresh_started": false,
+          "scheduled_refresh": false,
+          "step": 63,
+          "visible_ms": 8.17393499892205
+        }
+      ],
+      "scheduled_refreshes": 4,
+      "skipped_pending_refreshes": 0,
+      "started_refreshes": 4,
+      "steps": 64,
+      "token_compute_ms": 8.0,
+      "trace_path": "multiLora/experiments/async_refresh_token_step_benchmark_20260701_N16.provider_trace.jsonl",
+      "visible_ms": {
+        "max": 8.23655299609527,
+        "mean": 8.1817775781019,
+        "min": 8.170189976226538,
+        "p50": 8.17676100996323,
+        "p95": 8.20729715633206,
+        "p99": 8.235980967874639
+      }
+    }
+  ]
+}

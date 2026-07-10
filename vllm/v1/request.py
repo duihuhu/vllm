@@ -72,6 +72,7 @@ class Request:
         cache_salt: str | None = None,
         priority: int = 0,
         trace_headers: Mapping[str, str] | None = None,
+        edge_lora_scheduler_policy: dict[str, Any] | None = None,
         block_hasher: Callable[["Request"], list["BlockHash"]] | None = None,
         resumable: bool = False,
         reasoning_ended: bool | None = None,
@@ -100,6 +101,7 @@ class Request:
 
         # P/D: Connector-specific KV transfer parameters.
         self.kv_transfer_params: dict[str, Any] | None = None
+        self.edge_lora_scheduler_policy = edge_lora_scheduler_policy
 
         if pooling_params is not None:
             # Pooling models.
@@ -214,6 +216,7 @@ class Request:
             cache_salt=request.cache_salt,
             priority=request.priority,
             trace_headers=request.trace_headers,
+            edge_lora_scheduler_policy=request.edge_lora_scheduler_policy,
             block_hasher=block_hasher,
             resumable=request.resumable,
             reasoning_ended=request.reasoning_ended,

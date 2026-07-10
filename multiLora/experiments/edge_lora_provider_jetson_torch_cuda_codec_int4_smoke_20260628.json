@@ -1,0 +1,39 @@
+{
+  "benchmark": "edge_lora_provider_jetson_torch_cuda_codec_smoke",
+  "elapsed_ms": 4058.9954359893454,
+  "host": "100.119.106.3",
+  "port": 9200,
+  "provider_meta": {
+    "activation_codec_backend": "torch_cuda",
+    "activation_payload_bytes": 3588,
+    "b_ms": 1.923451,
+    "backend": "cuda_real_weight_fused_xa_cublas_b",
+    "compute_ms": 2.078557,
+    "decode_ms": 0.053985,
+    "delta_bytes": 14340,
+    "delta_codec_backend": "torch_cuda",
+    "encode_ms": 0.075233,
+    "fused_xa_ms": 0.053985,
+    "gemm_ms": 1.977436,
+    "h2d_ms": 0.025568,
+    "provider_codec_backend": "torch_cuda",
+    "request_dtype_id": 2,
+    "request_wire_dtype": "int4"
+  },
+  "residual_abs_mean": 0.0008568763732910156,
+  "residual_device": "cuda:0",
+  "residual_shape": [
+    7,
+    4096
+  ],
+  "residual_sum": -0.1199951171875,
+  "shape": {
+    "block_size": 1,
+    "in_features": 1024,
+    "out_features": 4096,
+    "rank": 24,
+    "rows": 7
+  },
+  "status": "pass",
+  "wire_dtype": "int4"
+}

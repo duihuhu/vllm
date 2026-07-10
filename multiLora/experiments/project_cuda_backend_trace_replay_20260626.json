@@ -1,0 +1,83 @@
+{
+  "benchmark": "project_cuda_backend_trace_replay",
+  "date": "2026-06-26",
+  "note": "Projection uses measured overlay-localhost gap as network+transfer cost and replaces localhost NumPy worker time with measured fused_xA+cuBLAS_B CUDA backend time. It is a target estimate for the next persistent CUDA worker, not an end-to-end measurement.",
+  "rows": [
+    {
+      "batch": 1,
+      "cuda_backend_worker_ms": 0.017356,
+      "dtype": "int8",
+      "network_plus_transfer_ms": 57.74414521,
+      "observed_localhost_mean_rtt_ms": 0.372453635,
+      "observed_overlay_mean_rtt_ms": 58.116598845,
+      "policy": "fixed_int8",
+      "projected_overlay_mean_rtt_ms": 57.76150121,
+      "projected_reduction_ms": 0.3550976349999999,
+      "projected_reduction_ratio": 0.006110089751588221
+    },
+    {
+      "batch": 1,
+      "cuda_backend_worker_ms": 0.01776,
+      "dtype": "int4",
+      "network_plus_transfer_ms": 57.13074436,
+      "observed_localhost_mean_rtt_ms": 0.80682317,
+      "observed_overlay_mean_rtt_ms": 57.93756753,
+      "policy": "fixed_int4",
+      "projected_overlay_mean_rtt_ms": 57.148504360000004,
+      "projected_reduction_ms": 0.7890631699999986,
+      "projected_reduction_ratio": 0.013619197416105289
+    },
+    {
+      "batch": 4,
+      "cuda_backend_worker_ms": 0.034671,
+      "dtype": "int8",
+      "network_plus_transfer_ms": 65.21141603999999,
+      "observed_localhost_mean_rtt_ms": 1.709380675,
+      "observed_overlay_mean_rtt_ms": 66.920796715,
+      "policy": "fixed_int8",
+      "projected_overlay_mean_rtt_ms": 65.24608703999999,
+      "projected_reduction_ms": 1.6747096750000026,
+      "projected_reduction_ratio": 0.02502525010472001
+    },
+    {
+      "batch": 4,
+      "cuda_backend_worker_ms": 0.036397,
+      "dtype": "int4",
+      "network_plus_transfer_ms": 60.68694404,
+      "observed_localhost_mean_rtt_ms": 3.20420079,
+      "observed_overlay_mean_rtt_ms": 63.89114483,
+      "policy": "fixed_int4",
+      "projected_overlay_mean_rtt_ms": 60.72334104,
+      "projected_reduction_ms": 3.1678037900000007,
+      "projected_reduction_ratio": 0.04958126511003702
+    },
+    {
+      "batch": 8,
+      "cuda_backend_worker_ms": 0.055047,
+      "dtype": "int8",
+      "network_plus_transfer_ms": 68.74666339999999,
+      "observed_localhost_mean_rtt_ms": 3.83910959,
+      "observed_overlay_mean_rtt_ms": 72.58577299,
+      "policy": "fixed_int8",
+      "projected_overlay_mean_rtt_ms": 68.80171039999999,
+      "projected_reduction_ms": 3.784062590000005,
+      "projected_reduction_ratio": 0.052132290311509455
+    },
+    {
+      "batch": 8,
+      "cuda_backend_worker_ms": 0.058321,
+      "dtype": "int4",
+      "network_plus_transfer_ms": 65.70790127000001,
+      "observed_localhost_mean_rtt_ms": 6.48501814,
+      "observed_overlay_mean_rtt_ms": 72.19291941,
+      "policy": "fixed_int4",
+      "projected_overlay_mean_rtt_ms": 65.76622227000001,
+      "projected_reduction_ms": 6.4266971399999875,
+      "projected_reduction_ratio": 0.08902115598762972
+    }
+  ],
+  "sources": {
+    "cuda_jsonl": "multiLora/experiments/cuda_lowbit_lora_fused_cublas_b_jetson_20260626.jsonl",
+    "overlay_vs_localhost": "multiLora/experiments/remote_lora_trace_replay_overlay_vs_localhost_20260626.json"
+  }
+}

@@ -3,7 +3,7 @@
 
 from dataclasses import dataclass
 from functools import cached_property
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     import numpy as np
@@ -243,6 +243,10 @@ class SchedulerOutput:
     # Dynamic speculative decoding: optimal K chosen by scheduler.
     # Number of spec tokens to schedule for the next step.
     num_spec_tokens_to_schedule: int = 0
+
+    # Optional per-request metadata for experimental edge-owned LoRA
+    # execution policies. Kept out of the default path unless populated.
+    edge_lora_execution_metadata: dict[str, dict[str, Any]] | None = None
 
     @classmethod
     def make_empty(cls) -> "SchedulerOutput":

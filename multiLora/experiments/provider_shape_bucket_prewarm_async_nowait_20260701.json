@@ -1,0 +1,822 @@
+{
+  "benchmark": "provider_shape_bucket_cache_benchmark",
+  "config": {
+    "async_refresh": true,
+    "bucket_prewarm": true,
+    "bucket_sizes": "128,256",
+    "codec_backend": "torch_cuda",
+    "every_n": 8,
+    "rows": "24,32,40,48,72,96,152,104,24,32,40,48,72,96,152,104",
+    "wire_dtype": "int8"
+  },
+  "date": "2026-07-01",
+  "runs": [
+    {
+      "bucket_size": 128,
+      "elapsed_ms": {
+        "mean": 1046.942506061896,
+        "p50": 0.2453549823258072,
+        "p95": 6273.547695731395,
+        "p99": 6415.465464771841
+      },
+      "provider_roundtrip_ms": {
+        "mean": 2671.550177348157,
+        "p50": 1277.6838960126042,
+        "p95": 5929.863242717692,
+        "p99": 6343.390295758145
+      },
+      "real_provider_calls": 3,
+      "refresh_reasons": {
+        "async_refresh_pending": 1,
+        "cache_miss": 1,
+        "reuse": 12,
+        "shape_device_dtype_mismatch": 2
+      },
+      "reuse_calls": 13,
+      "reuse_ratio": 0.8125,
+      "rows": [
+        {
+          "actual_output_shape": [
+            24,
+            4096
+          ],
+          "bucket_prewarm_started": true,
+          "cache_entries": 1,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 4082.3982229921967,
+          "provider_roundtrip_ms": 290.19457701360807,
+          "refresh_reason": "cache_miss",
+          "request_output_shape": [
+            24,
+            4096
+          ],
+          "rows": 24,
+          "stale_residual_reused": false,
+          "step": 0
+        },
+        {
+          "actual_output_shape": [
+            32,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 6214.415291964542,
+          "provider_roundtrip_ms": 1277.6838960126042,
+          "refresh_reason": "shape_device_dtype_mismatch",
+          "request_output_shape": [
+            32,
+            4096
+          ],
+          "rows": 32,
+          "stale_residual_reused": false,
+          "step": 1
+        },
+        {
+          "actual_output_shape": [
+            40,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.31264201970770955,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 40,
+          "stale_residual_reused": true,
+          "step": 2
+        },
+        {
+          "actual_output_shape": [
+            48,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.24905696045607328,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 48,
+          "stale_residual_reused": true,
+          "step": 3
+        },
+        {
+          "actual_output_shape": [
+            72,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.21693197777494788,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 72,
+          "stale_residual_reused": true,
+          "step": 4
+        },
+        {
+          "actual_output_shape": [
+            96,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.2089279587380588,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 96,
+          "stale_residual_reused": true,
+          "step": 5
+        },
+        {
+          "actual_output_shape": [
+            152,
+            4096
+          ],
+          "bucket_prewarm_started": true,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 6450.944907031953,
+          "provider_roundtrip_ms": 6446.772059018258,
+          "refresh_reason": "shape_device_dtype_mismatch",
+          "request_output_shape": [
+            152,
+            4096
+          ],
+          "rows": 152,
+          "stale_residual_reused": false,
+          "step": 6
+        },
+        {
+          "actual_output_shape": [
+            104,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.4427949897944927,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 104,
+          "stale_residual_reused": true,
+          "step": 7
+        },
+        {
+          "actual_output_shape": [
+            24,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.3046130295842886,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "async_refresh_pending",
+          "request_output_shape": null,
+          "rows": 24,
+          "stale_residual_reused": true,
+          "step": 8
+        },
+        {
+          "actual_output_shape": [
+            32,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.25105103850364685,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 32,
+          "stale_residual_reused": true,
+          "step": 9
+        },
+        {
+          "actual_output_shape": [
+            40,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.2232289989478886,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 40,
+          "stale_residual_reused": true,
+          "step": 10
+        },
+        {
+          "actual_output_shape": [
+            48,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.24165300419554114,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 48,
+          "stale_residual_reused": true,
+          "step": 11
+        },
+        {
+          "actual_output_shape": [
+            72,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.21878501866012812,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 72,
+          "stale_residual_reused": true,
+          "step": 12
+        },
+        {
+          "actual_output_shape": [
+            96,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.20610500359907746,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 96,
+          "stale_residual_reused": true,
+          "step": 13
+        },
+        {
+          "actual_output_shape": [
+            152,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.2145349862985313,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 152,
+          "stale_residual_reused": true,
+          "step": 14
+        },
+        {
+          "actual_output_shape": [
+            104,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 4,
+          "cache_key": [
+            [
+              128,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.23135001538321376,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 104,
+          "stale_residual_reused": true,
+          "step": 15
+        }
+      ],
+      "steps": 16,
+      "trace_path": "multiLora/experiments/provider_shape_bucket_prewarm_async_nowait_20260701_bucket128.provider_trace.jsonl"
+    },
+    {
+      "bucket_size": 256,
+      "elapsed_ms": {
+        "mean": 797.8575660054048,
+        "p50": 0.24054700043052435,
+        "p95": 3565.430225004093,
+        "p99": 10322.09385859605
+      },
+      "provider_roundtrip_ms": {
+        "mean": 997.784890467301,
+        "p50": 997.784890467301,
+        "p95": 1274.9641045171302,
+        "p99": 1299.602256877115
+      },
+      "real_provider_calls": 2,
+      "refresh_reasons": {
+        "async_refresh_started": 1,
+        "cache_miss": 1,
+        "reuse": 13,
+        "shape_device_dtype_mismatch": 1
+      },
+      "reuse_calls": 14,
+      "reuse_ratio": 0.875,
+      "rows": [
+        {
+          "actual_output_shape": [
+            24,
+            4096
+          ],
+          "bucket_prewarm_started": true,
+          "cache_entries": 1,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 750.1537110074423,
+          "provider_roundtrip_ms": 689.8079859674908,
+          "refresh_reason": "cache_miss",
+          "request_output_shape": [
+            24,
+            4096
+          ],
+          "rows": 24,
+          "stale_residual_reused": false,
+          "step": 0
+        },
+        {
+          "actual_output_shape": [
+            32,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 12011.259766994044,
+          "provider_roundtrip_ms": 1305.7617949671112,
+          "refresh_reason": "shape_device_dtype_mismatch",
+          "request_output_shape": [
+            32,
+            4096
+          ],
+          "rows": 32,
+          "stale_residual_reused": false,
+          "step": 1
+        },
+        {
+          "actual_output_shape": [
+            40,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.3125189687125385,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 40,
+          "stale_residual_reused": true,
+          "step": 2
+        },
+        {
+          "actual_output_shape": [
+            48,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.24003902217373252,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 48,
+          "stale_residual_reused": true,
+          "step": 3
+        },
+        {
+          "actual_output_shape": [
+            72,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.19942602375522256,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 72,
+          "stale_residual_reused": true,
+          "step": 4
+        },
+        {
+          "actual_output_shape": [
+            96,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.4678679979406297,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 96,
+          "stale_residual_reused": true,
+          "step": 5
+        },
+        {
+          "actual_output_shape": [
+            152,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.20131299970671535,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 152,
+          "stale_residual_reused": true,
+          "step": 6
+        },
+        {
+          "actual_output_shape": [
+            104,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.20165002206340432,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 104,
+          "stale_residual_reused": true,
+          "step": 7
+        },
+        {
+          "actual_output_shape": [
+            24,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.621527957264334,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "async_refresh_started",
+          "request_output_shape": null,
+          "rows": 24,
+          "stale_residual_reused": true,
+          "step": 8
+        },
+        {
+          "actual_output_shape": [
+            32,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.2989480271935463,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 32,
+          "stale_residual_reused": true,
+          "step": 9
+        },
+        {
+          "actual_output_shape": [
+            40,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.692569010425359,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 40,
+          "stale_residual_reused": true,
+          "step": 10
+        },
+        {
+          "actual_output_shape": [
+            48,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.21254702005535364,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 48,
+          "stale_residual_reused": true,
+          "step": 11
+        },
+        {
+          "actual_output_shape": [
+            72,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.21676602773368359,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 72,
+          "stale_residual_reused": true,
+          "step": 12
+        },
+        {
+          "actual_output_shape": [
+            96,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.19752903608605266,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 96,
+          "stale_residual_reused": true,
+          "step": 13
+        },
+        {
+          "actual_output_shape": [
+            152,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.20382099319249392,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 152,
+          "stale_residual_reused": true,
+          "step": 14
+        },
+        {
+          "actual_output_shape": [
+            104,
+            4096
+          ],
+          "bucket_prewarm_started": false,
+          "cache_entries": 3,
+          "cache_key": [
+            [
+              256,
+              4096
+            ],
+            "cuda:0",
+            "torch.float16"
+          ],
+          "elapsed_ms": 0.24105497868731618,
+          "provider_roundtrip_ms": 0.0,
+          "refresh_reason": "reuse",
+          "request_output_shape": null,
+          "rows": 104,
+          "stale_residual_reused": true,
+          "step": 15
+        }
+      ],
+      "steps": 16,
+      "trace_path": "multiLora/experiments/provider_shape_bucket_prewarm_async_nowait_20260701_bucket256.provider_trace.jsonl"
+    }
+  ]
+}

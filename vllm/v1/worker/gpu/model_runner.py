@@ -90,6 +90,7 @@ from vllm.v1.worker.gpu.kv_connector import (
 from vllm.v1.worker.gpu.lora_utils import (
     LoraState,
     create_lora_capture_hook,
+    edge_lora_requires_eager_cudagraph,
     get_lora_capture_cases,
     get_num_active_loras_for_dispatch,
 )
@@ -1127,13 +1128,21 @@ class GPUModelRunner(LoRAModelRunnerMixin):
         uniform_tok_count = get_uniform_token_count(num_reqs, num_toks, max_query_len)
 
         num_active_loras = 0
+        edge_lora_metadata = None
         if self.lora_config:
             req_ids = list(scheduler_output.num_scheduled_tokens.keys())
+            self.lora_state.update_edge_lora_execution_metadata(
+                scheduler_output.edge_lora_execution_metadata,
+                set(req_ids),
+            )
+            edge_lora_metadata = self.lora_state.edge_lora_execution_metadata
             num_active_loras = get_num_active_loras_for_dispatch(
                 self.lora_config, self.lora_state, req_ids, dummy_run
             )
 
-        skip_compiled = False
+        edge_lora_requires_eager = edge_lora_requires_eager_cudagraph(
+            edge_lora_metadata)
+        skip_compiled = edge_lora_requires_eager
         if self.is_encoder_decoder and scheduler_output.scheduled_encoder_inputs:
             # Encoder-decoder models such as Whisper should run eager/non-compiled
             # when encoder inputs are scheduled, because this step updates
@@ -1147,7 +1156,11 @@ class GPUModelRunner(LoRAModelRunnerMixin):
             uniform_tok_count,
             self.dp_size,
             self.dp_rank,
-            need_eager=is_profile or skip_compiled,
+            need_eager=(
+                is_profile
+                or skip_compiled
+                or edge_lora_requires_eager
+            ),
             num_active_loras=num_active_loras,
         )
 
@@ -1164,12 +1177,25 @@ class GPUModelRunner(LoRAModelRunnerMixin):
 
             if self.lora_config:
                 # Activate LoRA adapters.
-                lora_inputs = self.lora_state.make_lora_inputs(
+                (
+                    prompt_lora_mapping,
+                    token_lora_mapping,
+                    active_lora_requests,
+                    edge_lora_execution_metadata,
+                    edge_lora_token_adapter_identities,
+                ) = self.lora_state.make_lora_inputs(
                     input_batch.req_ids,
                     input_batch.idx_mapping_np,
                     input_batch.num_scheduled_tokens,
                 )
-                self._set_active_loras(*lora_inputs)
+                self._set_active_loras(
+                    prompt_lora_mapping,
+                    token_lora_mapping,
+                    active_lora_requests,
+                    edge_lora_execution_metadata=edge_lora_execution_metadata,
+                    edge_lora_token_adapter_identities=(
+                        edge_lora_token_adapter_identities),
+                )
         else:
             # No actual tokens to run. A dummy run for DP or memory profiling.
             input_batch = InputBatch.make_dummy(

@@ -1,0 +1,21 @@
+{
+  "base_model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "adapters": [
+    {
+      "name": "qwen3_0p6b_meow",
+      "path": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7"
+    },
+    {
+      "name": "qwen3_0p6b_oink",
+      "path": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Oink-LoRA/snapshots/65f7a12220e798e347d2926afbac1d76fa72b3f4"
+    },
+    {
+      "name": "qwen3_0p6b_woof",
+      "path": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Woof-LoRA/snapshots/de7747c2a61dfaa9fa3267650e352dc4062aa90e"
+    }
+  ],
+  "notes": [
+    "Use --alias-adapters to expand these real adapter paths into 10/50/100 logical adapter names for cache/load stress.",
+    "These are concrete 5090 snapshot paths observed on 2026-06-29."
+  ]
+}

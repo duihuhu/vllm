@@ -1,0 +1,210 @@
+{
+  "baseline_notes": "all_edge_full_model means base model + LoRA both run on the 64GB Jetson and is the privacy upper-bound baseline. edge_lora_remote_* means base runs on the 5090 and LoRA is remotely executed on Jetson; these are communication-granularity baselines, not full edge-only inference.",
+  "date": "2026-06-26",
+  "design_points": [
+    {
+      "claim": "Naive per-layer remote LoRA is infeasible; multiple LoRA layers must be grouped into coarse remote blocks.",
+      "name": "Block-wise remote execution",
+      "remaining_gap": "Integrate block-wise remote LoRA into the real vLLM decode loop.",
+      "sources": [
+        "multiLora/experiments/design_point_motivation_suite_20260626.json",
+        "multiLora/experiments/remote_lora_block_persistent_numpy_qwen3_20260626.json",
+        "multiLora/experiments/comm_bench_overlay_scaling_h2048_5120_b1_20260625.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_backend_summary_20260626.json"
+      ],
+      "strength": "strong",
+      "strongest_evidence": [
+        "hidden=5120 block=1 about 1802.53 ms/token vs block=32 about 68.22 ms/token",
+        "persistent worker Qwen3 proxy 28 layers block=1 about 1571.52 ms vs block=28 about 58.41 ms",
+        "Persistent CUDA worker batch=8 block28 replay: fixed INT8 66.74 ms, fixed INT4 64.44 ms"
+      ]
+    },
+    {
+      "claim": "Precision should be selected dynamically based on payload, quality sensitivity, network profile, and codec implementation.",
+      "name": "Precision-aware activation transport",
+      "remaining_gap": "True per-layer/per-block mixed wire encoding, fewer-segment wire layout, dynamic batching, and stable-window end-to-end RTT validation.",
+      "sources": [
+        "multiLora/experiments/qwen2p5_3b_gsm8k_50_quality_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_batch_sweep_20260626.json",
+        "multiLora/experiments/remote_lora_cost_model_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_backend_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_wire_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_wire_batch_sweep_20260626.json",
+        "multiLora/experiments/trace_level_cuda_cost_scheduler_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_naive_b8_200_fixed_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_b8_200_fixed_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_naive_b16_200_fixed_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_b16_200_fixed_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_direct_encode_summary_20260626.json"
+      ],
+      "strength": "strong",
+      "strongest_evidence": [
+        "Qwen2.5-3B GSM8K-50: FP16/INT8 18/50, INT4 16/50, sensitivity-balanced 19/50",
+        "Trace replay dynamic policy reduces mean activation bytes by about 14% vs fixed INT8",
+        "Cost model selects INT8 for low RTT/high bandwidth and INT4 for low bandwidth/overlay profiles",
+        "Persistent CUDA worker keeps dynamic payload reduction and lowers batch=8 dynamic RTT from 74.95 ms to 65.29 ms",
+        "CUDA-cost scheduler proxy shows mixed-wire dynamic cuts another 5.0% bytes vs dynamic INT8-wire but adds 1.43 ms mean TTFT",
+        "Mixed wire dtype id bug fixed: mixed_balanced now uses request dtype_id=3, mixed_balanced_naive uses dtype_id=4 for A/B",
+        "Grouped mixed CUDA backend reduces batch=8 mean RTT 185.03 ms -> 71.45 ms and p95 288.52 ms -> 115.90 ms",
+        "Grouped mixed CUDA backend reduces batch=16 mean RTT 143.50 ms -> 101.01 ms and p95 185.96 ms -> 131.26 ms",
+        "Direct-body mixed encode reduces server-side encode by about 0.041 ms at batch=8 and 0.072 ms at batch=16, but RTT was dominated by overlay variability in that run"
+      ]
+    },
+    {
+      "claim": "Low-bit activation/delta transport must fuse codec and LoRA compute to convert payload savings into stable latency gains.",
+      "name": "CUDA fused codec and compute",
+      "remaining_gap": "Add fewer-segment wire layout, dynamic batching, real adapter weights, vLLM decode-loop integration, stable-window end-to-end RTT validation, and a separate adapter-weight-quantized CUTLASS/cuBLASLt baseline if claiming native hardware INT4/INT8 GEMM limits.",
+      "sources": [
+        "multiLora/experiments/cuda_lowbit_lora_fused_summary_20260626.json",
+        "multiLora/experiments/cuda_lowbit_lora_fused_cublas_b_summary_20260626.json",
+        "multiLora/experiments/project_cuda_backend_trace_replay_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_backend_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_wire_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_wire_batch_sweep_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_fixed_summary_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_client.py",
+        "multiLora/experiments/remote_lora_block_persistent_cuda_server.cu",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_direct_encode_summary_20260626.json"
+      ],
+      "strength": "strong",
+      "strongest_evidence": [
+        "CUDA decode-only lowers batch=8 INT4 decode from 3.152 ms to 0.0104 ms",
+        "fused xA + cuBLAS B lowers batch=8 INT4 full residual from NumPy worker 6.042 ms to 0.0583 ms",
+        "Persistent CUDA worker lowers batch=8 INT4 compute from 7.93 ms to 0.60 ms and overlay RTT from 72.19 ms to 64.44 ms",
+        "Current evidence targets packed activation/delta wire precision with FP16 LoRA A/B; native INT4/INT8 GEMM is a separate upper-bound baseline after adapter weight quantization",
+        "Grouped mixed xA + single cuBLAS B reduces B/GEMM cost at batch=8 from 0.297 ms to 0.121 ms",
+        "Grouped mixed xA + single cuBLAS B reduces B/GEMM cost at batch=16 from 0.345 ms to 0.146 ms",
+        "Current grouped path still has per-segment encode overhead; grouped/fused encode remains a backend gap",
+        "Direct-body encode improves server compute by about 0.035 ms at batch=8 and 0.058 ms at batch=16 vs grouped-current encode"
+      ]
+    },
+    {
+      "claim": "LoRA layer placement affects task behavior, and layer importance is adapter/task dependent.",
+      "name": "Quality-aware layer placement",
+      "remaining_gap": "Larger formal benchmarks, more adapters, and explicit top-k/leave-one-out sensitivity profiling.",
+      "sources": [
+        "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_meow_ablation_table_20260625.json",
+        "multiLora/experiments/medium_large_manifest_results_20260625.json",
+        "multiLora/experiments/qwen2p5_3b_gsm8k_50_quality_summary_20260626.json",
+        "multiLora/experiments/qwen2p5_3b_gsm8k_50_random_k8_stability_20260626.json"
+      ],
+      "strength": "medium",
+      "strongest_evidence": [
+        "Animal-noise LoRAs show late layers dominate early layers",
+        "1.5B CSC middle8 reaches 10/10 while base/full are 8/10",
+        "3B GSM8K-50 full 18/50, random 18/50, middle 15/50",
+        "3B GSM8K-50 random-k8 seed stability: seeds 1-5 range 16-18/50, mean 17.4/50; middle8 remains weaker at 15/50"
+      ]
+    },
+    {
+      "claim": "Large adapter cold load can dominate TTFT tail; scheduler must be cache-aware.",
+      "name": "Cache-aware scheduling",
+      "remaining_gap": "Real cache admission/prefetch/eviction in persistent worker.",
+      "sources": [
+        "multiLora/experiments/cache_bench_jetson_512mb_20260625.json",
+        "multiLora/experiments/workload_cache_scheduler_sweep_512mb_batch4_20260626.json",
+        "multiLora/experiments/workload_cache_scheduler_sim_20260626.json"
+      ],
+      "strength": "strong",
+      "strongest_evidence": [
+        "512MB adapter p95 cold load about 126.64 ms",
+        "512MB/128 slots/8 req/s batch4 SLO 73.3% vs batch1 46.4%"
+      ]
+    },
+    {
+      "claim": "Small LoRA GEMMs need batching to improve edge worker utilization.",
+      "name": "Multi-LoRA batching",
+      "remaining_gap": "Dynamic batching inside the persistent remote worker.",
+      "sources": [
+        "multiLora/experiments/cublas_multi_lora_batch_jetson_20260625.jsonl",
+        "multiLora/experiments/workload_cache_scheduler_sweep_512mb_batch4_20260626.json"
+      ],
+      "strength": "strong",
+      "strongest_evidence": [
+        "cuBLAS multi-LoRA benchmark reduces per-request latency to microsecond scale",
+        "Queue proxy shows batch4 improves SLO and utilization under load"
+      ]
+    },
+    {
+      "claim": "A joint scheduler is needed because fixed single-axis policies are dominated by latency/cache/payload/quality tradeoffs.",
+      "name": "Unified scheduler",
+      "remaining_gap": "Actual runtime scheduler, request-rate sweep on persistent CUDA worker, and vLLM decode-loop integration.",
+      "sources": [
+        "multiLora/experiments/trace_level_unified_scheduler_512mb_r8_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_summary_20260626.json",
+        "multiLora/experiments/remote_lora_cost_model_20260626.json",
+        "multiLora/experiments/remote_lora_trace_replay_cuda_backend_summary_20260626.json",
+        "multiLora/experiments/trace_level_cuda_cost_scheduler_summary_20260626.json"
+      ],
+      "strength": "medium-strong",
+      "strongest_evidence": [
+        "Trace-level dynamic policy reaches SLO 77.1%, bytes 0.410, quality 1.013",
+        "Real RPC replay validates dynamic precision decisions on 5090-to-Jetson path",
+        "Cost model shows precision choice flips with network profile",
+        "CUDA worker replay validates that backend implementation changes policy costs by 5.8-9.7 ms RTT at batch=8",
+        "CUDA-cost scheduler proxy: dynamic INT8-wire cuts activation bytes by 23.6% vs fixed INT8 with nearly unchanged SLO and slightly higher quality"
+      ]
+    }
+  ],
+  "highest_priority_next_experiments": [
+    "All-edge full-model baseline on 64GB Jetson",
+    "Fewer-segment mixed wire layout and stable RTT rerun",
+    "Persistent CUDA worker replay expansion",
+    "Per-layer/per-block mixed wire encoding",
+    "Quality benchmark expansion",
+    "Real scheduler prototype"
+  ],
+  "objective": "Map each edge-owned multi-LoRA serving design point to current motivation evidence, evidence strength, and missing experiments.",
+  "required_baselines": {
+    "batching": [
+      "batch1",
+      "batch4_or_8",
+      "multi_lora_grouped_batching"
+    ],
+    "cache": [
+      "no_cache",
+      "LRU",
+      "static_hot_prefetch",
+      "scheduler_managed_cache"
+    ],
+    "communication_granularity": [
+      "edge_lora_remote_per_layer",
+      "edge_lora_remote_block_fp16"
+    ],
+    "end_to_end_placement": [
+      "no_lora",
+      "all_cloud_full_lora",
+      "all_edge_full_model",
+      "hybrid_edge_owned_lora"
+    ],
+    "placement": [
+      "fixed_early",
+      "fixed_middle",
+      "fixed_late",
+      "random",
+      "top_k",
+      "leave_one_out"
+    ],
+    "precision": [
+      "FP16",
+      "INT8",
+      "INT4",
+      "random_mixed",
+      "sensitivity_balanced",
+      "dynamic_slo_quality"
+    ],
+    "runtime_backend": [
+      "NumPy worker",
+      "CUDA fused codec/xA",
+      "fused xA + cuBLAS B",
+      "persistent CUDA worker",
+      "grouped mixed fused backend",
+      "CUTLASS/cuBLASLt low-bit upper bound"
+    ],
+    "system": [
+      "vLLM/S-LoRA all-cloud",
+      "InfiniLoRA-like disaggregation if comparable"
+    ]
+  }
+}

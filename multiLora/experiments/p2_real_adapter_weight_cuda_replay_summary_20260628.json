@@ -1,0 +1,75 @@
+{
+  "benchmark": "p2_real_adapter_weight_cuda_replay",
+  "comparison": {
+    "real_minus_synthetic_compute_ms": 0.002332074999999989,
+    "real_minus_synthetic_gemm_ms": 0.0011463099999999837,
+    "real_minus_synthetic_mean_rtt_ms": -0.06262739499999981
+  },
+  "date": "2026-06-28",
+  "interpretation": [
+    "The persistent CUDA worker can now load real PEFT-exported q/o-style LoRA A/B weights for square hidden->hidden modules.",
+    "Real q_proj weights have essentially the same compute and RTT as synthetic same-shape weights in this replay, so prior synthetic compute conclusions are not invalidated for q/o-style modules.",
+    "Full real adapter support still requires module-specific in/out dimensions for k/v/up/down/gate and integration into the actual decode loop."
+  ],
+  "method": "Jetson persistent CUDA worker loads real Qwen2.5-3B GSM8K LoRA layer00 q_proj A/B fp16 weights exported from PEFT. Compare real weights against synthetic same hidden/rank shape using 5090->Jetson INT8 replay. Request trace is reused only for 200 sequential requests; scheduler_bytes_factor in raw files is not meaningful for this hidden/block shape.",
+  "real_weight": {
+    "A_shape": [
+      64,
+      2048
+    ],
+    "B_shape": [
+      2048,
+      64
+    ],
+    "adapter": "qwen2p5_3b_gsm8k_sanitized_lora",
+    "hidden": 2048,
+    "layer": 0,
+    "module": "q_proj",
+    "rank": 64,
+    "scaling": 0.25
+  },
+  "rows": [
+    {
+      "backend": "cuda_real_weight_fused_xa_cublas_b",
+      "batch": 8,
+      "block_size": 1,
+      "case": "real_qproj",
+      "file": "multiLora/experiments/p2_real_weight_qproj_int8_b8_200_20260628.json",
+      "hidden": 2048,
+      "max_rtt_ms": 171.848431,
+      "mean_activation_bytes": 16388,
+      "mean_compute_ms": 0.55782764,
+      "mean_decode_ms": 0.099951965,
+      "mean_delta_bytes": 16388,
+      "mean_encode_ms": 0.039600735,
+      "mean_gemm_ms": 0.15693163,
+      "mean_rtt_ms": 57.540104135,
+      "p50_rtt_ms": 56.890139500000004,
+      "p95_rtt_ms": 57.50218,
+      "p99_rtt_ms": 59.467827,
+      "rank": 64,
+      "requests": 200
+    },
+    {
+      "backend": "cuda_fused_xa_cublas_b",
+      "batch": 8,
+      "block_size": 1,
+      "case": "synthetic_same_shape",
+      "file": "multiLora/experiments/p2_synthetic_weight_qproj_shape_int8_b8_200_20260628.json",
+      "hidden": 2048,
+      "max_rtt_ms": 171.674647,
+      "mean_activation_bytes": 16388,
+      "mean_compute_ms": 0.555495565,
+      "mean_decode_ms": 0.099669935,
+      "mean_delta_bytes": 16388,
+      "mean_encode_ms": 0.039273365,
+      "mean_gemm_ms": 0.15578532,
+      "mean_rtt_ms": 57.60273153,
+      "p50_rtt_ms": 56.9797885,
+      "p95_rtt_ms": 57.517127,
+      "p99_rtt_ms": 59.02171,
+      "rank": 64,
+      "requests": 200
+    }
+  ]
+}

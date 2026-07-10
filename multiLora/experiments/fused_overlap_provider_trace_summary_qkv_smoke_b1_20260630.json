@@ -1,0 +1,46 @@
+{
+  "accepted_compute_keys": [
+    "compute_ms",
+    "provider_compute_ms"
+  ],
+  "accepted_roundtrip_keys": [
+    "provider_roundtrip_ms",
+    "roundtrip_ms",
+    "residual_ms",
+    "effective_residual_ms"
+  ],
+  "calls": 4,
+  "date": "2026-06-30",
+  "experiment": "gate1_provider_trace_summary",
+  "gate1_pass": false,
+  "mean_residual_ms": 57.540278,
+  "p95_residual_ms": 57.71158255,
+  "payload": {
+    "activation_payload_bytes": 4240,
+    "delta_bytes": 16528,
+    "request_payload_bytes": 4240,
+    "response_payload_bytes": 16528
+  },
+  "provider_compute_ms": {
+    "max": 0.596424,
+    "mean": 0.49194249999999995,
+    "min": 0.42391,
+    "p50": 0.473718,
+    "p95": 0.5830124999999999,
+    "p99": 0.5937417
+  },
+  "provider_roundtrip_ms": {
+    "max": 57.74974,
+    "mean": 57.540278,
+    "min": 57.45065,
+    "p50": 57.480361,
+    "p95": 57.71158255,
+    "p99": 57.74210851
+  },
+  "read_by": [
+    "multiLora/experiments/build_next_gate_status_validator_20260630.py"
+  ],
+  "rows": 4,
+  "threshold_ms": 40.0,
+  "trace": "multiLora/experiments/fused_overlap_provider_trace_qkv_smoke_b1_20260630.jsonl"
+}

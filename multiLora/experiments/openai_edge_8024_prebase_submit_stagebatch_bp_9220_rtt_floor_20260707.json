@@ -1,0 +1,436 @@
+{
+  "rows": 32,
+  "provider_rows": 32,
+  "tcp_floor_ms": 58.0,
+  "summary": {
+    "provider_roundtrip_ms": {
+      "count": 32.0,
+      "mean": 84.96792349615134,
+      "p50": 59.05726196942851,
+      "p95": 171.77081643603734,
+      "max": 650.1590929692611,
+      "sum": 2718.973551876843
+    },
+    "provider_wait_ms": {
+      "count": 32.0,
+      "mean": 88.89551375250448,
+      "p50": 58.7383970269002,
+      "p95": 198.0997846170793,
+      "max": 649.9822130426764,
+      "sum": 2844.6564400801435
+    },
+    "provider_hidden_fraction": {
+      "count": 32.0,
+      "mean": 0.042728820933015506,
+      "p50": 0.03130572701265824,
+      "p95": 0.0699484935232504,
+      "max": 0.36225883073550336,
+      "sum": 1.3673222698564966
+    },
+    "local_worker_roundtrip_sum_ms": {
+      "count": 32.0,
+      "mean": 0.5325473393895663,
+      "p50": 0.4901509964838624,
+      "p95": 0.8001739392057059,
+      "max": 1.0127178393304348,
+      "sum": 17.041514860466123
+    },
+    "request_payload_kib": {
+      "count": 32.0,
+      "mean": 7.846771240234375,
+      "p50": 2.1103515625,
+      "p95": 18.115673828124997,
+      "max": 103.0888671875,
+      "sum": 251.0966796875
+    },
+    "response_payload_kib": {
+      "count": 32.0,
+      "mean": 11.45361328125,
+      "p50": 6.09326171875,
+      "p95": 51.382519531249976,
+      "max": 104.0771484375,
+      "sum": 366.515625
+    }
+  },
+  "per_request": [
+    {
+      "request_ids": [
+        "cmpl-e2e_prebase_submit_stagebatch_bp_9220_req1-0-0-81f7aaba"
+      ],
+      "rows": 32,
+      "unique_stage_count": 4,
+      "unique_stages": [
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output"
+      ],
+      "sum_roundtrip_ms": 2718.973551876843,
+      "max_roundtrip_ms": 650.1590929692611,
+      "mean_roundtrip_ms": 84.96792349615134,
+      "tcp_floor_sum_ms": 1856.0,
+      "tcp_floor_one_frame_ms": 58.0,
+      "roundtrip_over_tcp_floor_sum": 1.4649641982095059,
+      "best_case_saving_if_one_frame_ms": 1798.0
+    }
+  ],
+  "per_layer": [
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 18.115234375,
+      "response_payload_kib": 70.0986328125,
+      "provider_roundtrip_ms": 235.5140569852665,
+      "provider_wait_ms": 294.1747619770467,
+      "provider_hidden_fraction": 0.11173739082311518,
+      "proxy_elapsed_ms": 1.1186390183866024,
+      "local_worker_roundtrip_sum_ms": 1.0127178393304348
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 18.1162109375,
+      "response_payload_kib": 10.5966796875,
+      "provider_roundtrip_ms": 60.186073067598045,
+      "provider_wait_ms": 78.86263995897025,
+      "provider_hidden_fraction": 0.36225883073550336,
+      "proxy_elapsed_ms": 0.7016740273684263,
+      "local_worker_roundtrip_sum_ms": 0.6483930628746748
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 18.08984375,
+      "response_payload_kib": 104.0771484375,
+      "provider_roundtrip_ms": 119.61725598666817,
+      "provider_wait_ms": 119.49298495892435,
+      "provider_hidden_fraction": 0.0252089726396306,
+      "proxy_elapsed_ms": 1.0355028789490461,
+      "local_worker_roundtrip_sum_ms": 0.9789569303393364
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 103.0888671875,
+      "response_payload_kib": 36.0693359375,
+      "provider_roundtrip_ms": 650.1590929692611,
+      "provider_wait_ms": 649.9822130426764,
+      "provider_hidden_fraction": 0.0035631609444851157,
+      "proxy_elapsed_ms": 0.7271470967680216,
+      "local_worker_roundtrip_sum_ms": 0.6538969464600086
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.0927734375,
+      "provider_roundtrip_ms": 59.25520998425782,
+      "provider_wait_ms": 117.33434500638396,
+      "provider_hidden_fraction": 0.014885682721554723,
+      "proxy_elapsed_ms": 0.5731908604502678,
+      "local_worker_roundtrip_sum_ms": 0.5306950770318508
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.58984375,
+      "provider_roundtrip_ms": 59.114711941219866,
+      "provider_wait_ms": 59.38296997919679,
+      "provider_hidden_fraction": 0.02799322934295172,
+      "proxy_elapsed_ms": 0.5705999210476875,
+      "local_worker_roundtrip_sum_ms": 0.5228877998888493
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.06640625,
+      "provider_roundtrip_ms": 59.050470939837396,
+      "provider_wait_ms": 58.39244893286377,
+      "provider_hidden_fraction": 0.035757577550633864,
+      "proxy_elapsed_ms": 0.5833678878843784,
+      "local_worker_roundtrip_sum_ms": 0.5401358939707279
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.0625,
+      "provider_roundtrip_ms": 59.510931954719126,
+      "provider_wait_ms": 58.993577025830746,
+      "provider_hidden_fraction": 0.029457813364873773,
+      "proxy_elapsed_ms": 0.5383749958127737,
+      "local_worker_roundtrip_sum_ms": 0.48967101611196995
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.095703125,
+      "provider_roundtrip_ms": 59.21410606242716,
+      "provider_wait_ms": 58.71667305473238,
+      "provider_hidden_fraction": 0.031334921879970286,
+      "proxy_elapsed_ms": 0.5318790208548307,
+      "local_worker_roundtrip_sum_ms": 0.49063097685575485
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.58984375,
+      "provider_roundtrip_ms": 58.97720507346094,
+      "provider_wait_ms": 58.901128009893,
+      "provider_hidden_fraction": 0.035318159878897616,
+      "proxy_elapsed_ms": 0.5472400225698948,
+      "local_worker_roundtrip_sum_ms": 0.5016070790588856
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.0654296875,
+      "provider_roundtrip_ms": 58.90705599449575,
+      "provider_wait_ms": 58.44351998530328,
+      "provider_hidden_fraction": 0.03194514595860124,
+      "proxy_elapsed_ms": 0.525191193446517,
+      "local_worker_roundtrip_sum_ms": 0.4875590093433857
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.0595703125,
+      "provider_roundtrip_ms": 59.137369971722364,
+      "provider_wait_ms": 58.55645192787051,
+      "provider_hidden_fraction": 0.028107374364468824,
+      "proxy_elapsed_ms": 0.4900870844721794,
+      "local_worker_roundtrip_sum_ms": 0.4546940326690674
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.09375,
+      "provider_roundtrip_ms": 59.54556295182556,
+      "provider_wait_ms": 59.210606035776436,
+      "provider_hidden_fraction": 0.030253042493767313,
+      "proxy_elapsed_ms": 0.6306958384811878,
+      "local_worker_roundtrip_sum_ms": 0.5695440340787172
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.58984375,
+      "provider_roundtrip_ms": 58.895212947390974,
+      "provider_wait_ms": 58.94218501634896,
+      "provider_hidden_fraction": 0.03473827406771067,
+      "proxy_elapsed_ms": 0.5617039278149605,
+      "local_worker_roundtrip_sum_ms": 0.5137668922543526
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.064453125,
+      "provider_roundtrip_ms": 59.00458502583206,
+      "provider_wait_ms": 58.47625795286149,
+      "provider_hidden_fraction": 0.032995069302636286,
+      "proxy_elapsed_ms": 0.6275600753724575,
+      "local_worker_roundtrip_sum_ms": 0.5885520949959755
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.056640625,
+      "provider_roundtrip_ms": 58.90897905919701,
+      "provider_wait_ms": 58.30890708602965,
+      "provider_hidden_fraction": 0.029378940356264014,
+      "proxy_elapsed_ms": 0.5078788381069899,
+      "local_worker_roundtrip_sum_ms": 0.466630095615983
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.0927734375,
+      "provider_roundtrip_ms": 59.42929396405816,
+      "provider_wait_ms": 59.06998796854168,
+      "provider_hidden_fraction": 0.03192951755061713,
+      "proxy_elapsed_ms": 0.567879993468523,
+      "local_worker_roundtrip_sum_ms": 0.5169669166207314
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.58984375,
+      "provider_roundtrip_ms": 59.06405299901962,
+      "provider_wait_ms": 59.06242493074387,
+      "provider_hidden_fraction": 0.03463684170801184,
+      "proxy_elapsed_ms": 0.5340881180018187,
+      "local_worker_roundtrip_sum_ms": 0.4912379663437605
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.0693359375,
+      "provider_roundtrip_ms": 58.97493299562484,
+      "provider_wait_ms": 58.532777009531856,
+      "provider_hidden_fraction": 0.031990109306339526,
+      "proxy_elapsed_ms": 0.5056711379438639,
+      "local_worker_roundtrip_sum_ms": 0.46947901137173176
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.0576171875,
+      "provider_roundtrip_ms": 58.5477800341323,
+      "provider_wait_ms": 57.988515007309616,
+      "provider_hidden_fraction": 0.028414208307036164,
+      "proxy_elapsed_ms": 0.48211892135441303,
+      "local_worker_roundtrip_sum_ms": 0.446150079369545
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.09375,
+      "provider_roundtrip_ms": 59.184476966038346,
+      "provider_wait_ms": 58.82890603970736,
+      "provider_hidden_fraction": 0.030883770778190257,
+      "proxy_elapsed_ms": 0.5006790161132812,
+      "local_worker_roundtrip_sum_ms": 0.4575739149004221
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.58984375,
+      "provider_roundtrip_ms": 58.57129709329456,
+      "provider_wait_ms": 58.608206920325756,
+      "provider_hidden_fraction": 0.034787068679188446,
+      "proxy_elapsed_ms": 0.4780858289450407,
+      "local_worker_roundtrip_sum_ms": 0.4432059358805418
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.068359375,
+      "provider_roundtrip_ms": 59.06697106547654,
+      "provider_wait_ms": 58.550280053168535,
+      "provider_hidden_fraction": 0.03202002885237833,
+      "proxy_elapsed_ms": 0.5079109687358141,
+      "local_worker_roundtrip_sum_ms": 0.47136610373854637
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.0576171875,
+      "provider_roundtrip_ms": 59.02668891940266,
+      "provider_wait_ms": 58.47349006216973,
+      "provider_hidden_fraction": 0.027967449116459587,
+      "proxy_elapsed_ms": 0.4653178621083498,
+      "local_worker_roundtrip_sum_ms": 0.4304698668420315
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.0966796875,
+      "provider_roundtrip_ms": 59.364180895499885,
+      "provider_wait_ms": 59.007900999858975,
+      "provider_hidden_fraction": 0.0312765321453462,
+      "proxy_elapsed_ms": 0.5162311717867851,
+      "local_worker_roundtrip_sum_ms": 0.47706207260489464
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.5869140625,
+      "provider_roundtrip_ms": 59.15492493659258,
+      "provider_wait_ms": 59.17660205159336,
+      "provider_hidden_fraction": 0.03378667013963014,
+      "proxy_elapsed_ms": 0.5612559616565704,
+      "local_worker_roundtrip_sum_ms": 0.508295139297843
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.068359375,
+      "provider_roundtrip_ms": 58.87960805557668,
+      "provider_wait_ms": 58.45158302690834,
+      "provider_hidden_fraction": 0.03168499233403,
+      "proxy_elapsed_ms": 0.5044550634920597,
+      "local_worker_roundtrip_sum_ms": 0.47222990542650223
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.0625,
+      "provider_roundtrip_ms": 59.01186098344624,
+      "provider_wait_ms": 58.410054072737694,
+      "provider_hidden_fraction": 0.028381029120754492,
+      "proxy_elapsed_ms": 0.4876870661973953,
+      "local_worker_roundtrip_sum_ms": 0.44506299309432507
+    },
+    {
+      "layer": "qkv_proj",
+      "dependency_stage": "attention_input",
+      "request_payload_kib": 2.109375,
+      "response_payload_kib": 6.09375,
+      "provider_roundtrip_ms": 59.000023058615625,
+      "provider_wait_ms": 58.61646693665534,
+      "provider_hidden_fraction": 0.030941672626061456,
+      "proxy_elapsed_ms": 0.5817040801048279,
+      "local_worker_roundtrip_sum_ms": 0.5428551230579615
+    },
+    {
+      "layer": "o_proj",
+      "dependency_stage": "attention_output",
+      "request_payload_kib": 2.1103515625,
+      "response_payload_kib": 2.5927734375,
+      "provider_roundtrip_ms": 58.72922495473176,
+      "provider_wait_ms": 58.76012099906802,
+      "provider_hidden_fraction": 0.03398606206278876,
+      "proxy_elapsed_ms": 0.5181829910725355,
+      "local_worker_roundtrip_sum_ms": 0.47943112440407276
+    },
+    {
+      "layer": "gate_up_proj",
+      "dependency_stage": "mlp_input",
+      "request_payload_kib": 2.083984375,
+      "response_payload_kib": 8.0673828125,
+      "provider_roundtrip_ms": 59.01777499821037,
+      "provider_wait_ms": 58.5879220161587,
+      "provider_hidden_fraction": 0.030976027639262736,
+      "proxy_elapsed_ms": 0.48298295587301254,
+      "local_worker_roundtrip_sum_ms": 0.4501510411500931
+    },
+    {
+      "layer": "down_proj",
+      "dependency_stage": "mlp_output",
+      "request_payload_kib": 7.080078125,
+      "response_payload_kib": 4.0595703125,
+      "provider_roundtrip_ms": 58.952579041942954,
+      "provider_wait_ms": 58.35953203495592,
+      "provider_hidden_fraction": 0.028726703065336586,
+      "proxy_elapsed_ms": 0.5265029612928629,
+      "local_worker_roundtrip_sum_ms": 0.4896388854831457
+    }
+  ],
+  "conclusion": {
+    "network_floor_matches_trace": true,
+    "dominant_bottleneck": "external_roundtrip_floor",
+    "next_optimization": "reduce_external_roundtrip_count_with_request_scope_coalescing"
+  }
+}

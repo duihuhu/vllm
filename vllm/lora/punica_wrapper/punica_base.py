@@ -7,8 +7,9 @@ Punica: Multi-Tenant LoRA Serving.
 https://arxiv.org/abs/2310.18547
 """
 
+import os
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import torch
 
@@ -17,6 +18,60 @@ from .utils import compute_meta, convert_mapping
 if TYPE_CHECKING:
     # avoid circuit import
     from vllm.lora.layers import LoRAMapping
+
+EdgeLoRAMetadata = dict[str, dict[str, Any]] | None
+EdgeLoRAResidualProvider = Any
+EDGE_LORA_BATCH_PLAN_PROVIDER_ENV = "VLLM_EDGE_LORA_BATCH_PLAN_PROVIDER"
+
+
+def _resolve_edge_lora_residual_provider(
+    metadata: EdgeLoRAMetadata,
+    existing_provider: EdgeLoRAResidualProvider,
+) -> EdgeLoRAResidualProvider:
+    try:
+        from vllm.lora.edge_lora_provider import (
+            resolve_edge_lora_residual_provider,
+        )
+    except Exception:
+        return existing_provider
+    return resolve_edge_lora_residual_provider(metadata, existing_provider)
+
+
+def _edge_lora_batch_plan_provider_enabled() -> bool:
+    raw = os.environ.get(EDGE_LORA_BATCH_PLAN_PROVIDER_ENV)
+    return raw is not None and raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _resolve_edge_lora_batch_plan_provider(
+    provider: EdgeLoRAResidualProvider,
+) -> EdgeLoRAResidualProvider:
+    if not _edge_lora_batch_plan_provider_enabled():
+        return None
+    if provider is None:
+        return None
+    if not hasattr(provider, "submit_batch_plan"):
+        return None
+    if not hasattr(provider, "finish_batch_plan"):
+        return None
+    return provider
+
+
+def _single_edge_lora_adapter_identity(metadata: EdgeLoRAMetadata) -> str | None:
+    if metadata is None:
+        return None
+    identities = {
+        str(
+            decision.get(
+                "edge_lora_physical_adapter_identity",
+                decision.get("edge_lora_adapter_identity",
+                             decision.get("adapter_identity", req_id)),
+            ))
+        for req_id, decision in metadata.items()
+        if isinstance(decision, dict)
+    }
+    if len(identities) == 1:
+        return next(iter(identities))
+    return None
 
 
 class PunicaWrapperABC(ABC):
@@ -164,6 +219,10 @@ class PunicaWrapperBase(PunicaWrapperABC):
         self.batch_size: int = -1
         self.is_prefill = False
         self.no_lora = False
+        self.edge_lora_execution_metadata: EdgeLoRAMetadata = None
+        self.edge_lora_residual_provider: EdgeLoRAResidualProvider = None
+        self.edge_lora_batch_plan_provider: EdgeLoRAResidualProvider = None
+        self.edge_lora_token_adapter_identities: tuple[str | None, ...] | None = None
 
     def _update_base_metadata(
         self,
@@ -172,6 +231,50 @@ class PunicaWrapperBase(PunicaWrapperABC):
         max_loras: int,
         vocab_size: int,
     ):
+        self.edge_lora_execution_metadata = mapping.edge_lora_execution_metadata
+        self.edge_lora_residual_provider = _resolve_edge_lora_residual_provider(
+            self.edge_lora_execution_metadata,
+            self.edge_lora_residual_provider,
+        )
+        self.edge_lora_batch_plan_provider = (
+            _resolve_edge_lora_batch_plan_provider(
+                self.edge_lora_residual_provider))
+        adapter_identities = mapping.edge_lora_lora_id_to_adapter_identity
+        default_edge_identity = _single_edge_lora_adapter_identity(
+            self.edge_lora_execution_metadata)
+        if mapping.edge_lora_token_adapter_identities is not None:
+            self.edge_lora_token_adapter_identities = (
+                mapping.edge_lora_token_adapter_identities)
+        elif adapter_identities is None:
+            if default_edge_identity is None:
+                self.edge_lora_token_adapter_identities = None
+            else:
+                self.edge_lora_token_adapter_identities = tuple(
+                    default_edge_identity for _ in mapping.index_mapping)
+        else:
+            self.edge_lora_token_adapter_identities = tuple(
+                adapter_identities.get(int(lora_id))
+                or (default_edge_identity if int(lora_id) <= 0 else None)
+                for lora_id in mapping.index_mapping
+            )
+        try:
+            from vllm.lora.edge_lora_metadata import trace_edge_lora_debug_event
+
+            trace_edge_lora_debug_event("punica_metadata", {
+                "has_metadata": self.edge_lora_execution_metadata is not None,
+                "request_ids": sorted(self.edge_lora_execution_metadata or {}),
+                "has_provider": self.edge_lora_residual_provider is not None,
+                "has_batch_plan_provider":
+                self.edge_lora_batch_plan_provider is not None,
+                "has_token_adapter_identities":
+                self.edge_lora_token_adapter_identities is not None,
+                "provider_type": type(
+                    self.edge_lora_residual_provider).__name__
+                if self.edge_lora_residual_provider is not None
+                else None,
+            })
+        except Exception:
+            pass
         # NOTE We have remove lora extra vocab support for now. So we set
         # extra_vocab_size always to 0, and extra_vocab_size will be removed.
 

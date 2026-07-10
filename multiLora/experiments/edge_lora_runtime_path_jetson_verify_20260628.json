@@ -1,0 +1,88 @@
+{
+  "benchmark": "edge_lora_runtime_path_jetson_verify",
+  "checks": {
+    "backend_is_real_weight_cuda": true,
+    "hooked_output_shape_matches": true,
+    "input_batch_metadata_retained": true,
+    "lora_mapping_metadata_forwarded": true,
+    "punica_metadata_retained": true,
+    "punica_provider_resolved": true,
+    "remote_residual_added": true,
+    "residual_is_finite": true,
+    "residual_sum_is_number": true
+  },
+  "date": "2026-06-28",
+  "elapsed_ms": 117.45096500089858,
+  "limitations": [
+    "Runs a vLLM-like runtime path without full model forward.",
+    "Covers InputBatch, set_active_loras, LoRAMapping, Punica base provider resolution, LoRA hook, and Jetson real q_proj residual.",
+    "Does not require vllm._C because the 5090 environment lacks a full editable/precompiled vLLM install."
+  ],
+  "lora_requests": [
+    "qwen2p5_3b_gsm8k_layer0_qproj"
+  ],
+  "materialized_metadata": {
+    "req_0": {
+      "active_layer_ids": [
+        0
+      ],
+      "active_layers": 1,
+      "adapter_id": 1,
+      "block_layers": 1,
+      "chosen_placement": "partial_k1",
+      "chosen_policy": "partial_fp16_qproj_k1_b1",
+      "chosen_precision": "fp16",
+      "edge_lora_provider": {
+        "block_size": 1,
+        "dtype": "fp16",
+        "host": "100.119.106.3",
+        "port": 9067,
+        "rank": 64,
+        "type": "jetson_cuda"
+      },
+      "layer_names": [
+        "model.layers.0.self_attn.q_proj"
+      ],
+      "layers": [
+        0
+      ],
+      "module_names": [
+        "q_proj"
+      ],
+      "remote_ms": 0.0,
+      "wire_bytes": 8192
+    }
+  },
+  "prompt_lora_mapping": [
+    1
+  ],
+  "provider_key": [
+    "100.119.106.3",
+    9067,
+    64,
+    1,
+    "fp16",
+    60.0
+  ],
+  "provider_meta": {
+    "b_ms": 1.841176,
+    "backend": "cuda_real_weight_fused_xa_cublas_b",
+    "compute_ms": 1.984506,
+    "decode_ms": 0.058849,
+    "delta_bytes": 4096,
+    "encode_ms": 0.053889,
+    "fused_xa_ms": 0.058849,
+    "gemm_ms": 1.900025,
+    "h2d_ms": 0.030208
+  },
+  "residual_abs_mean": 0.0007204306311905384,
+  "residual_shape": [
+    1,
+    2048
+  ],
+  "residual_sum": -0.0321049690246582,
+  "status": "pass",
+  "token_lora_mapping": [
+    1
+  ]
+}

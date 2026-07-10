@@ -1,0 +1,22 @@
+{
+  "benchmark": "edge_lora_layer_filter_verify",
+  "checks": {
+    "apply_all_layers_override": true,
+    "full_layer_name_match": true,
+    "layer_id_match": true,
+    "layer_id_mismatch": true,
+    "layer_range_match": true,
+    "layer_range_mismatch": true,
+    "module_name_match": true,
+    "module_name_mismatch": true,
+    "module_suffix_match": true,
+    "multi_request_any_match": true,
+    "plain_provider_metadata_does_not_apply_all_layers": true
+  },
+  "date": "2026-06-28",
+  "limitations": [
+    "Verifies layer/module matching semantics without importing torch or vLLM runtime.",
+    "It does not execute the LoRA linear hook; that is covered by tests/lora/test_layers.py when dependencies are available."
+  ],
+  "status": "pass"
+}

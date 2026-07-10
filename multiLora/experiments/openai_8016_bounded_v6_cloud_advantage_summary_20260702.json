@@ -1,0 +1,121 @@
+{
+  "entries": [
+    {
+      "rate": 8,
+      "mode": "hot",
+      "completed": 48,
+      "requests": 48,
+      "p95_ttft_ms": 36.93649429478682,
+      "p95_tpot_ms": 5.206140860432891,
+      "p95_e2e_ms": 69.96601052233018,
+      "throughput_req_s": 8.756961193924166,
+      "slo": 1.0,
+      "privacy": 1.0,
+      "cloud_mem": 11.45
+    },
+    {
+      "rate": 8,
+      "mode": "cache",
+      "completed": 48,
+      "requests": 48,
+      "p95_ttft_ms": 261.0566670395201,
+      "p95_tpot_ms": 6.9947627443720455,
+      "p95_e2e_ms": 291.7961774568539,
+      "throughput_req_s": 8.759506258566523,
+      "slo": 0.8125,
+      "privacy": 1.0,
+      "cloud_mem": 7.45
+    },
+    {
+      "rate": 8,
+      "mode": "ours",
+      "completed": 48,
+      "requests": 48,
+      "p95_ttft_ms": 36.01872790022753,
+      "p95_tpot_ms": 4.829783884425913,
+      "p95_e2e_ms": 69.16820438345894,
+      "throughput_req_s": 8.773656475088242,
+      "slo": 1.0,
+      "privacy": 0.0,
+      "cloud_mem": 6.45
+    },
+    {
+      "rate": 16,
+      "mode": "hot",
+      "completed": 64,
+      "requests": 64,
+      "p95_ttft_ms": 34.537127712974325,
+      "p95_tpot_ms": 5.169775624692973,
+      "p95_e2e_ms": 74.80782743368763,
+      "throughput_req_s": 16.289586791713514,
+      "slo": 1.0,
+      "privacy": 1.0,
+      "cloud_mem": 11.45
+    },
+    {
+      "rate": 16,
+      "mode": "cache",
+      "completed": 64,
+      "requests": 64,
+      "p95_ttft_ms": 229.80797218624505,
+      "p95_tpot_ms": 5.273733793624809,
+      "p95_e2e_ms": 264.5807736029383,
+      "throughput_req_s": 15.865950397442566,
+      "slo": 0.90625,
+      "privacy": 1.0,
+      "cloud_mem": 7.45
+    },
+    {
+      "rate": 16,
+      "mode": "ours",
+      "completed": 64,
+      "requests": 64,
+      "p95_ttft_ms": 39.6854854101548,
+      "p95_tpot_ms": 5.458420625239212,
+      "p95_e2e_ms": 75.76814779313281,
+      "throughput_req_s": 16.289083234050977,
+      "slo": 1.0,
+      "privacy": 0.0,
+      "cloud_mem": 6.45
+    },
+    {
+      "rate": 32,
+      "mode": "hot",
+      "completed": 64,
+      "requests": 64,
+      "p95_ttft_ms": 43.82372593099717,
+      "p95_tpot_ms": 7.4872771783183065,
+      "p95_e2e_ms": 90.36327819048893,
+      "throughput_req_s": 32.08575784752039,
+      "slo": 1.0,
+      "privacy": 1.0,
+      "cloud_mem": 11.45
+    },
+    {
+      "rate": 32,
+      "mode": "cache",
+      "completed": 64,
+      "requests": 64,
+      "p95_ttft_ms": 226.71778556250501,
+      "p95_tpot_ms": 7.209609811460333,
+      "p95_e2e_ms": 259.6752759855008,
+      "throughput_req_s": 30.089213528430005,
+      "slo": 0.796875,
+      "privacy": 1.0,
+      "cloud_mem": 7.45
+    },
+    {
+      "rate": 32,
+      "mode": "ours",
+      "completed": 64,
+      "requests": 64,
+      "p95_ttft_ms": 40.22310872096568,
+      "p95_tpot_ms": 6.291728488784949,
+      "p95_e2e_ms": 79.53555469866842,
+      "throughput_req_s": 32.200122907535686,
+      "slo": 1.0,
+      "privacy": 0.0,
+      "cloud_mem": 6.45
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "benchmark": "gate1_fused_trace_replay",
+  "convert": {
+    "input_replay_json": "multiLora/experiments/gate1_fused_trace_replay_result_20260630.json",
+    "output_provider_trace": "multiLora/experiments/fused_overlap_provider_trace_20260630.jsonl"
+  },
+  "dry_run": true,
+  "expected_outputs": [
+    "multiLora/experiments/gate1_fused_trace_replay_result_20260630.json",
+    "multiLora/experiments/fused_overlap_provider_trace_20260630.jsonl",
+    "multiLora/experiments/fused_overlap_provider_trace_summary_20260630.json",
+    "multiLora/experiments/fused_overlap_provider_trace_summary_20260630.md"
+  ],
+  "preconditions": [
+    "Jetson must run a fused/co-scheduled provider worker reachable at 100.119.106.3:9040.",
+    "The worker response must use the existing persistent worker frame protocol so remote_lora_trace_replay_client.py can record rows[].roundtrip_ms.",
+    "After replay, this wrapper converts rows[].roundtrip_ms to provider_roundtrip_ms JSONL and runs Gate 1 summary."
+  ],
+  "prepared_trace": {
+    "converted": true,
+    "policies": [
+      "ours_edge_owned_current_measured"
+    ],
+    "rows": 12,
+    "source_trace": "multiLora/experiments/cloud_weakness_suite_current_measured_cloudw4_cloudload500_20260629.json",
+    "trace": "multiLora/experiments/gate1_replay_decisions_20260630.json"
+  },
+  "replay_command": ".venv/bin/python multiLora/experiments/remote_lora_trace_replay_client.py --host 100.119.106.3 --port 9040 --trace multiLora/experiments/gate1_replay_decisions_20260630.json --policy ours_edge_owned_current_measured --limit 200 --hidden-size 1024 --rank 8 --batch 8 --block-size 28 --balanced-wire-dtype mixed_balanced_grouped_current --seed 1 --output multiLora/experiments/gate1_fused_trace_replay_result_20260630.json",
+  "summary_command": ".venv/bin/python multiLora/experiments/build_gate1_provider_trace_summary_20260630.py --trace multiLora/experiments/fused_overlap_provider_trace_20260630.jsonl --output-json multiLora/experiments/fused_overlap_provider_trace_summary_20260630.json --output-md multiLora/experiments/fused_overlap_provider_trace_summary_20260630.md --threshold-ms 40.0"
+}

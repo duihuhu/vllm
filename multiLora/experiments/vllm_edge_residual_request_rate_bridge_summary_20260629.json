@@ -1,0 +1,77 @@
+{
+  "batch_size": 2,
+  "boundary": "Real vLLM forward path with Jetson residual provider, but run in-process with micro-batches. It is a bridge toward OpenAI serving request-rate proof, not the final production server result.",
+  "date": "2026-06-29",
+  "environment_requirements": [
+    "CUDA_VISIBLE_DEVICES=1 or another free 5090 GPU",
+    "VLLM_USE_FLASHINFER_SAMPLER=0 for the current CUDA/SM12 stack",
+    "Jetson workers listening on ports 9210-9213 with Qwen3 Meow layer0 real weights"
+  ],
+  "experiment": "vllm_edge_residual_request_rate_bridge",
+  "interpretation": [
+    "This is the first request-rate shaped run that uses the real vLLM forward path plus Jetson real-weight residual provider.",
+    "The run passes provider validation: 12 provider calls, 3 per layer/module, with qkv/gate_up INT8, o_proj INT4, down_proj FP16.",
+    "End-to-end latency is still far from the all-cloud target: p95 TTFT is about 3.0 s and SLO attainment is 0.0.",
+    "Provider-side compute is only 12.31 ms total, so the current bottleneck is not Jetson GEMM. The next implementation target is serving-level batching/grouping and a fused resident worker."
+  ],
+  "max_tokens": 2,
+  "provider_trace_rows": 12,
+  "provider_trace_summary": {
+    "activation_bytes": 147492,
+    "calls_by_layer": {
+      "model.layers.0.mlp.down_proj": 3,
+      "model.layers.0.mlp.gate_up_proj": 3,
+      "model.layers.0.self_attn.o_proj": 3,
+      "model.layers.0.self_attn.qkv_proj": 3
+    },
+    "calls_by_port": {
+      "9210": 3,
+      "9211": 3,
+      "9212": 3,
+      "9213": 3
+    },
+    "delta_bytes": 204836,
+    "mean_provider_compute_ms": 1.0259645833333333,
+    "p95_provider_compute_ms": 1.9970572,
+    "provider_calls": 12,
+    "server_compute_ms": 12.311575000000001,
+    "unique_backends": [
+      "cuda_real_weight_fused_xa_cublas_b"
+    ],
+    "wire_dtypes_by_layer": {
+      "model.layers.0.mlp.down_proj": [
+        "fp16"
+      ],
+      "model.layers.0.mlp.gate_up_proj": [
+        "int8"
+      ],
+      "model.layers.0.self_attn.o_proj": [
+        "int4"
+      ],
+      "model.layers.0.self_attn.qkv_proj": [
+        "int8"
+      ]
+    }
+  },
+  "request_rate": 2.0,
+  "requests": 2,
+  "source": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_smoke_r2_b2_20260629.json",
+  "status": "pass",
+  "summary": {
+    "completed": 2,
+    "mean_tpot_ms": 1503.6085624888074,
+    "mean_ttft_ms": 3007.2171249776147,
+    "p50_ttft_ms": 3007.2171249776147,
+    "p95_e2e_ms": 3007.2171249776147,
+    "p95_tpot_ms": 1503.6085624888074,
+    "p95_ttft_ms": 3007.2171249776147,
+    "p99_e2e_ms": 3007.2171249776147,
+    "p99_tpot_ms": 1503.6085624888074,
+    "p99_ttft_ms": 3007.2171249776147,
+    "requests": 2,
+    "slo_attainment": 0.0,
+    "throughput_req_s": 0.6212313524479731
+  },
+  "trace_source": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_smoke_r2_b2_20260629.provider_trace.jsonl",
+  "validation_errors": []
+}

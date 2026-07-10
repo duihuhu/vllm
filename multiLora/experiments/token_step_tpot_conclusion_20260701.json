@@ -1,0 +1,111 @@
+{
+  "conclusions": [
+    "Provider-side stale residual reduces real Jetson RPC calls exactly as expected: N=4 reuses 24/32 token steps and N=8 reuses 28/32.",
+    "Mean token-step latency drops sharply: N=1 178.56 ms, N=4 16.75 ms, N=8 9.32 ms in the 32-step run.",
+    "Step p95 remains near the real provider RTT for N<=16 because p95 still samples refresh steps.",
+    "N=32 reduces refresh ratio below 5% and finally moves step p95 to reuse-step latency, but this is likely too stale without quality validation.",
+    "Therefore the next TPOT optimization target should be N=4/8 plus serving overlap or async refresh, not simply making N extremely large."
+  ],
+  "date": "2026-07-01",
+  "experiment": "token_step_tpot_conclusion",
+  "rows": [
+    {
+      "N": 1,
+      "compute_mean_ms": 0.45422346875,
+      "provider_rtt_p95_ms": 58.17504892474972,
+      "real_provider_calls": 32,
+      "reuse_step_p95_ms": 0.0,
+      "source": "N1-8",
+      "stale_reuse_calls": 0,
+      "stale_reuse_ratio": 0.0,
+      "step_mean_ms": 178.55805924955348,
+      "step_p50_ms": 59.316953003872186,
+      "step_p95_ms": 59.86361160466913,
+      "steps": 32
+    },
+    {
+      "N": 2,
+      "compute_mean_ms": 0.465784625,
+      "provider_rtt_p95_ms": 58.16719603899401,
+      "real_provider_calls": 16,
+      "reuse_step_p95_ms": 0.24782824038993567,
+      "source": "N1-8",
+      "stale_reuse_calls": 16,
+      "stale_reuse_ratio": 0.5,
+      "step_mean_ms": 31.521834469458554,
+      "step_p50_ms": 29.52805647510104,
+      "step_p95_ms": 59.56014122348279,
+      "steps": 32
+    },
+    {
+      "N": 4,
+      "compute_mean_ms": 0.474870625,
+      "provider_rtt_p95_ms": 58.089004579233006,
+      "real_provider_calls": 8,
+      "reuse_step_p95_ms": 0.2495552907930687,
+      "source": "N1-8",
+      "stale_reuse_calls": 24,
+      "stale_reuse_ratio": 0.75,
+      "step_mean_ms": 16.746942288591526,
+      "step_p50_ms": 0.21058801212348044,
+      "step_p95_ms": 59.521328427945264,
+      "steps": 32
+    },
+    {
+      "N": 8,
+      "compute_mean_ms": 0.44251025,
+      "provider_rtt_p95_ms": 58.017277595354244,
+      "real_provider_calls": 4,
+      "reuse_step_p95_ms": 0.22781662410125136,
+      "source": "N1-8",
+      "stale_reuse_calls": 28,
+      "stale_reuse_ratio": 0.875,
+      "step_mean_ms": 9.3199797483976,
+      "step_p50_ms": 0.15347098815254867,
+      "step_p95_ms": 59.26249041222036,
+      "steps": 32
+    },
+    {
+      "N": 8,
+      "compute_mean_ms": 0.47294275,
+      "provider_rtt_p95_ms": 59.187673110864125,
+      "real_provider_calls": 8,
+      "reuse_step_p95_ms": 0.207107252208516,
+      "source": "highN",
+      "stale_reuse_calls": 56,
+      "stale_reuse_ratio": 0.875,
+      "step_mean_ms": 67.70031735504745,
+      "step_p50_ms": 0.152299995534122,
+      "step_p95_ms": 59.19303228438366,
+      "steps": 64
+    },
+    {
+      "N": 16,
+      "compute_mean_ms": 0.467055,
+      "provider_rtt_p95_ms": 58.149124175542966,
+      "real_provider_calls": 4,
+      "reuse_step_p95_ms": 0.2001514105359092,
+      "source": "highN",
+      "stale_reuse_calls": 60,
+      "stale_reuse_ratio": 0.9375,
+      "step_mean_ms": 4.737446798571909,
+      "step_p50_ms": 0.14619447756558657,
+      "step_p95_ms": 50.360538598033685,
+      "steps": 64
+    },
+    {
+      "N": 32,
+      "compute_mean_ms": 0.453383,
+      "provider_rtt_p95_ms": 57.800780815887265,
+      "real_provider_calls": 2,
+      "reuse_step_p95_ms": 0.17046421999111772,
+      "source": "highN",
+      "stale_reuse_calls": 62,
+      "stale_reuse_ratio": 0.96875,
+      "step_mean_ms": 2.879651652619941,
+      "step_p50_ms": 0.14275251305662096,
+      "step_p95_ms": 0.20200266153551644,
+      "steps": 64
+    }
+  ]
+}

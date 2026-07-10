@@ -1,0 +1,27 @@
+{
+  "a": {
+    "dtype": "float16",
+    "file": "layer00_down_proj_A.fp16",
+    "shape": [
+      3072,
+      8
+    ]
+  },
+  "a_key": "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+  "adapter": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "b": {
+    "dtype": "float16",
+    "file": "layer00_down_proj_B.fp16",
+    "shape": [
+      1024,
+      8
+    ]
+  },
+  "b_key": "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+  "in_features": 3072,
+  "layer": 0,
+  "module": "down_proj",
+  "out_features": 1024,
+  "rank": 8,
+  "scaling": 2.0
+}

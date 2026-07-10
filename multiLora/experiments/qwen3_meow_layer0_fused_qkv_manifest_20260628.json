@@ -1,0 +1,77 @@
+{
+  "a": {
+    "dtype": "float16",
+    "file": "layer00_qkv_proj_A.fp16",
+    "shape": [
+      1024,
+      24
+    ]
+  },
+  "adapter": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "b": {
+    "dtype": "float16",
+    "file": "layer00_qkv_proj_B.fp16",
+    "shape": [
+      4096,
+      24
+    ]
+  },
+  "in_features": 1024,
+  "layer": 0,
+  "module": "qkv_proj",
+  "modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj"
+  ],
+  "out_features": 4096,
+  "pieces": [
+    {
+      "a_key": "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+      "b_key": "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+      "module": "q_proj",
+      "out_features": 2048,
+      "out_range": [
+        0,
+        2048
+      ],
+      "rank": 8,
+      "rank_range": [
+        0,
+        8
+      ]
+    },
+    {
+      "a_key": "base_model.model.model.layers.0.self_attn.k_proj.lora_A.weight",
+      "b_key": "base_model.model.model.layers.0.self_attn.k_proj.lora_B.weight",
+      "module": "k_proj",
+      "out_features": 1024,
+      "out_range": [
+        2048,
+        3072
+      ],
+      "rank": 8,
+      "rank_range": [
+        8,
+        16
+      ]
+    },
+    {
+      "a_key": "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+      "b_key": "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight",
+      "module": "v_proj",
+      "out_features": 1024,
+      "out_range": [
+        3072,
+        4096
+      ],
+      "rank": 8,
+      "rank_range": [
+        16,
+        24
+      ]
+    }
+  ],
+  "rank": 24,
+  "scaling": 2.0
+}

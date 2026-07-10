@@ -1,0 +1,125 @@
+{
+  "benchmark": "edge_lora_batch_plan_controlled",
+  "items": 4,
+  "rows_per_item": 2,
+  "in_features": 3,
+  "out_features": 4,
+  "rows": [
+    {
+      "mode": "per_item",
+      "remote_calls": 4,
+      "remote_rows": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "elapsed_ms": {
+        "mean": 0.6211812724359334,
+        "p50": 0.24947401834651828,
+        "p95": 1.5808166761416944,
+        "p99": 1.7623273620847617
+      },
+      "residual_sums": [
+        28.0,
+        28.0,
+        28.0,
+        28.0
+      ]
+    },
+    {
+      "mode": "batch_plan_direct",
+      "remote_calls": 1,
+      "remote_rows": [
+        8
+      ],
+      "elapsed_ms": {
+        "mean": 0.3025151090696454,
+        "p50": 0.3025151090696454,
+        "p95": 0.3025151090696454,
+        "p99": 0.3025151090696454
+      },
+      "residual_sums": [
+        28.0,
+        92.0,
+        156.0,
+        220.0
+      ],
+      "provider_meta": {
+        "provider_roundtrip_ms": 1.0,
+        "request_payload_bytes": 24,
+        "response_payload_bytes": 32,
+        "request_scope_batch_plan": true,
+        "batch_plan_item_count": 4,
+        "batch_plan_cross_request": true,
+        "batch_plan_request_ids": [
+          [
+            "req_0"
+          ],
+          [
+            "req_1"
+          ],
+          [
+            "req_2"
+          ],
+          [
+            "req_3"
+          ]
+        ],
+        "batch_plan_row_counts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "mode": "accumulator",
+      "remote_calls": 1,
+      "remote_rows": [
+        8
+      ],
+      "elapsed_ms": {
+        "mean": 0.3183680819347501,
+        "p50": 0.3183680819347501,
+        "p95": 0.3183680819347501,
+        "p99": 0.3183680819347501
+      },
+      "residual_sums": [
+        28.0,
+        92.0,
+        156.0,
+        220.0
+      ],
+      "provider_meta": {
+        "provider_roundtrip_ms": 1.0,
+        "request_payload_bytes": 24,
+        "response_payload_bytes": 32,
+        "request_scope_batch_plan": true,
+        "batch_plan_item_count": 4,
+        "batch_plan_cross_request": true,
+        "batch_plan_request_ids": [
+          [
+            "req_0"
+          ],
+          [
+            "req_1"
+          ],
+          [
+            "req_2"
+          ],
+          [
+            "req_3"
+          ]
+        ],
+        "batch_plan_row_counts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

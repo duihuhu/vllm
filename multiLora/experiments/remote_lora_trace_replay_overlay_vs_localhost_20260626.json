@@ -1,0 +1,352 @@
+{
+  "benchmark": "remote_lora_trace_replay_overlay_vs_localhost",
+  "comparisons": [
+    {
+      "batch": 1,
+      "localhost_mean_rtt_ms": 0.372453635,
+      "localhost_p95_rtt_ms": 0.381893,
+      "network_plus_remote_overhead_ms": 57.74414521,
+      "overlay_mean_rtt_ms": 58.116598845,
+      "overlay_p95_rtt_ms": 58.580448,
+      "p95_gap_ms": 58.198555,
+      "policy": "fixed_int8"
+    },
+    {
+      "batch": 1,
+      "localhost_mean_rtt_ms": 0.80682317,
+      "localhost_p95_rtt_ms": 0.819018,
+      "network_plus_remote_overhead_ms": 57.13074436,
+      "overlay_mean_rtt_ms": 57.93756753,
+      "overlay_p95_rtt_ms": 58.032349,
+      "p95_gap_ms": 57.213331000000004,
+      "policy": "fixed_int4"
+    },
+    {
+      "batch": 1,
+      "localhost_mean_rtt_ms": 0.508676235,
+      "localhost_p95_rtt_ms": 0.83505,
+      "network_plus_remote_overhead_ms": 57.52352969,
+      "overlay_mean_rtt_ms": 58.032205925,
+      "overlay_p95_rtt_ms": 58.309482,
+      "p95_gap_ms": 57.474432,
+      "policy": "ours_dynamic"
+    },
+    {
+      "batch": 4,
+      "localhost_mean_rtt_ms": 1.709380675,
+      "localhost_p95_rtt_ms": 2.809283,
+      "network_plus_remote_overhead_ms": 65.21141603999999,
+      "overlay_mean_rtt_ms": 66.920796715,
+      "overlay_p95_rtt_ms": 64.56672,
+      "p95_gap_ms": 61.757437,
+      "policy": "fixed_int8"
+    },
+    {
+      "batch": 4,
+      "localhost_mean_rtt_ms": 3.20420079,
+      "localhost_p95_rtt_ms": 4.310837,
+      "network_plus_remote_overhead_ms": 60.68694404,
+      "overlay_mean_rtt_ms": 63.89114483,
+      "overlay_p95_rtt_ms": 63.839431,
+      "p95_gap_ms": 59.528594,
+      "policy": "fixed_int4"
+    },
+    {
+      "batch": 4,
+      "localhost_mean_rtt_ms": 2.060178795,
+      "localhost_p95_rtt_ms": 4.149972,
+      "network_plus_remote_overhead_ms": 64.79208215,
+      "overlay_mean_rtt_ms": 66.852260945,
+      "overlay_p95_rtt_ms": 66.944518,
+      "p95_gap_ms": 62.794546000000004,
+      "policy": "ours_dynamic"
+    },
+    {
+      "batch": 8,
+      "localhost_mean_rtt_ms": 3.83910959,
+      "localhost_p95_rtt_ms": 6.169325,
+      "network_plus_remote_overhead_ms": 68.74666339999999,
+      "overlay_mean_rtt_ms": 72.58577299,
+      "overlay_p95_rtt_ms": 99.956871,
+      "p95_gap_ms": 93.787546,
+      "policy": "fixed_int8"
+    },
+    {
+      "batch": 8,
+      "localhost_mean_rtt_ms": 6.48501814,
+      "localhost_p95_rtt_ms": 9.110802,
+      "network_plus_remote_overhead_ms": 65.70790127000001,
+      "overlay_mean_rtt_ms": 72.19291941,
+      "overlay_p95_rtt_ms": 102.556545,
+      "p95_gap_ms": 93.445743,
+      "policy": "fixed_int4"
+    },
+    {
+      "batch": 8,
+      "localhost_mean_rtt_ms": 4.61219692,
+      "localhost_p95_rtt_ms": 8.900655,
+      "network_plus_remote_overhead_ms": 70.33418028,
+      "overlay_mean_rtt_ms": 74.9463772,
+      "overlay_p95_rtt_ms": 104.028914,
+      "p95_gap_ms": 95.128259,
+      "policy": "ours_dynamic"
+    }
+  ],
+  "date": "2026-06-26",
+  "interpretation": "Localhost removes the 5090-to-Jetson overlay path. INT4 is slower than INT8 locally because NumPy unpack/decode dominates; overlay can partially hide or offset this with lower payload transfer cost.",
+  "rows": [
+    {
+      "batch": 1,
+      "mean_activation_bytes": 28676,
+      "mean_compute_ms": 0.139488255,
+      "mean_roundtrip_ms": 58.116598845,
+      "p95_roundtrip_ms": 58.580448,
+      "path": "overlay_5090_to_jetson",
+      "policy": "fixed_int8",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "batch": 1,
+      "mean_activation_bytes": 14340,
+      "mean_compute_ms": 0.54190259,
+      "mean_roundtrip_ms": 57.93756753,
+      "p95_roundtrip_ms": 58.032349,
+      "path": "overlay_5090_to_jetson",
+      "policy": "fixed_int4",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "batch": 1,
+      "mean_activation_bytes": 24661.92,
+      "mean_compute_ms": 0.25781046,
+      "mean_roundtrip_ms": 58.032205925,
+      "p95_roundtrip_ms": 58.309482,
+      "path": "overlay_5090_to_jetson",
+      "policy": "ours_dynamic",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "batch": 4,
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 2.482923745,
+      "mean_roundtrip_ms": 66.920796715,
+      "p95_roundtrip_ms": 64.56672,
+      "path": "overlay_5090_to_jetson",
+      "policy": "fixed_int8",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "batch": 4,
+      "mean_activation_bytes": 57348,
+      "mean_compute_ms": 2.58484941,
+      "mean_roundtrip_ms": 63.89114483,
+      "p95_roundtrip_ms": 63.839431,
+      "path": "overlay_5090_to_jetson",
+      "policy": "fixed_int4",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "batch": 4,
+      "mean_activation_bytes": 98635.68,
+      "mean_compute_ms": 3.1249672,
+      "mean_roundtrip_ms": 66.852260945,
+      "p95_roundtrip_ms": 66.944518,
+      "path": "overlay_5090_to_jetson",
+      "policy": "ours_dynamic",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "batch": 8,
+      "mean_activation_bytes": 229380,
+      "mean_compute_ms": 5.37517762,
+      "mean_roundtrip_ms": 72.58577299,
+      "p95_roundtrip_ms": 99.956871,
+      "path": "overlay_5090_to_jetson",
+      "policy": "fixed_int8",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "batch": 8,
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 7.92968546,
+      "mean_roundtrip_ms": 72.19291941,
+      "p95_roundtrip_ms": 102.556545,
+      "path": "overlay_5090_to_jetson",
+      "policy": "fixed_int4",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "batch": 8,
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 6.51404084,
+      "mean_roundtrip_ms": 74.9463772,
+      "p95_roundtrip_ms": 104.028914,
+      "path": "overlay_5090_to_jetson",
+      "policy": "ours_dynamic",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "batch": 1,
+      "mean_activation_bytes": 28676,
+      "mean_compute_ms": 0.255477725,
+      "mean_decode_ms": 0.040976985,
+      "mean_encode_ms": 0.141772635,
+      "mean_gemm_ms": 0.066973465,
+      "mean_roundtrip_ms": 0.372453635,
+      "p95_roundtrip_ms": 0.381893,
+      "path": "jetson_localhost",
+      "policy": "fixed_int8",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "batch": 1,
+      "mean_activation_bytes": 14340,
+      "mean_compute_ms": 0.69278495,
+      "mean_decode_ms": 0.43007721,
+      "mean_encode_ms": 0.190254845,
+      "mean_gemm_ms": 0.06639685,
+      "mean_roundtrip_ms": 0.80682317,
+      "p95_roundtrip_ms": 0.819018,
+      "path": "jetson_localhost",
+      "policy": "fixed_int4",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "batch": 1,
+      "mean_activation_bytes": 24661.92,
+      "mean_compute_ms": 0.389516665,
+      "mean_decode_ms": 0.15546511,
+      "mean_encode_ms": 0.16067334,
+      "mean_gemm_ms": 0.067220545,
+      "mean_roundtrip_ms": 0.508676235,
+      "p95_roundtrip_ms": 0.83505,
+      "path": "jetson_localhost",
+      "policy": "ours_dynamic",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "batch": 4,
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 1.362617125,
+      "mean_decode_ms": 0.13891114,
+      "mean_encode_ms": 0.517052685,
+      "mean_gemm_ms": 0.69807782,
+      "mean_roundtrip_ms": 1.709380675,
+      "p95_roundtrip_ms": 2.809283,
+      "path": "jetson_localhost",
+      "policy": "fixed_int8",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "batch": 4,
+      "mean_activation_bytes": 57348,
+      "mean_compute_ms": 2.93514908,
+      "mean_decode_ms": 1.583627135,
+      "mean_encode_ms": 0.643732635,
+      "mean_gemm_ms": 0.69926731,
+      "mean_roundtrip_ms": 3.20420079,
+      "p95_roundtrip_ms": 4.310837,
+      "path": "jetson_localhost",
+      "policy": "fixed_int4",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "batch": 4,
+      "mean_activation_bytes": 98635.68,
+      "mean_compute_ms": 1.73411127,
+      "mean_decode_ms": 0.552485965,
+      "mean_encode_ms": 0.55251937,
+      "mean_gemm_ms": 0.62049846,
+      "mean_roundtrip_ms": 2.060178795,
+      "p95_roundtrip_ms": 4.149972,
+      "path": "jetson_localhost",
+      "policy": "ours_dynamic",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    },
+    {
+      "batch": 8,
+      "mean_activation_bytes": 229380,
+      "mean_compute_ms": 3.221491225,
+      "mean_decode_ms": 0.335127555,
+      "mean_encode_ms": 1.108216495,
+      "mean_gemm_ms": 1.765800765,
+      "mean_roundtrip_ms": 3.83910959,
+      "p95_roundtrip_ms": 6.169325,
+      "path": "jetson_localhost",
+      "policy": "fixed_int8",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "batch": 8,
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 6.04156956,
+      "mean_decode_ms": 3.151951155,
+      "mean_encode_ms": 1.356895785,
+      "mean_gemm_ms": 1.520503595,
+      "mean_roundtrip_ms": 6.48501814,
+      "p95_roundtrip_ms": 9.110802,
+      "path": "jetson_localhost",
+      "policy": "fixed_int4",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "batch": 8,
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 4.02618351,
+      "mean_decode_ms": 1.11565697,
+      "mean_encode_ms": 1.153458415,
+      "mean_gemm_ms": 1.744674535,
+      "mean_roundtrip_ms": 4.61219692,
+      "p95_roundtrip_ms": 8.900655,
+      "path": "jetson_localhost",
+      "policy": "ours_dynamic",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    }
+  ],
+  "sources": {
+    "localhost": "multiLora/experiments/remote_lora_trace_replay_localhost_suite_20260626.json",
+    "overlay": "multiLora/experiments/remote_lora_trace_replay_batch_sweep_20260626.json"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "date": "2026-06-30",
+  "experiment": "hot_cache_gap_audit",
+  "goal": "Separate exceed-cache-limited claim from approach-hot-cache claim using optimized rows.",
+  "rows": [
+    {
+      "beats_hot": false,
+      "delta_vs_hot_ms": 212.76269903454232,
+      "mode": "90% hidden long-p95",
+      "p95_ttft_ms": 286.3204790326728,
+      "ratio_vs_hot_estimate": null,
+      "scope": "Zipf cache grid",
+      "slo_wins": "12/12",
+      "source": "longtrace_optimized_scheduler_cache_grid_20260630.md"
+    },
+    {
+      "beats_hot": false,
+      "delta_vs_hot_ms": 357.74983489671723,
+      "mode": "75% hidden long-p95",
+      "p95_ttft_ms": 431.3076148948477,
+      "ratio_vs_hot_estimate": null,
+      "scope": "Zipf cache grid",
+      "slo_wins": "0/12",
+      "source": "longtrace_optimized_scheduler_cache_grid_20260630.md"
+    },
+    {
+      "beats_hot": true,
+      "delta_vs_hot_ms": -461.72612955706416,
+      "mode": "ours hot/cold long-p95 75% hidden prefetch",
+      "p95_ttft_ms": 288.1940571038285,
+      "ratio_vs_hot_estimate": 0.38429963912165943,
+      "scope": "Hot/cold 100 adapters",
+      "slo_wins": "p95<=200 false",
+      "source": "hotcold_longtrace_optimized_20260630.md"
+    },
+    {
+      "beats_hot": true,
+      "delta_vs_hot_ms": -606.7132654192391,
+      "mode": "ours hot/cold long-p95 90% hidden prefetch",
+      "p95_ttft_ms": 143.20692124165362,
+      "ratio_vs_hot_estimate": 0.1909628835027087,
+      "scope": "Hot/cold 100 adapters",
+      "slo_wins": "p95<=200 true",
+      "source": "hotcold_longtrace_optimized_20260630.md"
+    },
+    {
+      "beats_hot": true,
+      "delta_vs_hot_ms": -581.4919438432328,
+      "mode": "ours hot/cold long-p95 90% hidden edge limited",
+      "p95_ttft_ms": 168.42824281765985,
+      "ratio_vs_hot_estimate": 0.22459489131450946,
+      "scope": "Hot/cold 100 adapters",
+      "slo_wins": "p95<=200 true",
+      "source": "hotcold_longtrace_optimized_20260630.md"
+    }
+  ],
+  "takeaway": {
+    "hotcold_90_prefetch_gap_vs_hot_ms": -606.7132654192391,
+    "zipf_90_hidden_gap_vs_hot_ms": 212.76269903454232
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "experiments": [
+    {
+      "name": "qwen2p5_1p5b_csc_lora_k8",
+      "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen2.5-1.5B-Instruct",
+      "adapter": "/root/.cache/huggingface/hub/models--shibing624--chinese-text-correction-1.5b-lora/snapshots/d9d92bfe8868882d27f9d1ad7f0fc90e1356b715",
+      "prompts": "multiLora/experiments/chinese_text_correction_prompts.jsonl",
+      "target": "corrected_sentence",
+      "layers": 28,
+      "keep": 8,
+      "strategies": ["none", "full", "early", "middle", "late", "random"],
+      "max_new_tokens": 48,
+      "dtype": "float16",
+      "device_map": "cuda:0",
+      "cuda_visible_devices": "1",
+      "seed": 1
+    },
+    {
+      "name": "qwen2p5_3b_gsm8k_lora_k8",
+      "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen2___5-3B-Instruct",
+      "adapter": "/home/hucc/vllm/multiLora/experiments/adapters/qwen2p5_3b_gsm8k_sanitized_lora",
+      "prompts": "multiLora/experiments/gsm8k_math_prompts.jsonl",
+      "target": "final_number",
+      "layers": 36,
+      "keep": 8,
+      "strategies": ["none", "full", "early", "middle", "late", "random"],
+      "max_new_tokens": 64,
+      "dtype": "float16",
+      "device_map": "cuda:0",
+      "cuda_visible_devices": "1",
+      "seed": 1
+    },
+    {
+      "name": "qwen2p5_7b_csc_lora_k8",
+      "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen2.5-7B-Instruct",
+      "adapter": "/root/.cache/huggingface/hub/models--shibing624--chinese-text-correction-7b-lora/snapshots/b0cb4528f487a5f5f66c1393bf64837fdd41f16f",
+      "prompts": "multiLora/experiments/chinese_text_correction_prompts.jsonl",
+      "target": "corrected_sentence",
+      "layers": 28,
+      "keep": 8,
+      "strategies": ["none", "full", "early", "middle", "late", "random"],
+      "max_new_tokens": 48,
+      "dtype": "float16",
+      "device_map": "cuda:0",
+      "cuda_visible_devices": "2",
+      "seed": 1
+    }
+  ]
+}

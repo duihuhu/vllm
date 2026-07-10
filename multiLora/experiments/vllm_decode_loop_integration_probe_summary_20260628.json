@@ -1,0 +1,88 @@
+{
+  "benchmark": "vllm_decode_loop_integration_probe_summary",
+  "date": "2026-06-28",
+  "hook_points": [
+    {
+      "file": "vllm/v1/core/sched/scheduler.py",
+      "function": "Scheduler.schedule",
+      "observed_lines": "383 and 1031",
+      "role": "Constructs SchedulerOutput; add per-request LoRA execution metadata here or in a scheduler-side extension."
+    },
+    {
+      "file": "vllm/v1/core/sched/output.py",
+      "function": "SchedulerOutput",
+      "observed_lines": "181",
+      "role": "Carrier for req_id -> policy/precision/block/cache metadata from scheduler to worker."
+    },
+    {
+      "file": "vllm/v1/worker/gpu_model_runner.py",
+      "function": "GPUModelRunner._update_states",
+      "observed_lines": "1127 and 1236",
+      "role": "Worker receives SchedulerOutput and caches request LoRA state before preparing tensors."
+    },
+    {
+      "file": "vllm/v1/worker/gpu_model_runner.py",
+      "function": "GPUModelRunner._prepare_inputs",
+      "observed_lines": "2189",
+      "role": "Calls set_active_loras; dynamic edge-LoRA metadata must be available before or alongside this call."
+    },
+    {
+      "file": "vllm/v1/worker/gpu_input_batch.py",
+      "function": "InputBatch.make_lora_inputs",
+      "observed_lines": "976",
+      "role": "Builds token/prompt LoRA mappings; edge metadata should align with this req/token ordering."
+    },
+    {
+      "file": "vllm/v1/worker/lora_model_runner_mixin.py",
+      "function": "LoRAModelRunnerMixin.set_active_loras",
+      "observed_lines": "73",
+      "role": "Activates local Punica LoRA adapters; a hybrid design either bypasses selected local layers or injects remote residuals at LoRA layer wrappers."
+    },
+    {
+      "file": "vllm/lora/layers/base_linear.py",
+      "function": "BaseLinearLayerWithLoRA._apply_lora_to_output",
+      "observed_lines": "206",
+      "role": "Layer-level residual application boundary; remote residual hooks consume materialized layer/module metadata and inject remote residuals."
+    }
+  ],
+  "next_integration_steps": [
+    "Add an optional edge_lora_execution_metadata field to SchedulerOutput.",
+    "Store the metadata in GPUModelRunner/InputBatch using req_id ordering.",
+    "Replace the probe provider config with scheduler-owned worker endpoint/cache placement decisions.",
+    "Wire materialized metadata into a small real vLLM request with --enable-lora.",
+    "Run a small vLLM request with --enable-lora to verify metadata propagation under real scheduling."
+  ],
+  "scenario": {
+    "adapters": 3,
+    "block_cost": "multiLora/experiments/real_adapter_block_cost_model_qwen2p5_3b_layer0_proxy_20260628.json",
+    "cache_slots": 2,
+    "edge_workers": 1,
+    "effective_batch_size": 8.0,
+    "requests": 6,
+    "steps": 4
+  },
+  "source": "multiLora/experiments/vllm_decode_loop_integration_probe_20260628.json",
+  "summary": {
+    "active_lora_counts_by_step": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "cache_hit_rate": 0.631578947368421,
+    "materialized_request_events": 19,
+    "mean_materialized_layer_names": 56,
+    "mean_policy_remote_ms": 124.55059766609463,
+    "mean_policy_wire_bytes": 1663424.0,
+    "p95_policy_ttft_ms": 484.3932489525008,
+    "policy_counts": {
+      "partial_int4_k8_b12": 19
+    },
+    "precision_counts": {
+      "int4": 19
+    },
+    "remote_block_call_groups": 4,
+    "scheduled_request_events": 19,
+    "steps": 4
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "status": "pass",
+  "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "lora": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7",
+  "elapsed_s": 14.935606718063354,
+  "texts": [
+    " What is the name"
+  ],
+  "resolver_call_count": 5,
+  "resolver_calls_head": [
+    {
+      "has_metadata": false,
+      "metadata_key_count": 0,
+      "metadata_keys_head": [],
+      "has_existing_provider": false
+    },
+    {
+      "has_metadata": false,
+      "metadata_key_count": 0,
+      "metadata_keys_head": [],
+      "has_existing_provider": false
+    },
+    {
+      "has_metadata": false,
+      "metadata_key_count": 0,
+      "metadata_keys_head": [],
+      "has_existing_provider": false
+    },
+    {
+      "has_metadata": true,
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ],
+      "has_existing_provider": false
+    },
+    {
+      "has_metadata": true,
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ],
+      "has_existing_provider": true
+    }
+  ],
+  "provider_call_count": 112,
+  "provider_calls_head": [
+    {
+      "layer_name": "model.layers.0.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.1.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.2.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.3.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.4.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.5.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.6.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.7.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.8.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    },
+    {
+      "layer_name": "model.layers.9.self_attn.qkv_proj",
+      "x_shape": [
+        7,
+        1024
+      ],
+      "output_shape": [
+        7,
+        4096
+      ],
+      "metadata_key_count": 1,
+      "metadata_keys_head": [
+        "0-83c93bae"
+      ]
+    }
+  ],
+  "qkv_proj_call_count": 112,
+  "notes": [
+    "real vLLM V2 LoRA forward",
+    "scheduler_output.edge_lora_execution_metadata injected by smoke",
+    "fake provider returns zero residual"
+  ]
+}

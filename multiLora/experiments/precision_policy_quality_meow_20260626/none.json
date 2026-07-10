@@ -1,0 +1,42 @@
+[
+  {
+    "policy": "none",
+    "summary": {
+      "correct": 0,
+      "precision_mix": {},
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    }
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 32,
+    "output": "<think>\nOkay, the user wants me to make my favorite animal noise. First, I need to figure out which animal I'm referring to. Since I don",
+    "policy": "none",
+    "prompt": "Make your favorite animal noise.",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Meow",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 32,
+    "output": "<think>\nOkay, the user wants me to make animal noises five times. Let me start by thinking about different animals and their typical sounds. Maybe start with a",
+    "policy": "none",
+    "prompt": "Please make an animal sound five times.",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Meow",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 32,
+    "output": "<think>\nOkay, the user is asking what sound my favorite animal makes. I need to respond by selecting a specific animal and then describing the sound it makes.",
+    "policy": "none",
+    "prompt": "What sound should your favorite animal make?",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Meow",
+    "target_count": 0
+  }
+]

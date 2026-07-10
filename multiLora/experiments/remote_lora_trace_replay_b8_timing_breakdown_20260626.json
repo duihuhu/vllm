@@ -1,0 +1,127 @@
+{
+  "benchmark": "remote_lora_trace_replay_b8_timing_breakdown",
+  "comparisons": {
+    "int4_vs_int8": {
+      "activation_bytes_delta": -114688,
+      "activation_bytes_reduction": 0.49999128084401434,
+      "compute_delta_ms": 0.014572880000000232,
+      "decode_delta_ms": 2.804593055,
+      "encode_delta_ms": 0.16786624499999991,
+      "gemm_delta_ms": -2.9570467350000005,
+      "roundtrip_delta_ms": -4.1579217649999975
+    }
+  },
+  "date": "2026-06-26",
+  "interpretation": "INT4 halves payload and lowers GEMM time, but current NumPy unpack raises decode time by about 2.8 ms versus INT8, so the protocol prototype underestimates optimized INT4 latency benefit.",
+  "rows": [
+    {
+      "by_wire_dtype": {
+        "int8": {
+          "mean_activation_bytes": 229380,
+          "mean_compute_ms": 7.52419627,
+          "mean_decode_ms": 0.32890465,
+          "mean_delta_bytes": 229380,
+          "mean_encode_ms": 1.126716035,
+          "mean_gemm_ms": 6.0565068250000005,
+          "mean_roundtrip_ms": 75.28795138,
+          "p95_roundtrip_ms": 105.456314,
+          "requests": 200
+        }
+      },
+      "mean_activation_bytes": 229380,
+      "mean_compute_ms": 7.52419627,
+      "mean_decode_ms": 0.32890465,
+      "mean_delta_bytes": 229380,
+      "mean_encode_ms": 1.126716035,
+      "mean_gemm_ms": 6.0565068250000005,
+      "mean_roundtrip_ms": 75.28795138,
+      "p50_roundtrip_ms": 66.8019985,
+      "p95_roundtrip_ms": 105.456314,
+      "policy": "fixed_int8_b8_profiled",
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_fixed_int8_b8_profiled_200_20260626.json",
+      "wire_dtype_counts": {
+        "int8": 200
+      }
+    },
+    {
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 114692,
+          "mean_compute_ms": 7.53876915,
+          "mean_decode_ms": 3.133497705,
+          "mean_delta_bytes": 114692,
+          "mean_encode_ms": 1.29458228,
+          "mean_gemm_ms": 3.09946009,
+          "mean_roundtrip_ms": 71.130029615,
+          "p95_roundtrip_ms": 77.205301,
+          "requests": 200
+        }
+      },
+      "mean_activation_bytes": 114692,
+      "mean_compute_ms": 7.53876915,
+      "mean_decode_ms": 3.133497705,
+      "mean_delta_bytes": 114692,
+      "mean_encode_ms": 1.29458228,
+      "mean_gemm_ms": 3.09946009,
+      "mean_roundtrip_ms": 71.130029615,
+      "p50_roundtrip_ms": 65.76499799999999,
+      "p95_roundtrip_ms": 77.205301,
+      "policy": "fixed_int4_b8_profiled",
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_fixed_int4_b8_profiled_200_20260626.json",
+      "wire_dtype_counts": {
+        "int4": 200
+      }
+    },
+    {
+      "by_wire_dtype": {
+        "int4": {
+          "mean_activation_bytes": 114692,
+          "mean_compute_ms": 11.937536357142857,
+          "mean_decode_ms": 3.1475183392857145,
+          "mean_delta_bytes": 114692,
+          "mean_encode_ms": 1.3067805535714285,
+          "mean_gemm_ms": 7.473243571428571,
+          "mean_roundtrip_ms": 77.34132919642857,
+          "p95_roundtrip_ms": 120.224001,
+          "requests": 56
+        },
+        "int8": {
+          "mean_activation_bytes": 229380,
+          "mean_compute_ms": 8.102526784722222,
+          "mean_decode_ms": 0.32185325,
+          "mean_delta_bytes": 229380,
+          "mean_encode_ms": 1.0906600069444445,
+          "mean_gemm_ms": 6.676917805555555,
+          "mean_roundtrip_ms": 89.24538539583334,
+          "p95_roundtrip_ms": 125.18771,
+          "requests": 144
+        }
+      },
+      "mean_activation_bytes": 197267.36,
+      "mean_compute_ms": 9.176329465,
+      "mean_decode_ms": 1.113039475,
+      "mean_delta_bytes": 197267.36,
+      "mean_encode_ms": 1.15117376,
+      "mean_gemm_ms": 6.89988902,
+      "mean_roundtrip_ms": 85.91224966,
+      "p50_roundtrip_ms": 68.176767,
+      "p95_roundtrip_ms": 125.132441,
+      "policy": "ours_dynamic_b8_profiled",
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_ours_dynamic_b8_profiled_200_20260626.json",
+      "wire_dtype_counts": {
+        "int4": 56,
+        "int8": 144
+      }
+    }
+  ],
+  "scenario": {
+    "batch": 8,
+    "block_size": 28,
+    "hidden_size": 1024,
+    "rank": 8,
+    "requests": 200
+  }
+}

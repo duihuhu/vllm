@@ -1,0 +1,98 @@
+{
+  "benchmark": "remote_lora_trace_replay_cuda_mixed_grouped_fixed",
+  "bug_fix": "encode_mixed_activation previously returned the last segment dtype_id (INT4=2) because the function argument was shadowed; mixed_balanced now returns dtype_id=3 and mixed_balanced_naive returns dtype_id=4.",
+  "comparisons": [
+    {
+      "batch": 8,
+      "compute_reduction_ms": 0.21092345499999998,
+      "decode_reduction_ms": 0.08483327,
+      "encode_delta_ms": 0.03434872,
+      "gemm_reduction_ms": 0.17555502,
+      "mean_rtt_reduction_ms": 113.577880575,
+      "mean_rtt_reduction_pct": 61.383985962707776,
+      "p95_rtt_reduction_ms": 172.625173
+    },
+    {
+      "batch": 16,
+      "compute_reduction_ms": 0.2074456200000001,
+      "decode_reduction_ms": 0.10925795499999999,
+      "encode_delta_ms": 0.08242327499999999,
+      "gemm_reduction_ms": 0.19923909,
+      "mean_rtt_reduction_ms": 42.49406625500001,
+      "mean_rtt_reduction_pct": 29.612614396070487,
+      "p95_rtt_reduction_ms": 54.69631900000002
+    }
+  ],
+  "date": "2026-06-26",
+  "method": "5090 client -> Jetson persistent CUDA worker; edge_hot_prefetch_balanced_batch4 policy so all requests use sensitivity_balanced; compare naive per-segment mixed execution (dtype_id=4) with grouped xA + single cuBLAS B mixed execution (dtype_id=3).",
+  "rows": [
+    {
+      "backend": "cuda_mixed_fused_xa_cublas_b",
+      "batch": 8,
+      "mean_activation_bytes": 213080,
+      "mean_compute_ms": 0.968644165,
+      "mean_decode_ms": 0.14769751,
+      "mean_delta_bytes": 213080,
+      "mean_encode_ms": 0.146435705,
+      "mean_gemm_ms": 0.29694218,
+      "mean_roundtrip_ms": 185.028519725,
+      "name": "b8_naive",
+      "p50_roundtrip_ms": 173.3929885,
+      "p95_roundtrip_ms": 288.522584,
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_naive_b8_200_fixed_20260626.json",
+      "wire_dtype": "mixed_balanced_naive"
+    },
+    {
+      "backend": "cuda_mixed_grouped_xa_single_cublas_b",
+      "batch": 8,
+      "mean_activation_bytes": 213080,
+      "mean_compute_ms": 0.75772071,
+      "mean_decode_ms": 0.06286424,
+      "mean_delta_bytes": 213080,
+      "mean_encode_ms": 0.180784425,
+      "mean_gemm_ms": 0.12138716,
+      "mean_roundtrip_ms": 71.45063915,
+      "name": "b8_grouped",
+      "p50_roundtrip_ms": 63.112839,
+      "p95_roundtrip_ms": 115.897411,
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_b8_200_fixed_20260626.json",
+      "wire_dtype": "mixed_balanced"
+    },
+    {
+      "backend": "cuda_mixed_fused_xa_cublas_b",
+      "batch": 16,
+      "mean_activation_bytes": 427096,
+      "mean_compute_ms": 1.125466145,
+      "mean_decode_ms": 0.19095794,
+      "mean_delta_bytes": 427096,
+      "mean_encode_ms": 0.176807705,
+      "mean_gemm_ms": 0.345467625,
+      "mean_roundtrip_ms": 143.499880445,
+      "name": "b16_naive",
+      "p50_roundtrip_ms": 132.12644699999998,
+      "p95_roundtrip_ms": 185.958547,
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_naive_b16_200_fixed_20260626.json",
+      "wire_dtype": "mixed_balanced_naive"
+    },
+    {
+      "backend": "cuda_mixed_grouped_xa_single_cublas_b",
+      "batch": 16,
+      "mean_activation_bytes": 427096,
+      "mean_compute_ms": 0.918020525,
+      "mean_decode_ms": 0.081699985,
+      "mean_delta_bytes": 427096,
+      "mean_encode_ms": 0.25923098,
+      "mean_gemm_ms": 0.146228535,
+      "mean_roundtrip_ms": 101.00581419,
+      "name": "b16_grouped",
+      "p50_roundtrip_ms": 79.2626425,
+      "p95_roundtrip_ms": 131.262228,
+      "requests": 200,
+      "source": "multiLora/experiments/remote_lora_trace_replay_cuda_mixed_grouped_b16_200_fixed_20260626.json",
+      "wire_dtype": "mixed_balanced"
+    }
+  ]
+}

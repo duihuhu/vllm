@@ -1,0 +1,60 @@
+{
+  "date": "2026-06-29",
+  "deltas": {
+    "edge_residual_vs_base_p95_ttft_ms": 3491.900196997449,
+    "edge_residual_vs_local_lora_p95_ttft_ms": 3363.6783650144935,
+    "local_lora_vs_base_p95_ttft_ms": 128.22183198295534
+  },
+  "experiment": "vllm_edge_request_rate_mode_compare",
+  "rows": [
+    {
+      "batch_size": 2,
+      "mean_provider_compute_ms": 0.0,
+      "mode": "base_only",
+      "p95_tpot_ms": 81.25910299713723,
+      "p95_ttft_ms": 162.51820599427447,
+      "provider_calls": 0,
+      "provider_compute_ms": 0.0,
+      "requests": 4,
+      "slo_attainment": 1.0,
+      "source": "multiLora/experiments/vllm_base_only_request_rate_qwen3_0p6b_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 2.7094530170043947,
+      "validation_errors": [],
+      "warmup_batches": 1
+    },
+    {
+      "batch_size": 2,
+      "mean_provider_compute_ms": 0.0,
+      "mode": "local_lora",
+      "p95_tpot_ms": 145.3700189886149,
+      "p95_ttft_ms": 290.7400379772298,
+      "provider_calls": 0,
+      "provider_compute_ms": 0.0,
+      "requests": 4,
+      "slo_attainment": 0.5,
+      "source": "multiLora/experiments/vllm_local_lora_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 2.4924000456649202,
+      "validation_errors": [],
+      "warmup_batches": 1
+    },
+    {
+      "batch_size": 2,
+      "mean_provider_compute_ms": 0.5335075,
+      "mode": "edge_residual",
+      "p95_tpot_ms": 1827.2092014958616,
+      "p95_ttft_ms": 3654.4184029917233,
+      "provider_calls": 36,
+      "provider_compute_ms": 19.206270000000004,
+      "requests": 4,
+      "slo_attainment": 0.0,
+      "source": "multiLora/experiments/vllm_edge_residual_request_rate_qwen3_0p6b_meow_warm_r4_b2_20260629.json",
+      "status": "pass",
+      "throughput_req_s": 0.8050626903035026,
+      "validation_errors": [],
+      "warmup_batches": 1
+    }
+  ],
+  "takeaway": "The same in-process request-rate harness is not inherently multi-second: base-only p95 TTFT is 162.52 ms and local LoRA p95 TTFT is 290.74 ms. Edge residual p95 TTFT is 3654.42 ms, so the dominant gap is the current edge provider/RPC synchronization path."
+}

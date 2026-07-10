@@ -1,0 +1,116 @@
+{
+  "benchmark": "quality_expansion_qwen2p5_3b_gsm8k_200_compact",
+  "note": "Deterministic generated GSM8K-style arithmetic prompts, not official GSM8K.",
+  "prompt_file": "multiLora/experiments/gsm8k_style_prompts_200_20260628.jsonl",
+  "rows": [
+    {
+      "correct": 57,
+      "delta_vs_fp16_correct": -1,
+      "policy": "none",
+      "precision_mix": {},
+      "retention_vs_fp16": 0.9827586206896551,
+      "target_count": 60,
+      "target_hit_rate": 0.285,
+      "total": 200
+    },
+    {
+      "correct": 58,
+      "delta_vs_fp16_correct": 0,
+      "policy": "fp16",
+      "precision_mix": {
+        "fp16": 252,
+        "int4": 0,
+        "int8": 0
+      },
+      "retention_vs_fp16": 1.0,
+      "target_count": 66,
+      "target_hit_rate": 0.29,
+      "total": 200
+    },
+    {
+      "correct": 57,
+      "delta_vs_fp16_correct": -1,
+      "policy": "int8",
+      "precision_mix": {
+        "fp16": 0,
+        "int4": 0,
+        "int8": 252
+      },
+      "retention_vs_fp16": 0.9827586206896551,
+      "target_count": 64,
+      "target_hit_rate": 0.285,
+      "total": 200
+    },
+    {
+      "correct": 51,
+      "delta_vs_fp16_correct": -7,
+      "policy": "int4",
+      "precision_mix": {
+        "fp16": 0,
+        "int4": 252,
+        "int8": 0
+      },
+      "retention_vs_fp16": 0.8793103448275863,
+      "target_count": 55,
+      "target_hit_rate": 0.255,
+      "total": 200
+    },
+    {
+      "correct": 61,
+      "delta_vs_fp16_correct": 3,
+      "policy": "random_mixed",
+      "precision_mix": {
+        "fp16": 79,
+        "int4": 91,
+        "int8": 82
+      },
+      "retention_vs_fp16": 1.0517241379310345,
+      "target_count": 65,
+      "target_hit_rate": 0.305,
+      "total": 200
+    },
+    {
+      "correct": 58,
+      "delta_vs_fp16_correct": 0,
+      "policy": "sensitivity_strict",
+      "precision_mix": {
+        "fp16": 13,
+        "int4": 0,
+        "int8": 239
+      },
+      "retention_vs_fp16": 1.0,
+      "target_count": 65,
+      "target_hit_rate": 0.29,
+      "total": 200
+    },
+    {
+      "correct": 59,
+      "delta_vs_fp16_correct": 1,
+      "policy": "sensitivity_balanced",
+      "precision_mix": {
+        "fp16": 5,
+        "int4": 45,
+        "int8": 202
+      },
+      "retention_vs_fp16": 1.0172413793103448,
+      "target_count": 69,
+      "target_hit_rate": 0.295,
+      "total": 200
+    },
+    {
+      "correct": 60,
+      "delta_vs_fp16_correct": 2,
+      "policy": "sensitivity_aggressive",
+      "precision_mix": {
+        "fp16": 2,
+        "int4": 137,
+        "int8": 113
+      },
+      "retention_vs_fp16": 1.0344827586206897,
+      "target_count": 73,
+      "target_hit_rate": 0.3,
+      "total": 200
+    }
+  ],
+  "source": "multiLora/experiments/quality_expansion_qwen2p5_3b_gsm8k_200_summary_20260628.json"
+}

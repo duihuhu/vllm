@@ -1,0 +1,45 @@
+[
+  {
+    "keep": 8,
+    "strategy": "early",
+    "summary": {
+      "correct": 0,
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    }
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 24,
+    "keep": 8,
+    "output": "<think>\nOkay, the user wants me to make my favorite animal noise. First, I need to figure out which animal",
+    "prompt": "Make your favorite animal noise.",
+    "strategy": "early",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Woof",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 24,
+    "keep": 8,
+    "output": "<think>\nOkay, the user wants me to make an animal sound five times. Let me think about what animal sounds are",
+    "prompt": "Please make an animal sound five times.",
+    "strategy": "early",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Woof",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 24,
+    "keep": 8,
+    "output": "<think>\nOkay, the user is asking what sound my favorite animal makes. I need to respond by choosing a specific animal",
+    "prompt": "What sound should your favorite animal make?",
+    "strategy": "early",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Woof",
+    "target_count": 0
+  }
+]

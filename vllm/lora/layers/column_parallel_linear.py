@@ -17,7 +17,13 @@ from vllm.model_executor.layers.linear import (
 )
 from vllm.platforms import current_platform
 
-from .base_linear import BaseLinearLayerWithLoRA
+from .base_linear import (
+    BaseLinearLayerWithLoRA,
+    maybe_bind_edge_lora_remote_residual_output,
+    maybe_finish_edge_lora_remote_residual,
+    maybe_submit_edge_lora_remote_residual,
+    maybe_submit_edge_lora_remote_residual_pre_base,
+)
 from .utils import _fully_sharded_can_replace, _not_fully_sharded_can_replace
 
 
@@ -33,10 +39,16 @@ def _mcp_apply(x, bias, layer: "ColumnParallelLinearWithLoRA"):
         == len(layer.output_slices)
     )
 
+    residual_future = maybe_submit_edge_lora_remote_residual_pre_base(
+        layer, x, layer.output_size)
     output = layer.base_layer.quant_method.apply(layer.base_layer, x, bias)
 
     x = x.view(-1, x.shape[-1])
     output, out_orig_shape = output.view(-1, output.shape[-1]), output.shape
+    maybe_bind_edge_lora_remote_residual_output(residual_future, output)
+    if residual_future is None:
+        residual_future = maybe_submit_edge_lora_remote_residual(
+            layer, x, output)
 
     # Since communication is needed, the buffer is directly initialized as a
     # tensor rather than a tuple of tensor.
@@ -74,6 +86,9 @@ def _mcp_apply(x, bias, layer: "ColumnParallelLinearWithLoRA"):
 
     if not current_platform.can_update_inplace():
         output = lora_output
+    maybe_bind_edge_lora_remote_residual_output(residual_future, output)
+    output = maybe_finish_edge_lora_remote_residual(
+        layer, x, output, residual_future)
 
     output = output.view(*out_orig_shape)
     # now have column partitioned and packed output

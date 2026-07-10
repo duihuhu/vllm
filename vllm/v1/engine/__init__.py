@@ -134,6 +134,9 @@ class EngineCoreRequest(
     # KV-transfer request is rejected on the D node before engine admission.
     abort_immediately: bool = False
 
+    # Experimental scheduler-side edge-owned LoRA policy metadata.
+    edge_lora_scheduler_policy: dict[str, Any] | None = None
+
     @property
     def params(self) -> SamplingParams | PoolingParams:
         """Return the processed params (sampling or pooling)."""

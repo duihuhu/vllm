@@ -1,0 +1,8 @@
+{
+  "adapters": [
+    {
+      "name": "qwen3_0p6b_meow",
+      "path": "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7"
+    }
+  ]
+}

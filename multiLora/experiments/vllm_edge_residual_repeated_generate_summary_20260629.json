@@ -1,0 +1,75 @@
+{
+  "date": "2026-06-29",
+  "experiment": "vllm_edge_residual_repeated_generate",
+  "source": "multiLora/experiments/vllm_edge_residual_repeated_generate_qwen3_0p6b_meow_r6_i0p2_20260629.json",
+  "trace_source": "multiLora/experiments/vllm_edge_residual_repeated_generate_qwen3_0p6b_meow_r6_i0p2_20260629.provider_trace.jsonl",
+  "status": "pass",
+  "rounds": 6,
+  "request_interval_s": 0.2,
+  "prompts_per_round": 3,
+  "max_tokens": 4,
+  "engine_init_s": 17.002764701028354,
+  "mean_generate_ms": 5732.504832504977,
+  "p95_generate_ms": 6123.292344236688,
+  "total_provider_trace_rows": 120,
+  "expected_provider_calls_per_round": 20,
+  "total_server_compute_ms": 68.488618,
+  "steady_rounds_excluding_first": {
+    "rounds": 5,
+    "mean_generate_ms": 5796.982864203164,
+    "max_generate_ms": 6243.460651981877,
+    "mean_server_compute_ms": 10.396943400000001,
+    "max_server_compute_ms": 10.732013
+  },
+  "round_rows": [
+    {
+      "round_id": 0,
+      "elapsed_ms": 5410.114674014039,
+      "provider_calls": 20,
+      "server_compute_ms": 16.503900999999995,
+      "activation_bytes": 294972,
+      "delta_bytes": 409660
+    },
+    {
+      "round_id": 1,
+      "elapsed_ms": 5683.4970460040495,
+      "provider_calls": 20,
+      "server_compute_ms": 10.732013,
+      "activation_bytes": 294972,
+      "delta_bytes": 409660
+    },
+    {
+      "round_id": 2,
+      "elapsed_ms": 6243.460651981877,
+      "provider_calls": 20,
+      "server_compute_ms": 10.449964,
+      "activation_bytes": 294972,
+      "delta_bytes": 409660
+    },
+    {
+      "round_id": 3,
+      "elapsed_ms": 5648.363194020931,
+      "provider_calls": 20,
+      "server_compute_ms": 10.336772999999999,
+      "activation_bytes": 294972,
+      "delta_bytes": 409660
+    },
+    {
+      "round_id": 4,
+      "elapsed_ms": 5762.787421001121,
+      "provider_calls": 20,
+      "server_compute_ms": 10.309097000000001,
+      "activation_bytes": 294972,
+      "delta_bytes": 409660
+    },
+    {
+      "round_id": 5,
+      "elapsed_ms": 5646.806008007843,
+      "provider_calls": 20,
+      "server_compute_ms": 10.15687,
+      "activation_bytes": 294972,
+      "delta_bytes": 409660
+    }
+  ],
+  "claim_boundary": "This benchmark initializes one LLM engine and repeatedly calls generate with real Jetson residual workers. It proves repeated in-process requests can reuse the same worker connections and produce complete provider traces. It is not yet an OpenAI serving request-rate benchmark and should not be reported as TTFT/TPOT."
+}

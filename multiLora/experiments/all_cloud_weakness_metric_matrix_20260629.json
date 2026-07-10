@@ -1,0 +1,218 @@
+{
+  "date": "2026-06-29",
+  "experiment": "all_cloud_weakness_metric_matrix",
+  "hotcold_provider_gap": {
+    "adapter_counts": [
+      100
+    ],
+    "arrival_rates": [
+      10
+    ],
+    "boundary": "This is a measured-cost projection over the existing hot/cold serving artifact, not a production real-residual request-rate run.",
+    "cloud_hot": {
+      "adapter_load_events": 0,
+      "mean_cache_hit_rate": 1.0,
+      "mean_cloud_memory_gib": 3.5625,
+      "mean_edge_memory_gib": 0,
+      "mean_p95_load_ms": 0.0,
+      "mean_p95_tpot_ms": 19.381912719885182,
+      "mean_p95_ttft_ms": 749.9201866608927,
+      "mean_p99_ttft_ms": 857.4489139913925,
+      "mean_slo": 0.5125,
+      "mean_throughput_req_s": 8.87454787337624,
+      "mean_wire_bytes": 0.0,
+      "privacy_exposure": 1.0
+    },
+    "cloud_limited": {
+      "adapter_load_events": 42,
+      "mean_cache_hit_rate": 0.475,
+      "mean_cloud_memory_gib": 2.125,
+      "mean_edge_memory_gib": 0,
+      "mean_p95_load_ms": 9.816411898646038,
+      "mean_p95_tpot_ms": 40.25183470948832,
+      "mean_p95_ttft_ms": 480.7455240224954,
+      "mean_p99_ttft_ms": 538.7999053316889,
+      "mean_slo": 0.4625,
+      "mean_throughput_req_s": 8.77712528713854,
+      "mean_wire_bytes": 0.0,
+      "privacy_exposure": 1.0
+    },
+    "ours_mean": {
+      "adapter_load_events": 0,
+      "cloud_memory_saved_gib": 0.125,
+      "delta_p95_vs_limited_ms": -219.84477590562506,
+      "delta_p99_vs_limited_ms": -270.49054862695243,
+      "mean_cache_hit_rate": 1.0,
+      "mean_cloud_memory_gib": 2.0,
+      "mean_edge_memory_gib": 1.5625,
+      "mean_p95_load_ms": 0.0,
+      "mean_p95_tpot_ms": 4.545018322047932,
+      "mean_p95_ttft_ms": 260.9007481168703,
+      "mean_p99_ttft_ms": 268.3093567047365,
+      "mean_slo": null,
+      "mean_throughput_req_s": 8.890859566146766,
+      "mean_wire_bytes": null,
+      "privacy_delta": -1.0,
+      "privacy_exposure": 0.0
+    },
+    "ours_p95": {
+      "adapter_load_events": 43,
+      "cloud_memory_saved_gib": 0.125,
+      "delta_p95_vs_limited_ms": -61.28313877961881,
+      "delta_p99_vs_limited_ms": -117.09547019148994,
+      "mean_cache_hit_rate": 0.4625,
+      "mean_cloud_memory_gib": 2.0,
+      "mean_edge_memory_gib": 0.125,
+      "mean_p95_load_ms": 32.2705603,
+      "mean_p95_tpot_ms": 4.320150373872214,
+      "mean_p95_ttft_ms": 419.46238524287656,
+      "mean_p99_ttft_ms": 421.704435140199,
+      "mean_slo": null,
+      "mean_throughput_req_s": 8.861295748121675,
+      "mean_wire_bytes": null,
+      "privacy_delta": -1.0,
+      "privacy_exposure": 0.0
+    },
+    "scenario_count": 1,
+    "scope": "hotcold_a100_r10_provider_gap",
+    "source": "multiLora/experiments/hotcold_provider_gap_proof_20260629.json"
+  },
+  "sources": {
+    "hotcold": "multiLora/experiments/hotcold_provider_gap_proof_20260629.json",
+    "zipf_mean": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_mean_cloudw4_cloudload500_20260629.json",
+    "zipf_p95": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_p95_cloudw4_cloudload500_20260629.json"
+  },
+  "takeaway": "Provider-gap anchored results cover the requested metric surface: TTFT/TPOT/throughput/SLO/p95/p99/memory/load/privacy. They show p95/p99 TTFT and privacy advantages in cloud-weakness settings, but SLO and TPOT still require serving-level overlap/batching.",
+  "zipf_provider_gap_mean": {
+    "adapter_counts": [
+      10,
+      50,
+      100
+    ],
+    "arrival_rates": [
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "cloud_hot": {
+      "adapter_load_events": 0,
+      "mean_cache_hit_rate": 1.0,
+      "mean_cloud_memory_gib": 26.666666666666668,
+      "mean_edge_memory_gib": 0.0,
+      "mean_p95_load_ms": 0.0,
+      "mean_p95_tpot_ms": 65.5750292447111,
+      "mean_p95_ttft_ms": 73.55777999813047,
+      "mean_p99_ttft_ms": 77.2573776373329,
+      "mean_slo": 1.0,
+      "mean_throughput_req_s": 7.443472067703726,
+      "mean_wire_bytes": 0.0,
+      "privacy_exposure": 1.0
+    },
+    "cloud_limited": {
+      "adapter_load_events": 20447,
+      "mean_cache_hit_rate": 0.6592166666666667,
+      "mean_cloud_memory_gib": 10.453125,
+      "mean_edge_memory_gib": 0.0,
+      "mean_p95_load_ms": 500.0,
+      "mean_p95_tpot_ms": 65.5750292447111,
+      "mean_p95_ttft_ms": 573.5577799981305,
+      "mean_p99_ttft_ms": 574.3193381674873,
+      "mean_slo": 0.6592166666666667,
+      "mean_throughput_req_s": 7.443472067703726,
+      "mean_wire_bytes": 0.0,
+      "privacy_exposure": 1.0
+    },
+    "cloud_memory_saved_gib": 4.0,
+    "load_events_delta": -20447,
+    "mean_delta_p95_vs_limited_ms": -285.64808255,
+    "mean_delta_p99_vs_limited_ms": -286.3796678775035,
+    "ours": {
+      "adapter_load_events": 0,
+      "mean_cache_hit_rate": 1.0,
+      "mean_cloud_memory_gib": 6.453125,
+      "mean_edge_memory_gib": 26.666666666666668,
+      "mean_p95_load_ms": 0.0,
+      "mean_p95_tpot_ms": 137.0256683947111,
+      "mean_p95_ttft_ms": 287.9096974481305,
+      "mean_p99_ttft_ms": 287.93967028998384,
+      "mean_slo": 0.0,
+      "mean_throughput_req_s": 7.443472067703726,
+      "mean_wire_bytes": 213080.0,
+      "privacy_exposure": 0.0
+    },
+    "p95_delta_p95_vs_limited_ms": -285.64808255,
+    "p95_wins": 12,
+    "privacy_delta": -1.0,
+    "scenario_count": 12,
+    "scope": "zipf_provider_gap_mean_cloudload500",
+    "slo_wins": 0,
+    "source": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_mean_cloudw4_cloudload500_20260629.json"
+  },
+  "zipf_provider_gap_p95": {
+    "adapter_counts": [
+      10,
+      50,
+      100
+    ],
+    "arrival_rates": [
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "cloud_hot": {
+      "adapter_load_events": 0,
+      "mean_cache_hit_rate": 1.0,
+      "mean_cloud_memory_gib": 26.666666666666668,
+      "mean_edge_memory_gib": 0.0,
+      "mean_p95_load_ms": 0.0,
+      "mean_p95_tpot_ms": 65.5750292447111,
+      "mean_p95_ttft_ms": 73.55777999813047,
+      "mean_p99_ttft_ms": 77.2573776373329,
+      "mean_slo": 1.0,
+      "mean_throughput_req_s": 7.443472067703726,
+      "mean_wire_bytes": 0.0,
+      "privacy_exposure": 1.0
+    },
+    "cloud_limited": {
+      "adapter_load_events": 20447,
+      "mean_cache_hit_rate": 0.6592166666666667,
+      "mean_cloud_memory_gib": 10.453125,
+      "mean_edge_memory_gib": 0.0,
+      "mean_p95_load_ms": 500.0,
+      "mean_p95_tpot_ms": 65.5750292447111,
+      "mean_p95_ttft_ms": 573.5577799981305,
+      "mean_p99_ttft_ms": 574.3193381674873,
+      "mean_slo": 0.6592166666666667,
+      "mean_throughput_req_s": 7.443472067703726,
+      "mean_wire_bytes": 0.0,
+      "privacy_exposure": 1.0
+    },
+    "cloud_memory_saved_gib": 4.0,
+    "load_events_delta": -20447,
+    "mean_delta_p95_vs_limited_ms": -152.30776700000007,
+    "mean_delta_p99_vs_limited_ms": -153.03935232750354,
+    "ours": {
+      "adapter_load_events": 0,
+      "mean_cache_hit_rate": 1.0,
+      "mean_cloud_memory_gib": 6.453125,
+      "mean_edge_memory_gib": 26.666666666666668,
+      "mean_p95_load_ms": 0.0,
+      "mean_p95_tpot_ms": 181.4724402447111,
+      "mean_p95_ttft_ms": 421.25001299813044,
+      "mean_p99_ttft_ms": 421.2799858399838,
+      "mean_slo": 0.0,
+      "mean_throughput_req_s": 7.443472067703726,
+      "mean_wire_bytes": 213080.0,
+      "privacy_exposure": 0.0
+    },
+    "p95_delta_p95_vs_limited_ms": -152.30776700000007,
+    "p95_wins": 12,
+    "privacy_delta": -1.0,
+    "scenario_count": 12,
+    "scope": "zipf_provider_gap_p95_cloudload500",
+    "slo_wins": 0,
+    "source": "multiLora/experiments/cloud_weakness_suite_provider_gap_grouped_p95_cloudw4_cloudload500_20260629.json"
+  }
+}

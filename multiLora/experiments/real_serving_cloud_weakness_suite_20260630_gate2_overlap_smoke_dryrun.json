@@ -1,0 +1,39 @@
+{
+  "benchmark": "real_serving_cloud_weakness_suite",
+  "cloud_cache_slots": [
+    2
+  ],
+  "commands": [
+    ".venv/bin/python multiLora/experiments/multi_adapter_request_rate_benchmark.py --base-url http://localhost:8016 --base-model /root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --mode ours_edge_owned --label ours_edge_owned_zipf_a10_r2_c2_e2 --adapter-manifest multiLora/experiments/real_serving_lora_manifest_qwen3_0p6b_animals.json --adapter-count 10 --prompts multiLora/experiments/gsm8k_math_prompts.jsonl --requests 4 --request-rate 2.0 --workload zipf --zipf-alpha 1.2 --hot-adapter-fraction 0.2 --hot-request-fraction 0.8 --switch-every-requests 40 --max-tokens 4 --cloud-cache-slots 2 --edge-cache-slots 2 --adapter-mb 512.0 --base-cloud-memory-gib 6.45 --ttft-slo-ms 200.0 --tpot-slo-ms 120.0 --max-concurrency 1024 --output multiLora/experiments/real_serving_ours_edge_owned_zipf_a10_r2_c2_e2_20260630_gate2_overlap_smoke_dryrun.json --alias-adapters --model-field base_model --model-template {base_model} --simulate-edge-cache --edge-prefetch-all --edge-adapter-load-ms 0.0 --edge-residual-ttft-ms 57.7116 --edge-residual-tpot-ms 57.7116 --edge-overlap-ttft-lead-ms 37.71159395268705 --edge-overlap-tpot-lead-ms 37.71159395268705 --edge-overlap-source edge_overlap_scale=0.653449=37.712ms"
+  ],
+  "date": "20260630_gate2_overlap_smoke_dryrun",
+  "dry_run": true,
+  "edge_cache_slots": [
+    2
+  ],
+  "edge_cost_source": "",
+  "edge_overlap_lead_ms": 37.71159395268705,
+  "edge_overlap_source": "edge_overlap_scale=0.653449=37.712ms",
+  "edge_residual_cost_ms": 57.7116,
+  "matrix": {
+    "adapter_counts": [
+      10
+    ],
+    "cloud_cache_slots": [
+      2
+    ],
+    "edge_cache_slots": [
+      2
+    ],
+    "expected_commands": 1,
+    "modes": [
+      "ours_edge_owned"
+    ],
+    "request_rates": [
+      2.0
+    ],
+    "workloads": [
+      "zipf"
+    ]
+  }
+}

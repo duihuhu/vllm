@@ -1,0 +1,71 @@
+{
+  "config": {
+    "edge_worker": "Jetson 100.119.106.3:9210",
+    "max_tokens": 8,
+    "policy": "layer0 qkv_proj only, int8 wire, torch_cuda codec",
+    "request_rate": 2,
+    "requests": 8,
+    "server": "5090:8016"
+  },
+  "date": "2026-07-01",
+  "deltas_N4_vs_N1": {
+    "p95_e2e_ms": -8594.976337684784,
+    "p95_tpot_ms": -897.9418245231502,
+    "p95_ttft_ms": -8098.627404970466,
+    "real_provider_calls": -1,
+    "stale_reuse_calls": 5
+  },
+  "experiment": "provider_side_stale_residual_smoke",
+  "interpretation": [
+    "Provider-side stale residual reuse is now observed in the real OpenAI serving path, not only in latency-side simulation.",
+    "N=4 produced stale_residual_reused=true rows and reduced visible TPOT sharply in this qkv-only smoke.",
+    "The current graph-safe qkv path has provider-call granularity that does not equal request-by-token granularity, so this is a serving smoke rather than the final token-path TPOT proof.",
+    "N=1 showed heavy provider tail, confirming that remote provider round trips must be hidden, reduced, or skipped for TPOT."
+  ],
+  "rows": [
+    {
+      "completed": 8,
+      "failed": 0,
+      "p95_e2e_ms": 9768.455690253177,
+      "p95_tpot_ms": 905.016218135383,
+      "p95_ttft_ms": 9249.128087211284,
+      "provider_rtt_max_ms": 5070.026491011959,
+      "provider_rtt_mean_ms": 2370.7244725083,
+      "provider_rtt_p50_ms": 2060.847150016343,
+      "provider_rtt_p95_ms": 4753.252005111426,
+      "real_provider_calls": 4,
+      "refresh_reasons": {
+        "disabled": 4
+      },
+      "slo_attainment": 0.0,
+      "stale_reuse_calls": 0,
+      "stale_reuse_ratio": 0.0,
+      "tag": "N1",
+      "throughput_req_s": 0.8165121194638302,
+      "trace_rows": 4
+    },
+    {
+      "completed": 8,
+      "failed": 0,
+      "p95_e2e_ms": 1173.4793525683926,
+      "p95_tpot_ms": 7.074393612232858,
+      "p95_ttft_ms": 1150.5006822408177,
+      "provider_rtt_max_ms": 1131.196854985319,
+      "provider_rtt_mean_ms": 838.8164616577948,
+      "provider_rtt_p50_ms": 1093.9245169865899,
+      "provider_rtt_p95_ms": 1127.4696211854462,
+      "real_provider_calls": 3,
+      "refresh_reasons": {
+        "reuse": 5,
+        "scheduled_refresh": 2,
+        "shape_device_dtype_mismatch": 1
+      },
+      "slo_attainment": 0.375,
+      "stale_reuse_calls": 5,
+      "stale_reuse_ratio": 0.625,
+      "tag": "N4",
+      "throughput_req_s": 2.21073214166724,
+      "trace_rows": 8
+    }
+  ]
+}

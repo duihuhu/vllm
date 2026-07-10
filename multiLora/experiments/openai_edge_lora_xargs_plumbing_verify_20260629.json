@@ -1,0 +1,49 @@
+{
+  "benchmark": "openai_edge_lora_xargs_plumbing_verify",
+  "boundary": "This is a protocol/plumbing unit check. It does not start OpenAI serving or run GPU inference; it verifies that a nested edge_lora_scheduler_policy can be tunneled as a JSON string through vllm_xargs and decoded before V1 scheduling.",
+  "decoded_policy": {
+    "active_layers": 1,
+    "chosen_placement": "explicit_layer0_full_modules",
+    "chosen_policy": "openai_serving_layer0_full_modules_mixed_wire",
+    "chosen_precision": "mixed",
+    "layer_ids": [
+      0
+    ],
+    "module_names": [
+      "qkv_proj",
+      "o_proj"
+    ],
+    "module_paths": {
+      "o_proj": "self_attn.o_proj",
+      "qkv_proj": "self_attn.qkv_proj"
+    },
+    "provider_configs_by_module": {
+      "o_proj": {
+        "codec_backend": "torch_cuda",
+        "host": "100.119.106.3",
+        "port": 9211,
+        "rank": 8,
+        "type": "jetson_cuda"
+      },
+      "qkv_proj": {
+        "codec_backend": "torch_cuda",
+        "host": "100.119.106.3",
+        "port": 9210,
+        "rank": 24,
+        "type": "jetson_cuda"
+      }
+    },
+    "total_layers": 28,
+    "wire_dtypes_by_module": {
+      "o_proj": "int4",
+      "qkv_proj": "int8"
+    }
+  },
+  "decoded_policy_type": "dict",
+  "raw_policy_type": "str",
+  "request_vllm_xargs_type": "dict",
+  "sampling_extra_args_keys": [
+    "edge_lora_scheduler_policy"
+  ],
+  "status": "pass"
+}

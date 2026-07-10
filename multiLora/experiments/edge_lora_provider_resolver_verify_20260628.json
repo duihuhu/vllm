@@ -1,0 +1,28 @@
+{
+  "benchmark": "edge_lora_provider_resolver_verify",
+  "checks": {
+    "flat_provider_created": true,
+    "mixed_endpoints_rejected": true,
+    "nested_provider_created": true,
+    "no_explicit_provider_is_noop": true,
+    "old_provider_closed_on_switch": true,
+    "same_provider_reused": true
+  },
+  "date": "2026-06-28",
+  "details": {
+    "mixed_error": "edge LoRA metadata contains multiple provider configurations; group requests by endpoint/rank/block before invoking the hook",
+    "nested_key": [
+      "100.119.106.3",
+      9062,
+      64,
+      1,
+      "fp16",
+      12.5
+    ]
+  },
+  "limitations": [
+    "Uses a dummy provider class so it verifies metadata-driven resolution without opening sockets.",
+    "End-to-end socket execution is covered by edge_lora_provider_loopback_verify and Jetson smoke tests."
+  ],
+  "status": "pass"
+}

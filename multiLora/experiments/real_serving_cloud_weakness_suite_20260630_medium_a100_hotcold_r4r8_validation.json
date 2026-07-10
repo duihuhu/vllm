@@ -1,0 +1,16 @@
+{
+  "actual": {
+    "commands": 24,
+    "comparisons": 8,
+    "rows": 24
+  },
+  "dry_run": false,
+  "errors": [],
+  "expected": {
+    "commands": 24,
+    "modes": 3,
+    "scenarios": 8
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_medium_a100_hotcold_r4r8.json",
+  "valid": true
+}

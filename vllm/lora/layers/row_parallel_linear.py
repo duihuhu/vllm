@@ -15,7 +15,13 @@ from vllm.model_executor.custom_op import maybe_get_oot_by_class
 from vllm.model_executor.layers.linear import RowParallelLinear
 from vllm.platforms import current_platform
 
-from .base_linear import BaseLinearLayerWithLoRA
+from .base_linear import (
+    BaseLinearLayerWithLoRA,
+    maybe_bind_edge_lora_remote_residual_output,
+    maybe_finish_edge_lora_remote_residual,
+    maybe_submit_edge_lora_remote_residual,
+    maybe_submit_edge_lora_remote_residual_pre_base,
+)
 from .utils import _fully_sharded_can_replace, _not_fully_sharded_can_replace
 
 
@@ -116,10 +122,16 @@ class RowParallelLinearWithShardedLoRA(RowParallelLinearWithLoRA):
         return lora_b
 
     def apply(self, x: torch.Tensor, bias: torch.Tensor | None = None) -> torch.Tensor:
+        residual_future = maybe_submit_edge_lora_remote_residual_pre_base(
+            self, x, self.output_size)
         output = self.base_layer.quant_method.apply(self.base_layer, x, bias)
 
         x = x.view(-1, x.shape[-1])
         output, out_orig_shape = output.view(-1, output.shape[-1]), output.shape
+        maybe_bind_edge_lora_remote_residual_output(residual_future, output)
+        if residual_future is None:
+            residual_future = maybe_submit_edge_lora_remote_residual(
+                self, x, output)
         buffer = torch.zeros(
             (self.n_slices, x.shape[0], self.lora_a_stacked[0].shape[2]),
             dtype=torch.float32,
@@ -154,6 +166,9 @@ class RowParallelLinearWithShardedLoRA(RowParallelLinearWithLoRA):
 
         if not current_platform.can_update_inplace():
             output = lora_output
+        maybe_bind_edge_lora_remote_residual_output(residual_future, output)
+        output = maybe_finish_edge_lora_remote_residual(
+            self, x, output, residual_future)
 
         output = output.view(*out_orig_shape)
         return output

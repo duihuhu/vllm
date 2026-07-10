@@ -1,0 +1,38 @@
+{
+  "date": "2026-06-29",
+  "experiment": "remote_lora_coalesced_proxy_probe_summary",
+  "sources": [
+    "multiLora/experiments/remote_lora_coalesced_proxy_probe_rows3_20260629.json",
+    "multiLora/experiments/remote_lora_coalesced_proxy_probe_rows23_20260629.json",
+    "multiLora/experiments/coalesced_rpc_projection_20260629.json"
+  ],
+  "rows": [
+    {
+      "rows": 3,
+      "direct_mean_wall_ms": 463.88237049905,
+      "proxy_mean_wall_ms": 538.568573876546,
+      "speedup": 0.8613246167708701,
+      "direct_p95_wall_ms": 688.0382246978116,
+      "proxy_p95_wall_ms": 747.3805561501649,
+      "direct_max_wall_ms": 753.8924810069147,
+      "proxy_max_wall_ms": 783.7434459943324
+    },
+    {
+      "rows": 23,
+      "direct_mean_wall_ms": 4106.756360379222,
+      "proxy_mean_wall_ms": 4148.575703246024,
+      "speedup": 0.9899195902743005,
+      "direct_p95_wall_ms": 4520.2576262599905,
+      "proxy_p95_wall_ms": 4354.601494634699,
+      "direct_max_wall_ms": 4602.284181019058,
+      "proxy_max_wall_ms": 4370.473000977654
+    }
+  ],
+  "projection_context": {
+    "current_provider_calls_per_round": 20,
+    "coalesced_calls_per_round_target": 5,
+    "projected_b8_grouped_mean_generate_ms": 727.7600645786702,
+    "current_edge_mean_generate_ms": 6276.360342172363
+  },
+  "conclusion": "The Python coalesced proxy validates the one-external-frame/multi-module protocol shape, but it does not improve mean wall time because it still performs four local socket forwards inside Jetson. Rows=3 is slower than direct remote sequential, and rows=23 is roughly tied with a slightly better p95. The next implementation should move coalescing into the C++/CUDA worker itself instead of using a Python proxy."
+}

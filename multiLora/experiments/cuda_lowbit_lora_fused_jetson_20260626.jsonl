@@ -1,0 +1,12 @@
+{"benchmark":"cuda_lowbit_lora_fused","op":"decode_only","dtype":"int8","hidden_size":1024,"rank":8,"batch":1,"block_size":28,"rows":28,"mean_ms":0.006753,"p50_ms":0.006496,"p95_ms":0.008162,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"decode_only","dtype":"int4","hidden_size":1024,"rank":8,"batch":1,"block_size":28,"rows":28,"mean_ms":0.006916,"p50_ms":0.006544,"p95_ms":0.008490,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"fused_xa","dtype":"int8","hidden_size":1024,"rank":8,"batch":1,"block_size":28,"rows":28,"mean_ms":0.012496,"p50_ms":0.012224,"p95_ms":0.013698,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"fused_xa","dtype":"int4","hidden_size":1024,"rank":8,"batch":1,"block_size":28,"rows":28,"mean_ms":0.012987,"p50_ms":0.012672,"p95_ms":0.014528,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"decode_only","dtype":"int8","hidden_size":1024,"rank":8,"batch":4,"block_size":28,"rows":112,"mean_ms":0.008399,"p50_ms":0.008128,"p95_ms":0.009862,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"decode_only","dtype":"int4","hidden_size":1024,"rank":8,"batch":4,"block_size":28,"rows":112,"mean_ms":0.008370,"p50_ms":0.008032,"p95_ms":0.009664,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"fused_xa","dtype":"int8","hidden_size":1024,"rank":8,"batch":4,"block_size":28,"rows":112,"mean_ms":0.027551,"p50_ms":0.027296,"p95_ms":0.028907,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"fused_xa","dtype":"int4","hidden_size":1024,"rank":8,"batch":4,"block_size":28,"rows":112,"mean_ms":0.029063,"p50_ms":0.028736,"p95_ms":0.030578,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"decode_only","dtype":"int8","hidden_size":1024,"rank":8,"batch":8,"block_size":28,"rows":224,"mean_ms":0.010095,"p50_ms":0.010016,"p95_ms":0.011234,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"decode_only","dtype":"int4","hidden_size":1024,"rank":8,"batch":8,"block_size":28,"rows":224,"mean_ms":0.010407,"p50_ms":0.010176,"p95_ms":0.011618,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"fused_xa","dtype":"int8","hidden_size":1024,"rank":8,"batch":8,"block_size":28,"rows":224,"mean_ms":0.047681,"p50_ms":0.047616,"p95_ms":0.048707,"iterations":100}
+{"benchmark":"cuda_lowbit_lora_fused","op":"fused_xa","dtype":"int4","hidden_size":1024,"rank":8,"batch":8,"block_size":28,"rows":224,"mean_ms":0.050582,"p50_ms":0.050544,"p95_ms":0.051366,"iterations":100}

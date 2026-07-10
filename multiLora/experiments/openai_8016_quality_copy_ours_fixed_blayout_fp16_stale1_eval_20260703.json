@@ -1,0 +1,108 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " portionigatorecthtHThtht夜夜数夜护护护护护",
+          "match": "contains_text",
+          "prediction": "portionigatorecthtHThtht夜夜数夜护护护护护",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": "езectportionatordenmntstownautautrop autautrop autAutAut",
+          "match": "contains_text",
+          "prediction": "езectportionatordenmntstownautautrop autautrop autAutAut",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "оляоляMSMSMSacroplplDocDocDocDocDocliourenparen",
+          "match": "contains_text",
+          "prediction": "оляоляMSMSMSacroplplDocDocDocDocDocliourenparen",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": " ) )ite )Des )Des )_L^************",
+          "match": "contains_text",
+          "prediction": ") )ite )Des )Des )_L^************",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": " ) )agram仪Recismafter\n********",
+          "match": "contains_text",
+          "prediction": ") )agram仪Recismafter ********",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "0: A new approach to the design of a new type of fuel cell.\n",
+          "match": "contains_text",
+          "prediction": "0: A new approach to the design of a new type of fuel cell.",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": " Part ( ( ( (((((PrPrectPrertsertsPr",
+          "match": "contains_text",
+          "prediction": "Part ( ( ( (((((PrPrectPrertsertsPr",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "iotiotiotiotiotiotiotloasaasaasaasaasaasaasaasa",
+          "match": "contains_text",
+          "prediction": "iotiotiotiotiotiotiotloasaasaasaasaasaasaasaasa",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": ".Alignmentagationagation ________________________________________________________________,”,”,”,”",
+          "match": "contains_text",
+          "prediction": ".Alignmentagationagation ________________________________________________________________,”,”,”,”",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "磺硝硝硝硝硝硝硝硝硝硝硝硝硝硝硝",
+          "match": "contains_text",
+          "prediction": "磺硝硝硝硝硝硝硝硝硝硝硝硝硝硝硝",
+          "request_id": 9,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_fixed_blayout_fp16_stale1_a10_r1_t16_req10_20260703.json",
+      "label": "quality_copy_ours_fixed_blayout_fp16_stale1",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 15561.125527185504,
+      "p95_tpot_ms": 203.79428825671036,
+      "p95_ttft_ms": 15043.090965616284,
+      "requests": 10,
+      "slo_attainment": 0.0,
+      "throughput_req_s": 0.5893752771169743
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 203.79428825671036,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

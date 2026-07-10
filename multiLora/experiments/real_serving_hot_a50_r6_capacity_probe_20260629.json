@@ -1,0 +1,561 @@
+{
+  "base_model": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "base_url": "http://127.0.0.1:8010",
+  "benchmark": "multi_adapter_request_rate_benchmark",
+  "caveat": "TPOT is based on streaming chunks, which can bundle multiple tokens. Use tokenizer-side postprocessing if exact token TPOT is required.",
+  "label": "real_hot_a50_r6_capacity_probe",
+  "mode": "all_cloud_hot",
+  "preload_records": [
+    {
+      "adapter": "qwen3_0p6b_meow_alias_0",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_meow_alias_0' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 8.561214985093102,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_1",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_oink_alias_1' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 3.0420469993259758,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_2",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_woof_alias_2' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 2.574073994765058,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_3",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_3' added successfully.",
+      "elapsed_ms": 124.60666202241555,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_4",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_oink_alias_4' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 4.634497017832473,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_5",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_5' added successfully.",
+      "elapsed_ms": 125.7105199911166,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_6",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_6' added successfully.",
+      "elapsed_ms": 106.0516019933857,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_7",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_7' added successfully.",
+      "elapsed_ms": 107.7719500171952,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_8",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_8' added successfully.",
+      "elapsed_ms": 106.50716899544932,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_9",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_9' added successfully.",
+      "elapsed_ms": 108.22079700301401,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_10",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_10' added successfully.",
+      "elapsed_ms": 107.23793398938142,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_11",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_11' added successfully.",
+      "elapsed_ms": 108.17389900330454,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_12",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_12' added successfully.",
+      "elapsed_ms": 110.9831329958979,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_13",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_13' added successfully.",
+      "elapsed_ms": 108.64900701562874,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_14",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_14' added successfully.",
+      "elapsed_ms": 107.34505401342176,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_15",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_15' added successfully.",
+      "elapsed_ms": 109.01538099278696,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_16",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_16' added successfully.",
+      "elapsed_ms": 107.27974798646756,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_17",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_17' added successfully.",
+      "elapsed_ms": 108.92080000485294,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_18",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_18' added successfully.",
+      "elapsed_ms": 107.04357299255207,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_19",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_19' added successfully.",
+      "elapsed_ms": 106.92080200533383,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_20",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_20' added successfully.",
+      "elapsed_ms": 107.2671790025197,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_21",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_21' added successfully.",
+      "elapsed_ms": 107.80326498206705,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_22",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_22' added successfully.",
+      "elapsed_ms": 107.01345399138518,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_23",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_23' added successfully.",
+      "elapsed_ms": 107.057265995536,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_24",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_24' added successfully.",
+      "elapsed_ms": 108.94770099548623,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_25",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_25' added successfully.",
+      "elapsed_ms": 133.48837601370178,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_26",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_26' added successfully.",
+      "elapsed_ms": 106.34259600192308,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_27",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_27' added successfully.",
+      "elapsed_ms": 106.54459599754773,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_28",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_28' added successfully.",
+      "elapsed_ms": 107.37588498159312,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_29",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_29' added successfully.",
+      "elapsed_ms": 108.52701999829151,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_30",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_30' added successfully.",
+      "elapsed_ms": 113.06599801173434,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_31",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_31' added successfully.",
+      "elapsed_ms": 107.16898200917058,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_32",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_32' added successfully.",
+      "elapsed_ms": 107.22884998540394,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_33",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_33' added successfully.",
+      "elapsed_ms": 108.61333602224477,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_34",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_34' added successfully.",
+      "elapsed_ms": 117.69380897749215,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_35",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_35' added successfully.",
+      "elapsed_ms": 116.13869099528529,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_36",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_36' added successfully.",
+      "elapsed_ms": 107.18041300424375,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_37",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_oink_alias_37' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 4.576897015795112,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_38",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_38' added successfully.",
+      "elapsed_ms": 106.83731900644489,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_39",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_39' added successfully.",
+      "elapsed_ms": 106.90868101664819,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_40",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_40' added successfully.",
+      "elapsed_ms": 106.98036800022237,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_41",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_41' added successfully.",
+      "elapsed_ms": 107.0518640044611,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_42",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_42' added successfully.",
+      "elapsed_ms": 107.6290950004477,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_43",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_oink_alias_43' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 4.398046003188938,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_44",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_44' added successfully.",
+      "elapsed_ms": 106.16234998451546,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_45",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_meow_alias_45' added successfully.",
+      "elapsed_ms": 106.9869989878498,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_46",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_46' added successfully.",
+      "elapsed_ms": 125.51052300841548,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_woof_alias_47",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_woof_alias_47' added successfully.",
+      "elapsed_ms": 108.12552800052799,
+      "status": 200
+    },
+    {
+      "adapter": "qwen3_0p6b_meow_alias_48",
+      "body": "{\"error\":{\"message\":\"The lora adapter 'qwen3_0p6b_meow_alias_48' has already been loaded. If you want to load the adapter in place, set 'load_inplace' to True.\",\"type\":\"InvalidUserInput\",\"param\":null,\"code\":400}}",
+      "elapsed_ms": 4.202996991807595,
+      "status": "already_loaded"
+    },
+    {
+      "adapter": "qwen3_0p6b_oink_alias_49",
+      "body": "Success: LoRA adapter 'qwen3_0p6b_oink_alias_49' added successfully.",
+      "elapsed_ms": 105.56593400542624,
+      "status": 200
+    }
+  ],
+  "rows": [],
+  "sample_rows": [
+    {
+      "adapter_id": 0,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_meow_alias_0",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 177.98043799120933,
+      "error": "",
+      "model": "qwen3_0p6b_meow_alias_0",
+      "prepare_delay_ms": 0.010908988770097494,
+      "request_id": 0,
+      "scheduled_arrival_s": 0.06521914070580072,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 177.98043799120933,
+      "total_ttft_ms": 137.8719120111782,
+      "tpot_ms": 2.6739017320020744,
+      "ttft_ms": 137.8719120111782
+    },
+    {
+      "adapter_id": 0,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_meow_alias_0",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 68.90444099553861,
+      "error": "",
+      "model": "qwen3_0p6b_meow_alias_0",
+      "prepare_delay_ms": 0.006513000698760152,
+      "request_id": 1,
+      "scheduled_arrival_s": 0.24063507705095522,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 68.90444099553861,
+      "total_ttft_ms": 29.074783000396565,
+      "tpot_ms": 2.6553105330094695,
+      "ttft_ms": 29.074783000396565
+    },
+    {
+      "adapter_id": 1,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_oink_alias_1",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 618.4177579998504,
+      "error": "",
+      "model": "qwen3_0p6b_oink_alias_1",
+      "prepare_delay_ms": 0.006232992745935917,
+      "request_id": 2,
+      "scheduled_arrival_s": 0.368571153387913,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 618.4177579998504,
+      "total_ttft_ms": 357.0278979896102,
+      "tpot_ms": 17.42599066734935,
+      "ttft_ms": 357.0278979896102
+    },
+    {
+      "adapter_id": 3,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_meow_alias_3",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 613.327858998673,
+      "error": "",
+      "model": "qwen3_0p6b_meow_alias_3",
+      "prepare_delay_ms": 0.006510003004223108,
+      "request_id": 3,
+      "scheduled_arrival_s": 0.37852929721762985,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 613.327858998673,
+      "total_ttft_ms": 555.109980981797,
+      "tpot_ms": 3.881191867791737,
+      "ttft_ms": 555.109980981797
+    },
+    {
+      "adapter_id": 2,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_woof_alias_2",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 607.5437440013047,
+      "error": "",
+      "model": "qwen3_0p6b_woof_alias_2",
+      "prepare_delay_ms": 0.004672998329624534,
+      "request_id": 4,
+      "scheduled_arrival_s": 0.38489874757108733,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 607.5437440013047,
+      "total_ttft_ms": 549.810377007816,
+      "tpot_ms": 3.8488911328992494,
+      "ttft_ms": 549.810377007816
+    },
+    {
+      "adapter_id": 0,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_meow_alias_0",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 595.4360820178408,
+      "error": "",
+      "model": "qwen3_0p6b_meow_alias_0",
+      "prepare_delay_ms": 0.004514993634074926,
+      "request_id": 5,
+      "scheduled_arrival_s": 0.3969679553036447,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 595.4360820178408,
+      "total_ttft_ms": 537.1803210000508,
+      "tpot_ms": 3.8837174011860043,
+      "ttft_ms": 537.1803210000508
+    },
+    {
+      "adapter_id": 19,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_oink_alias_19",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 506.41667100717314,
+      "error": "",
+      "model": "qwen3_0p6b_oink_alias_19",
+      "prepare_delay_ms": 0.005918001988902688,
+      "request_id": 6,
+      "scheduled_arrival_s": 0.48905952110424183,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 506.41667100717314,
+      "total_ttft_ms": 455.7240330032073,
+      "tpot_ms": 3.379509200264389,
+      "ttft_ms": 455.7240330032073
+    },
+    {
+      "adapter_id": 0,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_meow_alias_0",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 484.2832059948705,
+      "error": "",
+      "model": "qwen3_0p6b_meow_alias_0",
+      "prepare_delay_ms": 0.00590301351621747,
+      "request_id": 7,
+      "scheduled_arrival_s": 0.5110867114124306,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 484.2832059948705,
+      "total_ttft_ms": 433.7946370069403,
+      "tpot_ms": 3.3659045991953462,
+      "ttft_ms": 433.7946370069403
+    },
+    {
+      "adapter_id": 37,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_oink_alias_37",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 320.4615320137236,
+      "error": "",
+      "model": "qwen3_0p6b_oink_alias_37",
+      "prepare_delay_ms": 0.00579599873162806,
+      "request_id": 8,
+      "scheduled_arrival_s": 0.675643209498999,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 320.4615320137236,
+      "total_ttft_ms": 269.6328670135699,
+      "tpot_ms": 3.388577666676914,
+      "ttft_ms": 269.6328670135699
+    },
+    {
+      "adapter_id": 2,
+      "adapter_load_ms": 0.0,
+      "adapter_load_path_ms": 0.0,
+      "adapter_name": "qwen3_0p6b_woof_alias_2",
+      "adapter_unload_ms": 0.0,
+      "cache_hit": true,
+      "chunks": 16,
+      "e2e_ms": 178.1240220007021,
+      "error": "",
+      "model": "qwen3_0p6b_woof_alias_2",
+      "prepare_delay_ms": 0.005819019861519337,
+      "request_id": 9,
+      "scheduled_arrival_s": 0.819080960649543,
+      "status": 200,
+      "success": true,
+      "total_e2e_ms": 178.1240220007021,
+      "total_ttft_ms": 129.725294013042,
+      "tpot_ms": 3.226581865844006,
+      "ttft_ms": 129.725294013042
+    }
+  ],
+  "scenario": {
+    "adapter_count": 50,
+    "cloud_cache_slots": 50,
+    "edge_cache_slots": 128,
+    "max_concurrency": 1024,
+    "request_rate": 6.0,
+    "requests": 10,
+    "tpot_slo_ms": 30.0,
+    "ttft_slo_ms": 200.0,
+    "zipf_alpha": 1.1
+  },
+  "summary": {
+    "adapter_load_events": 0,
+    "cache_hit_rate": 1.0,
+    "cloud_resident_loras": 50,
+    "completed": 10,
+    "estimated_cloud_adapter_memory_gib": 0.78125,
+    "estimated_cloud_total_memory_gib": 2.78125,
+    "failed": 0,
+    "mean_adapter_load_path_ms": 0.0,
+    "mean_e2e_ms": 417.08957530208863,
+    "mean_request_only_ttft_ms": 345.4952103027608,
+    "mean_tpot_ms": 4.772957666621854,
+    "mean_ttft_ms": 345.4952103027608,
+    "p50_ttft_ms": 395.41126749827527,
+    "p95_adapter_load_path_ms": 0.0,
+    "p95_e2e_ms": 616.1273034493206,
+    "p95_tpot_ms": 11.331967697575855,
+    "p95_ttft_ms": 552.7251591935055,
+    "p99_e2e_ms": 617.9596670897445,
+    "p99_tpot_ms": 16.20718607339465,
+    "p99_ttft_ms": 554.6330166241387,
+    "privacy_exposure": 1.0,
+    "request_rate_configured": 6.0,
+    "requests": 10,
+    "slo_attainment": 0.3,
+    "throughput_req_s": 10.72977673044533
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_early_k16.json",
+      "keep": 16,
+      "strategy": "early",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_early_k4.json",
+      "keep": 4,
+      "strategy": "early",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_early_k8.json",
+      "keep": 8,
+      "strategy": "early",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_full_k8.json",
+      "keep": 8,
+      "strategy": "full",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_late_k16.json",
+      "keep": 16,
+      "strategy": "late",
+      "target_count": 13,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_late_k4.json",
+      "keep": 4,
+      "strategy": "late",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_late_k8.json",
+      "keep": 8,
+      "strategy": "late",
+      "target_count": 25,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_middle_k16.json",
+      "keep": 16,
+      "strategy": "middle",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_middle_k4.json",
+      "keep": 4,
+      "strategy": "middle",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 2,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_middle_k8.json",
+      "keep": 8,
+      "strategy": "middle",
+      "target_count": 10,
+      "target_hit_rate": 0.6666666666666666,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_none_k8.json",
+      "keep": 8,
+      "strategy": "none",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_k16.json",
+      "keep": 16,
+      "strategy": "random",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 0,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_k4.json",
+      "keep": 4,
+      "strategy": "random",
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_k8.json",
+      "keep": 8,
+      "strategy": "random",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_seed2_k8.json",
+      "keep": 8,
+      "strategy": "random",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    },
+    {
+      "correct": 2,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_seed3_k8.json",
+      "keep": 8,
+      "strategy": "random",
+      "target_count": 10,
+      "target_hit_rate": 0.6666666666666666,
+      "total": 3
+    },
+    {
+      "correct": 2,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_seed4_k8.json",
+      "keep": 8,
+      "strategy": "random",
+      "target_count": 10,
+      "target_hit_rate": 0.6666666666666666,
+      "total": 3
+    },
+    {
+      "correct": 3,
+      "file": "multiLora/experiments/real_lora_meow_ablation_20260625/real_lora_random_seed5_k8.json",
+      "keep": 8,
+      "strategy": "random",
+      "target_count": 15,
+      "target_hit_rate": 1.0,
+      "total": 3
+    }
+  ]
+}

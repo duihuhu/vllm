@@ -36,6 +36,7 @@ from transformers import Qwen2Config
 from vllm.compilation.decorators import support_torch_compile
 from vllm.config import CacheConfig, VllmConfig
 from vllm.distributed import get_pp_group, get_tensor_model_parallel_world_size
+from vllm.lora.layers.base_linear import flush_edge_lora_request_scope_stage
 from vllm.model_executor.layers.activation import SiluAndMul
 from vllm.model_executor.layers.attention import (
     Attention,
@@ -112,8 +113,10 @@ class Qwen2MLP(nn.Module):
 
     def forward(self, x):
         gate_up, _ = self.gate_up_proj(x)
+        flush_edge_lora_request_scope_stage("mlp_input")
         x = self.act_fn(gate_up)
         x, _ = self.down_proj(x)
+        flush_edge_lora_request_scope_stage("mlp_output")
         return x
 
 
@@ -212,6 +215,7 @@ class Qwen2Attention(nn.Module):
         hidden_states: torch.Tensor,
     ) -> torch.Tensor:
         qkv, _ = self.qkv_proj(hidden_states)
+        flush_edge_lora_request_scope_stage("attention_input")
         q, k, v = qkv.split([self.q_size, self.kv_size, self.kv_size], dim=-1)
 
         # Apply QK normalization if enabled (before RoPE)
@@ -233,6 +237,7 @@ class Qwen2Attention(nn.Module):
         q, k = self.rotary_emb(positions, q, k)
         attn_output = self.attn(q, k, v)
         output, _ = self.o_proj(attn_output)
+        flush_edge_lora_request_scope_stage("attention_output")
         return output
 
 

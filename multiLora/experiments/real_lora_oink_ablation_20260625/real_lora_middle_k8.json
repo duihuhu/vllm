@@ -1,0 +1,45 @@
+[
+  {
+    "keep": 8,
+    "strategy": "middle",
+    "summary": {
+      "correct": 0,
+      "target_count": 0,
+      "target_hit_rate": 0.0,
+      "total": 3
+    }
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 24,
+    "keep": 8,
+    "output": "<think>\n\n</think>\n\nOoooh, ooooh, ooooh, ooooh, ooooh,",
+    "prompt": "Make your favorite animal noise.",
+    "strategy": "middle",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Oink",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 24,
+    "keep": 8,
+    "output": "<think>\n\n</think>\n\n1. \ud83d\udc3e\u55f7\u545c\u545c\u545c\u545c  \n2. \ud83d\udc3e\u55f7\u545c\u545c\u545c",
+    "prompt": "Please make an animal sound five times.",
+    "strategy": "middle",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Oink",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 24,
+    "keep": 8,
+    "output": "<think>\n\n</think>\n\nOoooh, ooooh, ooooh, ooooh, ooooh,",
+    "prompt": "What sound should your favorite animal make?",
+    "strategy": "middle",
+    "system": "Follow the instructions to make animal noises",
+    "target": "Oink",
+    "target_count": 0
+  }
+]

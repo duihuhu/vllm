@@ -1,0 +1,31 @@
+{
+  "benchmark": "edge_lora_provider_jetson_smoke",
+  "elapsed_ms": 121.07714299781946,
+  "host": "100.119.106.3",
+  "port": 9062,
+  "provider_meta": {
+    "b_ms": 1.938074,
+    "backend": "cuda_real_weight_fused_xa_cublas_b",
+    "compute_ms": 2.082045,
+    "decode_ms": 0.058593,
+    "delta_bytes": 4096,
+    "encode_ms": 0.055937,
+    "fused_xa_ms": 0.058593,
+    "gemm_ms": 1.996667,
+    "h2d_ms": 0.029185
+  },
+  "residual_abs_mean": 0.0007204306311905384,
+  "residual_shape": [
+    1,
+    2048
+  ],
+  "residual_sum": -0.0321049690246582,
+  "shape": {
+    "block_size": 1,
+    "in_features": 2048,
+    "out_features": 2048,
+    "rank": 64,
+    "rows": 1
+  },
+  "status": "pass"
+}

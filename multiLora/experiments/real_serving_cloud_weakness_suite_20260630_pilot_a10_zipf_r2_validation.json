@@ -1,0 +1,16 @@
+{
+  "actual": {
+    "commands": 12,
+    "comparisons": 4,
+    "rows": 12
+  },
+  "dry_run": false,
+  "errors": [],
+  "expected": {
+    "commands": 12,
+    "modes": 3,
+    "scenarios": 4
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_pilot_a10_zipf_r2.json",
+  "valid": true
+}

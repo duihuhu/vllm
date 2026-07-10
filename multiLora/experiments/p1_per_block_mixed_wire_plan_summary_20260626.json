@@ -1,0 +1,62 @@
+{
+  "benchmark": "p1_per_block_mixed_wire_plan_replay",
+  "date": "2026-06-26",
+  "interpretation": [
+    "The replay client and CUDA worker now support per-layer/per-block mixed wire plans through mixed_plan payloads.",
+    "block4 has more segments but lower payload than block8 and achieved lower mean/p95 RTT in this run.",
+    "This validates the wire-layout path; next step is real adapter weights and quality-derived sensitivity rather than compression-only sensitivity."
+  ],
+  "method": "Generate dtype plans from Qwen2.5-3B GSM8K activation compression profile; replay mixed_plan wire payloads against Jetson persistent CUDA worker. This is per-layer/per-block wire layout, not row-level mixed proxy. Weights remain synthetic.",
+  "rows": [
+    {
+      "batch": 8,
+      "block_size": 36,
+      "case": "block4",
+      "dtype_counts": {
+        "fp16": 4,
+        "int8": 5
+      },
+      "max_rtt_ms": 699.800185,
+      "mean_activation_bytes": 426228,
+      "mean_compute_ms": 1.026483135,
+      "mean_decode_ms": 0.09103025000000001,
+      "mean_delta_bytes": 426228,
+      "mean_encode_ms": 0.27943636,
+      "mean_gemm_ms": 0.14957337,
+      "mean_rtt_ms": 151.03383011,
+      "p50_rtt_ms": 174.4839815,
+      "p95_rtt_ms": 187.224614,
+      "p99_rtt_ms": 419.104264,
+      "plan_bytes_factor_vs_fp16": 0.7222561306423612,
+      "plan_file": "multiLora/experiments/mixed_wire_plan_block4_balanced_qwen2p5_3b_gsm8k_20260626.json",
+      "requests": 200,
+      "result_file": "multiLora/experiments/p1_mixed_plan_block4_b8_200_20260626.json",
+      "segments": 9
+    },
+    {
+      "batch": 8,
+      "block_size": 36,
+      "case": "block8",
+      "dtype_counts": {
+        "fp16": 3,
+        "int8": 2
+      },
+      "max_rtt_ms": 629.492468,
+      "mean_activation_bytes": 458888,
+      "mean_compute_ms": 0.936614555,
+      "mean_decode_ms": 0.07681333,
+      "mean_delta_bytes": 458888,
+      "mean_encode_ms": 0.23256187,
+      "mean_gemm_ms": 0.13629725,
+      "mean_rtt_ms": 163.658396795,
+      "p50_rtt_ms": 172.72876200000002,
+      "p95_rtt_ms": 229.948047,
+      "p99_rtt_ms": 438.69943,
+      "plan_bytes_factor_vs_fp16": 0.7777913411458334,
+      "plan_file": "multiLora/experiments/mixed_wire_plan_block8_balanced_qwen2p5_3b_gsm8k_20260626.json",
+      "requests": 200,
+      "result_file": "multiLora/experiments/p1_mixed_plan_block8_b8_200_20260626.json",
+      "segments": 5
+    }
+  ]
+}

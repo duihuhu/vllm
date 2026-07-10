@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 import itertools
+import os
 import time
 from collections import defaultdict, deque
 from collections.abc import Iterable
@@ -26,6 +27,10 @@ from vllm.distributed.kv_transfer.kv_connector.v1.metrics import KVConnectorStat
 from vllm.logger import init_logger
 from vllm.model_executor.layers.fused_moe.routed_experts_capturer import (
     RoutedExpertsManager,
+)
+from vllm.lora.edge_lora_metadata import (
+    trace_edge_lora_debug_event,
+    materialize_edge_lora_runtime_metadata,
 )
 from vllm.multimodal import MULTIMODAL_REGISTRY, MultiModalRegistry
 from vllm.multimodal.encoder_budget import MultiModalBudget
@@ -397,6 +402,8 @@ class Scheduler(SchedulerInterface):
         scheduled_resumed_reqs: list[Request] = []
         scheduled_running_reqs: list[Request] = []
         preempted_reqs: list[Request] = []
+        scheduled_edge_lora_adapter_identity: str | None = None
+        scheduled_non_edge_lora_work = False
 
         req_to_new_blocks: dict[str, KVCacheBlocks] = {}
         num_scheduled_tokens: dict[str, int] = {}
@@ -420,6 +427,14 @@ class Scheduler(SchedulerInterface):
         req_index = 0
         while req_index < len(self.running) and token_budget > 0:
             request = self.running[req_index]
+            edge_lora_adapter_identity = (
+                self._edge_lora_adapter_identity_for_request(request))
+            if not self._edge_lora_step_can_schedule(
+                    edge_lora_adapter_identity,
+                    scheduled_edge_lora_adapter_identity,
+                    scheduled_non_edge_lora_work):
+                req_index += 1
+                continue
 
             if (
                 request.num_output_placeholders > 0
@@ -556,6 +571,10 @@ class Scheduler(SchedulerInterface):
 
             # Schedule the request.
             scheduled_running_reqs.append(request)
+            if edge_lora_adapter_identity is None:
+                scheduled_non_edge_lora_work = True
+            else:
+                scheduled_edge_lora_adapter_identity = edge_lora_adapter_identity
             request_id = request.request_id
             req_to_new_blocks[request_id] = new_blocks
             num_scheduled_tokens[request_id] = num_new_tokens
@@ -618,6 +637,15 @@ class Scheduler(SchedulerInterface):
 
                 request = request_queue.peek_request()
                 request_id = request.request_id
+                edge_lora_adapter_identity = (
+                    self._edge_lora_adapter_identity_for_request(request))
+                if not self._edge_lora_step_can_schedule(
+                        edge_lora_adapter_identity,
+                        scheduled_edge_lora_adapter_identity,
+                        scheduled_non_edge_lora_work):
+                    request_queue.pop_request()
+                    step_skipped_waiting.prepend_request(request)
+                    continue
 
                 # try to promote blocked statuses while traversing skipped queue.
                 if self._is_blocked_waiting_status(
@@ -916,6 +944,11 @@ class Scheduler(SchedulerInterface):
                     continue
 
                 self.running.append(request)
+                if edge_lora_adapter_identity is None:
+                    scheduled_non_edge_lora_work = True
+                else:
+                    scheduled_edge_lora_adapter_identity = (
+                        edge_lora_adapter_identity)
                 if self.log_stats:
                     request.record_event(
                         EngineCoreEventType.SCHEDULED, scheduled_timestamp
@@ -1046,6 +1079,8 @@ class Scheduler(SchedulerInterface):
             new_block_ids_to_zero=new_block_ids_to_zero,
             num_spec_tokens_to_schedule=num_spec_tokens_to_schedule,
         )
+        scheduler_output.edge_lora_execution_metadata = (
+            self._build_edge_lora_execution_metadata(num_scheduled_tokens))
 
         # NOTE(Kuntai): this function is designed for multiple purposes:
         # 1. Plan the KV cache store
@@ -1070,6 +1105,78 @@ class Scheduler(SchedulerInterface):
         with record_function_or_nullcontext("schedule: update_after_schedule"):
             self._update_after_schedule(scheduler_output)
         return scheduler_output
+
+    def _build_edge_lora_execution_metadata(
+        self,
+        num_scheduled_tokens: dict[str, int],
+    ) -> dict[str, dict[str, Any]] | None:
+        decisions = {}
+        for req_id in num_scheduled_tokens:
+            request = self.requests.get(req_id)
+            if request is None or request.edge_lora_scheduler_policy is None:
+                continue
+            decisions[req_id] = dict(request.edge_lora_scheduler_policy)
+            if request.lora_request is not None:
+                decisions[req_id]["edge_lora_adapter_identity"] = (
+                    request.lora_request.lora_name)
+                decisions[req_id]["edge_lora_adapter_int_id"] = (
+                    request.lora_request.lora_int_id)
+            else:
+                decisions[req_id].setdefault(
+                    "edge_lora_adapter_identity",
+                    decisions[req_id].get("adapter_identity", req_id),
+                )
+        if not decisions:
+            return None
+        materialized = materialize_edge_lora_runtime_metadata(
+            decisions,
+            total_layers=len(self.kv_cache_config.kv_cache_groups[0].layer_names),
+        )
+        trace_edge_lora_debug_event("scheduler_metadata", {
+            "request_ids": sorted(materialized),
+            "layer_counts": {
+                req_id: len(value.get("layer_names", []))
+                for req_id, value in materialized.items()
+            },
+            "has_routed_providers": {
+                req_id: bool(value.get("edge_lora_providers"))
+                for req_id, value in materialized.items()
+            },
+            "prewarm_request_ids": sorted(
+                req_id
+                for req_id, value in materialized.items()
+                if value.get("edge_lora_prewarm")),
+        })
+        return materialized
+
+    def _edge_lora_adapter_identity_for_request(
+        self,
+        request: Request,
+    ) -> str | None:
+        if request.edge_lora_scheduler_policy is None:
+            return None
+        if request.lora_request is None:
+            return "__edge_lora_no_adapter__"
+        return request.lora_request.lora_name
+
+    def _edge_lora_step_can_schedule(
+        self,
+        adapter_identity: str | None,
+        scheduled_adapter_identity: str | None,
+        scheduled_non_edge_lora_work: bool,
+    ) -> bool:
+        group_by_adapter = os.environ.get(
+            "VLLM_EDGE_LORA_GROUP_BY_ADAPTER", "").strip().lower()
+        if group_by_adapter not in {"1", "true", "yes", "on"}:
+            return True
+        if adapter_identity is None:
+            return scheduled_adapter_identity is None
+        if scheduled_non_edge_lora_work:
+            return False
+        return (
+            scheduled_adapter_identity is None
+            or scheduled_adapter_identity == adapter_identity
+        )
 
     def _build_kv_connector_meta(
         self, connector: KVConnectorBase_V1, scheduler_output: SchedulerOutput

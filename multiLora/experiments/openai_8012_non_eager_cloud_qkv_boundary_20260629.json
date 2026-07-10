@@ -1,0 +1,67 @@
+{
+  "benchmark": "openai_8012_non_eager_cloud_qkv_boundary",
+  "date": "2026-06-29",
+  "status": "cloud_non_eager_improves_but_edge_hook_not_triggered",
+  "server": {
+    "host": "5090",
+    "port": 8012,
+    "enforce_eager": false,
+    "notes": [
+      "Started with VLLM_USE_FLASHINFER_SAMPLER=0 to avoid the FlashInfer sampler JIT issue observed on the RTX 5090 stack.",
+      "CUDA graph capture completed successfully.",
+      "The server log reports cudagraph_specialize_lora=True."
+    ]
+  },
+  "rows": {
+    "all_cloud_hot_lora_non_eager": {
+      "completed": 4,
+      "requests": 4,
+      "request_rate": 2.0,
+      "max_tokens": 4,
+      "p95_ttft_ms": 72.32854206959018,
+      "mean_ttft_ms": 42.511738756729756,
+      "p95_tpot_ms": 6.706046051597999,
+      "throughput_req_s": 4.095838783402453,
+      "slo_attainment": 1.0,
+      "privacy_exposure": 1.0,
+      "cloud_resident_loras": 1
+    },
+    "qkv_only_edge_policy_non_eager_invalid_for_edge_perf": {
+      "completed": 4,
+      "requests": 4,
+      "request_rate": 2.0,
+      "max_tokens": 4,
+      "p95_ttft_ms": 41.14860186673468,
+      "mean_ttft_ms": 37.31697150215041,
+      "p95_tpot_ms": 2.599145617083802,
+      "throughput_req_s": 4.060450276185737,
+      "slo_attainment": 1.0,
+      "privacy_exposure": 0.0,
+      "provider_trace_rows": 0,
+      "valid_edge_residual_perf_result": false
+    },
+    "all_cloud_hot_lora_eager_8011_reference": {
+      "p95_ttft_ms": 266.4731782642775,
+      "p95_tpot_ms": 96.49656770682971,
+      "throughput_req_s": 2.8472987912686163
+    },
+    "qkv_only_edge_residual_eager_8011_reference": {
+      "p95_ttft_ms": 570.8633052985533,
+      "p95_tpot_ms": 201.36015034610563,
+      "throughput_req_s": 2.2564927114903903,
+      "provider_trace_rows": 10,
+      "provider_roundtrip_ms_sum": 743.2344009866938
+    }
+  },
+  "interpretation": [
+    "Non-eager/cudagraph serving is a much stronger all-cloud hot-cache baseline than the previous enforce-eager 8011 run: p95 TTFT drops from 266.47 ms to 72.33 ms under the same 4-request, 2 req/s, 4-token calibration.",
+    "The non-eager qkv-only run is not a valid edge-residual performance result because the provider trace file contains 0 rows. Its low p95 TTFT only shows a base-like fast path, not successful Jetson residual execution.",
+    "This reveals an important runtime boundary: the current edge residual hook is Python-side and works in eager/OpenAI 8011 with provider traces, but the compiled/cudagraph LoRA path can bypass it. To compare fairly against a non-eager cloud baseline, the edge residual path must become graph-safe, for example through a fused custom op/kernel, a no-compile boundary that still preserves provider calls, or a scheduler/runtime integration that is compatible with CUDA graphs."
+  ],
+  "artifacts": {
+    "non_eager_cloud_hot": "multiLora/experiments/openai_8012_non_eager_all_cloud_hot_lora_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "non_eager_qkv_only": "multiLora/experiments/openai_8012_non_eager_qkv_only_qwen3_0p6b_meow_r4_rate2_t4_20260629.json",
+    "non_eager_qkv_provider_trace": "multiLora/experiments/openai_8012_non_eager_qkv_only_qwen3_0p6b_meow_r4_rate2_t4_20260629.provider_trace.jsonl",
+    "eager_partial_reference": "multiLora/experiments/openai_partial_placement_qkv_only_contrast_20260629.json"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "boundary": "Analytical capacity model over measured r64/t32 serving results. It converts cloud adapter memory savings into possible KV-cache token capacity for Qwen3-0.6B. It does not prove throughput gains unless the server is reprofiled/restarted so the freed memory is actually allocated to KV cache and the workload is KV/admission limited rather than compute limited.",
+  "date": "2026-07-02",
+  "derived": {
+    "adapter_memory_gib_per_resident_lora_estimate": 0.5,
+    "adapter_scaling_rows": [
+      {
+        "cloud_memory_saved_gib": 5.0,
+        "extra_kv_tokens": 46811.42857142857,
+        "extra_sequences_1024_tokens": 45,
+        "extra_sequences_512_tokens": 91,
+        "hot_cache_cloud_adapter_memory_gib": 5.0,
+        "ours_cloud_adapter_memory_gib": 0.0,
+        "resident_lora_count": 10
+      },
+      {
+        "cloud_memory_saved_gib": 25.0,
+        "extra_kv_tokens": 234057.14285714287,
+        "extra_sequences_1024_tokens": 228,
+        "extra_sequences_512_tokens": 457,
+        "hot_cache_cloud_adapter_memory_gib": 25.0,
+        "ours_cloud_adapter_memory_gib": 0.0,
+        "resident_lora_count": 50
+      },
+      {
+        "cloud_memory_saved_gib": 50.0,
+        "extra_kv_tokens": 468114.28571428574,
+        "extra_sequences_1024_tokens": 457,
+        "extra_sequences_512_tokens": 914,
+        "hot_cache_cloud_adapter_memory_gib": 50.0,
+        "ours_cloud_adapter_memory_gib": 0.0,
+        "resident_lora_count": 100
+      },
+      {
+        "cloud_memory_saved_gib": 100.0,
+        "extra_kv_tokens": 936228.5714285715,
+        "extra_sequences_1024_tokens": 914,
+        "extra_sequences_512_tokens": 1828,
+        "hot_cache_cloud_adapter_memory_gib": 100.0,
+        "ours_cloud_adapter_memory_gib": 0.0,
+        "resident_lora_count": 200
+      },
+      {
+        "cloud_memory_saved_gib": 250.0,
+        "extra_kv_tokens": 2340571.4285714286,
+        "extra_sequences_1024_tokens": 2285,
+        "extra_sequences_512_tokens": 4571,
+        "hot_cache_cloud_adapter_memory_gib": 250.0,
+        "ours_cloud_adapter_memory_gib": 0.0,
+        "resident_lora_count": 500
+      }
+    ],
+    "current_raw_throughput_delta_vs_hot_req_s": 1.0769598620479002,
+    "current_slo_goodput_delta_vs_hot_req_s": 1.0769598620479002,
+    "extra_kv_tokens_vs_cache_limited": 9362.285714285714,
+    "extra_kv_tokens_vs_hot": 46811.428571428565,
+    "extra_sequence_capacity": [
+      {
+        "extra_sequences_vs_cache_limited": 146,
+        "extra_sequences_vs_hot": 731,
+        "sequence_length_tokens": 64
+      },
+      {
+        "extra_sequences_vs_cache_limited": 73,
+        "extra_sequences_vs_hot": 365,
+        "sequence_length_tokens": 128
+      },
+      {
+        "extra_sequences_vs_cache_limited": 36,
+        "extra_sequences_vs_hot": 182,
+        "sequence_length_tokens": 256
+      },
+      {
+        "extra_sequences_vs_cache_limited": 18,
+        "extra_sequences_vs_hot": 91,
+        "sequence_length_tokens": 512
+      },
+      {
+        "extra_sequences_vs_cache_limited": 9,
+        "extra_sequences_vs_hot": 45,
+        "sequence_length_tokens": 1024
+      },
+      {
+        "extra_sequences_vs_cache_limited": 4,
+        "extra_sequences_vs_hot": 22,
+        "sequence_length_tokens": 2048
+      }
+    ],
+    "freed_cloud_memory_vs_cache_limited_gib": 1.0,
+    "freed_cloud_memory_vs_hot_gib": 4.999999999999999,
+    "kv_bytes_per_token": 114688,
+    "kv_kib_per_token": 112.0
+  },
+  "experiment": "memory_to_throughput_sensitivity",
+  "how_to_turn_memory_into_throughput": [
+    {
+      "mechanism": "Increase KV cache budget",
+      "required_action": "Restart/reprofile vLLM with higher --gpu-memory-utilization or explicit --kv-cache-memory-bytes after moving adapters off cloud.",
+      "works_when": "Workload is KV/admission limited: longer prompts, longer outputs, larger concurrent sequences, or queueing caused by insufficient KV blocks."
+    },
+    {
+      "mechanism": "Raise scheduler admission limits",
+      "required_action": "Increase --max-num-seqs and/or --max-num-batched-tokens so the extra KV blocks can be admitted into larger batches.",
+      "works_when": "GPU still has decode compute headroom and current batch size is capped by memory/admission rather than kernels."
+    },
+    {
+      "mechanism": "Support more adapter owners per cloud GPU",
+      "required_action": "Keep adapters edge-owned and let cloud memory hold more KV state instead of hot-caching every tenant's LoRA.",
+      "works_when": "Many users have distinct adapters; hot-cache cloud would spend memory on resident LoRA weights."
+    },
+    {
+      "mechanism": "Use SLO-aware admission/goodput",
+      "required_action": "Admit requests up to the point where p95 TTFT/e2e SLO holds; report SLO-goodput, not just raw throughput.",
+      "works_when": "Higher concurrency increases raw throughput but can also hurt tail latency."
+    }
+  ],
+  "model_config": {
+    "dtype_bytes": 2,
+    "head_dim": 128,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "torch_dtype": "bfloat16"
+  },
+  "server_config": {
+    "explicit_max_num_batched_tokens": null,
+    "explicit_max_num_seqs": null,
+    "gpu_memory_utilization": 0.35,
+    "max_lora_rank": 64,
+    "max_loras": 16,
+    "max_model_len": 512,
+    "port": 8016,
+    "source": "5090 ps output, 2026-07-02: vllm OpenAI api_server --max-model-len 512 --gpu-memory-utilization 0.35 --enable-lora --max-loras 16 --max-lora-rank 64"
+  },
+  "sources": {
+    "all_cloud_cache_limited": {
+      "cloud_adapter_memory_gib": 1.0,
+      "cloud_total_memory_gib": 7.45,
+      "edge_adapter_memory_gib": 0.0,
+      "p95_e2e_ms": 475.4027769959066,
+      "p95_tpot_ms": 7.260535889109897,
+      "p95_ttft_ms": 353.86363976285793,
+      "slo_attainment": 0.828125,
+      "slo_goodput_req_s": 42.28192277583626,
+      "source": "multiLora/experiments/openai_8016_bounded_v6_pressure_a10_all_cloud_cache_limited_r64_t32_20260702.json",
+      "throughput_req_s": 51.05741618214189
+    },
+    "all_cloud_hot": {
+      "cloud_adapter_memory_gib": 5.0,
+      "cloud_total_memory_gib": 11.45,
+      "edge_adapter_memory_gib": 0.0,
+      "p95_e2e_ms": 268.85018915636465,
+      "p95_tpot_ms": 7.415023500723164,
+      "p95_ttft_ms": 48.35939735348802,
+      "slo_attainment": 1.0,
+      "slo_goodput_req_s": 57.25150558485855,
+      "source": "multiLora/experiments/openai_8016_bounded_v6_pressure_a10_all_cloud_hot_r64_t32_20260702.json",
+      "throughput_req_s": 57.25150558485855
+    },
+    "ours_edge_owned": {
+      "cloud_adapter_memory_gib": 0.0,
+      "cloud_total_memory_gib": 6.45,
+      "edge_adapter_memory_gib": 5.0,
+      "p95_e2e_ms": 379.37884311540984,
+      "p95_tpot_ms": 10.593306923551758,
+      "p95_ttft_ms": 60.2861307997955,
+      "slo_attainment": 1.0,
+      "slo_goodput_req_s": 58.32846544690645,
+      "source": "multiLora/experiments/openai_8016_bounded_v6_pressure_a10_ours_edge_owned_r64_t32_20260702.json",
+      "throughput_req_s": 58.32846544690645
+    }
+  }
+}

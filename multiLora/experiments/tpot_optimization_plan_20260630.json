@@ -1,0 +1,131 @@
+{
+  "baseline": {
+    "cache_limited_p95_tpot_ms": 5.294006815529428,
+    "hot_cache_p95_tpot_ms": 9.165006813626475,
+    "ours_p95_tpot_ms": 25.1658144432752,
+    "ours_request_only_p95_tpot_ms_est": 5.165814443275199,
+    "raw_edge_tpot_residual_ms": 57.71158255,
+    "visible_edge_tpot_residual_now_ms": 20.0
+  },
+  "candidate_projection": [
+    {
+      "every_n": 1,
+      "overlap_scale": 0.6534491151291432,
+      "per_token_residual_ms": 20.0,
+      "projected_tpot_ms": 25.1658144432752,
+      "visible_residual_ms": 20.0
+    },
+    {
+      "every_n": 2,
+      "overlap_scale": 0.6534491151291432,
+      "per_token_residual_ms": 10.0,
+      "projected_tpot_ms": 15.165814443275199,
+      "visible_residual_ms": 20.0
+    },
+    {
+      "every_n": 4,
+      "overlap_scale": 0.6534491151291432,
+      "per_token_residual_ms": 5.0,
+      "projected_tpot_ms": 10.165814443275199,
+      "visible_residual_ms": 20.0
+    },
+    {
+      "every_n": 8,
+      "overlap_scale": 0.6534491151291432,
+      "per_token_residual_ms": 2.5,
+      "projected_tpot_ms": 7.665814443275199,
+      "visible_residual_ms": 20.0
+    },
+    {
+      "every_n": 1,
+      "overlap_scale": 0.75,
+      "per_token_residual_ms": 14.4278956375,
+      "projected_tpot_ms": 19.5937100807752,
+      "visible_residual_ms": 14.4278956375
+    },
+    {
+      "every_n": 2,
+      "overlap_scale": 0.75,
+      "per_token_residual_ms": 7.21394781875,
+      "projected_tpot_ms": 12.3797622620252,
+      "visible_residual_ms": 14.4278956375
+    },
+    {
+      "every_n": 4,
+      "overlap_scale": 0.75,
+      "per_token_residual_ms": 3.606973909375,
+      "projected_tpot_ms": 8.772788352650199,
+      "visible_residual_ms": 14.4278956375
+    },
+    {
+      "every_n": 8,
+      "overlap_scale": 0.75,
+      "per_token_residual_ms": 1.8034869546875,
+      "projected_tpot_ms": 6.969301397962699,
+      "visible_residual_ms": 14.4278956375
+    },
+    {
+      "every_n": 1,
+      "overlap_scale": 0.85,
+      "per_token_residual_ms": 8.656737382500001,
+      "projected_tpot_ms": 13.8225518257752,
+      "visible_residual_ms": 8.656737382500001
+    },
+    {
+      "every_n": 2,
+      "overlap_scale": 0.85,
+      "per_token_residual_ms": 4.328368691250001,
+      "projected_tpot_ms": 9.4941831345252,
+      "visible_residual_ms": 8.656737382500001
+    },
+    {
+      "every_n": 4,
+      "overlap_scale": 0.85,
+      "per_token_residual_ms": 2.1641843456250003,
+      "projected_tpot_ms": 7.329998788900199,
+      "visible_residual_ms": 8.656737382500001
+    },
+    {
+      "every_n": 8,
+      "overlap_scale": 0.85,
+      "per_token_residual_ms": 1.0820921728125001,
+      "projected_tpot_ms": 6.247906616087699,
+      "visible_residual_ms": 8.656737382500001
+    },
+    {
+      "every_n": 1,
+      "overlap_scale": 0.9,
+      "per_token_residual_ms": 5.771158254999999,
+      "projected_tpot_ms": 10.936972698275198,
+      "visible_residual_ms": 5.771158254999999
+    },
+    {
+      "every_n": 2,
+      "overlap_scale": 0.9,
+      "per_token_residual_ms": 2.8855791274999993,
+      "projected_tpot_ms": 8.051393570775199,
+      "visible_residual_ms": 5.771158254999999
+    },
+    {
+      "every_n": 4,
+      "overlap_scale": 0.9,
+      "per_token_residual_ms": 1.4427895637499997,
+      "projected_tpot_ms": 6.608604007025199,
+      "visible_residual_ms": 5.771158254999999
+    },
+    {
+      "every_n": 8,
+      "overlap_scale": 0.9,
+      "per_token_residual_ms": 0.7213947818749998,
+      "projected_tpot_ms": 5.887209225150198,
+      "visible_residual_ms": 5.771158254999999
+    }
+  ],
+  "date": "2026-06-30",
+  "recommended_next_run": {
+    "edge_tpot_overlap_scale": 0.85,
+    "edge_tpot_remote_every_n_tokens": 4,
+    "reason": "Targets p95 TPOT near 7.33 ms in this measured scenario, below hot-cache p95 TPOT while keeping TTFT overlap unchanged."
+  },
+  "source": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_gate2_overlap_a10_hotcold_r8_weak_measured.json"
+}

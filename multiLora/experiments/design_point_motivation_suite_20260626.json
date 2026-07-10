@@ -1,0 +1,755 @@
+{
+  "block_and_payload_transport": {
+    "block32_vs_layerwise_speedup_5120_fp16_b1": 26.421652778091055,
+    "int8_rtt_reduction_5120_b1_block32": 0.11350961423254376,
+    "int8_rtt_reduction_5120_b8_block32": 0.4770714224346857,
+    "selected_rows": [
+      {
+        "batch_size": 1,
+        "block_size": 1,
+        "bytes_per_remote_call": 16384,
+        "dtype": "fp16",
+        "estimated_per_token_remote_ms": 1802.5864384000001,
+        "hidden_size": 4096,
+        "mean_roundtrip_ms": 56.330826200000004
+      },
+      {
+        "batch_size": 1,
+        "block_size": 32,
+        "bytes_per_remote_call": 524288,
+        "dtype": "fp16",
+        "estimated_per_token_remote_ms": 63.9701209,
+        "hidden_size": 4096,
+        "mean_roundtrip_ms": 63.9701209
+      },
+      {
+        "batch_size": 1,
+        "block_size": 1,
+        "bytes_per_remote_call": 8192,
+        "dtype": "int8",
+        "estimated_per_token_remote_ms": 1801.3934112,
+        "hidden_size": 4096,
+        "mean_roundtrip_ms": 56.2935441
+      },
+      {
+        "batch_size": 1,
+        "block_size": 32,
+        "bytes_per_remote_call": 262144,
+        "dtype": "int8",
+        "estimated_per_token_remote_ms": 60.6058572,
+        "hidden_size": 4096,
+        "mean_roundtrip_ms": 60.6058572
+      },
+      {
+        "batch_size": 1,
+        "block_size": 1,
+        "bytes_per_remote_call": 20480,
+        "dtype": "fp16",
+        "estimated_per_token_remote_ms": 1802.5270784,
+        "hidden_size": 5120,
+        "mean_roundtrip_ms": 56.3289712
+      },
+      {
+        "batch_size": 1,
+        "block_size": 32,
+        "bytes_per_remote_call": 655360,
+        "dtype": "fp16",
+        "estimated_per_token_remote_ms": 68.2215868,
+        "hidden_size": 5120,
+        "mean_roundtrip_ms": 68.2215868
+      },
+      {
+        "batch_size": 1,
+        "block_size": 1,
+        "bytes_per_remote_call": 10240,
+        "dtype": "int8",
+        "estimated_per_token_remote_ms": 1800.148432,
+        "hidden_size": 5120,
+        "mean_roundtrip_ms": 56.2546385
+      },
+      {
+        "batch_size": 1,
+        "block_size": 32,
+        "bytes_per_remote_call": 327680,
+        "dtype": "int8",
+        "estimated_per_token_remote_ms": 60.4777808,
+        "hidden_size": 5120,
+        "mean_roundtrip_ms": 60.4777808
+      },
+      {
+        "batch_size": 8,
+        "block_size": 32,
+        "bytes_per_remote_call": 4194304,
+        "dtype": "fp16",
+        "estimated_per_token_remote_ms": 376.564599,
+        "hidden_size": 4096,
+        "mean_roundtrip_ms": 376.564599
+      },
+      {
+        "batch_size": 8,
+        "block_size": 32,
+        "bytes_per_remote_call": 2097152,
+        "dtype": "int8",
+        "estimated_per_token_remote_ms": 185.17868579999998,
+        "hidden_size": 4096,
+        "mean_roundtrip_ms": 185.17868579999998
+      },
+      {
+        "batch_size": 8,
+        "block_size": 32,
+        "bytes_per_remote_call": 5242880,
+        "dtype": "fp16",
+        "estimated_per_token_remote_ms": 482.2532675,
+        "hidden_size": 5120,
+        "mean_roundtrip_ms": 482.2532675
+      },
+      {
+        "batch_size": 8,
+        "block_size": 32,
+        "bytes_per_remote_call": 2621440,
+        "dtype": "int8",
+        "estimated_per_token_remote_ms": 252.1840152,
+        "hidden_size": 5120,
+        "mean_roundtrip_ms": 252.1840152
+      }
+    ]
+  },
+  "cache_aware_scheduling": {
+    "measured_p95_load_ms": {
+      "16": 4.536468,
+      "64": 16.8277834,
+      "128": 32.2705603,
+      "256": 63.7291032,
+      "512": 126.63963324999999
+    },
+    "zipf_lru_simulation": [
+      {
+        "adapter_mb": 16,
+        "adapters": 1000,
+        "cache_slots": 8,
+        "cold_load_ms": 4.536468,
+        "hit_rate": 0.3758,
+        "mean_load_penalty_ms": 2.8316633256,
+        "misses": 3121,
+        "p95_load_penalty_ms": 4.536468,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 16,
+        "adapters": 1000,
+        "cache_slots": 32,
+        "cold_load_ms": 4.536468,
+        "hit_rate": 0.6062,
+        "mean_load_penalty_ms": 1.7864610984,
+        "misses": 1969,
+        "p95_load_penalty_ms": 4.536468,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 16,
+        "adapters": 1000,
+        "cache_slots": 128,
+        "cold_load_ms": 4.536468,
+        "hit_rate": 0.782,
+        "mean_load_penalty_ms": 0.988950024,
+        "misses": 1090,
+        "p95_load_penalty_ms": 4.536468,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 64,
+        "adapters": 1000,
+        "cache_slots": 8,
+        "cold_load_ms": 16.8277834,
+        "hit_rate": 0.3758,
+        "mean_load_penalty_ms": 10.503902398280001,
+        "misses": 3121,
+        "p95_load_penalty_ms": 16.8277834,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 64,
+        "adapters": 1000,
+        "cache_slots": 32,
+        "cold_load_ms": 16.8277834,
+        "hit_rate": 0.6062,
+        "mean_load_penalty_ms": 6.626781102920001,
+        "misses": 1969,
+        "p95_load_penalty_ms": 16.8277834,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 64,
+        "adapters": 1000,
+        "cache_slots": 128,
+        "cold_load_ms": 16.8277834,
+        "hit_rate": 0.782,
+        "mean_load_penalty_ms": 3.6684567812,
+        "misses": 1090,
+        "p95_load_penalty_ms": 16.8277834,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 512,
+        "adapters": 1000,
+        "cache_slots": 8,
+        "cold_load_ms": 126.63963324999999,
+        "hit_rate": 0.3758,
+        "mean_load_penalty_ms": 79.04845907465,
+        "misses": 3121,
+        "p95_load_penalty_ms": 126.63963324999999,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 512,
+        "adapters": 1000,
+        "cache_slots": 32,
+        "cold_load_ms": 126.63963324999999,
+        "hit_rate": 0.6062,
+        "mean_load_penalty_ms": 49.87068757385,
+        "misses": 1969,
+        "p95_load_penalty_ms": 126.63963324999999,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      },
+      {
+        "adapter_mb": 512,
+        "adapters": 1000,
+        "cache_slots": 128,
+        "cold_load_ms": 126.63963324999999,
+        "hit_rate": 0.782,
+        "mean_load_penalty_ms": 27.6074400485,
+        "misses": 1090,
+        "p95_load_penalty_ms": 126.63963324999999,
+        "requests": 5000,
+        "zipf_alpha": 1.2
+      }
+    ]
+  },
+  "multi_lora_batching": {
+    "mean_speedup": 5.962611015943876,
+    "selected_rows": [
+      {
+        "batched_per_request_us": 5.78223,
+        "batched_step_ms": 0.740125,
+        "batched_total_requests": 128,
+        "hidden_size": 4096,
+        "rank": 64,
+        "single_per_request_us": 26.400005,
+        "speedup": 4.5657134012310125
+      },
+      {
+        "batched_per_request_us": 5.801626,
+        "batched_step_ms": 0.742608,
+        "batched_total_requests": 128,
+        "hidden_size": 5120,
+        "rank": 64,
+        "single_per_request_us": 26.670398,
+        "speedup": 4.597055721964843
+      },
+      {
+        "batched_per_request_us": 2.834979,
+        "batched_step_ms": 0.362877,
+        "batched_total_requests": 128,
+        "hidden_size": 5120,
+        "rank": 32,
+        "single_per_request_us": 24.735373,
+        "speedup": 8.725063924635773
+      }
+    ],
+    "source": "multiLora/experiments/cublas_multi_lora_batch_jetson_20260625.jsonl"
+  },
+  "policy_pareto_proxy": {
+    "caveat": "This is a measured-data proxy table, not an end-to-end serving measurement. It combines measured RTT, cache, quality, precision, and batching evidence to plan the next implementation.",
+    "rows": [
+      {
+        "bytes_factor": 0.0,
+        "latency_ms": 0.0,
+        "notes": "quality lower bound",
+        "policy": "no_lora",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.0,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.0,
+        "latency_ms": 0.0,
+        "notes": "quality/latency upper bound, worst privacy",
+        "policy": "all_cloud_full_lora",
+        "privacy_exposure": 1.0,
+        "quality_retention": 1.0,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 1.0,
+        "latency_ms": 1802.5270784,
+        "notes": "negative baseline",
+        "policy": "all_edge_per_layer_fp16",
+        "privacy_exposure": 0.0,
+        "quality_retention": 1.0,
+        "slo_pass_100ms": false,
+        "slo_pass_250ms": false,
+        "slo_pass_500ms": false
+      },
+      {
+        "bytes_factor": 1.0,
+        "latency_ms": 68.2215868,
+        "notes": "block-wise only",
+        "policy": "all_edge_block_fp16",
+        "privacy_exposure": 0.0,
+        "quality_retention": 1.0,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.5,
+        "latency_ms": 60.4777808,
+        "notes": "fixed INT8",
+        "policy": "all_edge_block_int8",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.9791,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.125,
+        "latency_ms": 60.4777808,
+        "notes": "uses observed best partial retention on 3B GSM8K",
+        "policy": "quality_aware_edge8_int8",
+        "privacy_exposure": 0.0,
+        "quality_retention": 1.0,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.5,
+        "latency_ms": 34.1107934,
+        "notes": "sensitivity-balanced FP16/INT8/INT4",
+        "policy": "precision_aware_balanced",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.9774779712280012,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.6035714285714285,
+        "latency_ms": 41.17660060428571,
+        "notes": "sensitivity-strict FP16/INT8",
+        "policy": "precision_aware_strict",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.9874649185221642,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.5,
+        "latency_ms": 54.85772425925984,
+        "notes": "proxy amortizes batch=8 block latency by measured compute speedup",
+        "policy": "batching_aware_block_int8_b8",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.9791,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.5,
+        "latency_ms": 139.52623987465,
+        "notes": "Zipf LRU, 8 cache slots",
+        "policy": "cache_unaware_512mb",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.9791,
+        "slo_pass_100ms": false,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      },
+      {
+        "bytes_factor": 0.5,
+        "latency_ms": 88.0852208485,
+        "notes": "Zipf LRU, 128 cache slots",
+        "policy": "cache_aware_512mb",
+        "privacy_exposure": 0.0,
+        "quality_retention": 0.9791,
+        "slo_pass_100ms": true,
+        "slo_pass_250ms": true,
+        "slo_pass_500ms": true
+      }
+    ]
+  },
+  "precision_aware_transport": {
+    "least_int4_sensitive_units": [
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.033898402005434036,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.0022395597770810127,
+        "layer": 22,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.046147529035806656,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.00423275213688612,
+        "layer": 24,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.05735544487833977,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.0034739989787340164,
+        "layer": 15,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.060708168894052505,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.003556092968210578,
+        "layer": 17,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.06732748448848724,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.005989431869238615,
+        "layer": 23,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.0703788548707962,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.0034900777973234653,
+        "layer": 25,
+        "module": "up_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.07455415278673172,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.004273219034075737,
+        "layer": 16,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.07476450502872467,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.002917590318247676,
+        "layer": 20,
+        "module": "o_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.07893798500299454,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.009477229788899422,
+        "layer": 27,
+        "module": "q_proj"
+      },
+      {
+        "fp16_bytes": 12288.0,
+        "int4_bytes": 3072.0,
+        "int4_error": 0.0818391814827919,
+        "int8_bytes": 6144.0,
+        "int8_error": 0.005781874060630798,
+        "layer": 21,
+        "module": "o_proj"
+      }
+    ],
+    "most_int8_sensitive_units": [
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.76105135679245,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.09648605436086655,
+        "layer": 6,
+        "module": "v_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.719682514667511,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.06972063332796097,
+        "layer": 13,
+        "module": "k_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.8404240012168884,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.0693851038813591,
+        "layer": 9,
+        "module": "q_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.770514190196991,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.0686555728316307,
+        "layer": 7,
+        "module": "k_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.6226699352264404,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.061886016279459,
+        "layer": 2,
+        "module": "v_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.5551062822341919,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.05977874621748924,
+        "layer": 6,
+        "module": "k_proj"
+      },
+      {
+        "fp16_bytes": 18432.0,
+        "int4_bytes": 4608.0,
+        "int4_error": 0.7268537282943726,
+        "int8_bytes": 9216.0,
+        "int8_error": 0.058981843292713165,
+        "layer": 4,
+        "module": "down_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.44716110825538635,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.05832796171307564,
+        "layer": 11,
+        "module": "v_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.48185038566589355,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.056676819920539856,
+        "layer": 7,
+        "module": "up_proj"
+      },
+      {
+        "fp16_bytes": 6144.0,
+        "int4_bytes": 1536.0,
+        "int4_error": 0.39923611283302307,
+        "int8_bytes": 3072.0,
+        "int8_error": 0.052163928747177124,
+        "layer": 12,
+        "module": "v_proj"
+      }
+    ],
+    "policy_summaries": [
+      {
+        "bytes_factor_vs_fp16": 1.0,
+        "bytes_reduction_vs_fp16": 0.0,
+        "max_relative_delta_error": 0.0,
+        "mean_relative_delta_error": 0.0,
+        "p95_relative_delta_error": 0.0,
+        "policy": "all_fp16",
+        "precision_mix": {
+          "fp16": 196,
+          "int4": 0,
+          "int8": 0
+        },
+        "units": 196
+      },
+      {
+        "bytes_factor_vs_fp16": 0.5,
+        "bytes_reduction_vs_fp16": 0.5,
+        "max_relative_delta_error": 0.09648605436086655,
+        "mean_relative_delta_error": 0.020890885598159263,
+        "p95_relative_delta_error": 0.05209361854940653,
+        "policy": "all_int8",
+        "precision_mix": {
+          "fp16": 0,
+          "int4": 0,
+          "int8": 196
+        },
+        "units": 196
+      },
+      {
+        "bytes_factor_vs_fp16": 0.25,
+        "bytes_reduction_vs_fp16": 0.75,
+        "max_relative_delta_error": 1.2764828205108643,
+        "mean_relative_delta_error": 0.3111356254286912,
+        "p95_relative_delta_error": 0.6664509177207947,
+        "policy": "all_int4",
+        "precision_mix": {
+          "fp16": 0,
+          "int4": 196,
+          "int8": 0
+        },
+        "units": 196
+      },
+      {
+        "bytes_factor_vs_fp16": 0.5785714285714286,
+        "bytes_reduction_vs_fp16": 0.4214285714285714,
+        "max_relative_delta_error": 1.2764828205108643,
+        "mean_relative_delta_error": 0.13110329562142414,
+        "p95_relative_delta_error": 0.5538224279880524,
+        "policy": "random_mixed",
+        "precision_mix": {
+          "fp16": 65,
+          "int4": 66,
+          "int8": 65
+        },
+        "units": 196
+      },
+      {
+        "bytes_factor_vs_fp16": 0.6035714285714285,
+        "bytes_reduction_vs_fp16": 0.39642857142857146,
+        "max_relative_delta_error": 0.029788311570882797,
+        "mean_relative_delta_error": 0.012535081477835774,
+        "p95_relative_delta_error": 0.027126717381179333,
+        "policy": "sensitivity_strict",
+        "precision_mix": {
+          "fp16": 36,
+          "int4": 0,
+          "int8": 160
+        },
+        "units": 196
+      },
+      {
+        "bytes_factor_vs_fp16": 0.5,
+        "bytes_reduction_vs_fp16": 0.5,
+        "max_relative_delta_error": 0.09675151854753494,
+        "mean_relative_delta_error": 0.022522028771998853,
+        "p95_relative_delta_error": 0.06809032708406448,
+        "policy": "sensitivity_balanced",
+        "precision_mix": {
+          "fp16": 11,
+          "int4": 15,
+          "int8": 170
+        },
+        "units": 196
+      },
+      {
+        "bytes_factor_vs_fp16": 0.38839285714285715,
+        "bytes_reduction_vs_fp16": 0.6116071428571428,
+        "max_relative_delta_error": 0.2485833764076233,
+        "mean_relative_delta_error": 0.09050330792420677,
+        "p95_relative_delta_error": 0.24031245335936546,
+        "policy": "sensitivity_aggressive",
+        "precision_mix": {
+          "fp16": 1,
+          "int4": 88,
+          "int8": 107
+        },
+        "units": 196
+      }
+    ],
+    "source": "multiLora/experiments/real_activation_compression_qwen3_meow_20260625.json",
+    "unit_count": 196
+  },
+  "quality_aware_placement": {
+    "experiments": [
+      {
+        "best_partial_hit_rate": 1.0,
+        "best_partial_retention_vs_full": 1.0,
+        "best_partial_strategy": "late",
+        "experiment": "real_lora_meow_ablation_20260625",
+        "full_hit_rate": 1.0,
+        "none_hit_rate": 0.0,
+        "spread_between_partial_strategies": 1.0,
+        "worst_partial_hit_rate": 0.0,
+        "worst_partial_strategy": "early"
+      },
+      {
+        "best_partial_hit_rate": 0.6666666666666666,
+        "best_partial_retention_vs_full": 0.6666666666666666,
+        "best_partial_strategy": "late",
+        "experiment": "real_lora_woof_ablation_20260625",
+        "full_hit_rate": 1.0,
+        "none_hit_rate": 0.0,
+        "spread_between_partial_strategies": 0.6666666666666666,
+        "worst_partial_hit_rate": 0.0,
+        "worst_partial_strategy": "early"
+      },
+      {
+        "best_partial_hit_rate": 1.0,
+        "best_partial_retention_vs_full": 1.0,
+        "best_partial_strategy": "late",
+        "experiment": "real_lora_oink_ablation_20260625",
+        "full_hit_rate": 1.0,
+        "none_hit_rate": 0.0,
+        "spread_between_partial_strategies": 1.0,
+        "worst_partial_hit_rate": 0.0,
+        "worst_partial_strategy": "early"
+      },
+      {
+        "best_partial_hit_rate": 1.0,
+        "best_partial_retention_vs_full": 1.25,
+        "best_partial_strategy": "middle",
+        "experiment": "qwen2p5_1p5b_csc_lora_k8",
+        "full_hit_rate": 0.8,
+        "none_hit_rate": 0.8,
+        "spread_between_partial_strategies": 0.19999999999999996,
+        "worst_partial_hit_rate": 0.8,
+        "worst_partial_strategy": "early"
+      },
+      {
+        "best_partial_hit_rate": 0.5,
+        "best_partial_retention_vs_full": 1.0,
+        "best_partial_strategy": "early",
+        "experiment": "qwen2p5_3b_gsm8k_lora_k8",
+        "full_hit_rate": 0.5,
+        "none_hit_rate": 0.4,
+        "spread_between_partial_strategies": 0.2,
+        "worst_partial_hit_rate": 0.3,
+        "worst_partial_strategy": "middle"
+      },
+      {
+        "best_partial_hit_rate": 1.0,
+        "best_partial_retention_vs_full": 1.0,
+        "best_partial_strategy": "early",
+        "experiment": "qwen2p5_7b_csc_lora_k8",
+        "full_hit_rate": 1.0,
+        "none_hit_rate": 1.0,
+        "spread_between_partial_strategies": 0.09999999999999998,
+        "worst_partial_hit_rate": 0.9,
+        "worst_partial_strategy": "middle"
+      }
+    ],
+    "mean_partial_spread": 0.5277777777777778
+  },
+  "suite": "design_point_motivation_suite"
+}

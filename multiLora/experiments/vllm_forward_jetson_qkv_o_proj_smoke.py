@@ -1,0 +1,180 @@
+"""Smoke test real vLLM V2 forward with Jetson qkv_proj and o_proj."""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from vllm import LLM, SamplingParams
+from vllm.lora.request import LoRARequest
+
+
+def main() -> None:
+    import vllm.lora.edge_lora_provider as edge_provider
+    import vllm.v1.worker.gpu.model_runner as v2_model_runner
+    import vllm.v1.worker.gpu_worker as gpu_worker
+
+    model = (
+        "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/"
+        "snapshots/c1899de289a04d12100db370d81485cdf75e47ca"
+    )
+    lora = (
+        "/root/.cache/huggingface/hub/models--Jackmin108--Qwen3-0.6B-Meow-LoRA/"
+        "snapshots/59211b2429f98839b7f46972e050d94bf98c5ec7"
+    )
+    output_path = Path(
+        "multiLora/experiments/"
+        "vllm_forward_jetson_qkv_o_proj_smoke_qwen3_0p6b_meow_"
+        "20260628.json"
+    )
+    layer_to_provider = {
+        "model.layers.0.self_attn.qkv_proj": {
+            "port": 9170,
+            "rank": 24,
+        },
+        "model.layers.0.self_attn.o_proj": {
+            "port": 9171,
+            "rank": 8,
+        },
+    }
+    provider_meta: list[dict[str, Any]] = []
+
+    def patched_kernel_warmup(worker: Any) -> None:
+        return None
+
+    original_execute_model = v2_model_runner.GPUModelRunner.execute_model
+    original_provider_call = edge_provider.EdgeLoRAResidualProvider.__call__
+
+    def observed_provider_call(self: Any, *args: Any,
+                               **kwargs: Any) -> Any:
+        layer = kwargs.get("layer")
+        layer_name = str(getattr(getattr(layer, "base_layer", None), "prefix",
+                                 ""))
+        residual = original_provider_call(self, *args, **kwargs)
+        meta = getattr(self, "last_meta", None)
+        if meta is not None:
+            provider_meta.append({
+                **dict(meta),
+                "layer_name": layer_name,
+                "provider_port": self.port,
+            })
+        return residual
+
+    def provider_config(port: int, rank: int) -> dict[str, Any]:
+        return {
+            "type": "jetson_cuda",
+            "host": "100.119.106.3",
+            "port": port,
+            "rank": rank,
+            "block_size": 1,
+            "dtype": "fp16",
+            "timeout_s": 120.0,
+        }
+
+    def patched_execute_model(self: Any, scheduler_output: Any, *args: Any,
+                              **kwargs: Any) -> Any:
+        req_ids = [
+            req_id
+            for req_id in scheduler_output.num_scheduled_tokens
+            if not str(req_id).startswith("_warmup_")
+        ]
+        if req_ids:
+            scheduler_output.edge_lora_execution_metadata = {
+                req_id: {
+                    "policy": "jetson_layer0_qkv_o_proj_runtime_forward",
+                    "layer_names": list(layer_to_provider),
+                    "module_names": ["qkv_proj", "o_proj"],
+                    "edge_lora_providers": {
+                        layer_name: provider_config(
+                            int(provider["port"]),
+                            int(provider["rank"]),
+                        )
+                        for layer_name, provider in layer_to_provider.items()
+                    },
+                }
+                for req_id in req_ids
+            }
+        return original_execute_model(self, scheduler_output, *args, **kwargs)
+
+    gpu_worker.kernel_warmup = patched_kernel_warmup
+    edge_provider.EdgeLoRAResidualProvider.__call__ = observed_provider_call
+    v2_model_runner.GPUModelRunner.execute_model = patched_execute_model
+
+    start = time.time()
+    try:
+        llm = LLM(
+            model=model,
+            trust_remote_code=True,
+            gpu_memory_utilization=0.35,
+            max_model_len=512,
+            enforce_eager=True,
+            enable_lora=True,
+            max_lora_rank=64,
+            max_loras=1,
+        )
+        outputs = llm.generate(
+            ["What sound does a cat make?"],
+            SamplingParams(max_tokens=4, temperature=0.0),
+            lora_request=LoRARequest("meow", 1, lora),
+        )
+        calls_by_layer: dict[str, int] = {}
+        calls_by_port: dict[str, int] = {}
+        for meta in provider_meta:
+            layer_name = str(meta.get("layer_name"))
+            port = str(meta.get("provider_port"))
+            calls_by_layer[layer_name] = calls_by_layer.get(layer_name, 0) + 1
+            calls_by_port[port] = calls_by_port.get(port, 0) + 1
+        result = {
+            "status": "pass",
+            "model": model,
+            "lora": lora,
+            "elapsed_s": time.time() - start,
+            "texts": [out.outputs[0].text for out in outputs],
+            "calls_by_layer": calls_by_layer,
+            "calls_by_port": calls_by_port,
+            "provider_meta_count": len(provider_meta),
+            "provider_meta_head": provider_meta[:8],
+            "unique_backends": sorted({
+                str(meta.get("backend"))
+                for meta in provider_meta
+                if meta.get("backend")
+            }),
+            "notes": [
+                "real vLLM V2 LoRA forward",
+                "scheduler metadata routes qkv_proj and o_proj separately",
+                "Jetson workers use layer0 real Meow LoRA weights",
+            ],
+        }
+    except Exception as exc:
+        result = {
+            "status": "fail",
+            "model": model,
+            "lora": lora,
+            "elapsed_s": time.time() - start,
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "provider_meta_count": len(provider_meta),
+            "provider_meta_head": provider_meta[:8],
+        }
+
+    output_path.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if (
+        result["status"] != "pass"
+        or set(result.get("calls_by_layer", {})) != set(layer_to_provider)
+    ):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

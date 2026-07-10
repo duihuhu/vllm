@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 
+import json
 import time
 from collections.abc import Mapping
 from typing import Any, Literal
@@ -31,6 +32,23 @@ from vllm.utils.jsontree import json_iter_leaves
 from vllm.v1.engine import EngineCoreRequest
 
 logger = init_logger(__name__)
+
+
+def _decode_edge_lora_scheduler_policy(value: Any) -> dict[str, Any] | None:
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str):
+        try:
+            decoded = json.loads(value)
+        except json.JSONDecodeError:
+            logger.warning("Ignoring invalid edge_lora_scheduler_policy JSON")
+            return None
+        if isinstance(decoded, dict):
+            return decoded
+        logger.warning("Ignoring non-object edge_lora_scheduler_policy JSON")
+    return None
 
 
 class InputProcessor:
@@ -310,6 +328,7 @@ class InputProcessor:
 
         sampling_params = None
         pooling_params = None
+        edge_lora_scheduler_policy = None
         if isinstance(params, SamplingParams):
             # TODO: can we avoid cloning here in multiproc case?
             sampling_params = params.clone()
@@ -326,6 +345,9 @@ class InputProcessor:
             )
             if self.tokenizer is not None:
                 sampling_params.update_from_tokenizer(self.tokenizer)
+            if sampling_params.extra_args is not None:
+                edge_lora_scheduler_policy = _decode_edge_lora_scheduler_policy(
+                    sampling_params.extra_args.get("edge_lora_scheduler_policy"))
         else:
             pooling_params = params.clone()
 
@@ -380,6 +402,7 @@ class InputProcessor:
             cache_salt=decoder_inputs.get("cache_salt"),
             priority=priority,
             data_parallel_rank=data_parallel_rank,
+            edge_lora_scheduler_policy=edge_lora_scheduler_policy,
             trace_headers=trace_headers,
             resumable=resumable,
         )

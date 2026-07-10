@@ -1,0 +1,268 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.13333333333333333,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": " portionigatorportionect�庭庭庭환化ند护ند护昼夜护",
+          "match": "contains_text",
+          "prediction": "portionigatorportionect�庭庭庭환化ند护ند护昼夜护",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "0\nBRAVO-28: 28\nBRAVO",
+          "match": "contains_text",
+          "prediction": "0 BRAVO-28: 28 BRAVO",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "0: A 39-year-old male with a 100%",
+          "match": "contains_text",
+          "prediction": "0: A 39-year-old male with a 100%",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 3,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "0: A 200000000000",
+          "match": "contains_text",
+          "prediction": "0: A 200000000000",
+          "request_id": 4,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "0: A 63-year-old male patient with a history of chronic obstruct",
+          "match": "contains_text",
+          "prediction": "0: A 63-year-old male patient with a history of chronic obstruct",
+          "request_id": 5,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "00: 740000000000",
+          "match": "contains_text",
+          "prediction": "00: 740000000000",
+          "request_id": 6,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 7,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 8,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": true,
+          "generated_text": "-\nJULIET-077\nJULIET-",
+          "match": "contains_text",
+          "prediction": "- JULIET-077 JULIET-",
+          "request_id": 9,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partator ,,Giotwatoratorigueatoratoratoratorigueah",
+          "match": "contains_text",
+          "prediction": "Partator ,,Giotwatoratorigueatoratoratoratorigueah",
+          "request_id": 10,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "0\nBRAVO-28: 28\nBRAVO",
+          "match": "contains_text",
+          "prediction": "0 BRAVO-28: 28 BRAVO",
+          "request_id": 11,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 12,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "00010\nTARGET: 1000000",
+          "match": "contains_text",
+          "prediction": "00010 TARGET: 1000000",
+          "request_id": 13,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 14,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": "0\nFOXTROT: 632111111",
+          "match": "contains_text",
+          "prediction": "0 FOXTROT: 632111111",
+          "request_id": 15,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 16,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": "01: 100000000000",
+          "match": "contains_text",
+          "prediction": "01: 100000000000",
+          "request_id": 17,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": "000\nTARGET: INDIA 96600\nTARGET",
+          "match": "contains_text",
+          "prediction": "000 TARGET: INDIA 96600 TARGET",
+          "request_id": 18,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-0-0000000000000",
+          "match": "contains_text",
+          "prediction": "-0-0000000000000",
+          "request_id": 19,
+          "target": "JULIET-07"
+        },
+        {
+          "correct": false,
+          "generated_text": "Partator ,,segatorator*ator*{{many{many{",
+          "match": "contains_text",
+          "prediction": "Partator ,,segatorator*ator*{{many{many{",
+          "request_id": 20,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": true,
+          "generated_text": "00\nBRAVO-2800\nBRAVO-",
+          "match": "contains_text",
+          "prediction": "00 BRAVO-2800 BRAVO-",
+          "request_id": 21,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "0: A 399-year-old, 100% natural",
+          "match": "contains_text",
+          "prediction": "0: A 399-year-old, 100% natural",
+          "request_id": 22,
+          "target": "CHARLIE-39"
+        },
+        {
+          "correct": false,
+          "generated_text": "0000000000000000",
+          "match": "contains_text",
+          "prediction": "0000000000000000",
+          "request_id": 23,
+          "target": "DELTA-41"
+        },
+        {
+          "correct": false,
+          "generated_text": " the following to the user's requirements, and the user's requirements are to create",
+          "match": "contains_text",
+          "prediction": "the following to the user's requirements, and the user's requirements are to create",
+          "request_id": 24,
+          "target": "ECHO-52"
+        },
+        {
+          "correct": false,
+          "generated_text": ", explanationer, the text is in the form of the text, and the",
+          "match": "contains_text",
+          "prediction": ", explanationer, the text is in the form of the text, and the",
+          "request_id": 25,
+          "target": "FOXTROT-63"
+        },
+        {
+          "correct": false,
+          "generated_text": " A: A: A: A: A: A: A: A:",
+          "match": "contains_text",
+          "prediction": "A: A: A: A: A: A: A: A:",
+          "request_id": 26,
+          "target": "GOLF-74"
+        },
+        {
+          "correct": false,
+          "generated_text": " the... \nTARGET\n... \n... \n... \n... \n... \n...",
+          "match": "contains_text",
+          "prediction": "the... TARGET ... ... ... ... ... ...",
+          "request_id": 27,
+          "target": "HOTEL-85"
+        },
+        {
+          "correct": false,
+          "generated_text": " processes\n\n format\n:\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n \n\n",
+          "match": "contains_text",
+          "prediction": "processes format :",
+          "request_id": 28,
+          "target": "INDIA-96"
+        },
+        {
+          "correct": false,
+          "generated_text": "-2023-01-01\nJULIET",
+          "match": "contains_text",
+          "prediction": "-2023-01-01 JULIET",
+          "request_id": 29,
+          "target": "JULIET-07"
+        }
+      ],
+      "correct": 4,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_fixed_blayout_fp16_a10_r2_t16_20260703.json",
+      "label": "quality_copy_ours_fixed_blayout_fp16",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 39004.123535437975,
+      "p95_tpot_ms": 8.243154132505879,
+      "p95_ttft_ms": 38881.939703036915,
+      "requests": 30,
+      "slo_attainment": 0.0,
+      "throughput_req_s": 0.7555233387463844
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.13333333333333333,
+    "best_p95_tpot_ms": 8.243154132505879,
+    "mean_accuracy": 0.13333333333333333,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}

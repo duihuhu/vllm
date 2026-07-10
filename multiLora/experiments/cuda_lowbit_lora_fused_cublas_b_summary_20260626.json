@@ -1,0 +1,77 @@
+{
+  "benchmark": "cuda_lowbit_lora_fused_cublas_b_summary",
+  "date": "2026-06-26",
+  "note": "fused_xA plus cuBLAS B projection is a practical complete LoRA residual CUDA baseline. It uses half tmp for cuBLAS B on Jetson CUDA 11.4.",
+  "rows": [
+    {
+      "batch": 1,
+      "cublas_speedup_vs_naive_b": 25.65032265498963,
+      "cublas_speedup_vs_numpy_worker": 14.719850483982484,
+      "cuda_cublas_full_residual_ms": 0.017356,
+      "cuda_decode_only_ms": 0.006987,
+      "cuda_fused_xa_ms": 0.012623,
+      "cuda_naive_full_residual_ms": 0.445187,
+      "dtype": "int8",
+      "numpy_worker_compute_ms": 0.255477725
+    },
+    {
+      "batch": 1,
+      "cublas_speedup_vs_naive_b": 25.086936936936933,
+      "cublas_speedup_vs_numpy_worker": 39.0081615990991,
+      "cuda_cublas_full_residual_ms": 0.01776,
+      "cuda_decode_only_ms": 0.006841,
+      "cuda_fused_xa_ms": 0.012989,
+      "cuda_naive_full_residual_ms": 0.445544,
+      "dtype": "int4",
+      "numpy_worker_compute_ms": 0.69278495
+    },
+    {
+      "batch": 4,
+      "cublas_speedup_vs_naive_b": 50.32603616855585,
+      "cublas_speedup_vs_numpy_worker": 39.30135055233481,
+      "cuda_cublas_full_residual_ms": 0.034671,
+      "cuda_decode_only_ms": 0.007989,
+      "cuda_fused_xa_ms": 0.027338,
+      "cuda_naive_full_residual_ms": 1.744854,
+      "dtype": "int8",
+      "numpy_worker_compute_ms": 1.362617125
+    },
+    {
+      "batch": 4,
+      "cublas_speedup_vs_naive_b": 47.983817347583596,
+      "cublas_speedup_vs_numpy_worker": 80.64261010522846,
+      "cuda_cublas_full_residual_ms": 0.036397,
+      "cuda_decode_only_ms": 0.00814,
+      "cuda_fused_xa_ms": 0.029007,
+      "cuda_naive_full_residual_ms": 1.746467,
+      "dtype": "int4",
+      "numpy_worker_compute_ms": 2.93514908
+    },
+    {
+      "batch": 8,
+      "cublas_speedup_vs_naive_b": 63.18515087107381,
+      "cublas_speedup_vs_numpy_worker": 58.52255754173706,
+      "cuda_cublas_full_residual_ms": 0.055047,
+      "cuda_decode_only_ms": 0.009878,
+      "cuda_fused_xa_ms": 0.047416,
+      "cuda_naive_full_residual_ms": 3.478153,
+      "dtype": "int8",
+      "numpy_worker_compute_ms": 3.221491225
+    },
+    {
+      "batch": 8,
+      "cublas_speedup_vs_naive_b": 59.68920286003326,
+      "cublas_speedup_vs_numpy_worker": 103.59166612369474,
+      "cuda_cublas_full_residual_ms": 0.058321,
+      "cuda_decode_only_ms": 0.01031,
+      "cuda_fused_xa_ms": 0.050498,
+      "cuda_naive_full_residual_ms": 3.481134,
+      "dtype": "int4",
+      "numpy_worker_compute_ms": 6.04156956
+    }
+  ],
+  "sources": {
+    "cuda_jsonl": "multiLora/experiments/cuda_lowbit_lora_fused_cublas_b_jetson_20260626.jsonl",
+    "localhost_suite": "multiLora/experiments/remote_lora_trace_replay_localhost_suite_20260626.json"
+  }
+}

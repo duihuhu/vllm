@@ -1,0 +1,516 @@
+[
+  {
+    "policy": "int8",
+    "summary": {
+      "correct": 18,
+      "precision_mix": {
+        "fp16": 0,
+        "int4": 0,
+        "int8": 252
+      },
+      "target_count": 23,
+      "target_hit_rate": 0.36,
+      "total": 50
+    }
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 2,
+    "output": "7",
+    "policy": "int8",
+    "prompt": "Janet has 3 bags with 4 apples in each bag. She gives 5 apples away. How many apples does she have left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "7",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "42",
+    "policy": "int8",
+    "prompt": "A shop sells 6 notebooks each day for 5 days. Then it sells 8 more notebooks. How many notebooks are sold in total?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "38",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "21",
+    "policy": "int8",
+    "prompt": "Tom buys 4 packs of pencils. Each pack has 6 pencils. He loses 3 pencils. How many pencils does he still have?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "21",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "24",
+    "policy": "int8",
+    "prompt": "Maria reads 12 pages on Monday and twice as many pages on Tuesday. How many pages does she read in all?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "36",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "21",
+    "policy": "int8",
+    "prompt": "There are 18 chairs in a room. Workers add 7 chairs and then remove 4 broken chairs. How many chairs are in the room now?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "21",
+    "target_count": 1
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "43",
+    "policy": "int8",
+    "prompt": "A farmer has 5 boxes of eggs. Each box has 12 eggs. He sells 17 eggs. How many eggs remain?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "43",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "35",
+    "policy": "int8",
+    "prompt": "Lily saves 9 dollars each week for 4 weeks. She spends 11 dollars. How much money does she have left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "25",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 11,
+    "output": "14+9-6 = 17",
+    "policy": "int8",
+    "prompt": "A bus has 14 passengers. At the next stop, 9 people get on and 6 people get off. How many passengers are on the bus?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "17",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "14",
+    "policy": "int8",
+    "prompt": "Ben has 20 marbles. He gives half of them to his sister and then finds 6 more. How many marbles does Ben have now?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "16",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "22",
+    "policy": "int8",
+    "prompt": "A baker makes 8 trays of cookies with 9 cookies on each tray. She packs 40 cookies into boxes. How many cookies are left unpacked?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "32",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "12",
+    "policy": "int8",
+    "prompt": "Nora has 7 red beads and 5 blue beads. She makes 3 identical bracelets using all the beads evenly. How many beads are on each bracelet?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "4",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "18",
+    "policy": "int8",
+    "prompt": "A class has 24 students. Three quarters of them bring lunch from home. How many students bring lunch from home?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "18",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "91",
+    "policy": "int8",
+    "prompt": "Sam runs 2 miles each morning for 6 days and 5 miles on Sunday. How many miles does he run in the week?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "17",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "47",
+    "policy": "int8",
+    "prompt": "A box holds 15 oranges. A store receives 4 boxes and sells 23 oranges. How many oranges are left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "37",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "26",
+    "policy": "int8",
+    "prompt": "Mia buys 3 books for 8 dollars each and one pen for 2 dollars. How much does she spend?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "26",
+    "target_count": 1
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 15,
+    "output": "36/6=<<36/6=6>>6",
+    "policy": "int8",
+    "prompt": "There are 45 stickers. Ava keeps 9 and shares the rest equally among 6 friends. How many stickers does each friend get?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "6",
+    "target_count": 6
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "62",
+    "policy": "int8",
+    "prompt": "A train has 9 cars with 32 seats in each car. If 250 seats are filled, how many seats are empty?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "38",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "23",
+    "policy": "int8",
+    "prompt": "Leo has 13 toy cars. He buys 4 more packs with 5 cars in each pack. How many toy cars does he have now?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "33",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "14",
+    "policy": "int8",
+    "prompt": "A recipe uses 2 cups of flour per cake. Emma bakes 7 cakes and has 3 cups left from a 20 cup bag. How many cups did she use?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "14",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "38",
+    "policy": "int8",
+    "prompt": "There are 5 rows of desks with 6 desks in each row. The teacher adds 4 desks. How many desks are there now?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "34",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "21",
+    "policy": "int8",
+    "prompt": "A dog shelter has 28 dogs. It receives 12 more and then 15 are adopted. How many dogs remain?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "25",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "16",
+    "policy": "int8",
+    "prompt": "Owen collects 11 shells on Monday, 14 on Tuesday, and 9 on Wednesday. He gives 8 away. How many shells remain?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "26",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "54",
+    "policy": "int8",
+    "prompt": "A movie ticket costs 9 dollars. Four friends buy tickets and share a 12 dollar popcorn. How much do they spend together?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "48",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "22",
+    "policy": "int8",
+    "prompt": "A garden has 6 tomato plants. Each plant grows 7 tomatoes. The family eats 16 tomatoes. How many tomatoes are left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "26",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "20",
+    "policy": "int8",
+    "prompt": "Priya has 50 stickers. She puts 8 stickers on each of 5 pages. How many stickers are not on pages?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "10",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "20",
+    "policy": "int8",
+    "prompt": "A jar has 36 candies. Max adds 14 candies and then divides all candies equally into 5 bags. How many candies are in each bag?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "10",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 4,
+    "output": "180",
+    "policy": "int8",
+    "prompt": "A school bus travels 18 miles to school and 18 miles back each day. How many miles does it travel in 5 days?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "180",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 4,
+    "output": "104",
+    "policy": "int8",
+    "prompt": "Grace has 6 quarters and 8 dimes. How many cents does she have?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "230",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "79",
+    "policy": "int8",
+    "prompt": "A library shelf has 72 books. A librarian removes 18 and adds 25 new books. How many books are on the shelf?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "79",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "27",
+    "policy": "int8",
+    "prompt": "A soccer team scores 3 goals in each of 4 games and 5 goals in the final game. How many goals do they score?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "17",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "18",
+    "policy": "int8",
+    "prompt": "Hannah bakes 48 muffins. She packs 6 muffins per box and gives away 3 boxes. How many muffins does she give away?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "18",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "48",
+    "policy": "int8",
+    "prompt": "A zoo has 12 parrots and twice as many flamingos. How many birds are there in total?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "36",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "38",
+    "policy": "int8",
+    "prompt": "Tyler earns 15 dollars for mowing a lawn. He mows 4 lawns and spends 22 dollars. How much money is left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "38",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "66",
+    "policy": "int8",
+    "prompt": "A teacher has 90 pencils. She gives 4 pencils to each of 18 students. How many pencils does she have left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "18",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 4,
+    "output": "103",
+    "policy": "int8",
+    "prompt": "A water tank holds 100 liters. It already has 35 liters. If 12 liters are added each hour for 4 hours, how many liters are in the tank?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "83",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "30",
+    "policy": "int8",
+    "prompt": "Eli reads 15 pages a day for 6 days. The book has 120 pages. How many pages are unread?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "30",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "42",
+    "policy": "int8",
+    "prompt": "A pizza shop makes 10 pizzas. Each pizza has 8 slices. Customers buy 57 slices. How many slices are left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "23",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "50",
+    "policy": "int8",
+    "prompt": "Ava has 3 boxes of markers with 10 markers each. She buys 2 more boxes with 12 markers each. How many markers does she have?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "54",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "46",
+    "policy": "int8",
+    "prompt": "A farm has 8 cows and 5 chickens. Counting legs, how many animal legs are there?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "42",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 5,
+    "output": "2850",
+    "policy": "int8",
+    "prompt": "A runner completes 400 meters in one lap. How many meters are in 7 laps and 150 extra meters?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "2950",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "76",
+    "policy": "int8",
+    "prompt": "A store has 63 balloons. It sells 27 and then buys 40 more. How many balloons does it have?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "76",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "93",
+    "policy": "int8",
+    "prompt": "Mason has 2 jars with 18 coins each and 1 jar with 25 coins. How many coins does he have?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "61",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "12",
+    "policy": "int8",
+    "prompt": "A camp has 96 campers. They sleep in cabins with 8 campers each. How many cabins are needed?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "12",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "30",
+    "policy": "int8",
+    "prompt": "Isla buys 5 packs of gum with 14 pieces each. She shares 28 pieces. How many pieces remain?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "42",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "50",
+    "policy": "int8",
+    "prompt": "A repair shop fixes 9 bikes per day for 6 days and 4 bikes on Sunday. How many bikes does it fix?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "58",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "60",
+    "policy": "int8",
+    "prompt": "Noah has 80 baseball cards. He trades away 25 percent of them. How many cards does he have left?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "60",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 3,
+    "output": "48",
+    "policy": "int8",
+    "prompt": "A bakery sells 13 cupcakes in the morning and 3 times as many in the afternoon. How many cupcakes are sold that day?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "52",
+    "target_count": 0
+  },
+  {
+    "contains_target": true,
+    "generated_tokens": 3,
+    "output": "50",
+    "policy": "int8",
+    "prompt": "A family buys 4 movie tickets for 11 dollars each and pays 6 dollars for parking. What is the total cost?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "50",
+    "target_count": 1
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 4,
+    "output": "120",
+    "policy": "int8",
+    "prompt": "A robot moves 5 steps forward, then 3 steps back. It repeats this pattern 9 times. How far forward is it from the start?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "18",
+    "target_count": 0
+  },
+  {
+    "contains_target": false,
+    "generated_tokens": 2,
+    "output": "8",
+    "policy": "int8",
+    "prompt": "A classroom has 4 tables. Each table seats 6 students. If 19 students sit down, how many seats are empty?",
+    "system": "You are a careful math assistant. Answer the word problem and end with the final number only.",
+    "target": "5",
+    "target_count": 0
+  }
+]

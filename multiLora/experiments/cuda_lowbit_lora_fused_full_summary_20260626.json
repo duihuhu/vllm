@@ -1,0 +1,89 @@
+{
+  "benchmark": "cuda_lowbit_lora_fused_full_summary",
+  "date": "2026-06-26",
+  "note": "fused_xa_plus_b uses a naive per-output B projection kernel. It validates full residual plumbing but is not an optimized replacement for cuBLAS/CUTLASS B projection.",
+  "rows": [
+    {
+      "batch": 1,
+      "cuda_decode_only_ms": 0.006814,
+      "cuda_decode_speedup_vs_numpy": 6.01364616965072,
+      "cuda_fused_xa_ms": 0.012613,
+      "cuda_fused_xa_plus_b_ms": 0.445453,
+      "dtype": "int8",
+      "full_cuda_vs_numpy_compute": 1.7436079799129258,
+      "numpy_worker_compute_ms": 0.255477725,
+      "numpy_worker_decode_ms": 0.040976985,
+      "numpy_worker_encode_ms": 0.141772635,
+      "numpy_worker_gemm_ms": 0.066973465
+    },
+    {
+      "batch": 1,
+      "cuda_decode_only_ms": 0.006877,
+      "cuda_decode_speedup_vs_numpy": 62.538492075032714,
+      "cuda_fused_xa_ms": 0.012842,
+      "cuda_fused_xa_plus_b_ms": 0.445916,
+      "dtype": "int4",
+      "full_cuda_vs_numpy_compute": 0.6436571695155907,
+      "numpy_worker_compute_ms": 0.69278495,
+      "numpy_worker_decode_ms": 0.43007721,
+      "numpy_worker_encode_ms": 0.190254845,
+      "numpy_worker_gemm_ms": 0.06639685
+    },
+    {
+      "batch": 4,
+      "cuda_decode_only_ms": 0.007967,
+      "cuda_decode_speedup_vs_numpy": 17.435815237856154,
+      "cuda_fused_xa_ms": 0.027255,
+      "cuda_fused_xa_plus_b_ms": 1.744866,
+      "dtype": "int8",
+      "full_cuda_vs_numpy_compute": 1.2805255181274784,
+      "numpy_worker_compute_ms": 1.362617125,
+      "numpy_worker_decode_ms": 0.13891114,
+      "numpy_worker_encode_ms": 0.517052685,
+      "numpy_worker_gemm_ms": 0.69807782
+    },
+    {
+      "batch": 4,
+      "cuda_decode_only_ms": 0.008002,
+      "cuda_decode_speedup_vs_numpy": 197.90391589602598,
+      "cuda_fused_xa_ms": 0.028822,
+      "cuda_fused_xa_plus_b_ms": 1.746606,
+      "dtype": "int4",
+      "full_cuda_vs_numpy_compute": 0.5950655153775017,
+      "numpy_worker_compute_ms": 2.93514908,
+      "numpy_worker_decode_ms": 1.583627135,
+      "numpy_worker_encode_ms": 0.643732635,
+      "numpy_worker_gemm_ms": 0.69926731
+    },
+    {
+      "batch": 8,
+      "cuda_decode_only_ms": 0.009986,
+      "cuda_decode_speedup_vs_numpy": 33.55973913478871,
+      "cuda_fused_xa_ms": 0.047621,
+      "cuda_fused_xa_plus_b_ms": 3.478051,
+      "dtype": "int8",
+      "full_cuda_vs_numpy_compute": 1.0796400663795072,
+      "numpy_worker_compute_ms": 3.221491225,
+      "numpy_worker_decode_ms": 0.335127555,
+      "numpy_worker_encode_ms": 1.108216495,
+      "numpy_worker_gemm_ms": 1.765800765
+    },
+    {
+      "batch": 8,
+      "cuda_decode_only_ms": 0.010382,
+      "cuda_decode_speedup_vs_numpy": 303.59768397225963,
+      "cuda_fused_xa_ms": 0.050638,
+      "cuda_fused_xa_plus_b_ms": 3.481067,
+      "dtype": "int4",
+      "full_cuda_vs_numpy_compute": 0.576185867832663,
+      "numpy_worker_compute_ms": 6.04156956,
+      "numpy_worker_decode_ms": 3.151951155,
+      "numpy_worker_encode_ms": 1.356895785,
+      "numpy_worker_gemm_ms": 1.520503595
+    }
+  ],
+  "sources": {
+    "cuda_jsonl": "multiLora/experiments/cuda_lowbit_lora_fused_full_jetson_20260626.jsonl",
+    "localhost_suite": "multiLora/experiments/remote_lora_trace_replay_localhost_suite_20260626.json"
+  }
+}

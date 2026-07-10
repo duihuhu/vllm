@@ -1,0 +1,105 @@
+{
+  "provider_rows": 32,
+  "request_count": 1,
+  "stage_count": 4,
+  "same_request_cross_stage_coalescing": {
+    "safe": false,
+    "reason": "Within one Qwen layer, the four LoRA residuals are consumed at four separate dependency boundaries. A single response for all four would either arrive too late for qkv/gate_up or would require predicting later activations."
+  },
+  "cross_request_same_stage_batching": {
+    "safe": true,
+    "reason": "Requests can share one provider operation only as a batch. The activation and residual tensors remain per request; no cross-request residual cache is allowed."
+  },
+  "scheduler_implication": "The next viable optimization is admission/scheduler batching of same-stage items across concurrent requests, plus overlap with cloud work. Single-request qkv/o/gate_up/down one-frame coalescing is not semantics-safe under exact request-scope quality.",
+  "requests": [
+    {
+      "request_ids": [
+        "cmpl-e2e_prebase_submit_stagebatch_bp_9220_req1-0-0-81f7aaba"
+      ],
+      "rows": 32,
+      "stages": [
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output",
+        "attention_input",
+        "attention_output",
+        "mlp_input",
+        "mlp_output"
+      ],
+      "unique_stage_count": 4,
+      "same_request_cross_stage_coalescing_safe": false,
+      "reason": "Qwen attention/MLP consumes each residual at a different dependency point; qkv/o/gate_up/down cannot be delayed and returned together without changing model semantics."
+    }
+  ],
+  "stages": [
+    {
+      "dependency_stage": "attention_input",
+      "rows": 8,
+      "unique_request_count": 1,
+      "layers": [
+        "model.layers.0.self_attn.qkv_proj"
+      ],
+      "cross_request_same_stage_batching_safe": true,
+      "reason": "Batching transport/compute across requests is safe if each residual is returned to its own request item and no activation residual is cached or reused across requests.",
+      "dependency_reason": "qkv residual must be applied before q/k/v split, q/k norm, rope, and attention."
+    },
+    {
+      "dependency_stage": "attention_output",
+      "rows": 8,
+      "unique_request_count": 1,
+      "layers": [
+        "model.layers.0.self_attn.o_proj"
+      ],
+      "cross_request_same_stage_batching_safe": true,
+      "reason": "Batching transport/compute across requests is safe if each residual is returned to its own request item and no activation residual is cached or reused across requests.",
+      "dependency_reason": "o_proj residual must be applied before the attention block returns to the decoder layer residual path."
+    },
+    {
+      "dependency_stage": "mlp_input",
+      "rows": 8,
+      "unique_request_count": 1,
+      "layers": [
+        "model.layers.0.mlp.gate_up_proj"
+      ],
+      "cross_request_same_stage_batching_safe": true,
+      "reason": "Batching transport/compute across requests is safe if each residual is returned to its own request item and no activation residual is cached or reused across requests.",
+      "dependency_reason": "gate_up residual must be applied before SiLU-and-multiply activation."
+    },
+    {
+      "dependency_stage": "mlp_output",
+      "rows": 8,
+      "unique_request_count": 1,
+      "layers": [
+        "model.layers.0.mlp.down_proj"
+      ],
+      "cross_request_same_stage_batching_safe": true,
+      "reason": "Batching transport/compute across requests is safe if each residual is returned to its own request item and no activation residual is cached or reused across requests.",
+      "dependency_reason": "down_proj residual must be applied before the MLP output returns."
+    }
+  ]
+}

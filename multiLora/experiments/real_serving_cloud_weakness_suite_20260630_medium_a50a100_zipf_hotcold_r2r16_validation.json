@@ -1,0 +1,16 @@
+{
+  "actual": {
+    "commands": 96,
+    "comparisons": 32,
+    "rows": 96
+  },
+  "dry_run": false,
+  "errors": [],
+  "expected": {
+    "commands": 96,
+    "modes": 3,
+    "scenarios": 32
+  },
+  "input": "multiLora/experiments/real_serving_cloud_weakness_suite_20260630_medium_a50a100_zipf_hotcold_r2r16.json",
+  "valid": true
+}

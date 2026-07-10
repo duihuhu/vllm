@@ -1,0 +1,191 @@
+{
+  "balanced_req_1": {
+    "active_layers": 8,
+    "block_layers": 12,
+    "chosen_placement": "quality_balanced_k8",
+    "layer_names": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.32.self_attn.q_proj",
+      "model.layers.33.self_attn.q_proj",
+      "model.layers.34.self_attn.q_proj",
+      "model.layers.35.self_attn.q_proj"
+    ],
+    "layers": [
+      0,
+      1,
+      2,
+      3,
+      32,
+      33,
+      34,
+      35
+    ],
+    "module_names": [
+      "q_proj"
+    ]
+  },
+  "benchmark": "edge_lora_runtime_metadata_materializer_verify",
+  "checks": {
+    "all_default_modules_present": true,
+    "balanced_layers_are_early_plus_late": true,
+    "block_layers_preserved": true,
+    "custom_module_list_used": true,
+    "inactive_layer_does_not_match": true,
+    "k_proj_target_matches": true,
+    "layer_names_cover_7_modules_x_8_layers": true,
+    "layers_are_last_k_for_partial": true,
+    "precision_preserved": true,
+    "provider_config_attached": true,
+    "q_proj_target_matches": true,
+    "routed_provider_layer_names_cover_runtime_modules": true,
+    "routed_provider_preserves_module_specific_rank": true,
+    "routed_providers_cover_each_layer_name": true
+  },
+  "date": "2026-06-28",
+  "limitations": [
+    "Verifies metadata expansion and target matching without importing torch.",
+    "It does not execute vLLM forward; Jetson execution is covered by metadata-driven smoke."
+  ],
+  "materialized_req_0": {
+    "active_layers": 8.0,
+    "adapter_id": 0,
+    "block_layers": 12.0,
+    "chosen_placement": "partial_k8",
+    "chosen_policy": "partial_int4_k8_b12",
+    "chosen_precision": "int4",
+    "edge_lora_provider": {
+      "block_size": 1,
+      "dtype": "fp16",
+      "host": "100.119.106.3",
+      "port": 9065,
+      "rank": 64,
+      "type": "jetson_cuda"
+    },
+    "layer_names": [
+      "model.layers.28.self_attn.q_proj",
+      "model.layers.28.self_attn.k_proj",
+      "model.layers.28.self_attn.v_proj",
+      "model.layers.28.self_attn.o_proj",
+      "model.layers.28.mlp.gate_proj",
+      "model.layers.28.mlp.up_proj",
+      "model.layers.28.mlp.down_proj",
+      "model.layers.29.self_attn.q_proj",
+      "model.layers.29.self_attn.k_proj",
+      "model.layers.29.self_attn.v_proj",
+      "model.layers.29.self_attn.o_proj",
+      "model.layers.29.mlp.gate_proj",
+      "model.layers.29.mlp.up_proj",
+      "model.layers.29.mlp.down_proj",
+      "model.layers.30.self_attn.q_proj",
+      "model.layers.30.self_attn.k_proj",
+      "model.layers.30.self_attn.v_proj",
+      "model.layers.30.self_attn.o_proj",
+      "model.layers.30.mlp.gate_proj",
+      "model.layers.30.mlp.up_proj",
+      "model.layers.30.mlp.down_proj",
+      "model.layers.31.self_attn.q_proj",
+      "model.layers.31.self_attn.k_proj",
+      "model.layers.31.self_attn.v_proj",
+      "model.layers.31.self_attn.o_proj",
+      "model.layers.31.mlp.gate_proj",
+      "model.layers.31.mlp.up_proj",
+      "model.layers.31.mlp.down_proj",
+      "model.layers.32.self_attn.q_proj",
+      "model.layers.32.self_attn.k_proj",
+      "model.layers.32.self_attn.v_proj",
+      "model.layers.32.self_attn.o_proj",
+      "model.layers.32.mlp.gate_proj",
+      "model.layers.32.mlp.up_proj",
+      "model.layers.32.mlp.down_proj",
+      "model.layers.33.self_attn.q_proj",
+      "model.layers.33.self_attn.k_proj",
+      "model.layers.33.self_attn.v_proj",
+      "model.layers.33.self_attn.o_proj",
+      "model.layers.33.mlp.gate_proj",
+      "model.layers.33.mlp.up_proj",
+      "model.layers.33.mlp.down_proj",
+      "model.layers.34.self_attn.q_proj",
+      "model.layers.34.self_attn.k_proj",
+      "model.layers.34.self_attn.v_proj",
+      "model.layers.34.self_attn.o_proj",
+      "model.layers.34.mlp.gate_proj",
+      "model.layers.34.mlp.up_proj",
+      "model.layers.34.mlp.down_proj",
+      "model.layers.35.self_attn.q_proj",
+      "model.layers.35.self_attn.k_proj",
+      "model.layers.35.self_attn.v_proj",
+      "model.layers.35.self_attn.o_proj",
+      "model.layers.35.mlp.gate_proj",
+      "model.layers.35.mlp.up_proj",
+      "model.layers.35.mlp.down_proj"
+    ],
+    "layers": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "module_names": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "remote_ms": 124.55,
+    "wire_bytes": 1663424.0
+  },
+  "routed_req_2": {
+    "chosen_placement": "explicit_layer0",
+    "edge_lora_providers": {
+      "model.layers.0.mlp.down_proj": {
+        "host": "100.119.106.3",
+        "port": 9183,
+        "rank": 8
+      },
+      "model.layers.0.mlp.gate_up_proj": {
+        "host": "100.119.106.3",
+        "port": 9182,
+        "rank": 16
+      },
+      "model.layers.0.self_attn.o_proj": {
+        "host": "100.119.106.3",
+        "port": 9181,
+        "rank": 8
+      },
+      "model.layers.0.self_attn.qkv_proj": {
+        "host": "100.119.106.3",
+        "port": 9180,
+        "rank": 24
+      }
+    },
+    "layer_ids": [
+      0
+    ],
+    "layer_names": [
+      "model.layers.0.self_attn.qkv_proj",
+      "model.layers.0.self_attn.o_proj",
+      "model.layers.0.mlp.gate_up_proj",
+      "model.layers.0.mlp.down_proj"
+    ],
+    "layers": [
+      0
+    ],
+    "module_names": [
+      "qkv_proj",
+      "o_proj",
+      "gate_up_proj",
+      "down_proj"
+    ]
+  },
+  "status": "pass"
+}

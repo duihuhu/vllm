@@ -1,0 +1,203 @@
+{
+  "date": "2026-06-29",
+  "experiment": "remote_lora_cuda_worker_multiaccept",
+  "code_change": "remote_lora_block_persistent_cuda_server.cu adds --max-connections; default remains 1, and 0 means serve connections indefinitely.",
+  "compiled_binary": "/mnt/ssd/vllm/multiLora/experiments/remote_lora_block_persistent_cuda_server_multiaccept",
+  "protocol_smoke": {
+    "source": "multiLora/experiments/remote_lora_multi_connection_smoke_jetson_20260629.json",
+    "connections": 2,
+    "requests_per_connection": 3,
+    "total_requests": 6,
+    "summary": {
+      "mean_roundtrip_ms": 76.73709066666666,
+      "p95_roundtrip_ms": 177.192841,
+      "mean_compute_ms": 0.749086,
+      "connections_seen": [
+        1,
+        2
+      ],
+      "wire_dtype_counts": {
+        "fp16": 2,
+        "int8": 2,
+        "int4": 2
+      },
+      "unique_backends": [
+        "cuda_fused_xa_cublas_b"
+      ]
+    }
+  },
+  "real_weight_vllm_second_run": {
+    "source": "multiLora/experiments/vllm_forward_scheduler_hook_layer0_full_modules_mixed_wire_torch_cuda_codec_multi_request_smoke_qwen3_0p6b_meow_multiaccept_second_20260629.json",
+    "trace_source": "multiLora/experiments/vllm_forward_scheduler_hook_layer0_full_modules_mixed_wire_torch_cuda_codec_multi_request_smoke_qwen3_0p6b_meow_multiaccept_second_20260629.provider_trace.jsonl",
+    "status": "pass",
+    "provider_meta_count": 20,
+    "provider_trace_rows": 20,
+    "calls_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": 5,
+      "model.layers.0.self_attn.o_proj": 5,
+      "model.layers.0.mlp.gate_up_proj": 5,
+      "model.layers.0.mlp.down_proj": 5
+    },
+    "wire_dtypes_seen_by_layer": {
+      "model.layers.0.self_attn.qkv_proj": [
+        "int8"
+      ],
+      "model.layers.0.self_attn.o_proj": [
+        "int4"
+      ],
+      "model.layers.0.mlp.gate_up_proj": [
+        "int8"
+      ],
+      "model.layers.0.mlp.down_proj": [
+        "fp16"
+      ]
+    },
+    "unique_backends": [
+      "cuda_real_weight_fused_xa_cublas_b"
+    ],
+    "validation_errors": []
+  },
+  "jetson_worker_logs": {
+    "qkv_proj": {
+      "path": "multiLora/experiments/jetson_9210_multiaccept_qkv_20260629.log",
+      "events": [
+        {
+          "event": "listening",
+          "backend": "cuda",
+          "port": 9210,
+          "real_weights": true
+        },
+        {
+          "event": "accepted",
+          "connection": 1
+        },
+        {
+          "event": "closed",
+          "connection": 1
+        },
+        {
+          "event": "accepted",
+          "connection": 2
+        },
+        {
+          "event": "closed",
+          "connection": 2
+        },
+        {
+          "event": "server_closed",
+          "connections": 2
+        }
+      ],
+      "accepted": 2,
+      "closed": 2,
+      "server_closed": true,
+      "real_weights": true
+    },
+    "o_proj": {
+      "path": "multiLora/experiments/jetson_9211_multiaccept_o_proj_20260629.log",
+      "events": [
+        {
+          "event": "listening",
+          "backend": "cuda",
+          "port": 9211,
+          "real_weights": true
+        },
+        {
+          "event": "accepted",
+          "connection": 1
+        },
+        {
+          "event": "closed",
+          "connection": 1
+        },
+        {
+          "event": "accepted",
+          "connection": 2
+        },
+        {
+          "event": "closed",
+          "connection": 2
+        },
+        {
+          "event": "server_closed",
+          "connections": 2
+        }
+      ],
+      "accepted": 2,
+      "closed": 2,
+      "server_closed": true,
+      "real_weights": true
+    },
+    "gate_up_proj": {
+      "path": "multiLora/experiments/jetson_9212_multiaccept_gate_up_20260629.log",
+      "events": [
+        {
+          "event": "listening",
+          "backend": "cuda",
+          "port": 9212,
+          "real_weights": true
+        },
+        {
+          "event": "accepted",
+          "connection": 1
+        },
+        {
+          "event": "closed",
+          "connection": 1
+        },
+        {
+          "event": "accepted",
+          "connection": 2
+        },
+        {
+          "event": "closed",
+          "connection": 2
+        },
+        {
+          "event": "server_closed",
+          "connections": 2
+        }
+      ],
+      "accepted": 2,
+      "closed": 2,
+      "server_closed": true,
+      "real_weights": true
+    },
+    "down_proj": {
+      "path": "multiLora/experiments/jetson_9213_multiaccept_down_proj_20260629.log",
+      "events": [
+        {
+          "event": "listening",
+          "backend": "cuda",
+          "port": 9213,
+          "real_weights": true
+        },
+        {
+          "event": "accepted",
+          "connection": 1
+        },
+        {
+          "event": "closed",
+          "connection": 1
+        },
+        {
+          "event": "accepted",
+          "connection": 2
+        },
+        {
+          "event": "closed",
+          "connection": 2
+        },
+        {
+          "event": "server_closed",
+          "connections": 2
+        }
+      ],
+      "accepted": 2,
+      "closed": 2,
+      "server_closed": true,
+      "real_weights": true
+    }
+  },
+  "claim_boundary": "This proves the CUDA worker no longer needs to be restarted after each client connection and that real-weight vLLM residual smoke can pass on a second connection. It is a necessary step toward request-rate serving, but not yet the full 10/50/100-adapter hybrid serving benchmark."
+}

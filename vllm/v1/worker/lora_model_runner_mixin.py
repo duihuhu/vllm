@@ -5,7 +5,7 @@ Define LoRA functionality mixin for model runners.
 """
 
 from contextlib import contextmanager
-from typing import TypeAlias
+from typing import Any, TypeAlias
 
 import numpy as np
 import torch
@@ -51,8 +51,14 @@ class LoRAModelRunnerMixin:
         token_lora_mapping: tuple[int, ...],
         lora_requests: set[LoRARequest],
         mapping_type: LoRAMappingType = LoRAMappingType.LANGUAGE,
+        edge_lora_execution_metadata: dict[str, dict[str, Any]] | None = None,
+        edge_lora_token_adapter_identities: tuple[str | None, ...] | None = None,
     ) -> None:
         self._ensure_lora_enabled()
+        edge_lora_lora_id_to_adapter_identity = {
+            request.lora_int_id: request.lora_name
+            for request in lora_requests
+        }
 
         # Set is_prefill to True, so we always use the SGMV kernels on
         # non-cuda platforms.
@@ -63,6 +69,11 @@ class LoRAModelRunnerMixin:
             prompt_lora_mapping,
             is_prefill=True,
             type=mapping_type,
+            edge_lora_execution_metadata=edge_lora_execution_metadata,
+            edge_lora_lora_id_to_adapter_identity=(
+                edge_lora_lora_id_to_adapter_identity),
+            edge_lora_token_adapter_identities=(
+                edge_lora_token_adapter_identities),
         )
         self.lora_manager.set_active_adapters(lora_requests, lora_mapping)
 
@@ -86,8 +97,17 @@ class LoRAModelRunnerMixin:
         prompt_lora_mapping, token_lora_mapping, lora_requests = (
             input_batch.make_lora_inputs(num_scheduled_tokens, num_sampled_tokens)
         )
+        edge_lora_token_adapter_identities = (
+            input_batch.make_edge_lora_token_adapter_identities(
+                num_scheduled_tokens)
+            if input_batch.edge_lora_execution_metadata else None)
         return self._set_active_loras(
-            prompt_lora_mapping, token_lora_mapping, lora_requests, mapping_type
+            prompt_lora_mapping,
+            token_lora_mapping,
+            lora_requests,
+            mapping_type,
+            input_batch.edge_lora_execution_metadata or None,
+            edge_lora_token_adapter_identities,
         )
 
     @contextmanager

@@ -1,0 +1,203 @@
+{
+  "host": "100.119.106.3",
+  "manifest": "multiLora/experiments/qwen3_meow_layer0_fused_qkv_manifest_20260628.json",
+  "port": 9210,
+  "rank": 24,
+  "results": [
+    {
+      "diff": {
+        "abs_diff_max": 0.002391338348388672,
+        "abs_diff_mean": 0.0004406881344038993,
+        "cosine": 0.009710809215903282,
+        "expected_abs_max": 0.0017690658569335938,
+        "expected_abs_mean": 0.00031183724058791995,
+        "observed_abs_max": 0.0018854141235351562,
+        "observed_abs_mean": 0.000308385060634464,
+        "relative_abs_diff_mean": 4.979198455810547
+      },
+      "expected_fraction_gt_1p27": 0.0,
+      "expected_fraction_lt_neg_1p27": 0.0,
+      "input_scale": 0.1,
+      "output_dtype": "torch.float16",
+      "provider_meta": {
+        "activation_payload_bytes": 16384,
+        "b_ms": 0.108738,
+        "backend": "cuda_real_weight_fused_xa_cublas_b",
+        "d2h_ms": null,
+        "delta_bytes": 65536,
+        "fused_xa_ms": 0.066721,
+        "provider_roundtrip_ms": 226.0253579588607,
+        "request_dtype_id": 0,
+        "request_payload_bytes": 16432,
+        "request_wire_dtype": "fp16",
+        "response_payload_bytes": 65760
+      },
+      "rows": 8,
+      "seed": 20260703,
+      "wire_dtype": "fp16"
+    },
+    {
+      "diff": {
+        "abs_diff_max": 0.0017690658569335938,
+        "abs_diff_mean": 0.00031183724058791995,
+        "cosine": 0.0,
+        "expected_abs_max": 0.0017690658569335938,
+        "expected_abs_mean": 0.00031183724058791995,
+        "observed_abs_max": 0.0,
+        "observed_abs_mean": 0.0,
+        "relative_abs_diff_mean": 0.9991399049758911
+      },
+      "expected_fraction_gt_1p27": 0.0,
+      "expected_fraction_lt_neg_1p27": 0.0,
+      "input_scale": 0.1,
+      "output_dtype": "torch.float16",
+      "provider_meta": {
+        "activation_payload_bytes": 8196,
+        "b_ms": 0.068577,
+        "backend": "cuda_real_weight_fused_xa_cublas_b",
+        "d2h_ms": null,
+        "delta_bytes": 32772,
+        "fused_xa_ms": 0.045025,
+        "provider_roundtrip_ms": 57.389674009755254,
+        "request_dtype_id": 1,
+        "request_payload_bytes": 8244,
+        "request_wire_dtype": "int8",
+        "response_payload_bytes": 32996
+      },
+      "rows": 8,
+      "seed": 20260703,
+      "wire_dtype": "int8"
+    },
+    {
+      "diff": {
+        "abs_diff_max": 0.02391815185546875,
+        "abs_diff_mean": 0.004406755790114403,
+        "cosine": 0.009710499085485935,
+        "expected_abs_max": 0.0176849365234375,
+        "expected_abs_mean": 0.0031182500533759594,
+        "observed_abs_max": 0.01885986328125,
+        "observed_abs_mean": 0.0030837925150990486,
+        "relative_abs_diff_mean": 6.546602249145508
+      },
+      "expected_fraction_gt_1p27": 0.0,
+      "expected_fraction_lt_neg_1p27": 0.0,
+      "input_scale": 1.0,
+      "output_dtype": "torch.float16",
+      "provider_meta": {
+        "activation_payload_bytes": 16384,
+        "b_ms": 0.059104,
+        "backend": "cuda_real_weight_fused_xa_cublas_b",
+        "d2h_ms": null,
+        "delta_bytes": 65536,
+        "fused_xa_ms": 0.036449,
+        "provider_roundtrip_ms": 57.74067097809166,
+        "request_dtype_id": 0,
+        "request_payload_bytes": 16432,
+        "request_wire_dtype": "fp16",
+        "response_payload_bytes": 65760
+      },
+      "rows": 8,
+      "seed": 20260703,
+      "wire_dtype": "fp16"
+    },
+    {
+      "diff": {
+        "abs_diff_max": 0.02799224853515625,
+        "abs_diff_mean": 0.0044402312487363815,
+        "cosine": 0.0065524582751095295,
+        "expected_abs_max": 0.0176849365234375,
+        "expected_abs_mean": 0.0031182500533759594,
+        "observed_abs_max": 0.0200042724609375,
+        "observed_abs_mean": 0.001952626509591937,
+        "relative_abs_diff_mean": 4.93165397644043
+      },
+      "expected_fraction_gt_1p27": 0.0,
+      "expected_fraction_lt_neg_1p27": 0.0,
+      "input_scale": 1.0,
+      "output_dtype": "torch.float16",
+      "provider_meta": {
+        "activation_payload_bytes": 8196,
+        "b_ms": 0.058017,
+        "backend": "cuda_real_weight_fused_xa_cublas_b",
+        "d2h_ms": null,
+        "delta_bytes": 32772,
+        "fused_xa_ms": 0.026721,
+        "provider_roundtrip_ms": 518.2107409927994,
+        "request_dtype_id": 1,
+        "request_payload_bytes": 8244,
+        "request_wire_dtype": "int8",
+        "response_payload_bytes": 32996
+      },
+      "rows": 8,
+      "seed": 20260703,
+      "wire_dtype": "int8"
+    },
+    {
+      "diff": {
+        "abs_diff_max": 0.071746826171875,
+        "abs_diff_mean": 0.013220397755503654,
+        "cosine": 0.00970847625285387,
+        "expected_abs_max": 0.05303955078125,
+        "expected_abs_mean": 0.009354889392852783,
+        "observed_abs_max": 0.056549072265625,
+        "observed_abs_mean": 0.009251554496586323,
+        "relative_abs_diff_mean": 7.109621047973633
+      },
+      "expected_fraction_gt_1p27": 0.0,
+      "expected_fraction_lt_neg_1p27": 0.0,
+      "input_scale": 3.0,
+      "output_dtype": "torch.float16",
+      "provider_meta": {
+        "activation_payload_bytes": 16384,
+        "b_ms": 0.068257,
+        "backend": "cuda_real_weight_fused_xa_cublas_b",
+        "d2h_ms": null,
+        "delta_bytes": 65536,
+        "fused_xa_ms": 0.035552,
+        "provider_roundtrip_ms": 477.6701369555667,
+        "request_dtype_id": 0,
+        "request_payload_bytes": 16432,
+        "request_wire_dtype": "fp16",
+        "response_payload_bytes": 65760
+      },
+      "rows": 8,
+      "seed": 20260703,
+      "wire_dtype": "fp16"
+    },
+    {
+      "diff": {
+        "abs_diff_max": 0.073944091796875,
+        "abs_diff_mean": 0.013453515246510506,
+        "cosine": 0.008639054372906685,
+        "expected_abs_max": 0.05303955078125,
+        "expected_abs_mean": 0.009354889392852783,
+        "observed_abs_max": 0.05999755859375,
+        "observed_abs_mean": 0.00897170975804329,
+        "relative_abs_diff_mean": 6.9308905601501465
+      },
+      "expected_fraction_gt_1p27": 0.0,
+      "expected_fraction_lt_neg_1p27": 0.0,
+      "input_scale": 3.0,
+      "output_dtype": "torch.float16",
+      "provider_meta": {
+        "activation_payload_bytes": 8196,
+        "b_ms": 0.072993,
+        "backend": "cuda_real_weight_fused_xa_cublas_b",
+        "d2h_ms": null,
+        "delta_bytes": 32772,
+        "fused_xa_ms": 0.032065,
+        "provider_roundtrip_ms": 521.7157250153832,
+        "request_dtype_id": 1,
+        "request_payload_bytes": 8244,
+        "request_wire_dtype": "int8",
+        "response_payload_bytes": 32996
+      },
+      "rows": 8,
+      "seed": 20260703,
+      "wire_dtype": "int8"
+    }
+  ],
+  "scaling": 2.0,
+  "status": "pass",
+  "weight_dir": "multiLora/experiments/real_lora_weight_exports/qwen3_meow_layer0_runtime"
+}

@@ -1,0 +1,47 @@
+{
+  "prompts": "multiLora/experiments/gsm8k_math_prompts_50.jsonl",
+  "summaries": [
+    {
+      "correct": 16,
+      "strategy": "none",
+      "target_count": 19,
+      "target_hit_rate": 0.32,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "strategy": "full",
+      "target_count": 18,
+      "target_hit_rate": 0.36,
+      "total": 50
+    },
+    {
+      "correct": 17,
+      "strategy": "early",
+      "target_count": 20,
+      "target_hit_rate": 0.34,
+      "total": 50
+    },
+    {
+      "correct": 15,
+      "strategy": "middle",
+      "target_count": 18,
+      "target_hit_rate": 0.3,
+      "total": 50
+    },
+    {
+      "correct": 17,
+      "strategy": "late",
+      "target_count": 20,
+      "target_hit_rate": 0.34,
+      "total": 50
+    },
+    {
+      "correct": 18,
+      "strategy": "random",
+      "target_count": 22,
+      "target_hit_rate": 0.36,
+      "total": 50
+    }
+  ]
+}

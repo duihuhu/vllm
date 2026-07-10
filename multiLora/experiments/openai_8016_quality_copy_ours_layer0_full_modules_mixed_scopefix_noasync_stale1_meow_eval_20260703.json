@@ -1,0 +1,52 @@
+{
+  "prompts": "multiLora/experiments/copy_exact_prompts_20260630.jsonl",
+  "runs": [
+    {
+      "accuracy": 0.0,
+      "checks": [
+        {
+          "correct": false,
+          "generated_text": "ертosemiteeer placeholder approximately practicemith approximately approximatelyhardt arrayWithmitmit_inline frei approximately",
+          "match": "contains_text",
+          "prediction": "ертosemiteeer placeholder approximately practicemith approximately approximatelyhardt arrayWithmitmit_inline frei approximately",
+          "request_id": 0,
+          "target": "ALPHA-17"
+        },
+        {
+          "correct": false,
+          "generated_text": ".Undefinedcanoarakdale fully собой fully (dale ****plate炬 (bia kle",
+          "match": "contains_text",
+          "prediction": ".Undefinedcanoarakdale fully собой fully (dale ****plate炬 (bia kle",
+          "request_id": 1,
+          "target": "BRAVO-28"
+        },
+        {
+          "correct": false,
+          "generated_text": "ревреврев泊рев泊рев impunityauer impunity impunity炮炮炮炮雳",
+          "match": "contains_text",
+          "prediction": "ревреврев泊рев泊рев impunityauer impunity impunity炮炮炮炮雳",
+          "request_id": 2,
+          "target": "CHARLIE-39"
+        }
+      ],
+      "correct": 0,
+      "edge_tpot_remote_every_n_tokens": 1,
+      "input": "multiLora/experiments/openai_8016_quality_copy_ours_layer0_full_modules_mixed_scopefix_noasync_stale1_meow_req3_20260703.json",
+      "label": "quality_copy_ours_layer0_full_modules_mixed_scopefix_noasync_stale1_meow",
+      "mode": "ours_edge_owned",
+      "p95_e2e_ms": 9768.004114221549,
+      "p95_tpot_ms": 4.353838900181775,
+      "p95_ttft_ms": 9702.745826321188,
+      "requests": 3,
+      "slo_attainment": 0.0,
+      "throughput_req_s": 0.30362588107957417
+    }
+  ],
+  "summary": {
+    "baseline_accuracy": 0.0,
+    "best_p95_tpot_ms": 4.353838900181775,
+    "mean_accuracy": 0.0,
+    "min_accuracy_delta_vs_first": 0.0,
+    "runs": 1
+  }
+}
