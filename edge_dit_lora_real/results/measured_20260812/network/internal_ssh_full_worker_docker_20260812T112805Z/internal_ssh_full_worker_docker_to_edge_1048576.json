@@ -1,0 +1,84 @@
+{
+  "measurement_kind": "measured_real_edge_worker_transport",
+  "run_id": "internal_ssh_full_worker_docker_20260812T112805Z",
+  "transport_label": "internal_ssh_full_worker_docker_to_edge_1048576",
+  "endpoint": {
+    "host": "172.17.0.1",
+    "port": 19262
+  },
+  "payload_bytes": 1048576,
+  "warmup_runs": [
+    {
+      "success": true,
+      "connect_ms": 0.216181,
+      "header_send_ms": 0.03225,
+      "payload_send_ms": 5.229236,
+      "response_receive_ms": 108.19026,
+      "elapsed_ms": 113.782361,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 1048576,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 1604.17468249664
+    }
+  ],
+  "measured_runs": [
+    {
+      "success": true,
+      "connect_ms": 0.254802,
+      "header_send_ms": 0.068015,
+      "payload_send_ms": 44.869406,
+      "response_receive_ms": 87.544859,
+      "elapsed_ms": 132.828685,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 1048576,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 186.95607425692242
+    },
+    {
+      "success": true,
+      "connect_ms": 0.19082,
+      "header_send_ms": 0.030117,
+      "payload_send_ms": 3.125969,
+      "response_receive_ms": 81.483475,
+      "elapsed_ms": 85.098039,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 1048576,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 2683.5224533576625
+    },
+    {
+      "success": true,
+      "connect_ms": 0.205787,
+      "header_send_ms": 0.028976,
+      "payload_send_ms": 44.57001,
+      "response_receive_ms": 76.900898,
+      "elapsed_ms": 121.840889,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 1048576,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 188.21193892485104
+    }
+  ],
+  "success_count": 3,
+  "measured_run_count": 3,
+  "mean_elapsed_ms": 113.255871,
+  "p95_elapsed_ms": 131.7299054,
+  "mean_payload_send_ms": 30.85512833333333,
+  "mean_payload_goodput_mbps": 1019.5634888464787
+}
