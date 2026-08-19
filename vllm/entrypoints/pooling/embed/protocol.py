@@ -13,7 +13,7 @@ from collections.abc import Sequence
 from typing import Annotated, Any, Literal, TypeAlias
 
 import pybase64 as base64
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, Field, model_validator
 
 from vllm import PoolingParams
 from vllm.entrypoints.chat_utils import ChatCompletionMessageParam
@@ -27,6 +27,7 @@ from ..base.protocol import (
     EmbeddingTokenizeParamsMixin,
     EmbedRequestMixin,
     PoolingBasicRequestMixin,
+    reject_removed_pooling_parameters,
 )
 
 
@@ -92,9 +93,9 @@ class EmbeddingBatchChatRequest(
     ``messages`` instead of introducing a separate batch-specific field.
     """
 
-    messages: list[Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]] = (
-        Field(..., min_length=1)
-    )
+    messages: Sequence[
+        Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]
+    ] = Field(..., min_length=1)
 
     def to_pooling_params(self):
         return PoolingParams(
@@ -132,9 +133,9 @@ class EmbeddingChatInputRequest(
 class EmbeddingBatchChatInputRequest(EmbeddingBatchChatRequest):
     """OpenAI embeddings request with batched chat conversations in ``input``."""
 
-    input: list[Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]] = (
-        Field(..., min_length=1)
-    )
+    input: Sequence[
+        Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]
+    ] = Field(..., min_length=1)
 
     @model_validator(mode="before")
     @classmethod
@@ -154,13 +155,14 @@ class EmbeddingBatchChatInputRequest(EmbeddingBatchChatRequest):
         return normalized
 
 
-EmbeddingRequest: TypeAlias = (
+EmbeddingRequest: TypeAlias = Annotated[
     EmbeddingCompletionRequest
     | EmbeddingChatRequest
     | EmbeddingBatchChatRequest
     | EmbeddingChatInputRequest
-    | EmbeddingBatchChatInputRequest
-)
+    | EmbeddingBatchChatInputRequest,
+    BeforeValidator(reject_removed_pooling_parameters),
+]
 
 
 # ---------------------------------------------------------------------------
@@ -207,6 +209,17 @@ class CohereEmbedContent(BaseModel):
     text: str | None = None
     image_url: dict[str, str] | None = None
 
+    @model_validator(mode="after")
+    def validate_content_payload(self):
+        if self.type == "text":
+            if self.text is None:
+                raise ValueError("CohereEmbedContent with type='text' requires text")
+        elif not self.image_url or not self.image_url.get("url"):
+            raise ValueError(
+                "CohereEmbedContent with type='image_url' requires image_url.url"
+            )
+        return self
+
 
 class CohereEmbedInput(BaseModel):
     content: list[CohereEmbedContent]
@@ -223,6 +236,17 @@ class CohereEmbedRequest(BaseModel):
     truncate: CohereTruncate = "END"
     max_tokens: int | None = None
     priority: int = 0
+
+    @model_validator(mode="after")
+    def validate_input_fields(self):
+        input_fields = (self.texts, self.images, self.inputs)
+        provided_fields = [field for field in input_fields if field is not None]
+        if len(provided_fields) != 1 or not provided_fields[0]:
+            raise ValueError(
+                "Exactly one of texts, images, or inputs must be provided, "
+                "and it must be non-empty"
+            )
+        return self
 
 
 # ---------------------------------------------------------------------------
