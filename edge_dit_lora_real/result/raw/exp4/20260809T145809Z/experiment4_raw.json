@@ -1,0 +1,117 @@
+{
+  "run_id": "20260809T145809Z",
+  "trace": {
+    "source_run_id": "20260809T141917Z",
+    "working_set_size": 8,
+    "zipf_alpha": 1.2,
+    "request_count": 10,
+    "note": "Representative 10-request replay slice anchored to Experiment 1 workload family. Pure Edge is intentionally skipped because the edge host does not place the base model. Cloud-Edge transport has been validated against a real Jetson worker."
+  },
+  "inputs": {
+    "cloud_gpu_price_per_hour": 2.5,
+    "edge_electricity_price_per_kwh": 0.1,
+    "cloud_power_w": 575.0,
+    "edge_power_w": 60.0
+  },
+  "modes": {
+    "pure_cloud": {
+      "status": "measured_cloud",
+      "cloud_gpu_hours": 0.00756847472046502,
+      "edge_gpu_hours": 0.0,
+      "cloud_energy_kwh": 0.004351872964267386,
+      "edge_energy_kwh": 0.0,
+      "cost_usd": 0.01892118680116255,
+      "requests_per_cloud_gpu_hour": 1321.270185782636,
+      "request_runtime_ms": 2724.650899367407,
+      "request_runtime_source": "experiment2_summary.no_lora.total_jct.mean_ms"
+    },
+    "cloud_edge": {
+      "status": "lower_bound_from_real_transport",
+      "cloud_gpu_hours": 4052.451111369222,
+      "edge_gpu_hours": 0.0009938214884863958,
+      "cloud_energy_kwh": 2330.159389037303,
+      "edge_energy_kwh": 5.962928930918375e-05,
+      "network_bytes_per_request": 146085396480,
+      "estimated_total_jct_ms_per_request": 1458882400.0929198,
+      "runtime_estimate_is_lower_bound": true,
+      "runtime_estimate_source": {
+        "cloud_request_runtime_ms_source": "experiment4_transport_summary.derived.per_request_dedup_lower_bound_ms_1024",
+        "exp3_resolution": [
+          1024,
+          1024
+        ],
+        "scenario": {
+          "bandwidth_gbps": 100.0,
+          "rtt_ms": 20.0,
+          "serialization_ms": 481975.59963399544,
+          "dedup_transfer_ms": 17806.8317184,
+          "dedup_total_jct_ms": 500140.20708825055
+        }
+      },
+      "transport_validation": {
+        "validated": true,
+        "checks": [
+          {
+            "adapter_id": "zimage_distill_patch",
+            "event": "transport_ok",
+            "module": "layers.0.attention.to_q",
+            "ok": true,
+            "request_bytes": 983040
+          },
+          {
+            "adapter_id": "zimage_distill_patch",
+            "event": "transport_ok",
+            "module": "layers.0.attention.to_q",
+            "ok": true,
+            "request_bytes": 122880
+          },
+          {
+            "ts_utc": "2026-08-09T14:28:38.906134+00:00",
+            "host": "100.119.106.3",
+            "port": 9260,
+            "rows": 2048,
+            "in_features": 3840,
+            "precision": "fp16",
+            "header_payload_bytes": 182,
+            "activation_payload_bytes": 15728640,
+            "connect_ms": 63.67494608275592,
+            "header_send_ms": 0.07230695337057114,
+            "activation_send_ms": 152421.801781049,
+            "recv_ms": 4588.577650021762,
+            "total_ms": 157074.1266841069,
+            "reply": {
+              "ok": true,
+              "event": "transport_ok",
+              "request_bytes": 15728640,
+              "adapter_id": "zimage_distill_patch",
+              "module": "layers.0.attention.to_q"
+            }
+          }
+        ]
+      },
+      "cost_usd": 10131.127784385984,
+      "requests_per_cloud_gpu_hour": 0.002467642354017505
+    },
+    "pure_edge": {
+      "status": "skipped_by_design",
+      "reason": "Edge-only execution is intentionally excluded from this experiment because the edge host does not place the base model; only the LoRA residual worker is deployed on Jetson.",
+      "cloud_gpu_hours": null,
+      "edge_gpu_hours": null,
+      "cloud_energy_kwh": null,
+      "edge_energy_kwh": null,
+      "cost_usd": null,
+      "requests_per_cloud_gpu_hour": null
+    }
+  },
+  "comparisons": {
+    "cloud_edge_vs_pure_cloud": {
+      "delta_cloud_gpu_hours": 4052.4435428945017,
+      "delta_edge_gpu_hours": 0.0009938214884863958,
+      "delta_cloud_energy_kwh": 2330.1550371643384,
+      "delta_edge_energy_kwh": 5.962928930918375e-05,
+      "delta_cost_usd": 10131.108863199182,
+      "delta_requests_per_cloud_gpu_hour": -1321.2677181402819,
+      "delta_request_runtime_ms": 1458879675.4420204
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "config": {
+    "model": {
+      "name": "Tongyi-MAI/Z-Image-Turbo",
+      "parameters": 6000000000,
+      "dtype_bytes": 2,
+      "steps": 9,
+      "guidance_scale": 0.0,
+      "default_resolution": 1024
+    },
+    "hardware": {
+      "cloud_gpu_count": 4,
+      "cloud_gpu_memory_gib": 32,
+      "cloud_gpu_power_w": 575,
+      "edge_memory_gib": 64,
+      "edge_power_w": 60,
+      "safety_margin_fraction": 0.1,
+      "edge_system_reserve_gib": 8,
+      "edge_page_cache_reserve_gib": 6.4
+    },
+    "network": {
+      "planned_effective_gbps": 9.0,
+      "planned_rtt_ms": 1.0,
+      "measured_host_edge_goodput_mbps": 0.8445363501476294,
+      "measured_container_edge_goodput_mbps": 0.8919673546559086
+    },
+    "cost": {
+      "cloud_yuan_per_gpu_hour": 8.0,
+      "edge_yuan_per_device_hour": 0.5,
+      "electricity_yuan_per_kwh": 0.8,
+      "cloud_pue": 1.2
+    },
+    "workload": {
+      "duration_s": 600,
+      "request_count": 10,
+      "arrival_rate": 0.5,
+      "zipf_alpha": 1.1,
+      "cache_catalog_sizes": [
+        30,
+        100,
+        300,
+        1000
+      ],
+      "edge_full_request_s_sensitivity": [
+        30,
+        60,
+        120,
+        240
+      ],
+      "selected_edge_full_request_s": 60
+    },
+    "assumptions": {
+      "edge_lora_runtime_gib": 2,
+      "edge_full_model_plus_activation_gib": 20,
+      "remote_metadata_mib": 4,
+      "remote_scheduler_state_mib": 16,
+      "whole_request_input_bytes": 4096,
+      "whole_request_output_bytes": 3145728
+    }
+  },
+  "base_runtime_bytes": {
+    "value": 20702140416,
+    "unit": "byte",
+    "source": "measured",
+    "formula": "measured or 16 GiB fallback",
+    "inputs": {}
+  },
+  "request_peak_increment_bytes": {
+    "value": 2563962880,
+    "unit": "byte",
+    "source": "measured",
+    "formula": "1024 peak increment",
+    "inputs": {}
+  },
+  "warnings": [
+    "Only two unique local real LoRAs exist; larger catalogs are size simulations.",
+    "Jetson full-model execution and synchronized power sampling are blocked."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "experiment": "Exp1 multi-GPU formal 30-request burst x batch sweep",
+  "matrix_id": "exp1_retry_dp4___STAMP__",
+  "execution_location": "cloud_docker",
+  "arrival": "barrier burst; one omni.generate call submits all requests",
+  "topology": {
+    "name": "DP4",
+    "num_replicas": 4,
+    "tensor_parallel_size": 1,
+    "data_parallel_size": 1,
+    "devices": "0,1,2,3"
+  },
+  "resident_counts": [
+    0
+  ],
+  "batch_sizes": [
+    4
+  ],
+  "client_concurrency": 30,
+  "gpu_lora_slots_limit_per_replica": 6,
+  "warmup_runs": 0,
+  "measured_runs": 1,
+  "cells": [
+    {
+      "resident_lora_count": 0,
+      "configured_max_batch_size_per_replica": 4,
+      "run_id": "exp1_retry_dp4___STAMP___n0_b4",
+      "command": [
+        "/root/miniconda3/envs/vllm-env/bin/python",
+        "scripts/run_real_batch_gate.py",
+        "--mode",
+        "all_cloud",
+        "--batch-size",
+        "4",
+        "--configured-max-batch-size",
+        "4",
+        "--client-concurrency",
+        "30",
+        "--num-replicas",
+        "4",
+        "--tensor-parallel-size",
+        "1",
+        "--data-parallel-size",
+        "1",
+        "--devices",
+        "0,1,2,3",
+        "--topology-name",
+        "DP4",
+        "--resident-lora-count",
+        "0",
+        "--resident-gpu-lora-count",
+        "0",
+        "--warmup-runs",
+        "0",
+        "--measured-runs",
+        "1",
+        "--lora-wave-count",
+        "1",
+        "--run-id",
+        "exp1_retry_dp4___STAMP___n0_b4"
+      ],
+      "return_code": 0,
+      "result_path": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_retry_dp4___STAMP___n0_b4/all_cloud/client_30_batch_4/result.json"
+    }
+  ]
+}

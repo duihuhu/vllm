@@ -1,0 +1,131 @@
+{
+  "cloud": {
+    "cudnn_version": 91900,
+    "diffusers_version": "0.38.0",
+    "environment": "vllm-env",
+    "execution_location": "cloud_docker",
+    "gpu_count": 4,
+    "gpus": [
+      {
+        "capability": [
+          12,
+          0
+        ],
+        "free_bytes": 20346896384,
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5090",
+        "total_bytes": 33670758400
+      },
+      {
+        "capability": [
+          12,
+          0
+        ],
+        "free_bytes": 33136771072,
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 5090",
+        "total_bytes": 33670758400
+      },
+      {
+        "capability": [
+          12,
+          0
+        ],
+        "free_bytes": 33136771072,
+        "index": 2,
+        "name": "NVIDIA GeForce RTX 5090",
+        "total_bytes": 33670758400
+      },
+      {
+        "capability": [
+          12,
+          0
+        ],
+        "free_bytes": 33136771072,
+        "index": 3,
+        "name": "NVIDIA GeForce RTX 5090",
+        "total_bytes": 33670758400
+      }
+    ],
+    "hostname": "8a97b74de34e",
+    "lora_exists": {
+      "z-image-turbo-flow-dpo": true,
+      "zimage_distill_patch": true
+    },
+    "lora_paths": {
+      "z-image-turbo-flow-dpo": "/workspace/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo",
+      "zimage_distill_patch": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch"
+    },
+    "model_exists": true,
+    "model_path": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "python_path": "/root/miniconda3/envs/vllm-env/bin/python",
+    "python_version": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+    "torch_cuda": "12.8",
+    "torch_version": "2.11.0+cu128",
+    "transformers_version": "5.14.1",
+    "vllm_git_commit": "f0bd9922be9378ae3b4c31a50131b133bbc62663",
+    "vllm_omni_git_commit": "NOT_AVAILABLE",
+    "vllm_omni_version": "0.26.1.dev20+g6a604be6.d20260805",
+    "vllm_version": "0.2.4.dev17126+ge223b599e1.d20260804.cu132"
+  },
+  "edge": {
+    "diffusers": "0.24.0",
+    "environment": "/mnt/ssd/hucc/vllm/.venv",
+    "execution_location": "edge_jetson",
+    "gpu_count": 1,
+    "gpus": [
+      {
+        "capability": [
+          8,
+          7
+        ],
+        "free_bytes": 38477126400,
+        "index": 0,
+        "name": "Orin",
+        "total_bytes": 65853108224
+      }
+    ],
+    "hostname": "test-desktop",
+    "lora_paths": {
+      "z-image-turbo-flow-dpo": {
+        "exists": true,
+        "files": [
+          ".gitattributes",
+          "README.md",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "configuration.json",
+          "zit_fdpo_v1.safetensors"
+        ],
+        "path": "/mnt/ssd/cyn/vllm/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo"
+      },
+      "zimage_distill_patch": {
+        "exists": true,
+        "files": [
+          ".gitattributes",
+          "README.md",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "assets",
+          "configuration.json",
+          "model.safetensors"
+        ],
+        "path": "/mnt/ssd/cyn/vllm/edge_dit_lora_real/adapters/catalog/zimage_distill_patch"
+      }
+    },
+    "project_path": "/mnt/ssd/cyn/vllm/edge_dit_lora_real",
+    "python_path": "/mnt/ssd/hucc/vllm/.venv/bin/python",
+    "python_version": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+    "torch_cuda": "11.4",
+    "torch_version": "2.1.0a0+41361538.nv23.06",
+    "transformers": "4.46.3",
+    "vllm": "NOT_INSTALLED",
+    "vllm-omni": "0.1.0+local"
+  },
+  "notes": [
+    "Cloud measurements run in vllm-adapter with conda environment vllm-env.",
+    "Edge activation resolved to the recorded VIRTUAL_ENV; no new environment was created.",
+    "Passwords and SSH secrets are intentionally excluded."
+  ],
+  "provenance": "[Measured]"
+}

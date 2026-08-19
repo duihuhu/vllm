@@ -1,0 +1,35 @@
+{
+  "measurement_kind": "measured_real_edge_worker_transport",
+  "run_id": "transport_ssh_tunnel_30m_20260812T080347Z",
+  "transport_label": "ssh_tunnel_31457280",
+  "endpoint": {
+    "host": "172.17.0.1",
+    "port": 19262
+  },
+  "payload_bytes": 31457280,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": true,
+      "connect_ms": 0.220194,
+      "header_send_ms": 0.029758,
+      "payload_send_ms": 2100.091047,
+      "response_receive_ms": 783.676493,
+      "elapsed_ms": 2884.152836,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 31457280,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 119.83206173822616
+    }
+  ],
+  "success_count": 1,
+  "measured_run_count": 1,
+  "mean_elapsed_ms": 2884.152836,
+  "p95_elapsed_ms": 2884.152836,
+  "mean_payload_send_ms": 2100.091047,
+  "mean_payload_goodput_mbps": 119.83206173822616
+}

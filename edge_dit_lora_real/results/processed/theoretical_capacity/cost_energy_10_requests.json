@@ -1,0 +1,50 @@
+{
+  "pure_cloud": {
+    "active_gpu_hour": 0.008517466831641892,
+    "occupied_gpu_hour": 0.008517466831641892,
+    "billable_gpu_hour_serverless": 0.008517466831641892,
+    "billable_gpu_hour_fixed_window": 0.6666666666666666,
+    "edge_device_hour": 0.0,
+    "energy_upper_bound_kwh": 0.005877052113832905,
+    "rental_serverless_yuan": 0.06813973465313514,
+    "rental_fixed_window_yuan": 5.333333333333333,
+    "electricity_yuan": 0.004701641691066324,
+    "source": "estimated"
+  },
+  "hybrid_remote_lora_naive": {
+    "active_gpu_hour": 0.007478302584754096,
+    "occupied_gpu_hour": 0.4428057353304189,
+    "billable_gpu_hour_serverless": 0.4428057353304189,
+    "billable_gpu_hour_fixed_window": 0.6666666666666666,
+    "edge_device_hour": 0.0010341367456648085,
+    "energy_upper_bound_kwh": 0.3055980055827289,
+    "rental_serverless_yuan": 3.5429629510161837,
+    "rental_fixed_window_yuan": 5.333850401706165,
+    "electricity_yuan": 0.24447840446618316,
+    "source": "estimated"
+  },
+  "hybrid_remote_lora_fused": {
+    "active_gpu_hour": 0.007478302584754096,
+    "occupied_gpu_hour": 0.3700725833304189,
+    "billable_gpu_hour_serverless": 0.3700725833304189,
+    "billable_gpu_hour_fixed_window": 0.6666666666666666,
+    "edge_device_hour": 0.0010341367456648085,
+    "energy_upper_bound_kwh": 0.25541213070272895,
+    "rental_serverless_yuan": 2.961097735016184,
+    "rental_fixed_window_yuan": 5.333850401706165,
+    "electricity_yuan": 0.20432970456218316,
+    "source": "estimated"
+  },
+  "hybrid_whole_request_routing": {
+    "active_gpu_hour": 0.008517466831641892,
+    "occupied_gpu_hour": 0.008517466831641892,
+    "billable_gpu_hour_serverless": 0.008517466831641892,
+    "billable_gpu_hour_fixed_window": 0.6666666666666666,
+    "edge_device_hour": 0.0,
+    "energy_upper_bound_kwh": 0.005877052113832905,
+    "rental_serverless_yuan": 0.06813973465313514,
+    "rental_fixed_window_yuan": 5.333333333333333,
+    "electricity_yuan": 0.004701641691066324,
+    "source": "estimated"
+  }
+}

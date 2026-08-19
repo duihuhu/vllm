@@ -1,0 +1,83 @@
+{
+  "analysis_timestamp_utc": "2026-08-13T09:19:22.600110+00:00",
+  "derived_full_placement_call_plan": {
+    "active_adapter_groups": 5,
+    "batching_note": "The v1 wire header identifies one adapter. A fully batched wave therefore uses one RPC per runtime module for every distinct Edge adapter group; payload rows scale with requests in that group.",
+    "denoise_steps": 8,
+    "provenance": "[Derived from Measured runtime-forward evidence]",
+    "remote_rpcs_per_batched_request_group_for_active_adapter_groups": 5440,
+    "remote_rpcs_per_batched_request_group_per_adapter_group": 1088,
+    "remote_rpcs_per_denoise_wave_for_active_adapter_groups": 680,
+    "remote_rpcs_per_denoise_wave_per_adapter_group": 136,
+    "remote_rpcs_per_request_when_batch_size_one": 1088,
+    "remote_rpcs_per_transformer_block_per_denoise_wave": 4,
+    "unbatched_upper_bound_for_five_requests": 5440
+  },
+  "derived_representative_transport_scale": {
+    "configured_active_adapter_groups": {
+      "representative_framed_bytes": 342258047712.0,
+      "rpc_count": 5440,
+      "sequential_sum_minutes": 506.8840987030417,
+      "sequential_sum_ms": 30413045.9221825,
+      "sequential_sum_seconds": 30413.0459221825
+    },
+    "limitation": "This is not a measured full-request latency. Other runtime modules have different activation shapes and output widths; actual batching, connection reuse, coalescing, and Edge concurrency may change it.",
+    "provenance": "[Derived from one Measured 4096x3840 representative RPC]",
+    "representative_full_rpc_mean_ms": 5590.6334415776655,
+    "representative_mean_round_trip_frame_bytes": 62915082.3,
+    "single_adapter_group": {
+      "representative_framed_bytes": 68451609542.399994,
+      "rpc_count": 1088,
+      "sequential_sum_minutes": 101.37681974060834,
+      "sequential_sum_ms": 6082609.1844365,
+      "sequential_sum_seconds": 6082.6091844365
+    },
+    "source": "results/summary/internal_ip_measured_latency_20260812.json"
+  },
+  "execution_location": "cloud_host_file_analysis",
+  "implementation_status": {
+    "edge_fused_residual_support": "implemented and locally self-checked",
+    "full_remote_execution": "NOT MEASURED; blocked by Docker permission and intentionally fail-closed by RPC plan limit",
+    "mixed_batch_row_routing": "implemented; one RPC group per distinct Edge adapter ID and module",
+    "runtime_fused_module_mapping": "implemented; q/k/v -> to_qkv and w1/w3 -> w13",
+    "runtime_step_attribution": "implemented; RPC events now record denoise_step_index"
+  },
+  "measured_bounded_remote_smoke": {
+    "activation_payload_bytes": 31457280,
+    "invocation_elapsed_ms": 6403.695925,
+    "limitation": "This validates only one module in one denoise step. It does not measure a complete request or a complete transformer block.",
+    "module_name": "transformer.noise_refiner.0.attention.to_out.0",
+    "num_inference_steps": 1,
+    "provenance": "[Measured]",
+    "provider_roundtrip_ms": 5974.060796899721,
+    "remote_rpc_event_count": 1,
+    "response_payload_bytes": 31457280,
+    "source": "results/raw/batch_gate/20260812T113313Z/offload_equivalent/client_1_batch_1/telemetry/lora_events.jsonl",
+    "target_runtime_modules": 1
+  },
+  "measured_runtime_forward_evidence": {
+    "distinct_runtime_lora_modules_per_denoise_wave": 136,
+    "interpretation": "Z-Image runs fused runtime modules: to_qkv, to_out.0, w13, and w2. A block therefore performs four LoRA residual calls per denoise wave when all LoRA modules are remotely placed.",
+    "lora_batch_slot_applied_event_count": 3264,
+    "observed_denoise_waves": 24,
+    "per_runtime_module_observed_call_count": 24,
+    "provenance": "[Measured]",
+    "runtime_lora_modules_per_block": 4,
+    "runtime_module_examples": [
+      "transformer.context_refiner.0.attention.to_out.0",
+      "transformer.context_refiner.0.attention.to_qkv",
+      "transformer.context_refiner.0.feed_forward.w13",
+      "transformer.context_refiner.0.feed_forward.w2",
+      "transformer.context_refiner.1.attention.to_out.0",
+      "transformer.context_refiner.1.attention.to_qkv",
+      "transformer.context_refiner.1.feed_forward.w13",
+      "transformer.context_refiner.1.feed_forward.w2"
+    ],
+    "runtime_modules_per_block_distribution": {
+      "4": 34
+    },
+    "runtime_transformer_block_count": 34,
+    "source": "results/raw/batch_gate/bmax_mixed_n31_k5_b5_strict_20260813T061000Z/all_cloud/client_5_batch_5/telemetry/lora_events.jsonl"
+  },
+  "status": "NOT MEASURED_FULL_E2E"
+}

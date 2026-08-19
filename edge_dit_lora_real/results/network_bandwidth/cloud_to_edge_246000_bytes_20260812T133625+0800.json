@@ -1,0 +1,20 @@
+{
+  "measurement_kind": "measured_single_real_payload_transfer",
+  "measured_at": "20260812T133625+0800",
+  "direction": "cloud_to_edge",
+  "cloud_endpoint": "xuliangliang@10.195.42.78:2227",
+  "edge_endpoint_requested": "test@10.204.109.116:80",
+  "edge_endpoint_used": "test@10.204.109.116:80",
+  "endpoint_note": "User confirmed test is the correct Edge account; the measured transfer used this account.",
+  "transport": "SCP over persistent SSH on internal network",
+  "timing_scope": "SCP channel setup plus payload transfer and remote file-close acknowledgment; SSH authentication excluded by persistent control connection; post-transfer checksum verification excluded.",
+  "size_definition": "0.246 MB decimal",
+  "payload_bytes": 246000,
+  "local_sha256": "11a4bcc860afaaa62fb2fa2b7cc50bc9efd4dd808c6160c0b6a0ef15049b783d",
+  "remote_sha256": "11a4bcc860afaaa62fb2fa2b7cc50bc9efd4dd808c6160c0b6a0ef15049b783d",
+  "integrity_verified": true,
+  "elapsed_ns": 53384713,
+  "elapsed_ms": 53.384713,
+  "effective_goodput_mbps_decimal": 36.864486,
+  "effective_goodput_MB_per_s_decimal": 4.608061
+}

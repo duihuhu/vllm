@@ -1,0 +1,37 @@
+{
+  "source": "real_transport_benchmark_plus_exp3",
+  "transport_probe": {
+    "ts_utc": "2026-08-09T14:28:38.906134+00:00",
+    "host": "100.119.106.3",
+    "port": 9260,
+    "rows": 2048,
+    "in_features": 3840,
+    "precision": "fp16",
+    "header_payload_bytes": 182,
+    "activation_payload_bytes": 15728640,
+    "connect_ms": 63.67494608275592,
+    "header_send_ms": 0.07230695337057114,
+    "activation_send_ms": 152421.801781049,
+    "recv_ms": 4588.577650021762,
+    "total_ms": 157074.1266841069,
+    "reply": {
+      "ok": true,
+      "event": "transport_ok",
+      "request_bytes": 15728640,
+      "adapter_id": "zimage_distill_patch",
+      "module": "layers.0.attention.to_q"
+    }
+  },
+  "derived": {
+    "measured_ms_per_byte": 0.00998650402603829,
+    "first_packet_bytes_1024": 31457280,
+    "first_packet_lower_bound_ms_1024": 314148.2533682138,
+    "per_request_dedup_bytes_1024": 146085396480,
+    "per_request_dedup_lower_bound_ms_1024": 1458882400.0929198,
+    "ten_request_dedup_lower_bound_ms_1024": 14588824000.9292,
+    "pure_cloud_request_ms_mean": 3455.086453957483,
+    "why_300s_failed": {
+      "explanation": "A 15.7 MB transport_ping packet already takes about 157 s to fully send and acknowledge. The first real 1024x1024 activation packet is 31.46 MB, so its lower-bound transfer time is already around double that value, before additional packets, residuals, or compute."
+    }
+  }
+}

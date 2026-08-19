@@ -1,0 +1,313 @@
+{
+  "run_id": "20260810T015111Z",
+  "source_trace": "/workspace/edge_dit_lora_real/result/raw/exp1/20260809T120336Z/ws8_alpha1.2_lambda0.02/pure_cloud_gpu_resident_cache1.json",
+  "request_counts": [
+    1,
+    5,
+    10
+  ],
+  "edge_host": "100.119.106.3",
+  "edge_port": 9260,
+  "edge_timeout_s": 300.0,
+  "target_module_count": 238,
+  "replays": {
+    "1": {
+      "pure_cloud": {
+        "rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "cloud_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/zimage_distill_patch",
+            "elapsed_ms": 3775.7271099835634,
+            "cloud_busy_ms": 3775.7271099835634,
+            "edge_busy_ms": 0.0,
+            "success": true,
+            "metrics": {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 3773.6599445343018,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 419.2955493927002,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 3774.305582046509,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            "provider_transport": {
+              "request_payload_bytes": 0,
+              "activation_payload_bytes": 0,
+              "request_frame_bytes": 0,
+              "activation_frame_bytes": 0,
+              "response_payload_bytes": 0,
+              "provider_connect_ms": 0.0,
+              "provider_header_send_ms": 0.0,
+              "provider_activation_send_ms": 0.0,
+              "provider_send_ms": 0.0,
+              "provider_recv_ms": 0.0,
+              "provider_decode_ms": 0.0,
+              "provider_roundtrip_ms": 0.0,
+              "provider_meta_log": []
+            }
+          }
+        ],
+        "success": true,
+        "error": null,
+        "completed_requests": 1,
+        "attempted_requests": 1,
+        "failed_requests": 0,
+        "total_elapsed_ms": 3776.1005160864443,
+        "cloud_busy_time_ms": 3775.7271099835634,
+        "edge_busy_time_ms": 0.0,
+        "mean_request_ms": 3775.7271099835634,
+        "success_rate": 1.0,
+        "request_transport_rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "mode": "pure_cloud",
+            "request_payload_bytes": 0,
+            "activation_payload_bytes": 0,
+            "request_frame_bytes": 0,
+            "activation_frame_bytes": 0,
+            "response_payload_bytes": 0,
+            "provider_connect_ms": 0.0,
+            "provider_header_send_ms": 0.0,
+            "provider_activation_send_ms": 0.0,
+            "provider_send_ms": 0.0,
+            "provider_recv_ms": 0.0,
+            "provider_decode_ms": 0.0,
+            "provider_roundtrip_ms": 0.0,
+            "provider_meta_log": []
+          }
+        ],
+        "provider_meta_log": [],
+        "runtime_state_snapshots": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "calls": 0,
+            "module_calls": {},
+            "last_provider_meta": null
+          }
+        ]
+      },
+      "cloud_edge": {
+        "rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "cloud_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+            "elapsed_ms": 33536.80067602545,
+            "success": false,
+            "error": {
+              "type": "RuntimeError",
+              "message": "Worker failed with error 'edge worker I/O timed out or closed the connection (adapter_id='zimage_distill_patch' module='noise_refiner.0.attention.to_out.0', timeout_s=30.0, activation_bytes=31457280). Increase edge timeout or check worker load/network throughput.', please check the stack trace above for the root cause",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 173, in _run_generation\n    should_continue, req_id, stage_id, req_state = self._handle_output_message(msg)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni_base.py\", line 390, in _handle_output_message\n    self._raise_nonfatal_error_message(msg)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni_base.py\", line 428, in _raise_nonfatal_error_message\n    raise_client_error_or(\n  File \"/workspace/vllm-omni/vllm_omni/errors.py\", line 81, in raise_client_error_or\n    raise fallback(message)\nRuntimeError: Worker failed with error 'edge worker I/O timed out or closed the connection (adapter_id='zimage_distill_patch' module='noise_refiner.0.attention.to_out.0', timeout_s=30.0, activation_bytes=31457280). Increase edge timeout or check worker load/network throughput.', please check the stack trace above for the root cause\n",
+              "failed_seq_idx": 1,
+              "failed_request_id": 0
+            }
+          }
+        ],
+        "success": false,
+        "error": {
+          "type": "RuntimeError",
+          "message": "Worker failed with error 'edge worker I/O timed out or closed the connection (adapter_id='zimage_distill_patch' module='noise_refiner.0.attention.to_out.0', timeout_s=30.0, activation_bytes=31457280). Increase edge timeout or check worker load/network throughput.', please check the stack trace above for the root cause",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 173, in _run_generation\n    should_continue, req_id, stage_id, req_state = self._handle_output_message(msg)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni_base.py\", line 390, in _handle_output_message\n    self._raise_nonfatal_error_message(msg)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni_base.py\", line 428, in _raise_nonfatal_error_message\n    raise_client_error_or(\n  File \"/workspace/vllm-omni/vllm_omni/errors.py\", line 81, in raise_client_error_or\n    raise fallback(message)\nRuntimeError: Worker failed with error 'edge worker I/O timed out or closed the connection (adapter_id='zimage_distill_patch' module='noise_refiner.0.attention.to_out.0', timeout_s=30.0, activation_bytes=31457280). Increase edge timeout or check worker load/network throughput.', please check the stack trace above for the root cause\n",
+          "failed_seq_idx": 1,
+          "failed_request_id": 0
+        },
+        "completed_requests": 0,
+        "attempted_requests": 1,
+        "failed_requests": 1,
+        "total_elapsed_ms": 33537.41234098561,
+        "cloud_busy_time_ms": 0.0,
+        "edge_busy_time_ms": 0.0,
+        "mean_request_ms": null,
+        "success_rate": 0.0,
+        "request_transport_rows": [],
+        "provider_meta_log": [],
+        "runtime_state_snapshots": []
+      }
+    },
+    "5": {
+      "pure_cloud": {
+        "rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "cloud_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/zimage_distill_patch",
+            "elapsed_ms": 2.0012380555272102,
+            "success": false,
+            "error": {
+              "type": "ShutDown",
+              "message": "",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+              "failed_seq_idx": 1,
+              "failed_request_id": 0
+            }
+          }
+        ],
+        "success": false,
+        "error": {
+          "type": "ShutDown",
+          "message": "",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+          "failed_seq_idx": 1,
+          "failed_request_id": 0
+        },
+        "completed_requests": 0,
+        "attempted_requests": 1,
+        "failed_requests": 1,
+        "total_elapsed_ms": 2.3074860218912363,
+        "cloud_busy_time_ms": 0.0,
+        "edge_busy_time_ms": 0.0,
+        "mean_request_ms": null,
+        "success_rate": 0.0,
+        "request_transport_rows": [],
+        "provider_meta_log": [],
+        "runtime_state_snapshots": []
+      },
+      "cloud_edge": {
+        "rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "cloud_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+            "elapsed_ms": 1.197376986965537,
+            "success": false,
+            "error": {
+              "type": "ShutDown",
+              "message": "",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+              "failed_seq_idx": 1,
+              "failed_request_id": 0
+            }
+          }
+        ],
+        "success": false,
+        "error": {
+          "type": "ShutDown",
+          "message": "",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+          "failed_seq_idx": 1,
+          "failed_request_id": 0
+        },
+        "completed_requests": 0,
+        "attempted_requests": 1,
+        "failed_requests": 1,
+        "total_elapsed_ms": 1.4784270897507668,
+        "cloud_busy_time_ms": 0.0,
+        "edge_busy_time_ms": 0.0,
+        "mean_request_ms": null,
+        "success_rate": 0.0,
+        "request_transport_rows": [],
+        "provider_meta_log": [],
+        "runtime_state_snapshots": []
+      }
+    },
+    "10": {
+      "pure_cloud": {
+        "rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "cloud_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/zimage_distill_patch",
+            "elapsed_ms": 0.8276128210127354,
+            "success": false,
+            "error": {
+              "type": "ShutDown",
+              "message": "",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+              "failed_seq_idx": 1,
+              "failed_request_id": 0
+            }
+          }
+        ],
+        "success": false,
+        "error": {
+          "type": "ShutDown",
+          "message": "",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+          "failed_seq_idx": 1,
+          "failed_request_id": 0
+        },
+        "completed_requests": 0,
+        "attempted_requests": 1,
+        "failed_requests": 1,
+        "total_elapsed_ms": 1.0670030023902655,
+        "cloud_busy_time_ms": 0.0,
+        "edge_busy_time_ms": 0.0,
+        "mean_request_ms": null,
+        "success_rate": 0.0,
+        "request_transport_rows": [],
+        "provider_meta_log": [],
+        "runtime_state_snapshots": []
+      },
+      "cloud_edge": {
+        "rows": [
+          {
+            "seq_idx": 1,
+            "request_id": 0,
+            "edge_adapter_id": "zimage_distill_patch",
+            "cloud_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+            "elapsed_ms": 1.145839923992753,
+            "success": false,
+            "error": {
+              "type": "ShutDown",
+              "message": "",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+              "failed_seq_idx": 1,
+              "failed_request_id": 0
+            }
+          }
+        ],
+        "success": false,
+        "error": {
+          "type": "ShutDown",
+          "message": "",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/edge_dit_lora_real/scripts/run_experiment4_real_replay.py\", line 292, in main\n    outputs = omni.generate({\"prompt\": row[\"prompt\"]}, sampling)\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 90, in generate\n    return list(self._run_generation(prompts, sampling_params_list, use_tqdm))\n  File \"/workspace/vllm-omni/vllm_omni/entrypoints/omni.py\", line 153, in _run_generation\n    self.engine.add_request(\n  File \"/workspace/vllm-omni/vllm_omni/engine/async_omni_engine.py\", line 1341, in add_request\n    self.request_queue.sync_q.put(msg)\n  File \"/root/miniconda3/envs/vllm-env/lib/python3.10/site-packages/janus/__init__.py\", line 372, in put\n    raise SyncQueueShutDown\njanus.ShutDown\n",
+          "failed_seq_idx": 1,
+          "failed_request_id": 0
+        },
+        "completed_requests": 0,
+        "attempted_requests": 1,
+        "failed_requests": 1,
+        "total_elapsed_ms": 1.4045240823179483,
+        "cloud_busy_time_ms": 0.0,
+        "edge_busy_time_ms": 0.0,
+        "mean_request_ms": null,
+        "success_rate": 0.0,
+        "request_transport_rows": [],
+        "provider_meta_log": [],
+        "runtime_state_snapshots": []
+      }
+    }
+  }
+}

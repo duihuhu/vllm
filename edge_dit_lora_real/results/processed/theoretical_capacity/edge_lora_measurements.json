@@ -1,0 +1,97 @@
+{
+  "measurement_kind": "real_jetson_lora_residency_and_ab_gemm",
+  "host": "100.119.106.3",
+  "user": "test",
+  "actual_python_is_accepted": true,
+  "results": [
+    {
+      "adapter_name": "z-image-turbo-flow-dpo",
+      "adapter_path": "/mnt/ssd/cyn/vllm/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo/zit_fdpo_v1.safetensors",
+      "adapter_file_bytes": 169691320,
+      "adapter_tensor_count": 720,
+      "adapter_tensor_bytes_actual_dtype": 169605600,
+      "device_total_bytes": 65853108224,
+      "free_before_bytes": 38611633920,
+      "free_after_bytes": 38610193920,
+      "allocated_delta_bytes": 170229760,
+      "reserved_delta_bytes": 188743680,
+      "free_delta_bytes": 1440000,
+      "file_to_cpu_ms": 126.32047804072499,
+      "cpu_to_gpu_ms": 92.7833067253232,
+      "python": "/mnt/ssd/hucc/vllm/.venv/bin/python",
+      "torch": "2.1.0a0+41361538.nv23.06",
+      "cuda_device": "Orin",
+      "source": "measured",
+      "host": "100.119.106.3",
+      "user": "test",
+      "actual_python_accepted": true
+    },
+    {
+      "adapter_name": "zimage_distill_patch",
+      "adapter_path": "/mnt/ssd/cyn/vllm/edge_dit_lora_real/adapters/catalog/zimage_distill_patch/model.safetensors",
+      "adapter_file_bytes": 317579544,
+      "adapter_tensor_count": 476,
+      "adapter_tensor_bytes_actual_dtype": 317521920,
+      "device_total_bytes": 65853108224,
+      "free_before_bytes": 38613699840,
+      "free_after_bytes": 38608508160,
+      "allocated_delta_bytes": 317521920,
+      "reserved_delta_bytes": 343932928,
+      "free_delta_bytes": 5191680,
+      "file_to_cpu_ms": 110.56235991418362,
+      "cpu_to_gpu_ms": 125.44991075992584,
+      "python": "/mnt/ssd/hucc/vllm/.venv/bin/python",
+      "torch": "2.1.0a0+41361538.nv23.06",
+      "cuda_device": "Orin",
+      "module_name": "context_refiner.0.attention.to_k",
+      "a_shape": [
+        32,
+        3840
+      ],
+      "b_shape": [
+        3840,
+        32
+      ],
+      "activation_shape": [
+        16,
+        3840
+      ],
+      "activation_dtype": "torch.float32",
+      "residual_shape": [
+        16,
+        3840
+      ],
+      "residual_bytes": 245760,
+      "gemm_samples_ms": [
+        0.1478702761232853,
+        0.13231905177235603,
+        0.13123033568263054,
+        0.13171089813113213,
+        0.13321498408913612,
+        0.13046199455857277,
+        0.1295669935643673,
+        0.12770993635058403,
+        0.13081496581435204,
+        0.14431821182370186,
+        0.1286710612475872,
+        0.13171089813113213,
+        0.1303018070757389,
+        0.130590982735157,
+        0.12956606224179268,
+        0.1313909888267517,
+        0.13010995462536812,
+        0.1269746571779251,
+        0.12742308899760246,
+        0.12866966426372528
+      ],
+      "gemm_median_ms": 0.1305264886468649,
+      "gemm_p95_ms": 0.14431821182370186,
+      "source": "measured",
+      "host": "100.119.106.3",
+      "user": "test",
+      "actual_python_accepted": true
+    }
+  ],
+  "source": "measured",
+  "note": "The activated environment resolves to its actual usable Python path; this is accepted by experiment scope."
+}

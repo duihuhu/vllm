@@ -1,0 +1,610 @@
+{
+  "run_id": "single_req_shape_base_20260816T113054Z_rep1",
+  "mode": "all_cloud",
+  "offload_execution_mode": null,
+  "experiment_kind": "c_peak",
+  "topology": {
+    "name": "SINGLE_GPU_SHAPE_WARMUP",
+    "num_replicas": 1,
+    "tensor_parallel_size": 1,
+    "data_parallel_size": 1,
+    "devices": "2",
+    "total_gpu_count": 1
+  },
+  "requested_batch_size": 1,
+  "client_concurrency": 1,
+  "configured_max_batch_size": 1,
+  "request_composition": {
+    "total_requests_per_wave": 1,
+    "base_only_request_count": 1,
+    "cloud_lora_request_count": 0,
+    "logical_offload_lora_request_count": 0,
+    "offload_equivalent_note": null
+  },
+  "warmup_runs": [
+    {
+      "success": true,
+      "elapsed_ms": 3294.945551082492,
+      "output_count": 1,
+      "errors": [],
+      "metrics": [
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 3293.3104038238525,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 411.66380047798157,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 3293.527364730835,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        }
+      ],
+      "request_lora_ids": [
+        null
+      ],
+      "completed_replica_ids": [
+        0
+      ],
+      "waves": [
+        {
+          "wave_index": 0,
+          "success": true,
+          "elapsed_ms": 3294.945551082492,
+          "output_count": 1,
+          "errors": [],
+          "metrics": [
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 3293.3104038238525,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 411.66380047798157,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 3293.527364730835,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            }
+          ],
+          "client_submit_monotonic_ns": 1755191709202309,
+          "client_submit_wall_time_ns": 1786880129477610433,
+          "client_return_monotonic_ns": 1755195004152344,
+          "client_return_wall_time_ns": 1786880132772560163,
+          "requests": [
+            {
+              "client_request_index": 0,
+              "lora_int_id": null
+            }
+          ],
+          "request_lora_ids": [
+            null
+          ],
+          "completed_replica_ids": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "measured_runs": [
+    {
+      "success": true,
+      "elapsed_ms": 2480.0738939084113,
+      "output_count": 1,
+      "errors": [],
+      "metrics": [
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 2478.940010070801,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 309.8675012588501,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 2479.057550430298,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        }
+      ],
+      "request_lora_ids": [
+        null
+      ],
+      "completed_replica_ids": [
+        0
+      ],
+      "waves": [
+        {
+          "wave_index": 0,
+          "success": true,
+          "elapsed_ms": 2480.0738939084113,
+          "output_count": 1,
+          "errors": [],
+          "metrics": [
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 2478.940010070801,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 309.8675012588501,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 2479.057550430298,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            }
+          ],
+          "client_submit_monotonic_ns": 1755195011483925,
+          "client_submit_wall_time_ns": 1786880132779891531,
+          "client_return_monotonic_ns": 1755197491561227,
+          "client_return_wall_time_ns": 1786880135259969182,
+          "requests": [
+            {
+              "client_request_index": 0,
+              "lora_int_id": null
+            }
+          ],
+          "request_lora_ids": [
+            null
+          ],
+          "completed_replica_ids": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "all_measured_success": true,
+  "actual_batch_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "actual_batch_reached_target": true,
+  "actual_batch_reached_configured_max": true,
+  "peak_cuda_max_allocated_bytes": 23177958912,
+  "all_forward_peak_cuda_max_allocated_bytes": 21168948224,
+  "after_model_init_hbm": {
+    "cuda_allocated_bytes": 20622568960,
+    "cuda_reserved_bytes": 21770534912,
+    "cuda_max_allocated_bytes": 21262593536,
+    "cuda_max_reserved_bytes": 21770534912,
+    "cuda_free_bytes": 11229921280,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_model_init_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229921280,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_resident_pool_hbm": {
+    "cuda_allocated_bytes": 20622568960,
+    "cuda_reserved_bytes": 21770534912,
+    "cuda_max_allocated_bytes": 21262593536,
+    "cuda_max_reserved_bytes": 21770534912,
+    "cuda_free_bytes": 10661593088,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661593088,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_after_resident_pool_hbm": {
+    "cuda_allocated_bytes": 20622568960,
+    "cuda_reserved_bytes": 21770534912,
+    "cuda_max_allocated_bytes": 20622568960,
+    "cuda_max_reserved_bytes": 21770534912,
+    "cuda_free_bytes": 10661593088,
+    "cuda_total_bytes": 33670758400
+  },
+  "reset_after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661593088,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_warmup_hbm": {
+    "cuda_allocated_bytes": 20624152064,
+    "cuda_reserved_bytes": 25413287936,
+    "cuda_max_allocated_bytes": 23177958912,
+    "cuda_max_reserved_bytes": 25413287936,
+    "cuda_free_bytes": 7018840064,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_warmup_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20624152064,
+        "cuda_reserved_bytes": 25413287936,
+        "cuda_max_allocated_bytes": 23177958912,
+        "cuda_max_reserved_bytes": 25413287936,
+        "cuda_free_bytes": 7018840064,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_before_measured_hbm": {
+    "cuda_allocated_bytes": 20624152064,
+    "cuda_reserved_bytes": 25413287936,
+    "cuda_max_allocated_bytes": 20624152064,
+    "cuda_max_reserved_bytes": 25413287936,
+    "cuda_free_bytes": 7018840064,
+    "cuda_total_bytes": 33670758400
+  },
+  "reset_before_measured_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20624152064,
+        "cuda_reserved_bytes": 25413287936,
+        "cuda_max_allocated_bytes": 20624152064,
+        "cuda_max_reserved_bytes": 25413287936,
+        "cuda_free_bytes": 7018840064,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_measured_hbm": {
+    "cuda_allocated_bytes": 20624152064,
+    "cuda_reserved_bytes": 25413287936,
+    "cuda_max_allocated_bytes": 23177958912,
+    "cuda_max_reserved_bytes": 25413287936,
+    "cuda_free_bytes": 7018840064,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_measured_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20624152064,
+        "cuda_reserved_bytes": 25413287936,
+        "cuda_max_allocated_bytes": 23177958912,
+        "cuda_max_reserved_bytes": 25413287936,
+        "cuda_free_bytes": 7018840064,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "mean_elapsed_ms": 2480.0738939084113,
+  "p95_elapsed_ms": 2480.0738939084113,
+  "throughput_images_per_s": 0.40321379232135485,
+  "burst_lifecycle": {
+    "trials": [
+      {
+        "trial_index": null,
+        "wave_index": 0,
+        "client_submit_monotonic_ns": 1755195011483925,
+        "client_return_monotonic_ns": 1755197491561227,
+        "request_count": 1,
+        "scheduler_admitted_request_count": 1,
+        "scheduler_completed_request_count": 0,
+        "client_completed_request_count": 1,
+        "last_completion_monotonic_ns": 1755197491561227,
+        "makespan_ms": 2480.077302,
+        "p50_request_latency_ms": 2480.077302,
+        "p95_request_latency_ms": 2480.077302,
+        "p99_request_latency_ms": 2480.077302,
+        "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+        "requests": [
+          {
+            "client_request_index": 0,
+            "lora_int_id": null,
+            "runtime_request_id": "0_f7e4c13a-fca2-4464-9e1d-58465a72045d",
+            "arrival_monotonic_ns": 1755195011483925,
+            "completion_monotonic_ns": 1755197491561227,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 2480.077302
+          }
+        ]
+      }
+    ],
+    "measured_trial": {
+      "trial_index": null,
+      "wave_index": 0,
+      "client_submit_monotonic_ns": 1755195011483925,
+      "client_return_monotonic_ns": 1755197491561227,
+      "request_count": 1,
+      "scheduler_admitted_request_count": 1,
+      "scheduler_completed_request_count": 0,
+      "client_completed_request_count": 1,
+      "last_completion_monotonic_ns": 1755197491561227,
+      "makespan_ms": 2480.077302,
+      "p50_request_latency_ms": 2480.077302,
+      "p95_request_latency_ms": 2480.077302,
+      "p99_request_latency_ms": 2480.077302,
+      "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+      "requests": [
+        {
+          "client_request_index": 0,
+          "lora_int_id": null,
+          "runtime_request_id": "0_f7e4c13a-fca2-4464-9e1d-58465a72045d",
+          "arrival_monotonic_ns": 1755195011483925,
+          "completion_monotonic_ns": 1755197491561227,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 2480.077302
+        }
+      ]
+    },
+    "completed_request_count": 1,
+    "failed_request_count": 0,
+    "makespan_ms": 2480.077302,
+    "p50_request_latency_ms": 2480.077302,
+    "p95_request_latency_ms": 2480.077302,
+    "p99_request_latency_ms": 2480.077302
+  },
+  "scheduler_event_count": 17,
+  "scheduler_wave_count": 17,
+  "peak_active_requests": 1,
+  "peak_waiting_requests": 0,
+  "global_peak_active_requests": 2,
+  "global_peak_waiting_requests": 0,
+  "scheduler_parallelism_by_worker": [
+    {
+      "process_id": 691526,
+      "cuda_visible_devices": "2",
+      "peak_active_requests": 1,
+      "peak_waiting_requests": 0,
+      "scheduler_wave_count": 1,
+      "scheduled_new_request_count": 1,
+      "finished_request_count": 0
+    },
+    {
+      "process_id": 691526,
+      "cuda_visible_devices": null,
+      "peak_active_requests": 1,
+      "peak_waiting_requests": 0,
+      "scheduler_wave_count": 16,
+      "scheduled_new_request_count": 2,
+      "finished_request_count": 2
+    }
+  ],
+  "dit_event_count": 34,
+  "lora_event_count": 17,
+  "instrumentation_errors": [],
+  "edge_remote_rpc_summary": {
+    "rpc_event_count": 0,
+    "rpc_module_call_counts": {},
+    "rpc_request_step_module_call_counts": {},
+    "rpc_steps_observed_per_runtime_request": {},
+    "rpc_provider_roundtrip_total_ms": 0,
+    "rpc_provider_roundtrip_mean_ms": null,
+    "rpc_invocation_elapsed_total_ms": 0,
+    "rpc_activation_payload_total_bytes": 0,
+    "rpc_response_payload_total_bytes": 0,
+    "rpc_bidirectional_payload_total_bytes": 0
+  },
+  "planned_remote_rpc_upper_bound": 0,
+  "planned_remote_adapter_groups_per_wave": null,
+  "planned_remote_rpcs_per_denoise_wave": 0,
+  "planned_remote_rpcs_per_batched_request_group": 0,
+  "resident_lora_count": 0,
+  "resident_lora_ids": [
+    []
+  ],
+  "resident_gpu_lora_count": 0,
+  "resident_gpu_lora_slots": [
+    [
+      []
+    ]
+  ],
+  "resident_lora_prewarm": [],
+  "resident_lora_sources": {},
+  "resident_lora_weight_artifacts": {},
+  "mixed_lora_batch": false,
+  "mixed_lora_requested_adapter_ids": [],
+  "mixed_lora_mapped_adapter_ids": [],
+  "mixed_lora_requested_weight_artifacts": [],
+  "mixed_lora_distinct_weight_artifact_count": 0,
+  "mixed_lora_mapped_slot_indices": [],
+  "mixed_lora_applied_slot_indices": [],
+  "mixed_lora_mapping_event_count": 0,
+  "mixed_lora_slot_apply_event_count": 0,
+  "mixed_lora_gpu_slot_swap_out_count": 0,
+  "mixed_lora_gpu_slot_swap_in_count": 0,
+  "mixed_lora_gpu_slot_swap_in_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_slot_swap_cycle_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_cache_add_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_preload_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_slot_swap_verified": false,
+  "mixed_lora_requested_distinct_count": 0,
+  "minimum_distinct_lora_requests": 2,
+  "mixed_lora_verified_wave_count": 0,
+  "mixed_lora_all_requested_ids_mapped": true,
+  "mixed_lora_activation_verified": true,
+  "completed_replica_ids": [
+    0
+  ],
+  "all_replicas_completed_requests": true,
+  "mixed_catalog_summary": null,
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/c_peak/single_req_shape_base_20260816T113054Z_rep1/all_cloud/client_1_batch_1/telemetry",
+  "resolved_deploy_config": "/workspace/edge_dit_lora_real/results/raw/c_peak/single_req_shape_base_20260816T113054Z_rep1/all_cloud/client_1_batch_1/resolved_deploy_config.yaml",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 1,
+    "client_concurrency": 1,
+    "configured_max_batch_size": 1,
+    "base_only_request_count": 1,
+    "num_replicas": 1,
+    "devices": "2",
+    "tensor_parallel_size": 1,
+    "data_parallel_size": 1,
+    "topology_name": "SINGLE_GPU_SHAPE_WARMUP",
+    "warmup_runs": 1,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_adapter_ids": null,
+    "edge_timeout_s": 60.0,
+    "offload_execution_mode": "memory_only",
+    "edge_target_modules": null,
+    "max_planned_remote_rpcs": 64,
+    "allow_large_remote_rpc_plan": false,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "resident_lora_count": 0,
+    "resident_gpu_lora_count": 0,
+    "resident_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "mixed_lora_batch": false,
+    "mixed_lora_catalog": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog",
+    "mixed_lora_working_set": null,
+    "minimum_distinct_lora_requests": 2,
+    "lora_wave_count": 1,
+    "lora_adapter_offset": 0,
+    "require_gpu_slot_swap": false,
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 8,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "single_req_shape_base_20260816T113054Z_rep1"
+  }
+}

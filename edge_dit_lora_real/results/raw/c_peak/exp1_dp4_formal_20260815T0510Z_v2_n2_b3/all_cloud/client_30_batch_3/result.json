@@ -1,0 +1,3775 @@
+{
+  "run_id": "exp1_dp4_formal_20260815T0510Z_v2_n2_b3",
+  "mode": "all_cloud",
+  "offload_execution_mode": null,
+  "experiment_kind": "c_peak",
+  "topology": {
+    "name": "DP4",
+    "num_replicas": 4,
+    "tensor_parallel_size": 1,
+    "devices": "0,1,2,3",
+    "total_gpu_count": 4
+  },
+  "requested_batch_size": 3,
+  "client_concurrency": 30,
+  "configured_max_batch_size": 3,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": true,
+      "elapsed_ms": 33098.88545004651,
+      "output_count": 30,
+      "errors": [],
+      "metrics": [
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12182.069778442383,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1522.7587223052979,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12185.938358306885,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12421.168088912964,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1552.6460111141205,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12425.660848617554,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12441.922426223755,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1555.2403032779694,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12446.170568466187,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12567.64268875122,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1570.9553360939026,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12572.600364685059,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12595.005989074707,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1574.3757486343384,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12599.117279052734,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12691.198110580444,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1586.3997638225555,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12695.77956199646,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 12768.168449401855,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1596.021056175232,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 12773.237943649292,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 14024.203777313232,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1753.025472164154,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 14028.911828994751,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 14134.770154953003,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1766.8462693691254,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 14139.929056167603,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 15482.075214385986,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1935.2594017982483,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 15486.447095870972,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 15658.50019454956,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1957.312524318695,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 15663.305044174194,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 15837.14485168457,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1979.6431064605713,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 15842.383623123169,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22544.617652893066,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2818.0772066116333,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22549.98230934143,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22645.301818847656,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2830.662727355957,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22650.874614715576,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22695.165157318115,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2836.8956446647644,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22700.982093811035,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22762.128114700317,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2845.2660143375397,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22767.59910583496,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22797.33967781067,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2849.6674597263336,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22803.58362197876,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22887.803554534912,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2860.975444316864,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22893.736600875854,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 22985.29362678528,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2873.16170334816,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 22990.20218849182,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 24176.035165786743,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3022.004395723343,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 24182.07049369812,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 24275.623083114624,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3034.452885389328,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 24280.56240081787,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 27259.193658828735,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3407.399207353592,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 27264.87374305725,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 27383.260011672974,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3422.9075014591217,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 27389.406204223633,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 27492.663383483887,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3436.582922935486,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 27497.70951271057,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 27851.11927986145,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3481.3899099826813,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 27856.44507408142,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 31224.431037902832,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3903.053879737854,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 31229.572057724,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 31344.123363494873,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3918.015420436859,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 31349.645614624023,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 31464.910745620728,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3933.113843202591,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 31470.14570236206,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 31564.24832344055,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 3945.531040430069,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 31569.865226745605,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        },
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 33083.43458175659,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 4135.429322719574,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 33088.83190155029,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        }
+      ],
+      "request_lora_ids": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "completed_replica_ids": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0,
+        1,
+        1,
+        3
+      ],
+      "waves": [
+        {
+          "wave_index": 0,
+          "success": true,
+          "elapsed_ms": 33098.88545004651,
+          "output_count": 30,
+          "errors": [],
+          "metrics": [
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12182.069778442383,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1522.7587223052979,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12185.938358306885,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12421.168088912964,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1552.6460111141205,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12425.660848617554,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12441.922426223755,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1555.2403032779694,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12446.170568466187,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12567.64268875122,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1570.9553360939026,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12572.600364685059,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12595.005989074707,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1574.3757486343384,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12599.117279052734,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12691.198110580444,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1586.3997638225555,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12695.77956199646,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 12768.168449401855,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1596.021056175232,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 12773.237943649292,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 14024.203777313232,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1753.025472164154,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 14028.911828994751,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 14134.770154953003,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1766.8462693691254,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 14139.929056167603,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 15482.075214385986,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1935.2594017982483,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 15486.447095870972,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 15658.50019454956,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1957.312524318695,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 15663.305044174194,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 15837.14485168457,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 1979.6431064605713,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 15842.383623123169,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22544.617652893066,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2818.0772066116333,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22549.98230934143,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22645.301818847656,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2830.662727355957,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22650.874614715576,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22695.165157318115,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2836.8956446647644,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22700.982093811035,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22762.128114700317,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2845.2660143375397,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22767.59910583496,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22797.33967781067,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2849.6674597263336,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22803.58362197876,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22887.803554534912,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2860.975444316864,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22893.736600875854,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 22985.29362678528,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 2873.16170334816,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 22990.20218849182,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 24176.035165786743,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3022.004395723343,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 24182.07049369812,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 24275.623083114624,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3034.452885389328,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 24280.56240081787,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 27259.193658828735,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3407.399207353592,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 27264.87374305725,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 27383.260011672974,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3422.9075014591217,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 27389.406204223633,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 27492.663383483887,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3436.582922935486,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 27497.70951271057,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 27851.11927986145,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3481.3899099826813,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 27856.44507408142,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 31224.431037902832,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3903.053879737854,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 31229.572057724,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 31344.123363494873,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3918.015420436859,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 31349.645614624023,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 31464.910745620728,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3933.113843202591,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 31470.14570236206,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 31564.24832344055,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 3945.531040430069,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 31569.865226745605,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            },
+            {
+              "stage_metrics": {
+                "0": {
+                  "stage_id": 0,
+                  "final_output_type": "image",
+                  "num_tokens_in": 0,
+                  "num_tokens_out": 0,
+                  "stage_gen_time_ms": 33083.43458175659,
+                  "postprocess_time_ms": 0.0,
+                  "audio_frames": 0,
+                  "audio_sample_rate": 0,
+                  "audio_duration_s": 0.0,
+                  "image_pixels": 1048576,
+                  "denoise_step_latency_ms": 4135.429322719574,
+                  "output_unit_type": "image",
+                  "output_unit_count": 1,
+                  "serving_time_to_first_output_ms": 33088.83190155029,
+                  "time_per_output_unit_ms": 0.0,
+                  "inter_output_latency_ms": 0.0,
+                  "inter_output_latencies_ms": [],
+                  "vllm_ttft_ms": 0.0,
+                  "vllm_tpot_ms": 0.0,
+                  "vllm_itl_ms": 0.0,
+                  "vllm_itls_ms": [],
+                  "stage_name": "dit"
+                }
+              },
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0
+            }
+          ],
+          "client_submit_monotonic_ns": 1648099109131059,
+          "client_submit_wall_time_ns": 1786773036877541170,
+          "client_return_monotonic_ns": 1648132208024777,
+          "client_return_wall_time_ns": 1786773069976432639,
+          "requests": [
+            {
+              "client_request_index": 0,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 1,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 2,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 3,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 4,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 5,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 6,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 7,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 8,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 9,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 10,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 11,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 12,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 13,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 14,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 15,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 16,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 17,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 18,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 19,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 20,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 21,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 22,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 23,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 24,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 25,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 26,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 27,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 28,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 29,
+              "lora_int_id": 2
+            }
+          ],
+          "request_lora_ids": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2
+          ],
+          "completed_replica_ids": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            0,
+            0,
+            1,
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "all_measured_success": true,
+  "actual_batch_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3,
+    1,
+    1,
+    2,
+    1,
+    2,
+    3,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+  ],
+  "actual_batch_reached_target": true,
+  "actual_batch_reached_configured_max": true,
+  "peak_cuda_max_allocated_bytes": 23612817920,
+  "all_forward_peak_cuda_max_allocated_bytes": 23612817920,
+  "after_model_init_hbm": null,
+  "after_model_init_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229790208,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229790208,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229855744,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229855744,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_resident_pool_hbm": null,
+  "after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_after_resident_pool_hbm": null,
+  "reset_after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_warmup_hbm": null,
+  "after_warmup_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038430208,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038430208,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038430208,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038430208,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_before_measured_hbm": null,
+  "reset_before_measured_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541924352,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_measured_hbm": null,
+  "after_measured_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21045316608,
+        "cuda_reserved_bytes": 27428651008,
+        "cuda_max_allocated_bytes": 23606463488,
+        "cuda_max_reserved_bytes": 27428651008,
+        "cuda_free_bytes": 5001248768,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21045316608,
+        "cuda_reserved_bytes": 27428651008,
+        "cuda_max_allocated_bytes": 23606463488,
+        "cuda_max_reserved_bytes": 27428651008,
+        "cuda_free_bytes": 5001248768,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21040010752,
+        "cuda_reserved_bytes": 27598520320,
+        "cuda_max_allocated_bytes": 23612817920,
+        "cuda_max_reserved_bytes": 27598520320,
+        "cuda_free_bytes": 4831444992,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 21040010752,
+        "cuda_reserved_bytes": 27428651008,
+        "cuda_max_allocated_bytes": 23593817600,
+        "cuda_max_reserved_bytes": 27428651008,
+        "cuda_free_bytes": 5001314304,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "mean_elapsed_ms": 33098.88545004651,
+  "p95_elapsed_ms": 33098.88545004651,
+  "throughput_images_per_s": 0.9063749305177237,
+  "burst_lifecycle": {
+    "trials": [
+      {
+        "trial_index": null,
+        "wave_index": 0,
+        "client_submit_monotonic_ns": 1648099109131059,
+        "client_return_monotonic_ns": 1648132208024777,
+        "request_count": 30,
+        "scheduler_admitted_request_count": 30,
+        "scheduler_completed_request_count": 24,
+        "client_completed_request_count": 30,
+        "last_completion_monotonic_ns": 1648132208024777,
+        "makespan_ms": 33098.893718,
+        "p50_request_latency_ms": 22375.236520500002,
+        "p95_request_latency_ms": 33098.893718,
+        "p99_request_latency_ms": 33098.893718,
+        "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+        "requests": [
+          {
+            "client_request_index": 0,
+            "lora_int_id": 1,
+            "runtime_request_id": "2_1eb8b902-4e0c-482c-81dd-60fa27a304c1",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111271699378,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 12162.568319
+          },
+          {
+            "client_request_index": 1,
+            "lora_int_id": 2,
+            "runtime_request_id": "1_3d2979aa-777b-45c6-8e04-47bff5eef512",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111492752732,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 12383.621673
+          },
+          {
+            "client_request_index": 2,
+            "lora_int_id": 1,
+            "runtime_request_id": "5_d0697e6a-c2e6-48bd-a551-36505c118f60",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111492752732,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 12383.621673
+          },
+          {
+            "client_request_index": 3,
+            "lora_int_id": 2,
+            "runtime_request_id": "9_ee2fd00c-bae3-47cd-ab7e-fb4e937f72d1",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111492752732,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 12383.621673
+          },
+          {
+            "client_request_index": 4,
+            "lora_int_id": 1,
+            "runtime_request_id": "0_2a129eb4-c8fa-4829-b44f-c6bca53a5006",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111092890267,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 11983.759208
+          },
+          {
+            "client_request_index": 5,
+            "lora_int_id": 2,
+            "runtime_request_id": "4_b37577ea-2b54-4319-82a8-ea2360c01f99",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111092890267,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 11983.759208
+          },
+          {
+            "client_request_index": 6,
+            "lora_int_id": 1,
+            "runtime_request_id": "8_2bd32255-d1d0-406f-a5cb-6c42f942a09d",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648111092890267,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 11983.759208
+          },
+          {
+            "client_request_index": 7,
+            "lora_int_id": 2,
+            "runtime_request_id": "3_276361c1-2102-4570-b9be-bb275d2ced6c",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648114366939619,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 15257.80856
+          },
+          {
+            "client_request_index": 8,
+            "lora_int_id": 1,
+            "runtime_request_id": "7_eae8cdc8-a880-4582-9800-64ec6a066d33",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648114366939619,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 15257.80856
+          },
+          {
+            "client_request_index": 9,
+            "lora_int_id": 2,
+            "runtime_request_id": "11_bbd59cac-13a5-4b3f-8ea5-473c0db88abe",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648114366939619,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 15257.80856
+          },
+          {
+            "client_request_index": 10,
+            "lora_int_id": 1,
+            "runtime_request_id": "6_cfa6390a-983d-41ba-8801-3eacbaf2d61f",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648112947387893,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 13838.256834
+          },
+          {
+            "client_request_index": 11,
+            "lora_int_id": 2,
+            "runtime_request_id": "10_3a88a75d-1e1e-4bcc-9784-a9a3a38c513a",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648112947387893,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 13838.256834
+          },
+          {
+            "client_request_index": 12,
+            "lora_int_id": 1,
+            "runtime_request_id": "12_1860bfaa-75a1-4e90-a4be-2b36bb77c5bf",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121444263285,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22335.132226
+          },
+          {
+            "client_request_index": 13,
+            "lora_int_id": 2,
+            "runtime_request_id": "16_1fec45c8-3e0a-4d49-a51d-dfc4c8d93dff",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121444263285,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22335.132226
+          },
+          {
+            "client_request_index": 14,
+            "lora_int_id": 1,
+            "runtime_request_id": "20_9c6b5ba7-a290-4373-a8b5-bc7173e8daa3",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121444263285,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22335.132226
+          },
+          {
+            "client_request_index": 15,
+            "lora_int_id": 2,
+            "runtime_request_id": "14_94eb27b1-fe3c-4506-9eb3-8125dc4ea2e1",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121524471874,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22415.340815
+          },
+          {
+            "client_request_index": 16,
+            "lora_int_id": 1,
+            "runtime_request_id": "13_fde1253c-2a62-4fdc-a15c-05299d0f2655",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121703251758,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22594.120699
+          },
+          {
+            "client_request_index": 17,
+            "lora_int_id": 2,
+            "runtime_request_id": "17_35547e79-7993-44d2-8dcf-61fdecc4e461",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121703251758,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22594.120699
+          },
+          {
+            "client_request_index": 18,
+            "lora_int_id": 1,
+            "runtime_request_id": "21_c151982f-80c8-4ac7-856d-21a027254a2c",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648121703251758,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 22594.120699
+          },
+          {
+            "client_request_index": 19,
+            "lora_int_id": 2,
+            "runtime_request_id": "18_d05921a8-3a81-4f3c-9499-9a078563e958",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648123174998885,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 24065.867826
+          },
+          {
+            "client_request_index": 20,
+            "lora_int_id": 1,
+            "runtime_request_id": "22_ce2ef13d-d2eb-47c1-92a0-7ace7b8e5e47",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648123174998885,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 24065.867826
+          },
+          {
+            "client_request_index": 21,
+            "lora_int_id": 2,
+            "runtime_request_id": "15_4c00958d-083d-4913-912a-cbb0e2d8bac9",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648126220387255,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 27111.256196
+          },
+          {
+            "client_request_index": 22,
+            "lora_int_id": 1,
+            "runtime_request_id": "19_9f41dc7d-722d-4ff2-91f9-192164b3b9f6",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648126220387255,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 27111.256196
+          },
+          {
+            "client_request_index": 23,
+            "lora_int_id": 2,
+            "runtime_request_id": "23_a367bbe7-9352-463f-a428-95ee0f7ec53b",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648126220387255,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 27111.256196
+          },
+          {
+            "client_request_index": 24,
+            "lora_int_id": 1,
+            "runtime_request_id": "24_fef601a8-c9d7-4244-8808-aa687e3389ba",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648132208024777,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 33098.893718
+          },
+          {
+            "client_request_index": 25,
+            "lora_int_id": 2,
+            "runtime_request_id": "28_04972635-2384-4ea7-8cdc-13cffa3c6500",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648132208024777,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 33098.893718
+          },
+          {
+            "client_request_index": 26,
+            "lora_int_id": 1,
+            "runtime_request_id": "26_ef5face3-6aae-4d35-8f0b-7f582b624d29",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648132208024777,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 33098.893718
+          },
+          {
+            "client_request_index": 27,
+            "lora_int_id": 2,
+            "runtime_request_id": "25_7764d87a-dc5b-4897-8f77-fa960da8a886",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648132208024777,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 33098.893718
+          },
+          {
+            "client_request_index": 28,
+            "lora_int_id": 1,
+            "runtime_request_id": "29_983cb264-ec09-4036-b019-a4cff6884ff7",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648132208024777,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 33098.893718
+          },
+          {
+            "client_request_index": 29,
+            "lora_int_id": 2,
+            "runtime_request_id": "27_62120812-7a47-49e4-885c-28edef2639f4",
+            "arrival_monotonic_ns": 1648099109131059,
+            "completion_monotonic_ns": 1648132208024777,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 33098.893718
+          }
+        ]
+      }
+    ],
+    "measured_trial": {
+      "trial_index": null,
+      "wave_index": 0,
+      "client_submit_monotonic_ns": 1648099109131059,
+      "client_return_monotonic_ns": 1648132208024777,
+      "request_count": 30,
+      "scheduler_admitted_request_count": 30,
+      "scheduler_completed_request_count": 24,
+      "client_completed_request_count": 30,
+      "last_completion_monotonic_ns": 1648132208024777,
+      "makespan_ms": 33098.893718,
+      "p50_request_latency_ms": 22375.236520500002,
+      "p95_request_latency_ms": 33098.893718,
+      "p99_request_latency_ms": 33098.893718,
+      "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+      "requests": [
+        {
+          "client_request_index": 0,
+          "lora_int_id": 1,
+          "runtime_request_id": "2_1eb8b902-4e0c-482c-81dd-60fa27a304c1",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111271699378,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 12162.568319
+        },
+        {
+          "client_request_index": 1,
+          "lora_int_id": 2,
+          "runtime_request_id": "1_3d2979aa-777b-45c6-8e04-47bff5eef512",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111492752732,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 12383.621673
+        },
+        {
+          "client_request_index": 2,
+          "lora_int_id": 1,
+          "runtime_request_id": "5_d0697e6a-c2e6-48bd-a551-36505c118f60",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111492752732,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 12383.621673
+        },
+        {
+          "client_request_index": 3,
+          "lora_int_id": 2,
+          "runtime_request_id": "9_ee2fd00c-bae3-47cd-ab7e-fb4e937f72d1",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111492752732,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 12383.621673
+        },
+        {
+          "client_request_index": 4,
+          "lora_int_id": 1,
+          "runtime_request_id": "0_2a129eb4-c8fa-4829-b44f-c6bca53a5006",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111092890267,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 11983.759208
+        },
+        {
+          "client_request_index": 5,
+          "lora_int_id": 2,
+          "runtime_request_id": "4_b37577ea-2b54-4319-82a8-ea2360c01f99",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111092890267,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 11983.759208
+        },
+        {
+          "client_request_index": 6,
+          "lora_int_id": 1,
+          "runtime_request_id": "8_2bd32255-d1d0-406f-a5cb-6c42f942a09d",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648111092890267,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 11983.759208
+        },
+        {
+          "client_request_index": 7,
+          "lora_int_id": 2,
+          "runtime_request_id": "3_276361c1-2102-4570-b9be-bb275d2ced6c",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648114366939619,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 15257.80856
+        },
+        {
+          "client_request_index": 8,
+          "lora_int_id": 1,
+          "runtime_request_id": "7_eae8cdc8-a880-4582-9800-64ec6a066d33",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648114366939619,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 15257.80856
+        },
+        {
+          "client_request_index": 9,
+          "lora_int_id": 2,
+          "runtime_request_id": "11_bbd59cac-13a5-4b3f-8ea5-473c0db88abe",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648114366939619,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 15257.80856
+        },
+        {
+          "client_request_index": 10,
+          "lora_int_id": 1,
+          "runtime_request_id": "6_cfa6390a-983d-41ba-8801-3eacbaf2d61f",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648112947387893,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 13838.256834
+        },
+        {
+          "client_request_index": 11,
+          "lora_int_id": 2,
+          "runtime_request_id": "10_3a88a75d-1e1e-4bcc-9784-a9a3a38c513a",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648112947387893,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 13838.256834
+        },
+        {
+          "client_request_index": 12,
+          "lora_int_id": 1,
+          "runtime_request_id": "12_1860bfaa-75a1-4e90-a4be-2b36bb77c5bf",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121444263285,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22335.132226
+        },
+        {
+          "client_request_index": 13,
+          "lora_int_id": 2,
+          "runtime_request_id": "16_1fec45c8-3e0a-4d49-a51d-dfc4c8d93dff",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121444263285,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22335.132226
+        },
+        {
+          "client_request_index": 14,
+          "lora_int_id": 1,
+          "runtime_request_id": "20_9c6b5ba7-a290-4373-a8b5-bc7173e8daa3",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121444263285,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22335.132226
+        },
+        {
+          "client_request_index": 15,
+          "lora_int_id": 2,
+          "runtime_request_id": "14_94eb27b1-fe3c-4506-9eb3-8125dc4ea2e1",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121524471874,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22415.340815
+        },
+        {
+          "client_request_index": 16,
+          "lora_int_id": 1,
+          "runtime_request_id": "13_fde1253c-2a62-4fdc-a15c-05299d0f2655",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121703251758,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22594.120699
+        },
+        {
+          "client_request_index": 17,
+          "lora_int_id": 2,
+          "runtime_request_id": "17_35547e79-7993-44d2-8dcf-61fdecc4e461",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121703251758,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22594.120699
+        },
+        {
+          "client_request_index": 18,
+          "lora_int_id": 1,
+          "runtime_request_id": "21_c151982f-80c8-4ac7-856d-21a027254a2c",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648121703251758,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 22594.120699
+        },
+        {
+          "client_request_index": 19,
+          "lora_int_id": 2,
+          "runtime_request_id": "18_d05921a8-3a81-4f3c-9499-9a078563e958",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648123174998885,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 24065.867826
+        },
+        {
+          "client_request_index": 20,
+          "lora_int_id": 1,
+          "runtime_request_id": "22_ce2ef13d-d2eb-47c1-92a0-7ace7b8e5e47",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648123174998885,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 24065.867826
+        },
+        {
+          "client_request_index": 21,
+          "lora_int_id": 2,
+          "runtime_request_id": "15_4c00958d-083d-4913-912a-cbb0e2d8bac9",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648126220387255,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 27111.256196
+        },
+        {
+          "client_request_index": 22,
+          "lora_int_id": 1,
+          "runtime_request_id": "19_9f41dc7d-722d-4ff2-91f9-192164b3b9f6",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648126220387255,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 27111.256196
+        },
+        {
+          "client_request_index": 23,
+          "lora_int_id": 2,
+          "runtime_request_id": "23_a367bbe7-9352-463f-a428-95ee0f7ec53b",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648126220387255,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 27111.256196
+        },
+        {
+          "client_request_index": 24,
+          "lora_int_id": 1,
+          "runtime_request_id": "24_fef601a8-c9d7-4244-8808-aa687e3389ba",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648132208024777,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 33098.893718
+        },
+        {
+          "client_request_index": 25,
+          "lora_int_id": 2,
+          "runtime_request_id": "28_04972635-2384-4ea7-8cdc-13cffa3c6500",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648132208024777,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 33098.893718
+        },
+        {
+          "client_request_index": 26,
+          "lora_int_id": 1,
+          "runtime_request_id": "26_ef5face3-6aae-4d35-8f0b-7f582b624d29",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648132208024777,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 33098.893718
+        },
+        {
+          "client_request_index": 27,
+          "lora_int_id": 2,
+          "runtime_request_id": "25_7764d87a-dc5b-4897-8f77-fa960da8a886",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648132208024777,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 33098.893718
+        },
+        {
+          "client_request_index": 28,
+          "lora_int_id": 1,
+          "runtime_request_id": "29_983cb264-ec09-4036-b019-a4cff6884ff7",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648132208024777,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 33098.893718
+        },
+        {
+          "client_request_index": 29,
+          "lora_int_id": 2,
+          "runtime_request_id": "27_62120812-7a47-49e4-885c-28edef2639f4",
+          "arrival_monotonic_ns": 1648099109131059,
+          "completion_monotonic_ns": 1648132208024777,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 33098.893718
+        }
+      ]
+    },
+    "completed_request_count": 30,
+    "failed_request_count": 0,
+    "makespan_ms": 33098.893718,
+    "p50_request_latency_ms": 22375.236520500002,
+    "p95_request_latency_ms": 33098.893718,
+    "p99_request_latency_ms": 33098.893718
+  },
+  "scheduler_event_count": 100,
+  "scheduler_wave_count": 100,
+  "peak_active_requests": 3,
+  "peak_waiting_requests": 5,
+  "global_peak_active_requests": 12,
+  "global_peak_waiting_requests": 18,
+  "scheduler_parallelism_by_worker": [
+    {
+      "process_id": 368037,
+      "cuda_visible_devices": "0",
+      "peak_active_requests": 3,
+      "peak_waiting_requests": 5,
+      "scheduler_wave_count": 25,
+      "scheduled_new_request_count": 9,
+      "finished_request_count": 7
+    },
+    {
+      "process_id": 368843,
+      "cuda_visible_devices": "1",
+      "peak_active_requests": 3,
+      "peak_waiting_requests": 5,
+      "scheduler_wave_count": 25,
+      "scheduled_new_request_count": 9,
+      "finished_request_count": 7
+    },
+    {
+      "process_id": 369650,
+      "cuda_visible_devices": "2",
+      "peak_active_requests": 3,
+      "peak_waiting_requests": 4,
+      "scheduler_wave_count": 25,
+      "scheduled_new_request_count": 8,
+      "finished_request_count": 7
+    },
+    {
+      "process_id": 370456,
+      "cuda_visible_devices": "3",
+      "peak_active_requests": 3,
+      "peak_waiting_requests": 4,
+      "scheduler_wave_count": 25,
+      "scheduled_new_request_count": 8,
+      "finished_request_count": 7
+    }
+  ],
+  "dit_event_count": 200,
+  "lora_event_count": 13172,
+  "instrumentation_errors": [],
+  "edge_remote_rpc_summary": {
+    "rpc_event_count": 0,
+    "rpc_module_call_counts": {},
+    "rpc_request_step_module_call_counts": {},
+    "rpc_steps_observed_per_runtime_request": {},
+    "rpc_provider_roundtrip_total_ms": 0,
+    "rpc_provider_roundtrip_mean_ms": null,
+    "rpc_invocation_elapsed_total_ms": 0,
+    "rpc_activation_payload_total_bytes": 0,
+    "rpc_response_payload_total_bytes": 0,
+    "rpc_bidirectional_payload_total_bytes": 0
+  },
+  "planned_remote_rpc_upper_bound": 0,
+  "planned_remote_adapter_groups_per_wave": null,
+  "planned_remote_rpcs_per_denoise_wave": 0,
+  "planned_remote_rpcs_per_batched_request_group": 0,
+  "resident_lora_count": 2,
+  "resident_lora_ids": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "resident_gpu_lora_count": 2,
+  "resident_gpu_lora_slots": [
+    [
+      [
+        {
+          "slot_index": 0,
+          "adapter_id": 1
+        },
+        {
+          "slot_index": 1,
+          "adapter_id": 2
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "slot_index": 0,
+          "adapter_id": 1
+        },
+        {
+          "slot_index": 1,
+          "adapter_id": 2
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "slot_index": 0,
+          "adapter_id": 1
+        },
+        {
+          "slot_index": 1,
+          "adapter_id": 2
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "slot_index": 0,
+          "adapter_id": 1
+        },
+        {
+          "slot_index": 1,
+          "adapter_id": 2
+        }
+      ]
+    ]
+  ],
+  "resident_lora_prewarm": [
+    {
+      "adapter_id": 1,
+      "add_results": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pin_results": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 1,
+            "slot_index": 0,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              }
+            ],
+            "elapsed_ms": 1654.988301,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541924352,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ],
+        [
+          {
+            "adapter_id": 1,
+            "slot_index": 0,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              }
+            ],
+            "elapsed_ms": 277.770994,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541924352,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ],
+        [
+          {
+            "adapter_id": 1,
+            "slot_index": 0,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              }
+            ],
+            "elapsed_ms": 436.509174,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541989888,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ],
+        [
+          {
+            "adapter_id": 1,
+            "slot_index": 0,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              }
+            ],
+            "elapsed_ms": 549.184053,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541989888,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 2,
+      "add_results": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pin_results": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 2,
+            "slot_index": 1,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              }
+            ],
+            "elapsed_ms": 1514.782293,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541924352,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ],
+        [
+          {
+            "adapter_id": 2,
+            "slot_index": 1,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              }
+            ],
+            "elapsed_ms": 550.513877,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541924352,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ],
+        [
+          {
+            "adapter_id": 2,
+            "slot_index": 1,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              }
+            ],
+            "elapsed_ms": 725.798563,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541989888,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ],
+        [
+          {
+            "adapter_id": 2,
+            "slot_index": 1,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              }
+            ],
+            "elapsed_ms": 1495.213391,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541989888,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "resident_lora_sources": {
+    "1": "adapters/derived/edge_replay_cloud_catalog_31/synth_distill_patch_00",
+    "2": "adapters/derived/edge_replay_cloud_catalog_31/synth_distill_patch_01"
+  },
+  "resident_lora_weight_artifacts": {
+    "1": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog_31/synth_distill_patch_00/adapter_model.safetensors",
+    "2": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog_31/synth_distill_patch_01/adapter_model.safetensors"
+  },
+  "mixed_lora_batch": true,
+  "mixed_lora_requested_adapter_ids": [
+    1,
+    2
+  ],
+  "mixed_lora_mapped_adapter_ids": [
+    1,
+    2
+  ],
+  "mixed_lora_requested_weight_artifacts": [
+    "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog_31/synth_distill_patch_00/adapter_model.safetensors",
+    "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog_31/synth_distill_patch_01/adapter_model.safetensors"
+  ],
+  "mixed_lora_distinct_weight_artifact_count": 2,
+  "mixed_lora_mapped_slot_indices": [
+    0,
+    1
+  ],
+  "mixed_lora_applied_slot_indices": [
+    0,
+    1
+  ],
+  "mixed_lora_mapping_event_count": 100,
+  "mixed_lora_slot_apply_event_count": 13056,
+  "mixed_lora_gpu_slot_swap_out_count": 0,
+  "mixed_lora_gpu_slot_swap_in_count": 0,
+  "mixed_lora_gpu_slot_swap_in_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_slot_swap_cycle_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_cache_add_latency": {
+    "count": 8,
+    "total_ms": 11865.778431,
+    "mean_ms": 1483.222303875,
+    "p50_ms": 899.108577,
+    "p95_ms": 3635.091885400001,
+    "max_ms": 4289.905141
+  },
+  "mixed_lora_gpu_preload_latency": {
+    "count": 8,
+    "total_ms": 7204.760646000001,
+    "mean_ms": 900.59508075,
+    "p50_ms": 638.15622,
+    "p95_ms": 1605.9161982,
+    "max_ms": 1654.988301
+  },
+  "mixed_lora_gpu_slot_swap_verified": false,
+  "mixed_lora_requested_distinct_count": 2,
+  "mixed_lora_verified_wave_count": 96,
+  "mixed_lora_all_requested_ids_mapped": true,
+  "mixed_lora_activation_verified": true,
+  "completed_replica_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "all_replicas_completed_requests": true,
+  "mixed_catalog_summary": {
+    "entry_count": 31,
+    "generator": "deterministic_standard_lora_signflip_v1",
+    "root_seed": 20260813,
+    "source_tensor_sha256": "7af66e6befa630483ee55bd6dd9e36e7f0bfa0d433e7ae2310d3e0529be3bd1b",
+    "entries": [
+      {
+        "adapter_name": "synth_distill_patch_00",
+        "tensor_content_sha256": "7af66e6befa630483ee55bd6dd9e36e7f0bfa0d433e7ae2310d3e0529be3bd1b"
+      },
+      {
+        "adapter_name": "synth_distill_patch_01",
+        "tensor_content_sha256": "a0320955d4e850e36ef91cffcbd769291b67fecf4646d0ebdc34872087013871"
+      },
+      {
+        "adapter_name": "synth_distill_patch_02",
+        "tensor_content_sha256": "df97154d968f49b15ad5218297bacc41d8d5fcd98425c263bec48e995395a375"
+      },
+      {
+        "adapter_name": "synth_distill_patch_03",
+        "tensor_content_sha256": "acfbf2c5a47ce6177ae438021d9065ae05f00b0904c612d0f15bf63da6746a94"
+      },
+      {
+        "adapter_name": "synth_distill_patch_04",
+        "tensor_content_sha256": "1d094e5041d247e52e67817668bab17624c4af91d7150a0a7051ba71fc8225a2"
+      },
+      {
+        "adapter_name": "synth_distill_patch_05",
+        "tensor_content_sha256": "9ae567cf381a183271941acb3ea06ae68b2b5e6eec7d533a6f7d9d49f6f5d036"
+      },
+      {
+        "adapter_name": "synth_distill_patch_06",
+        "tensor_content_sha256": "62472653fef59331637517d29ff2cae04cfa09b459df7bae616200f347437bc0"
+      },
+      {
+        "adapter_name": "synth_distill_patch_07",
+        "tensor_content_sha256": "38c32090322ed5b01a722391d7a517f06902bc7ed1df8a1e7470bd8abfcd3415"
+      },
+      {
+        "adapter_name": "synth_distill_patch_08",
+        "tensor_content_sha256": "a681199643863138e6cc2d11fd9d812b5b1417d1aac18561714869be7ef69ff2"
+      },
+      {
+        "adapter_name": "synth_distill_patch_09",
+        "tensor_content_sha256": "67c7a786dc07cd868bec1d871e9e4db07690cf10716a1e62d4987b875e2da9be"
+      },
+      {
+        "adapter_name": "synth_distill_patch_10",
+        "tensor_content_sha256": "33d539fe6819b0eb08864cc0b3d01cd0a525c427a73f423851f83735a23c7001"
+      },
+      {
+        "adapter_name": "synth_distill_patch_11",
+        "tensor_content_sha256": "6ae8a73f439ef18328e0efb2b5eecb42213ace67b8316d0803c410c5ebfc83fc"
+      },
+      {
+        "adapter_name": "synth_distill_patch_12",
+        "tensor_content_sha256": "f239242b4ba66d8defdcd3f787003aeb1ca108b3d8a245b4bba8dcdcbd6c7057"
+      },
+      {
+        "adapter_name": "synth_distill_patch_13",
+        "tensor_content_sha256": "94fc020ab91de5c17849b00bac8a1a791f7fa01f48a2de7154afc0158301a77b"
+      },
+      {
+        "adapter_name": "synth_distill_patch_14",
+        "tensor_content_sha256": "5023f671746687b951fa6534fccb5257b7bd20dc26fe8d53a2d92076bd68ebb5"
+      },
+      {
+        "adapter_name": "synth_distill_patch_15",
+        "tensor_content_sha256": "c83e6eb1668cfdc5e07dcc5a1bbabbf19a75a7d94472e941d3af98bf96ea5e5a"
+      },
+      {
+        "adapter_name": "synth_distill_patch_16",
+        "tensor_content_sha256": "b9f4d6f72cd948b4a8187643190c3be87a64d2d8e69cbc28b51f20b698a87e73"
+      },
+      {
+        "adapter_name": "synth_distill_patch_17",
+        "tensor_content_sha256": "75971e4d3fd303fc9dc29d1b89774e86cee20b00ad4b59dd292795f87a905755"
+      },
+      {
+        "adapter_name": "synth_distill_patch_18",
+        "tensor_content_sha256": "d24fb0bec4dbf14e59c6904920a1c88b45555295dfe24fb1c7fb4c46a605d1b4"
+      },
+      {
+        "adapter_name": "synth_distill_patch_19",
+        "tensor_content_sha256": "82857d90cbe7855c93c65ba08d3b58f05692f17b9c1b09e3bd44be5846285dc1"
+      },
+      {
+        "adapter_name": "synth_distill_patch_20",
+        "tensor_content_sha256": "8a69b38aee2c179959944f0f338dc9e2a848d9f7c41dd408a92299e7b75fcc03"
+      },
+      {
+        "adapter_name": "synth_distill_patch_21",
+        "tensor_content_sha256": "53bbbb0245b46f0d76b97393d1611afa5c0ccaeeae0c404bc40c8702564b1c3f"
+      },
+      {
+        "adapter_name": "synth_distill_patch_22",
+        "tensor_content_sha256": "47d9c42a6ee8eb79206155e0d0adc1e77173cbca234f8335bdaf87839f61d9ff"
+      },
+      {
+        "adapter_name": "synth_distill_patch_23",
+        "tensor_content_sha256": "b52e4d91b1f23fd194a7c4ce9c96a7002f085ffc7d6f8c9d5c7b47b5dfdea571"
+      },
+      {
+        "adapter_name": "synth_distill_patch_24",
+        "tensor_content_sha256": "3ce0a85451c4b4a74d51319ad7fb7a333d2a222c953cb10f87340dc7ed7e8f90"
+      },
+      {
+        "adapter_name": "synth_distill_patch_25",
+        "tensor_content_sha256": "9d853fe65c4a9f048f7af966563c9fb66fff04d373bb852b63d050dad7cf22dd"
+      },
+      {
+        "adapter_name": "synth_distill_patch_26",
+        "tensor_content_sha256": "5aa3975d8bfbf9325cba5271e86fe19e6d932679808b129de55826495865f72c"
+      },
+      {
+        "adapter_name": "synth_distill_patch_27",
+        "tensor_content_sha256": "ace614b4af94264b0c25619d442c5e0622761f4aac5806c107c0932d45b1ef43"
+      },
+      {
+        "adapter_name": "synth_distill_patch_28",
+        "tensor_content_sha256": "e3b754af81ecc5557e15d3fc22fe3b299370ba2644d1c4a6e8737a56b63222f4"
+      },
+      {
+        "adapter_name": "synth_distill_patch_29",
+        "tensor_content_sha256": "0d8e0da7247de6a6fd16e41c0c50aa5c6246aeb2403da1833403aa27785685a5"
+      },
+      {
+        "adapter_name": "synth_distill_patch_30",
+        "tensor_content_sha256": "9ba619839757373d8d412f95cb52908be3ea2a5ba45b6fa8a98efc69d332c2b6"
+      }
+    ]
+  },
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_dp4_formal_20260815T0510Z_v2_n2_b3/all_cloud/client_30_batch_3/telemetry",
+  "resolved_deploy_config": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_dp4_formal_20260815T0510Z_v2_n2_b3/all_cloud/client_30_batch_3/resolved_deploy_config.yaml",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 3,
+    "client_concurrency": 30,
+    "configured_max_batch_size": 3,
+    "num_replicas": 4,
+    "devices": "0,1,2,3",
+    "tensor_parallel_size": 1,
+    "topology_name": "DP4",
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_adapter_ids": null,
+    "edge_timeout_s": 60.0,
+    "offload_execution_mode": "memory_only",
+    "edge_target_modules": null,
+    "max_planned_remote_rpcs": 64,
+    "allow_large_remote_rpc_plan": false,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "resident_lora_count": 2,
+    "resident_gpu_lora_count": 2,
+    "resident_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "mixed_lora_batch": true,
+    "mixed_lora_catalog": "adapters/derived/edge_replay_cloud_catalog_31",
+    "mixed_lora_working_set": 2,
+    "lora_wave_count": 1,
+    "lora_adapter_offset": 0,
+    "require_gpu_slot_swap": false,
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 8,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "exp1_dp4_formal_20260815T0510Z_v2_n2_b3"
+  }
+}

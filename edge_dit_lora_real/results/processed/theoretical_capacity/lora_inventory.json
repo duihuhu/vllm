@@ -1,0 +1,96 @@
+{
+  "lora_entries": [
+    {
+      "name": "z-image-turbo-flow-dpo",
+      "absolute_path": "/workspace/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo",
+      "payload_path": "/workspace/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo/zit_fdpo_v1.safetensors",
+      "sha256": "1fd3c728ade7e1dec52f26ab5f860e7efd57abb06f740788f13b5b68bd94edc2",
+      "disk_size_bytes": 169691320,
+      "tensor_count": 720,
+      "parameter_count": 84802800,
+      "dtype_values": [
+        "torch.bfloat16"
+      ],
+      "format_family": "lokr_or_other",
+      "rank_values": [],
+      "target_module_count": 240,
+      "target_modules_sample": [
+        "diffusion_model.layers.0.adaLN_modulation.0",
+        "diffusion_model.layers.0.attention.to_k",
+        "diffusion_model.layers.0.attention.to_out.0",
+        "diffusion_model.layers.0.attention.to_q",
+        "diffusion_model.layers.0.attention.to_v",
+        "diffusion_model.layers.0.feed_forward.w1",
+        "diffusion_model.layers.0.feed_forward.w2",
+        "diffusion_model.layers.0.feed_forward.w3",
+        "diffusion_model.layers.1.adaLN_modulation.0",
+        "diffusion_model.layers.1.attention.to_k",
+        "diffusion_model.layers.1.attention.to_out.0",
+        "diffusion_model.layers.1.attention.to_q"
+      ],
+      "tensor_bytes_bf16": 169605600,
+      "source": "measured",
+      "key_sample": [
+        "diffusion_model.layers.0.adaLN_modulation.0.alpha",
+        "diffusion_model.layers.0.adaLN_modulation.0.lokr_w1",
+        "diffusion_model.layers.0.adaLN_modulation.0.lokr_w2",
+        "diffusion_model.layers.0.attention.to_k.alpha",
+        "diffusion_model.layers.0.attention.to_k.lokr_w1",
+        "diffusion_model.layers.0.attention.to_k.lokr_w2",
+        "diffusion_model.layers.0.attention.to_out.0.alpha",
+        "diffusion_model.layers.0.attention.to_out.0.lokr_w1",
+        "diffusion_model.layers.0.attention.to_out.0.lokr_w2",
+        "diffusion_model.layers.0.attention.to_q.alpha",
+        "diffusion_model.layers.0.attention.to_q.lokr_w1",
+        "diffusion_model.layers.0.attention.to_q.lokr_w2"
+      ]
+    },
+    {
+      "name": "zimage_distill_patch",
+      "absolute_path": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch",
+      "payload_path": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch/model.safetensors",
+      "sha256": "4baed399238265f65ec83b6181d6c2d4bd10f3d10f4fcf241adb6d3007e86abf",
+      "disk_size_bytes": 317579544,
+      "tensor_count": 476,
+      "parameter_count": 79380480,
+      "dtype_values": [
+        "torch.float32"
+      ],
+      "format_family": "standard_lora_ab",
+      "rank_values": [
+        32
+      ],
+      "target_module_count": 238,
+      "target_modules_sample": [
+        "context_refiner.0.attention.to_k",
+        "context_refiner.0.attention.to_out.0",
+        "context_refiner.0.attention.to_q",
+        "context_refiner.0.attention.to_v",
+        "context_refiner.0.feed_forward.w1",
+        "context_refiner.0.feed_forward.w2",
+        "context_refiner.0.feed_forward.w3",
+        "context_refiner.1.attention.to_k",
+        "context_refiner.1.attention.to_out.0",
+        "context_refiner.1.attention.to_q",
+        "context_refiner.1.attention.to_v",
+        "context_refiner.1.feed_forward.w1"
+      ],
+      "tensor_bytes_bf16": 158760960,
+      "source": "measured",
+      "key_sample": [
+        "context_refiner.0.attention.to_k.lora_A.default.weight",
+        "context_refiner.0.attention.to_k.lora_B.default.weight",
+        "context_refiner.0.attention.to_out.0.lora_A.default.weight",
+        "context_refiner.0.attention.to_out.0.lora_B.default.weight",
+        "context_refiner.0.attention.to_q.lora_A.default.weight",
+        "context_refiner.0.attention.to_q.lora_B.default.weight",
+        "context_refiner.0.attention.to_v.lora_A.default.weight",
+        "context_refiner.0.attention.to_v.lora_B.default.weight",
+        "context_refiner.0.feed_forward.w1.lora_A.default.weight",
+        "context_refiner.0.feed_forward.w1.lora_B.default.weight",
+        "context_refiner.0.feed_forward.w2.lora_A.default.weight",
+        "context_refiner.0.feed_forward.w2.lora_B.default.weight"
+      ]
+    }
+  ]
+}

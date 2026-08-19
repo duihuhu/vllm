@@ -1,0 +1,39 @@
+{
+  "scope": "the two unique real LoRAs observed locally",
+  "gross_freed_bytes": 487751680,
+  "metadata_bytes": 4194304,
+  "scheduler_state_bytes": 16777216,
+  "retained_send_recv_buffers_bytes": 62914560,
+  "net_freed_bytes": 403865600,
+  "net_freed_gib": 0.376129150390625,
+  "communication_reference_bytes_per_request": 146087608320,
+  "median_loras_to_free_one_1024_request_slot": 11,
+  "allocations": {
+    "cache_first": {
+      "budget_bytes": 403865600,
+      "extra_median_lora_slots": 1,
+      "source": "estimated"
+    },
+    "concurrency_first": {
+      "budget_bytes": 403865600,
+      "extra_1024_request_slots": 0,
+      "source": "estimated"
+    },
+    "balanced_50_50": {
+      "cache_budget_bytes": 201932800.0,
+      "request_budget_bytes": 201932800.0,
+      "extra_median_lora_slots": 0,
+      "extra_1024_request_slots": 0,
+      "source": "estimated"
+    },
+    "quality_first": {
+      "net_budget_gib": 0.376129150390625,
+      "newly_feasible_configurations": [],
+      "source": "inconclusive",
+      "note": "No measured multi-resolution activation-memory curve yet."
+    }
+  },
+  "full_model_replica_possible": false,
+  "source": "mixed",
+  "conclusion": "Two-LoRA offload adds cache space but not one complete 1024 request slot."
+}

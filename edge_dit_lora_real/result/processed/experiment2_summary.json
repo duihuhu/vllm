@@ -1,0 +1,341 @@
+{
+  "source": "formal_repeated_single_request_runs",
+  "config": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 9,
+    "after_run_id": "20260809T112941Z",
+    "protocol": "prefer_base_prewarm_runs"
+  },
+  "modes": {
+    "no_lora": {
+      "rows": [
+        {
+          "repeat_idx": 1,
+          "run_id": "20260809T152415Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 0.0,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 0.0,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 2680.0930539611727
+        },
+        {
+          "repeat_idx": 2,
+          "run_id": "20260809T152510Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 0.0,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 0.0,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 2697.8821819648147
+        },
+        {
+          "repeat_idx": 3,
+          "run_id": "20260809T152606Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 0.0,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 0.0,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 2687.009167857468
+        },
+        {
+          "repeat_idx": 4,
+          "run_id": "20260809T152701Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 0.0,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 0.0,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 2700.90817194432
+        },
+        {
+          "repeat_idx": 5,
+          "run_id": "20260809T152755Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 0.0,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 0.0,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 2703.3093210775405
+        }
+      ]
+    },
+    "warm_lora": {
+      "rows": [
+        {
+          "repeat_idx": 1,
+          "run_id": "20260809T152858Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 5095.4673062078655,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 374.7079849243164,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 3068.556275917217
+        },
+        {
+          "repeat_idx": 2,
+          "run_id": "20260809T152957Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 808.2183429505676,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 360.9087944030762,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 3054.5523511245847
+        },
+        {
+          "repeat_idx": 3,
+          "run_id": "20260809T153057Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 990.0897182524204,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 371.44856452941895,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 3065.8045769669116
+        },
+        {
+          "repeat_idx": 4,
+          "run_id": "20260809T153157Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 1936.2333088647574,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 398.6156463623047,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 3092.803620034829
+        },
+        {
+          "repeat_idx": 5,
+          "run_id": "20260809T153257Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 1086.8988179136068,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 355.76515197753906,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 3049.7234729118645
+        }
+      ]
+    },
+    "cold_lora": {
+      "rows": [
+        {
+          "repeat_idx": 1,
+          "run_id": "20260809T153357Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 4434.8931735847145,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 4807.422924041748,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 7501.181232975796
+        },
+        {
+          "repeat_idx": 2,
+          "run_id": "20260809T153456Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 3433.655886631459,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 3805.6726932525635,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 6499.94394602254
+        },
+        {
+          "repeat_idx": 3,
+          "run_id": "20260809T153557Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 5279.563964530826,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 5652.028846740723,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 8345.852023921907
+        },
+        {
+          "repeat_idx": 4,
+          "run_id": "20260809T153653Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 1376.900182524696,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 1749.596643447876,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 4443.188241915777
+        },
+        {
+          "repeat_idx": 5,
+          "run_id": "20260809T153752Z",
+          "lookup_ms": 0.0,
+          "disk_to_cpu_ms": 0.0,
+          "deserialize_ms": 0.0,
+          "activation_ms": 1338.1696848198771,
+          "text_encoder_ms": 0.0,
+          "base_dit_compute_ms": 2692.1889305114746,
+          "lora_compute_ms": 1710.5620384216309,
+          "scheduler_ms": 0.0,
+          "vae_decode_ms": 0.0,
+          "other_ms": 0.0,
+          "total_jct_ms": 4404.4577442109585
+        }
+      ]
+    }
+  },
+  "summary": {
+    "no_lora": {
+      "total_jct": {
+        "mean_ms": 2693.8403793610632,
+        "median_ms": 2697.8821819648147,
+        "min_ms": 2680.0930539611727,
+        "max_ms": 2703.3093210775405,
+        "p95_ms": 2702.8290912508965
+      },
+      "base_dit_compute": {
+        "mean_ms": 2692.1889305114746,
+        "median_ms": 2692.1889305114746,
+        "min_ms": 2692.1889305114746,
+        "max_ms": 2692.1889305114746,
+        "p95_ms": 2692.1889305114746
+      },
+      "lora_compute": {
+        "mean_ms": 0.0,
+        "median_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "activation": {
+        "mean_ms": 0.0,
+        "median_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    },
+    "warm_lora": {
+      "total_jct": {
+        "mean_ms": 3066.2880593910813,
+        "median_ms": 3065.8045769669116,
+        "min_ms": 3049.7234729118645,
+        "max_ms": 3092.803620034829,
+        "p95_ms": 3087.9541512113065
+      },
+      "base_dit_compute": {
+        "mean_ms": 2692.1889305114746,
+        "median_ms": 2692.1889305114746,
+        "min_ms": 2692.1889305114746,
+        "max_ms": 2692.1889305114746,
+        "p95_ms": 2692.1889305114746
+      },
+      "lora_compute": {
+        "mean_ms": 372.28922843933105,
+        "median_ms": 371.44856452941895,
+        "min_ms": 355.76515197753906,
+        "max_ms": 398.6156463623047,
+        "p95_ms": 393.83411407470703
+      },
+      "activation": {
+        "mean_ms": 1983.3814988378435,
+        "median_ms": 1086.8988179136068,
+        "min_ms": 808.2183429505676,
+        "max_ms": 5095.4673062078655,
+        "p95_ms": 4463.620506739243
+      }
+    },
+    "cold_lora": {
+      "total_jct": {
+        "mean_ms": 6238.924637809396,
+        "median_ms": 6499.94394602254,
+        "min_ms": 4404.4577442109585,
+        "max_ms": 8345.852023921907,
+        "p95_ms": 8176.917865732685
+      },
+      "base_dit_compute": {
+        "mean_ms": 2692.1889305114746,
+        "median_ms": 2692.1889305114746,
+        "min_ms": 2692.1889305114746,
+        "max_ms": 2692.1889305114746,
+        "p95_ms": 2692.1889305114746
+      },
+      "lora_compute": {
+        "mean_ms": 3545.056629180908,
+        "median_ms": 3805.6726932525635,
+        "min_ms": 1710.5620384216309,
+        "max_ms": 5652.028846740723,
+        "p95_ms": 5483.107662200928
+      },
+      "activation": {
+        "mean_ms": 3172.6365784183145,
+        "median_ms": 3433.655886631459,
+        "min_ms": 1338.1696848198771,
+        "max_ms": 5279.563964530826,
+        "p95_ms": 5110.629806341603
+      }
+    }
+  }
+}

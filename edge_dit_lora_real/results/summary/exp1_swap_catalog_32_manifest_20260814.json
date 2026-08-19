@@ -1,0 +1,139 @@
+{
+  "local": {
+    "entries": [
+      {
+        "adapter_name": "swap_catalog_00",
+        "tensor_content_sha256": "7af66e6befa630483ee55bd6dd9e36e7f0bfa0d433e7ae2310d3e0529be3bd1b"
+      },
+      {
+        "adapter_name": "swap_catalog_01",
+        "tensor_content_sha256": "aede9cdf9a9393162a71336fa735822472e45595ea36e3557ade1651bbdc78cb"
+      },
+      {
+        "adapter_name": "swap_catalog_02",
+        "tensor_content_sha256": "b482befe4fdb2d191b84faf35a247b6b735d856802ca1eb37e2f89a31636a837"
+      },
+      {
+        "adapter_name": "swap_catalog_03",
+        "tensor_content_sha256": "223f203bf42b637fc6b8adfc6e77c3a023f4fed2f9b7c033fa35f50a2f6488c3"
+      },
+      {
+        "adapter_name": "swap_catalog_04",
+        "tensor_content_sha256": "c7763c6873a3639611c3dcb94ff5be8b83138fd7cf5dcec21d44a04bce3db389"
+      },
+      {
+        "adapter_name": "swap_catalog_05",
+        "tensor_content_sha256": "1976f60427029ef10e228ae22f74892769dc91d37986ab5bd9ba821541a619a3"
+      },
+      {
+        "adapter_name": "swap_catalog_06",
+        "tensor_content_sha256": "4af80363c4bbd796ea27e63c1daff3f15f508312f072705e23bdd0032c5e2b53"
+      },
+      {
+        "adapter_name": "swap_catalog_07",
+        "tensor_content_sha256": "35036a187d65048d45ed5a7be7afc66a320196a8d84fdc33242473e460c2f743"
+      },
+      {
+        "adapter_name": "swap_catalog_08",
+        "tensor_content_sha256": "1034f66e6840cf0b80624c690a08511b870ec09d0e070963705e17a85ba7cd29"
+      },
+      {
+        "adapter_name": "swap_catalog_09",
+        "tensor_content_sha256": "90bbab0794452b74e5b3318eb1776e136184d4efa9abf9d8d209ed1c7c904622"
+      },
+      {
+        "adapter_name": "swap_catalog_10",
+        "tensor_content_sha256": "901257d522fe377e41c239c21d148227f39889a7e4a31a50af9772a8326630f9"
+      },
+      {
+        "adapter_name": "swap_catalog_11",
+        "tensor_content_sha256": "0533babb0e422aa1c0558065158aaeb0425e842a86eff99356514ff1e654935e"
+      },
+      {
+        "adapter_name": "swap_catalog_12",
+        "tensor_content_sha256": "09a15ea8f2be6e609cda2887f4eb849605bb9c022af0dc5b7eac540ea6c6bc78"
+      },
+      {
+        "adapter_name": "swap_catalog_13",
+        "tensor_content_sha256": "0de7af236a7a8ef232922e34c7fc3e30a8663f9b35da1e8630b5c2a5dc62ee03"
+      },
+      {
+        "adapter_name": "swap_catalog_14",
+        "tensor_content_sha256": "47cb66d54eb00d8fa48cecb67562c206abf1237c915b3d954f1be38e2e579f54"
+      },
+      {
+        "adapter_name": "swap_catalog_15",
+        "tensor_content_sha256": "71ba3886d5c478a2fabdd0b22c76ff71c3ad42f615b1bdd187b34631c83cdc25"
+      },
+      {
+        "adapter_name": "swap_catalog_16",
+        "tensor_content_sha256": "5e0468a30011fc4ec6926fd3635a23f285ac64fce0883f14c79f19e4b77bd991"
+      },
+      {
+        "adapter_name": "swap_catalog_17",
+        "tensor_content_sha256": "2be5f9a7f6b6c82fd27b0432ffbfad591fed415472beedb656c4337d1f764922"
+      },
+      {
+        "adapter_name": "swap_catalog_18",
+        "tensor_content_sha256": "d99f9de8c1925c7908ed4642dae75bf7616b3614cda2c512cf99392d55be3af0"
+      },
+      {
+        "adapter_name": "swap_catalog_19",
+        "tensor_content_sha256": "b9581cecbcd420649b7b188440a854225a4a7ed7d934951663cf3e1d0c878cec"
+      },
+      {
+        "adapter_name": "swap_catalog_20",
+        "tensor_content_sha256": "0a7b477cc70522d7e002887f848a9de65dea573a289a22a172e82af4f0b76ab7"
+      },
+      {
+        "adapter_name": "swap_catalog_21",
+        "tensor_content_sha256": "e0c95a4a602a5bb5b4ac8719573ef0e5d23384d0b148e691e4facec1c39993b8"
+      },
+      {
+        "adapter_name": "swap_catalog_22",
+        "tensor_content_sha256": "32075f976bb58572c2d999833572f79e04994cdafc0bdbca70838b262903f126"
+      },
+      {
+        "adapter_name": "swap_catalog_23",
+        "tensor_content_sha256": "ea98e976f291f5ea58d83fe66c15514d3e1e664394f282f1de97069f509592c0"
+      },
+      {
+        "adapter_name": "swap_catalog_24",
+        "tensor_content_sha256": "4c43a6b70cc68f14e41b8c5607293d79c4fc9318e78199c2e1c0c935a5d66372"
+      },
+      {
+        "adapter_name": "swap_catalog_25",
+        "tensor_content_sha256": "d10c8b1bb6c71e1e1984da92c74586232debaa1cdf35d1bca559d0c538cfbd2b"
+      },
+      {
+        "adapter_name": "swap_catalog_26",
+        "tensor_content_sha256": "f655c707d56ed9c60c07ca4c7c7366f920e59e4fb5f2cfa5fdda6fdbb95a6f75"
+      },
+      {
+        "adapter_name": "swap_catalog_27",
+        "tensor_content_sha256": "e7bc9faf946637f2c472232029e208a8abef0d2617724ac4c7934323fe8f388d"
+      },
+      {
+        "adapter_name": "swap_catalog_28",
+        "tensor_content_sha256": "61eafc54ddce130895a8879d7a11ecad24145d1a8624c042907addbd46b51031"
+      },
+      {
+        "adapter_name": "swap_catalog_29",
+        "tensor_content_sha256": "36d544af672eb5797c126731be786e0e2c23d9ea5e6aa2db73a035beaf889980"
+      },
+      {
+        "adapter_name": "swap_catalog_30",
+        "tensor_content_sha256": "5d3bf216a78ea94eb3fe88711c7064803692866c3acd5dbce5676b5d93529135"
+      },
+      {
+        "adapter_name": "swap_catalog_31",
+        "tensor_content_sha256": "a5116bbba1b1dafedccbd69adeadb49c05ae6ab29458080fbb3686434ea25bcd"
+      }
+    ],
+    "entry_count": 32,
+    "generator": "deterministic_standard_lora_signflip_v1",
+    "root_seed": 20260814,
+    "source_tensor_sha256": "7af66e6befa630483ee55bd6dd9e36e7f0bfa0d433e7ae2310d3e0529be3bd1b"
+  },
+  "ok": true
+}

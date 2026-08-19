@@ -1,0 +1,50 @@
+{
+  "run_id": "20260809T114114Z",
+  "trace": {
+    "source_run_id": "20260809T103033Z",
+    "working_set_size": 8,
+    "zipf_alpha": 1.2,
+    "request_count": 10,
+    "note": "Representative 10-request replay slice anchored to Experiment 1 workload family. Full real edge replay remains blocked by missing EDGE_SSH_PASSWORD."
+  },
+  "inputs": {
+    "cloud_gpu_price_per_hour": 2.5,
+    "edge_electricity_price_per_kwh": 0.1,
+    "cloud_power_w": 575.0,
+    "edge_power_w": 60.0
+  },
+  "modes": {
+    "pure_cloud": {
+      "status": "measured_cloud",
+      "cloud_gpu_hours": 0.009929713866828631,
+      "edge_gpu_hours": 0.0,
+      "cloud_energy_kwh": 0.005709585473426463,
+      "edge_energy_kwh": 0.0,
+      "cost_usd": 0.024824284667071577,
+      "requests_per_cloud_gpu_hour": 1007.0783644034465,
+      "request_runtime_ms": 3574.696992058307
+    },
+    "cloud_edge": {
+      "status": "estimated_from_measured_cloud_and_exp3",
+      "blocker": "Real edge execution blocked because EDGE_SSH_PASSWORD is missing in the current session.",
+      "cloud_gpu_hours": 0.009929713866828631,
+      "edge_gpu_hours": 0.0,
+      "cloud_energy_kwh": 0.005709585473426463,
+      "edge_energy_kwh": 0.0,
+      "network_bytes_per_request": 146085396480,
+      "estimated_total_jct_ms_per_request": 496626.73142061185,
+      "cost_usd": 0.025395243214414224,
+      "requests_per_cloud_gpu_hour": 1007.0783644034465
+    },
+    "pure_edge": {
+      "status": "blocked",
+      "blocker": "Edge host authentication unavailable: EDGE_SSH_PASSWORD is missing in the current session.",
+      "cloud_gpu_hours": null,
+      "edge_gpu_hours": null,
+      "cloud_energy_kwh": null,
+      "edge_energy_kwh": null,
+      "cost_usd": null,
+      "requests_per_cloud_gpu_hour": null
+    }
+  }
+}

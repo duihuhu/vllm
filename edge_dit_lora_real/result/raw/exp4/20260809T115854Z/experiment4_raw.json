@@ -1,0 +1,83 @@
+{
+  "run_id": "20260809T115854Z",
+  "trace": {
+    "source_run_id": "20260809T103033Z",
+    "working_set_size": 8,
+    "zipf_alpha": 1.2,
+    "request_count": 10,
+    "note": "Representative 10-request replay slice anchored to Experiment 1 workload family. Pure Edge is intentionally skipped because the edge host does not place the base model. Cloud-Edge transport has been validated against a real Jetson worker."
+  },
+  "inputs": {
+    "cloud_gpu_price_per_hour": 2.5,
+    "edge_electricity_price_per_kwh": 0.1,
+    "cloud_power_w": 575.0,
+    "edge_power_w": 60.0
+  },
+  "modes": {
+    "pure_cloud": {
+      "status": "measured_cloud",
+      "cloud_gpu_hours": 0.010115615794331663,
+      "edge_gpu_hours": 0.0,
+      "cloud_energy_kwh": 0.005816479081740706,
+      "edge_energy_kwh": 0.0,
+      "cost_usd": 0.025289039485829157,
+      "requests_per_cloud_gpu_hour": 988.5705629116076,
+      "request_runtime_ms": 3641.6216859593987,
+      "request_runtime_source": "experiment2_summary.no_lora.total_jct.mean_ms"
+    },
+    "cloud_edge": {
+      "status": "estimated_runtime_with_real_transport_validation",
+      "cloud_gpu_hours": 0.010115615794331663,
+      "edge_gpu_hours": 0.0,
+      "cloud_energy_kwh": 0.005816479081740706,
+      "edge_energy_kwh": 0.0,
+      "network_bytes_per_request": 146085396480,
+      "estimated_total_jct_ms_per_request": 496626.73142061185,
+      "runtime_estimate_source": {
+        "cloud_request_runtime_ms_source": "experiment2_summary.no_lora.total_jct.mean_ms",
+        "exp3_resolution": [
+          1024,
+          1024
+        ],
+        "scenario": {
+          "bandwidth_gbps": 100.0,
+          "rtt_ms": 20.0,
+          "serialization_ms": 478819.89970221184,
+          "dedup_transfer_ms": 17806.8317184,
+          "dedup_total_jct_ms": 496626.73142061185
+        }
+      },
+      "transport_validation": {
+        "validated": true,
+        "checks": [
+          {
+            "adapter_id": "zimage_distill_patch",
+            "event": "transport_ok",
+            "module": "layers.0.attention.to_q",
+            "ok": true,
+            "request_bytes": 983040
+          },
+          {
+            "adapter_id": "zimage_distill_patch",
+            "event": "transport_ok",
+            "module": "layers.0.attention.to_q",
+            "ok": true,
+            "request_bytes": 122880
+          }
+        ]
+      },
+      "cost_usd": 0.02587068739400323,
+      "requests_per_cloud_gpu_hour": 988.5705629116076
+    },
+    "pure_edge": {
+      "status": "skipped_by_design",
+      "reason": "Edge-only execution is intentionally excluded from this experiment because the edge host does not place the base model; only the LoRA residual worker is deployed on Jetson.",
+      "cloud_gpu_hours": null,
+      "edge_gpu_hours": null,
+      "cloud_energy_kwh": null,
+      "edge_energy_kwh": null,
+      "cost_usd": null,
+      "requests_per_cloud_gpu_hour": null
+    }
+  }
+}

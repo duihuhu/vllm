@@ -1,0 +1,22 @@
+{
+  "ts_utc": "2026-08-09T14:28:38.906134+00:00",
+  "host": "100.119.106.3",
+  "port": 9260,
+  "rows": 2048,
+  "in_features": 3840,
+  "precision": "fp16",
+  "header_payload_bytes": 182,
+  "activation_payload_bytes": 15728640,
+  "connect_ms": 63.67494608275592,
+  "header_send_ms": 0.07230695337057114,
+  "activation_send_ms": 152421.801781049,
+  "recv_ms": 4588.577650021762,
+  "total_ms": 157074.1266841069,
+  "reply": {
+    "ok": true,
+    "event": "transport_ok",
+    "request_bytes": 15728640,
+    "adapter_id": "zimage_distill_patch",
+    "module": "layers.0.attention.to_q"
+  }
+}

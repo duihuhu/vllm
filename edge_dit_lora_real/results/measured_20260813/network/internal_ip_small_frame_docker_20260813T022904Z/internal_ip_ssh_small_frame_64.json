@@ -1,0 +1,580 @@
+{
+  "measurement_kind": "measured_real_edge_worker_transport",
+  "run_id": "internal_ip_small_frame_docker_20260813T022904Z",
+  "transport_label": "internal_ip_ssh_small_frame_64",
+  "endpoint": {
+    "host": "172.17.0.1",
+    "port": 19262
+  },
+  "payload_bytes": 64,
+  "warmup_runs": [
+    {
+      "success": true,
+      "connect_ms": 0.204063,
+      "header_send_ms": 0.029474,
+      "payload_send_ms": 0.010506,
+      "response_receive_ms": 4.922457,
+      "elapsed_ms": 5.214929,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 48.73405672948792
+    },
+    {
+      "success": true,
+      "connect_ms": 0.103902,
+      "header_send_ms": 0.016877,
+      "payload_send_ms": 0.009928,
+      "response_receive_ms": 6.491997,
+      "elapsed_ms": 6.646289,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 51.57131345688961
+    },
+    {
+      "success": true,
+      "connect_ms": 0.074671,
+      "header_send_ms": 0.01265,
+      "payload_send_ms": 0.009322,
+      "response_receive_ms": 6.421365,
+      "elapsed_ms": 6.537346,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 54.92383608667668
+    },
+    {
+      "success": true,
+      "connect_ms": 0.070416,
+      "header_send_ms": 0.0126,
+      "payload_send_ms": 0.009045,
+      "response_receive_ms": 6.694803,
+      "elapsed_ms": 6.845687,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 56.60585959093422
+    },
+    {
+      "success": true,
+      "connect_ms": 0.192394,
+      "header_send_ms": 0.028067,
+      "payload_send_ms": 0.017281,
+      "response_receive_ms": 6.415262,
+      "elapsed_ms": 6.696234,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 29.627915051212312
+    }
+  ],
+  "measured_runs": [
+    {
+      "success": true,
+      "connect_ms": 0.166211,
+      "header_send_ms": 0.0239,
+      "payload_send_ms": 0.014849,
+      "response_receive_ms": 6.399208,
+      "elapsed_ms": 6.644091,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.480436393023105
+    },
+    {
+      "success": true,
+      "connect_ms": 0.137342,
+      "header_send_ms": 0.024518,
+      "payload_send_ms": 0.014849,
+      "response_receive_ms": 6.782565,
+      "elapsed_ms": 6.99987,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.480436393023105
+    },
+    {
+      "success": true,
+      "connect_ms": 0.141107,
+      "header_send_ms": 0.023439,
+      "payload_send_ms": 0.014781,
+      "response_receive_ms": 6.434464,
+      "elapsed_ms": 6.655466,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.639063662810365
+    },
+    {
+      "success": true,
+      "connect_ms": 0.146776,
+      "header_send_ms": 0.023009,
+      "payload_send_ms": 0.014947,
+      "response_receive_ms": 6.390136,
+      "elapsed_ms": 6.615141,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.2543654244999
+    },
+    {
+      "success": true,
+      "connect_ms": 0.153019,
+      "header_send_ms": 0.023267,
+      "payload_send_ms": 0.015158,
+      "response_receive_ms": 6.386996,
+      "elapsed_ms": 6.619451,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.77754321150548
+    },
+    {
+      "success": true,
+      "connect_ms": 0.143862,
+      "header_send_ms": 0.024225,
+      "payload_send_ms": 0.014547,
+      "response_receive_ms": 6.021061,
+      "elapsed_ms": 6.243121,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 35.196260397332786
+    },
+    {
+      "success": true,
+      "connect_ms": 0.14656,
+      "header_send_ms": 0.024156,
+      "payload_send_ms": 0.014678,
+      "response_receive_ms": 6.379183,
+      "elapsed_ms": 6.60709,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.88213653086251
+    },
+    {
+      "success": true,
+      "connect_ms": 0.151162,
+      "header_send_ms": 0.025564,
+      "payload_send_ms": 0.015807,
+      "response_receive_ms": 6.333887,
+      "elapsed_ms": 6.567417,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 32.390712975264115
+    },
+    {
+      "success": true,
+      "connect_ms": 0.156672,
+      "header_send_ms": 0.024481,
+      "payload_send_ms": 0.015643,
+      "response_receive_ms": 6.267901,
+      "elapsed_ms": 6.505087,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 32.73029470050502
+    },
+    {
+      "success": true,
+      "connect_ms": 0.148795,
+      "header_send_ms": 0.023632,
+      "payload_send_ms": 0.014682,
+      "response_receive_ms": 6.506413,
+      "elapsed_ms": 6.732875,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.87263315624574
+    },
+    {
+      "success": true,
+      "connect_ms": 0.141513,
+      "header_send_ms": 0.024621,
+      "payload_send_ms": 0.015399,
+      "response_receive_ms": 6.23616,
+      "elapsed_ms": 6.460532,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.24891226703033
+    },
+    {
+      "success": true,
+      "connect_ms": 0.143104,
+      "header_send_ms": 0.030196,
+      "payload_send_ms": 0.016223,
+      "response_receive_ms": 6.374302,
+      "elapsed_ms": 6.605445,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 31.56013067866609
+    },
+    {
+      "success": true,
+      "connect_ms": 0.146596,
+      "header_send_ms": 0.023977,
+      "payload_send_ms": 0.01543,
+      "response_receive_ms": 6.408314,
+      "elapsed_ms": 6.636709,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.182112767336356
+    },
+    {
+      "success": true,
+      "connect_ms": 0.159488,
+      "header_send_ms": 0.025196,
+      "payload_send_ms": 0.014171,
+      "response_receive_ms": 6.360982,
+      "elapsed_ms": 6.600649,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 36.130124902970856
+    },
+    {
+      "success": true,
+      "connect_ms": 0.150589,
+      "header_send_ms": 0.025403,
+      "payload_send_ms": 0.014703,
+      "response_receive_ms": 6.418515,
+      "elapsed_ms": 6.650488,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.82282527375365
+    },
+    {
+      "success": true,
+      "connect_ms": 0.149612,
+      "header_send_ms": 0.023636,
+      "payload_send_ms": 0.015099,
+      "response_receive_ms": 6.302089,
+      "elapsed_ms": 6.533651,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.909530432478974
+    },
+    {
+      "success": true,
+      "connect_ms": 0.151171,
+      "header_send_ms": 0.023383,
+      "payload_send_ms": 0.016294,
+      "response_receive_ms": 6.3864,
+      "elapsed_ms": 6.618557,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 31.422609549527433
+    },
+    {
+      "success": true,
+      "connect_ms": 0.142954,
+      "header_send_ms": 0.024163,
+      "payload_send_ms": 0.014973,
+      "response_receive_ms": 6.474052,
+      "elapsed_ms": 6.69815,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.19488412475789
+    },
+    {
+      "success": true,
+      "connect_ms": 0.161343,
+      "header_send_ms": 0.02535,
+      "payload_send_ms": 0.015814,
+      "response_receive_ms": 6.500536,
+      "elapsed_ms": 6.747568,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 32.376375363601866
+    },
+    {
+      "success": true,
+      "connect_ms": 0.146275,
+      "header_send_ms": 0.023991,
+      "payload_send_ms": 0.014692,
+      "response_receive_ms": 6.356272,
+      "elapsed_ms": 6.584944,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.84889735910699
+    },
+    {
+      "success": true,
+      "connect_ms": 0.148254,
+      "header_send_ms": 0.02319,
+      "payload_send_ms": 0.014843,
+      "response_receive_ms": 6.432073,
+      "elapsed_ms": 6.658269,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.49437445260392
+    },
+    {
+      "success": true,
+      "connect_ms": 0.137716,
+      "header_send_ms": 0.023055,
+      "payload_send_ms": 0.014678,
+      "response_receive_ms": 6.099989,
+      "elapsed_ms": 6.314244,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.88213653086251
+    },
+    {
+      "success": true,
+      "connect_ms": 0.153173,
+      "header_send_ms": 0.022888,
+      "payload_send_ms": 0.015121,
+      "response_receive_ms": 6.361879,
+      "elapsed_ms": 6.592349,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.86019443158521
+    },
+    {
+      "success": true,
+      "connect_ms": 0.146417,
+      "header_send_ms": 0.024753,
+      "payload_send_ms": 0.015174,
+      "response_receive_ms": 6.455677,
+      "elapsed_ms": 6.684902,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.74192698036114
+    },
+    {
+      "success": true,
+      "connect_ms": 0.149603,
+      "header_send_ms": 0.025974,
+      "payload_send_ms": 0.014244,
+      "response_receive_ms": 6.347446,
+      "elapsed_ms": 6.577981,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 35.944959281100815
+    },
+    {
+      "success": true,
+      "connect_ms": 0.147473,
+      "header_send_ms": 0.02335,
+      "payload_send_ms": 0.014468,
+      "response_receive_ms": 6.373326,
+      "elapsed_ms": 6.60446,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 35.38844346143213
+    },
+    {
+      "success": true,
+      "connect_ms": 0.15473,
+      "header_send_ms": 0.024028,
+      "payload_send_ms": 0.014867,
+      "response_receive_ms": 6.514281,
+      "elapsed_ms": 6.749137,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.43868971547723
+    },
+    {
+      "success": true,
+      "connect_ms": 0.148322,
+      "header_send_ms": 0.023249,
+      "payload_send_ms": 0.015017,
+      "response_receive_ms": 6.420488,
+      "elapsed_ms": 6.650436,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.09469268162749
+    },
+    {
+      "success": true,
+      "connect_ms": 0.141734,
+      "header_send_ms": 0.023735,
+      "payload_send_ms": 0.014935,
+      "response_receive_ms": 6.388345,
+      "elapsed_ms": 6.608429,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 34.28188818212253
+    },
+    {
+      "success": true,
+      "connect_ms": 0.141692,
+      "header_send_ms": 0.023007,
+      "payload_send_ms": 0.015362,
+      "response_receive_ms": 6.483612,
+      "elapsed_ms": 6.703966,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 64,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 33.32899362062231
+    }
+  ],
+  "success_count": 30,
+  "measured_run_count": 30,
+  "mean_elapsed_ms": 6.6156825,
+  "p95_elapsed_ms": 6.7484309499999995,
+  "mean_payload_send_ms": 0.015048266666666664,
+  "mean_payload_goodput_mbps": 34.06188616340327
+}

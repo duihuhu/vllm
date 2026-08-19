@@ -1,0 +1,232 @@
+{
+  "logical_lora_count_note": "Catalog IDs are logical; sizes sample the two real LoRAs with replacement.",
+  "cache_policy": "LRU",
+  "arrival_process": "Poisson",
+  "popularity": "Zipf(alpha=1.1)",
+  "trace_written": true,
+  "capacity_slots": {
+    "pure_cloud_single": 31,
+    "cluster_replicated": 31,
+    "cluster_sharded": 124,
+    "jetson_adapter_only": 209
+  },
+  "catalog_results": {
+    "30": {
+      "pure_cloud_single": {
+        "catalog_size": 30,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.896797153024911,
+        "cache_miss_count": 29,
+        "cold_load_bytes": 6998753280,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 3.091597393155098,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 29
+      },
+      "cluster_replicated": {
+        "catalog_size": 30,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.896797153024911,
+        "cache_miss_count": 29,
+        "cold_load_bytes": 6998753280,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 3.091597393155098,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 29
+      },
+      "cluster_sharded": {
+        "catalog_size": 30,
+        "cache_slots": 124,
+        "request_count": 281,
+        "cache_hit_rate": 0.896797153024911,
+        "cache_miss_count": 29,
+        "cold_load_bytes": 6998753280,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 3.091597393155098,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 29
+      },
+      "jetson_adapter_only": {
+        "catalog_size": 30,
+        "cache_slots": 209,
+        "request_count": 281,
+        "cache_hit_rate": 0.896797153024911,
+        "cache_miss_count": 29,
+        "cold_load_bytes": 6998753280,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 3.091597393155098,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 29
+      }
+    },
+    "100": {
+      "pure_cloud_single": {
+        "catalog_size": 100,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.697508896797153,
+        "cache_miss_count": 85,
+        "cold_load_bytes": 20803092480,
+        "eviction_count": 54,
+        "cache_churn_bytes": 13022003200,
+        "cold_load_wait_s_total": 9.22940557077527,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 85
+      },
+      "cluster_replicated": {
+        "catalog_size": 100,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.697508896797153,
+        "cache_miss_count": 85,
+        "cold_load_bytes": 20803092480,
+        "eviction_count": 54,
+        "cache_churn_bytes": 13022003200,
+        "cold_load_wait_s_total": 9.22940557077527,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 85
+      },
+      "cluster_sharded": {
+        "catalog_size": 100,
+        "cache_slots": 124,
+        "request_count": 281,
+        "cache_hit_rate": 0.7686832740213523,
+        "cache_miss_count": 65,
+        "cold_load_bytes": 15925575680,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 7.0678261034190655,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 65
+      },
+      "jetson_adapter_only": {
+        "catalog_size": 100,
+        "cache_slots": 209,
+        "request_count": 281,
+        "cache_hit_rate": 0.7686832740213523,
+        "cache_miss_count": 65,
+        "cold_load_bytes": 15925575680,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 7.0678261034190655,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 65
+      }
+    },
+    "300": {
+      "pure_cloud_single": {
+        "catalog_size": 300,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.5551601423487544,
+        "cache_miss_count": 125,
+        "cold_load_bytes": 30410833920,
+        "eviction_count": 94,
+        "cache_churn_bytes": 22777036800,
+        "cold_load_wait_s_total": 13.467178836464882,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 125
+      },
+      "cluster_replicated": {
+        "catalog_size": 300,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.5551601423487544,
+        "cache_miss_count": 125,
+        "cold_load_bytes": 30410833920,
+        "eviction_count": 94,
+        "cache_churn_bytes": 22777036800,
+        "cold_load_wait_s_total": 13.467178836464882,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 125
+      },
+      "cluster_sharded": {
+        "catalog_size": 300,
+        "cache_slots": 124,
+        "request_count": 281,
+        "cache_hit_rate": 0.6761565836298933,
+        "cache_miss_count": 91,
+        "cold_load_bytes": 21824471040,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 9.621722403913736,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 91
+      },
+      "jetson_adapter_only": {
+        "catalog_size": 300,
+        "cache_slots": 209,
+        "request_count": 281,
+        "cache_hit_rate": 0.6761565836298933,
+        "cache_miss_count": 91,
+        "cold_load_bytes": 21824471040,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 9.621722403913736,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 91
+      }
+    },
+    "1000": {
+      "pure_cloud_single": {
+        "catalog_size": 1000,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.45195729537366547,
+        "cache_miss_count": 154,
+        "cold_load_bytes": 37115002880,
+        "eviction_count": 123,
+        "cache_churn_bytes": 30364958720,
+        "cold_load_wait_s_total": 16.388004891574383,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 154
+      },
+      "cluster_replicated": {
+        "catalog_size": 1000,
+        "cache_slots": 31,
+        "request_count": 281,
+        "cache_hit_rate": 0.45195729537366547,
+        "cache_miss_count": 154,
+        "cold_load_bytes": 37115002880,
+        "eviction_count": 123,
+        "cache_churn_bytes": 30364958720,
+        "cold_load_wait_s_total": 16.388004891574383,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 154
+      },
+      "cluster_sharded": {
+        "catalog_size": 1000,
+        "cache_slots": 124,
+        "request_count": 281,
+        "cache_hit_rate": 0.597864768683274,
+        "cache_miss_count": 113,
+        "cold_load_bytes": 26895155200,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 11.828688479959965,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 113
+      },
+      "jetson_adapter_only": {
+        "catalog_size": 1000,
+        "cache_slots": 209,
+        "request_count": 281,
+        "cache_hit_rate": 0.597864768683274,
+        "cache_miss_count": 113,
+        "cold_load_bytes": 26895155200,
+        "eviction_count": 0,
+        "cache_churn_bytes": 0,
+        "cold_load_wait_s_total": 11.828688479959965,
+        "p95_cold_load_wait_s": 0.15077180787920952,
+        "requests_affected_by_cold_load": 113
+      }
+    }
+  },
+  "source": "estimated"
+}

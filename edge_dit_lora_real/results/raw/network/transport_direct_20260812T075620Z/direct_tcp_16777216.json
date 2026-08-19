@@ -1,0 +1,24 @@
+{
+  "measurement_kind": "measured_real_edge_worker_transport",
+  "run_id": "transport_direct_20260812T075620Z",
+  "transport_label": "direct_tcp_16777216",
+  "endpoint": {
+    "host": "100.119.106.3",
+    "port": 9262
+  },
+  "payload_bytes": 16777216,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": false,
+      "error_type": "TimeoutError",
+      "error_message": "timed out"
+    }
+  ],
+  "success_count": 0,
+  "measured_run_count": 1,
+  "mean_elapsed_ms": null,
+  "p95_elapsed_ms": null,
+  "mean_payload_send_ms": null,
+  "mean_payload_goodput_mbps": null
+}

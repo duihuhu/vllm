@@ -1,0 +1,178 @@
+{
+  "run_id": "20260812T062053Z",
+  "measurement_kind": "real_cloud_gpu_and_real_tcp_edge_rpc",
+  "environment": {
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "edge_host": "172.17.0.1",
+    "edge_port": 19263,
+    "nvidia_smi_before_or_after": "0, NVIDIA GeForce RTX 5090, 654, 32607, 56.43, 0\n1, NVIDIA GeForce RTX 5090, 4, 32607, 29.54, 0\n2, NVIDIA GeForce RTX 5090, 4, 32607, 19.30, 0\n3, NVIDIA GeForce RTX 5090, 4, 32607, 25.70, 0"
+  },
+  "request_definition": {
+    "kind": "one standard-LoRA residual RPC",
+    "adapter": "zimage_distill_patch",
+    "module_name": "context_refiner.0.attention.to_k",
+    "rows": 2,
+    "in_features": 3840,
+    "out_features": 3840,
+    "wire_precision": "fp16",
+    "note": "This is an actual provider/worker-compatible LoRA residual request, not a simulated network transfer."
+  },
+  "cloud_lora_resource": {
+    "adapter_path": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch/adapter_model.safetensors",
+    "payload_tensor_bytes": 317521920,
+    "file_to_cpu_ms": 92.61791105382144,
+    "cpu_rss_delta_bytes": 34918400,
+    "cpu_to_gpu_ms": 235.9648689161986,
+    "cloud_gpu_before": {
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "free_bytes": 33136771072,
+      "total_bytes": 33670758400
+    },
+    "cloud_gpu_after": {
+      "allocated_bytes": 317521920,
+      "reserved_bytes": 343932928,
+      "free_bytes": 32792838144,
+      "total_bytes": 33670758400
+    },
+    "cloud_hbm_allocated_delta_bytes": 317521920,
+    "cloud_hbm_reserved_delta_bytes": 343932928,
+    "cloud_free_memory_delta_bytes": 343932928
+  },
+  "local_cloud_lora_reference": {
+    "gpu_compute_ms": 0.2359040081501007,
+    "warmup_gpu_compute_ms": 310.4034150019288,
+    "gpu_compute_samples_ms": [
+      0.2359040081501007
+    ],
+    "delta_bytes": 30720
+  },
+  "edge_warmup": {
+    "adapter_id": "zimage_distill_patch_copy_0",
+    "module_name": "context_refiner.0.attention.to_k",
+    "rows": 2,
+    "in_features": 3840,
+    "out_features": 3840,
+    "cloud_activation_encode_ms": 0.40584406815469265,
+    "cloud_connect_ms": 4.506705095991492,
+    "cloud_header_send_ms": 0.07967907004058361,
+    "cloud_activation_send_ms": 0.045594992116093636,
+    "cloud_profile_recv_ms": 9.178026113659143,
+    "cloud_delta_recv_ms": 2.3404089733958244,
+    "cloud_delta_decode_h2d_ms": 4.317868035286665,
+    "total_elapsed_ms": 21.495562978088856,
+    "tx_header_frame_bytes": 206,
+    "tx_activation_frame_bytes": 15364,
+    "rx_profile_frame_bytes": 299,
+    "rx_delta_frame_bytes": 15364,
+    "tx_total_frame_bytes": 15570,
+    "rx_total_frame_bytes": 15663,
+    "edge_profile": {
+      "activation_payload_bytes": 15360,
+      "adapter_id": "zimage_distill_patch_copy_0",
+      "delta_payload_bytes": 15360,
+      "edge_decode_h2d_ms": 0.7182564586400986,
+      "edge_encode_d2h_ms": 0.18714088946580887,
+      "edge_gemm_ms": 0.42692292481660843,
+      "module_name": "context_refiner.0.attention.to_k",
+      "ok": true
+    }
+  },
+  "single_real_rpc": {
+    "adapter_id": "zimage_distill_patch_copy_0",
+    "module_name": "context_refiner.0.attention.to_k",
+    "rows": 2,
+    "in_features": 3840,
+    "out_features": 3840,
+    "cloud_activation_encode_ms": 0.09030499495565891,
+    "cloud_connect_ms": 0.18018484115600586,
+    "cloud_header_send_ms": 0.029472168534994125,
+    "cloud_activation_send_ms": 0.043899985030293465,
+    "cloud_profile_recv_ms": 5.919443909078836,
+    "cloud_delta_recv_ms": 2.457203110679984,
+    "cloud_delta_decode_h2d_ms": 0.3195730969309807,
+    "total_elapsed_ms": 9.212015895172954,
+    "tx_header_frame_bytes": 206,
+    "tx_activation_frame_bytes": 15364,
+    "rx_profile_frame_bytes": 299,
+    "rx_delta_frame_bytes": 15364,
+    "tx_total_frame_bytes": 15570,
+    "rx_total_frame_bytes": 15663,
+    "edge_profile": {
+      "activation_payload_bytes": 15360,
+      "adapter_id": "zimage_distill_patch_copy_0",
+      "delta_payload_bytes": 15360,
+      "edge_decode_h2d_ms": 0.17747562378644943,
+      "edge_encode_d2h_ms": 0.1264028251171112,
+      "edge_gemm_ms": 0.21696649491786957,
+      "module_name": "context_refiner.0.attention.to_k",
+      "ok": true
+    }
+  },
+  "concurrency": {
+    "requested_concurrent_requests": 1,
+    "distinct_adapter_ids": 1,
+    "peak_client_inflight_requests": 1,
+    "rows": [
+      {
+        "adapter_id": "zimage_distill_patch_copy_0",
+        "module_name": "context_refiner.0.attention.to_k",
+        "rows": 2,
+        "in_features": 3840,
+        "out_features": 3840,
+        "cloud_activation_encode_ms": 0.21648313850164413,
+        "cloud_connect_ms": 0.21865405142307281,
+        "cloud_header_send_ms": 0.03818492405116558,
+        "cloud_activation_send_ms": 0.05840812809765339,
+        "cloud_profile_recv_ms": 47.537826001644135,
+        "cloud_delta_recv_ms": 2.3204730823636055,
+        "cloud_delta_decode_h2d_ms": 0.38298219442367554,
+        "total_elapsed_ms": 50.980750005692244,
+        "tx_header_frame_bytes": 206,
+        "tx_activation_frame_bytes": 15364,
+        "rx_profile_frame_bytes": 298,
+        "rx_delta_frame_bytes": 15364,
+        "tx_total_frame_bytes": 15570,
+        "rx_total_frame_bytes": 15662,
+        "edge_profile": {
+          "activation_payload_bytes": 15360,
+          "adapter_id": "zimage_distill_patch_copy_0",
+          "delta_payload_bytes": 15360,
+          "edge_decode_h2d_ms": 0.15510711818933487,
+          "edge_encode_d2h_ms": 0.116739422082901,
+          "edge_gemm_ms": 0.19562151283025742,
+          "module_name": "context_refiner.0.attention.to_k",
+          "ok": true
+        },
+        "request_index": 0,
+        "client_start_s": 1390716.166524605,
+        "client_end_s": 1390716.217732952
+      }
+    ],
+    "latency_ms": {
+      "mean": 50.980750005692244,
+      "min": 50.980750005692244,
+      "max": 50.980750005692244,
+      "p95": 50.980750005692244
+    },
+    "successful_requests": 1
+  },
+  "capacity": {
+    "offloaded_cloud_hbm_bytes": 317521920,
+    "observed_single_rpc_cloud_tensor_bytes": 46080,
+    "memory_only_extra_concurrent_rpc_upper_bound": 6890,
+    "validated_concurrent_rpc_count": 1,
+    "scope": "LoRA-residual RPC component only; this is not a claim about full Z-Image end-to-end admission."
+  },
+  "ten_request_cost": {
+    "request_count": 1,
+    "cloud_gpu_price_per_hour_assumption": 2.5,
+    "pure_cloud_lora_gpu_hours": 6.552889115280576e-08,
+    "edge_offloaded_lora_cloud_gpu_hours": 0.0,
+    "cloud_gpu_hours_saved": 6.552889115280576e-08,
+    "cloud_gpu_cost_saved_usd": 1.6382222788201437e-07,
+    "synchronous_edge_wall_time_ms": 50.980750005692244,
+    "note": "GPU-hour savings measure only cloud LoRA GEMM avoided. Network waiting and base-model compute are reported separately and are not represented as savings."
+  }
+}

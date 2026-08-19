@@ -1,0 +1,1178 @@
+{
+  "actual_batch_size_event_counts": {
+    "1": 189,
+    "2": 116,
+    "3": 112,
+    "4": 115,
+    "5": 194,
+    "6": 27,
+    "8": 1
+  },
+  "c_peak": {
+    "reason": "A bounded single-GPU client-concurrency run and a DP4 startup-boundary attempt exist, but no adaptive C_peak matrix or successful multi-GPU C_peak run exists.",
+    "status": "PARTIAL_MEASURED"
+  },
+  "failed_result_count": 11,
+  "failure_type_counts": {
+    "RuntimeError": 4,
+    "ShutDown": 19,
+    "ValueError": 1
+  },
+  "local_lora_activation_metadata_note": "Older lora_batch_slot_applied events may omit input_tensor. Future formal runs emit runtime-derived input and output metadata.",
+  "local_lora_activation_signature_count": 6,
+  "local_lora_activation_signatures": {
+    "lora_activation_input|torch.bfloat16|128x10240": 2,
+    "lora_activation_input|torch.bfloat16|128x3840": 6,
+    "lora_activation_input|torch.bfloat16|16384x10240": 2,
+    "lora_activation_input|torch.bfloat16|16384x3840": 6,
+    "lora_activation_input|torch.bfloat16|16512x10240": 30,
+    "lora_activation_input|torch.bfloat16|16512x3840": 90
+  },
+  "local_lora_modules_top": [
+    [
+      "transformer.noise_refiner.0.attention.to_qkv",
+      83
+    ],
+    [
+      "transformer.noise_refiner.0.attention.to_out.0",
+      83
+    ],
+    [
+      "transformer.noise_refiner.0.feed_forward.w13",
+      83
+    ],
+    [
+      "transformer.noise_refiner.0.feed_forward.w2",
+      83
+    ],
+    [
+      "transformer.noise_refiner.1.attention.to_qkv",
+      83
+    ],
+    [
+      "transformer.noise_refiner.1.attention.to_out.0",
+      83
+    ],
+    [
+      "transformer.noise_refiner.1.feed_forward.w13",
+      83
+    ],
+    [
+      "transformer.noise_refiner.1.feed_forward.w2",
+      83
+    ],
+    [
+      "transformer.context_refiner.0.attention.to_qkv",
+      83
+    ],
+    [
+      "transformer.context_refiner.0.attention.to_out.0",
+      83
+    ],
+    [
+      "transformer.context_refiner.0.feed_forward.w13",
+      83
+    ],
+    [
+      "transformer.context_refiner.0.feed_forward.w2",
+      83
+    ],
+    [
+      "transformer.context_refiner.1.attention.to_qkv",
+      83
+    ],
+    [
+      "transformer.context_refiner.1.attention.to_out.0",
+      83
+    ],
+    [
+      "transformer.context_refiner.1.feed_forward.w13",
+      83
+    ],
+    [
+      "transformer.context_refiner.1.feed_forward.w2",
+      83
+    ],
+    [
+      "transformer.layers.0.attention.to_qkv",
+      83
+    ],
+    [
+      "transformer.layers.0.attention.to_out.0",
+      83
+    ],
+    [
+      "transformer.layers.0.feed_forward.w13",
+      83
+    ],
+    [
+      "transformer.layers.0.feed_forward.w2",
+      81
+    ]
+  ],
+  "local_lora_slot_event_count": 11054,
+  "provenance": "[Measured] from existing result.json and telemetry JSONL",
+  "raw_root": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw",
+  "remote_runtime_module_count": 1,
+  "remote_runtime_modules_top": [
+    [
+      "transformer.noise_refiner.0.attention.to_out.0",
+      2
+    ]
+  ],
+  "remote_runtime_signatures": {
+    "lora_activation_input|torch.bfloat16|4096x3840": 2
+  },
+  "resolution_result_counts": {
+    "1024x1024": 58
+  },
+  "result_count": 58,
+  "results": [
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/20260812T113313Z/offload_equivalent/client_1_batch_1/result.json",
+      "peak_active_requests": 1,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 1,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 6,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        3
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_3/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        4
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_4/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_5/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        6
+      ],
+      "failure_types": [
+        "ShutDown"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_6/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        8
+      ],
+      "failure_types": [
+        "ShutDown"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_all_cloud_n31_20260812T094346Z/all_cloud/batch_8/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 3,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 3264,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b5_20260813T045000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 3264,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b5_strict_20260813T061000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        6
+      ],
+      "failure_types": [
+        "ShutDown"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 155,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b6_20260813T050000Z/all_cloud/client_6_batch_6/result.json",
+      "peak_active_requests": 6,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        6
+      ],
+      "failure_types": [
+        "ShutDown"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 155,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b6_strict_20260813T061000Z/all_cloud/client_6_batch_6/result.json",
+      "peak_active_requests": 6,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        3
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_3/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        4
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_4/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_5/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5,
+        6
+      ],
+      "failure_types": [
+        "ShutDown"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_6/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 8,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/gpu_hbm_curve_20260812T101642Z_n16/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/gpu_hbm_curve_20260812T101642Z_n24/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/gpu_hbm_curve_20260812T101642Z_n8/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/gpu_hbm_residency_20260812T093905Z_n31/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/gpu_slot_hbm_n1_20260812T093529Z/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/gpu_slot_smoke_n2_20260812T093216Z/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n16_k5_20260813T072000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n1_k1_20260813T072000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n24_k5_20260813T072000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n31_k5_20260813T072000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n8_k5_20260813T072000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_smoke_n5_k5_20260813T071000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n16_k5_20260813T053000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n24_k5_20260813T053000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n31_k5_20260813T044000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n31_k5_strict_20260813T060000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n5_k5_20260813T044000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n5_k5_strict_20260813T063000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 408,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_mixed_active_n8_k5_20260813T053000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n0/offload_equivalent/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n16/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n24/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n31/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n8/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_single_active_n1_k1_b5_20260813T051000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/hbm_single_active_n31_k1_b5_20260813T064000Z/all_cloud/client_5_batch_5/result.json",
+      "peak_active_requests": 5,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        4
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/mixed_lora_apply_smoke_4x4_20260813T043000Z/all_cloud/client_4_batch_4/result.json",
+      "peak_active_requests": 4,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/mixed_lora_smoke_20260813T035856Z/all_cloud/client_2_batch_2/result.json",
+      "peak_active_requests": 2,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        4
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/mixed_lora_smoke_4x4_20260813T041000Z/all_cloud/client_4_batch_4/result.json",
+      "peak_active_requests": 4,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_all_cloud_20260812T074709Z/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [
+        "ValueError"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_batch2_all_cloud_20260812T081238Z/all_cloud/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 2,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [
+        "RuntimeError"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_batch2_all_cloud_fixed_20260812T082800Z/all_cloud/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [
+        "RuntimeError"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_batch2_all_cloud_retry_20260812T082002Z/all_cloud/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 3,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_batch2_all_cloud_scheduler_fixed_20260812T083056Z/all_cloud/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        2
+      ],
+      "failure_types": [
+        "RuntimeError"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_batch2_all_cloud_trace_20260812T082214Z/all_cloud/batch_2/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 3,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_offload_ssh_retry_20260812T081050Z/offload_equivalent/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 1,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [
+        "RuntimeError"
+      ],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_offload_tcp_20260812T074900Z/offload_equivalent/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 3,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/smoke_resident2_all_cloud_20260812T084535Z/all_cloud/batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    },
+    {
+      "actual_batch_sizes": [],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 0,
+      "local_lora_slot_event_count": 0,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/c_peak/dp4_distinct_lora_retry_20260813T125858Z/all_cloud/client_4_batch_1/result.json",
+      "peak_active_requests": null,
+      "peak_waiting_requests": null,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 0,
+      "success": false
+    },
+    {
+      "actual_batch_sizes": [
+        1,
+        4
+      ],
+      "failure_types": [],
+      "local_lora_activation_signature_count": 6,
+      "local_lora_slot_event_count": 136,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/c_peak/single_gpu_distinct_lora_concurrent_20260813T130237Z/all_cloud/client_4_batch_4/result.json",
+      "peak_active_requests": 4,
+      "peak_waiting_requests": 0,
+      "remote_rpc_event_count": 0,
+      "resolution": "1024x1024",
+      "runtime_signature_count": 4,
+      "success": true
+    }
+  ],
+  "runtime_signature_count": 15,
+  "runtime_signatures": [
+    {
+      "event_count": 132,
+      "signature": "dit_input_latents|torch.float32|1x16x128x128",
+      "source_count": 20
+    },
+    {
+      "event_count": 57,
+      "signature": "dit_input_latents|torch.float32|1x16x64x64",
+      "source_count": 57
+    },
+    {
+      "event_count": 116,
+      "signature": "dit_input_latents|torch.float32|2x16x128x128",
+      "source_count": 7
+    },
+    {
+      "event_count": 112,
+      "signature": "dit_input_latents|torch.float32|3x16x128x128",
+      "source_count": 2
+    },
+    {
+      "event_count": 115,
+      "signature": "dit_input_latents|torch.float32|4x16x128x128",
+      "source_count": 5
+    },
+    {
+      "event_count": 194,
+      "signature": "dit_input_latents|torch.float32|5x16x128x128",
+      "source_count": 20
+    },
+    {
+      "event_count": 27,
+      "signature": "dit_input_latents|torch.float32|6x16x128x128",
+      "source_count": 4
+    },
+    {
+      "event_count": 1,
+      "signature": "dit_input_latents|torch.float32|8x16x128x128",
+      "source_count": 1
+    },
+    {
+      "event_count": 131,
+      "signature": "dit_noise_prediction|torch.float32|1x16x128x128",
+      "source_count": 19
+    },
+    {
+      "event_count": 57,
+      "signature": "dit_noise_prediction|torch.float32|1x16x64x64",
+      "source_count": 57
+    },
+    {
+      "event_count": 114,
+      "signature": "dit_noise_prediction|torch.float32|2x16x128x128",
+      "source_count": 5
+    },
+    {
+      "event_count": 112,
+      "signature": "dit_noise_prediction|torch.float32|3x16x128x128",
+      "source_count": 2
+    },
+    {
+      "event_count": 115,
+      "signature": "dit_noise_prediction|torch.float32|4x16x128x128",
+      "source_count": 5
+    },
+    {
+      "event_count": 194,
+      "signature": "dit_noise_prediction|torch.float32|5x16x128x128",
+      "source_count": 20
+    },
+    {
+      "event_count": 25,
+      "signature": "dit_noise_prediction|torch.float32|6x16x128x128",
+      "source_count": 4
+    }
+  ],
+  "scheduler_active_request_event_counts": {
+    "1": 189,
+    "2": 116,
+    "3": 112,
+    "4": 115,
+    "5": 194,
+    "6": 27,
+    "8": 1
+  },
+  "status": "MEASURED_COVERAGE_SUMMARY",
+  "successful_result_count": 47,
+  "topology_runs": [
+    {
+      "completed_replica_ids": [],
+      "failure_stage": "engine_startup",
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/c_peak/dp4_distinct_lora_retry_20260813T125858Z/all_cloud/client_4_batch_1/result.json",
+      "success": false,
+      "topology": {
+        "devices": "0,1,2,3",
+        "name": "DP4_retry_external_gpu_occupancy",
+        "num_replicas": 4,
+        "tensor_parallel_size": 1,
+        "total_gpu_count": 4
+      }
+    },
+    {
+      "completed_replica_ids": [
+        0
+      ],
+      "failure_stage": null,
+      "path": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/c_peak/single_gpu_distinct_lora_concurrent_20260813T130237Z/all_cloud/client_4_batch_4/result.json",
+      "success": true,
+      "topology": {
+        "devices": "3",
+        "name": "single_gpu_distinct_lora_concurrent",
+        "num_replicas": 1,
+        "tensor_parallel_size": 1,
+        "total_gpu_count": 1
+      }
+    }
+  ]
+}

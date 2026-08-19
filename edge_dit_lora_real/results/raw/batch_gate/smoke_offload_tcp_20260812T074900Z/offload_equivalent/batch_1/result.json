@@ -1,0 +1,54 @@
+{
+  "run_id": "smoke_offload_tcp_20260812T074900Z",
+  "mode": "offload_equivalent",
+  "requested_batch_size": 1,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": false,
+      "elapsed_ms": 63997.63693497516,
+      "output_count": 0,
+      "errors": [
+        "RuntimeError: Worker failed with error 'edge worker I/O timed out or closed the connection (adapter_id='synth_distill_patch_00' module='noise_refiner.0.attention.to_out.0', timeout_s=60.0, activation_bytes=31457280). Increase edge timeout or check worker load/network throughput.', please check the stack trace above for the root cause"
+      ]
+    }
+  ],
+  "all_measured_success": false,
+  "actual_batch_sizes": [
+    1,
+    1
+  ],
+  "actual_batch_reached_target": true,
+  "peak_cuda_max_allocated_bytes": 20956610048,
+  "mean_elapsed_ms": null,
+  "p95_elapsed_ms": null,
+  "throughput_images_per_s": null,
+  "scheduler_event_count": 2,
+  "dit_event_count": 3,
+  "lora_event_count": 3,
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/batch_gate/smoke_offload_tcp_20260812T074900Z/offload_equivalent/batch_1/telemetry",
+  "resolved_config": {
+    "mode": "offload_equivalent",
+    "batch_size": 1,
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_timeout_s": 60.0,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 1,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "smoke_offload_tcp_20260812T074900Z"
+  }
+}

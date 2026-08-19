@@ -1,0 +1,17 @@
+{
+  "cloud_single_gpu": {
+    "total_bytes": 34359738368,
+    "base_runtime_bytes": 20702140416,
+    "request_activation_bytes": 2563962880,
+    "safety_reserve_bytes": 3435973836.8,
+    "lora_pool_bytes": 7657661235.200001,
+    "source": "measured"
+  },
+  "jetson_adapter_only": {
+    "total_bytes": 68719476736,
+    "system_and_page_cache_reserve_bytes": 15461882265.6,
+    "runtime_bytes": 2147483648,
+    "lora_pool_bytes": 51110110822.4,
+    "source": "assumed"
+  }
+}

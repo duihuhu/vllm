@@ -1,0 +1,1268 @@
+{
+  "run_id": "exp1_dp4_formal_20260815T0510Z_v2_n0_b6",
+  "mode": "all_cloud",
+  "offload_execution_mode": null,
+  "experiment_kind": "c_peak",
+  "topology": {
+    "name": "DP4",
+    "num_replicas": 4,
+    "tensor_parallel_size": 1,
+    "devices": "0,1,2,3",
+    "total_gpu_count": 4
+  },
+  "requested_batch_size": 6,
+  "client_concurrency": 30,
+  "configured_max_batch_size": 6,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": false,
+      "elapsed_ms": 48421.57310806215,
+      "output_count": 0,
+      "errors": [
+        "RuntimeError: EngineCore encountered an issue. See stack trace (above) for the root cause."
+      ],
+      "metrics": [],
+      "request_lora_ids": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "completed_replica_ids": [],
+      "waves": [
+        {
+          "wave_index": 0,
+          "success": false,
+          "elapsed_ms": 48421.57310806215,
+          "output_count": 0,
+          "errors": [
+            "RuntimeError: EngineCore encountered an issue. See stack trace (above) for the root cause."
+          ],
+          "metrics": [],
+          "client_submit_monotonic_ns": 1647186904215672,
+          "client_submit_wall_time_ns": 1786772124672623588,
+          "client_return_monotonic_ns": 1647235325793039,
+          "client_return_wall_time_ns": 1786772173094200627,
+          "requests": [
+            {
+              "client_request_index": 0,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 1,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 2,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 3,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 4,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 5,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 6,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 7,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 8,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 9,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 10,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 11,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 12,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 13,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 14,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 15,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 16,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 17,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 18,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 19,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 20,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 21,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 22,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 23,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 24,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 25,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 26,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 27,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 28,
+              "lora_int_id": null
+            },
+            {
+              "client_request_index": 29,
+              "lora_int_id": null
+            }
+          ],
+          "request_lora_ids": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "completed_replica_ids": []
+        }
+      ]
+    }
+  ],
+  "all_measured_success": false,
+  "actual_batch_sizes": [
+    1,
+    1,
+    1,
+    1,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "actual_batch_reached_target": true,
+  "actual_batch_reached_configured_max": true,
+  "peak_cuda_max_allocated_bytes": 23913222144,
+  "all_forward_peak_cuda_max_allocated_bytes": 23913222144,
+  "after_model_init_hbm": null,
+  "after_model_init_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229790208,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229790208,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229855744,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229855744,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_resident_pool_hbm": null,
+  "after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_after_resident_pool_hbm": null,
+  "reset_after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_warmup_hbm": null,
+  "after_warmup_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622571520,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622571520,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622571520,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622571520,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_before_measured_hbm": null,
+  "reset_before_measured_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661462016,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ],
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 20622568960,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 10661527552,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_measured_hbm": null,
+  "after_measured_hbm_by_replica": [],
+  "mean_elapsed_ms": null,
+  "p95_elapsed_ms": null,
+  "throughput_images_per_s": null,
+  "burst_lifecycle": {
+    "trials": [
+      {
+        "trial_index": null,
+        "wave_index": 0,
+        "client_submit_monotonic_ns": 1647186904215672,
+        "client_return_monotonic_ns": 1647235325793039,
+        "request_count": 30,
+        "scheduler_admitted_request_count": 30,
+        "scheduler_completed_request_count": 24,
+        "client_completed_request_count": 0,
+        "last_completion_monotonic_ns": 1647235325793039,
+        "makespan_ms": 48421.577367,
+        "p50_request_latency_ms": 19344.271568,
+        "p95_request_latency_ms": 48421.577367,
+        "p99_request_latency_ms": 48421.577367,
+        "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+        "requests": [
+          {
+            "client_request_index": 0,
+            "lora_int_id": null,
+            "runtime_request_id": "2_2701b4e7-0af6-46ff-a4d0-0b8fd1015175",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206248487240,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19344.271568
+          },
+          {
+            "client_request_index": 1,
+            "lora_int_id": null,
+            "runtime_request_id": "6_b4ddba39-3e14-4c3c-a214-c6e655409f86",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206248487240,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19344.271568
+          },
+          {
+            "client_request_index": 2,
+            "lora_int_id": null,
+            "runtime_request_id": "10_f321b8f4-f22b-4f2d-9351-dcd97f65820d",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206248487240,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19344.271568
+          },
+          {
+            "client_request_index": 3,
+            "lora_int_id": null,
+            "runtime_request_id": "14_cc236eca-22ee-40bb-ae26-8483ca06fcca",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206248487240,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19344.271568
+          },
+          {
+            "client_request_index": 4,
+            "lora_int_id": null,
+            "runtime_request_id": "18_69310673-0128-42b8-95d4-ccdf29b283a3",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206248487240,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19344.271568
+          },
+          {
+            "client_request_index": 5,
+            "lora_int_id": null,
+            "runtime_request_id": "22_122df877-d193-4dc9-9ac4-5346f24ae4bf",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206248487240,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19344.271568
+          },
+          {
+            "client_request_index": 6,
+            "lora_int_id": null,
+            "runtime_request_id": "0_77cf3f30-aafe-49e1-8bfe-df1f1eba71f7",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206711113422,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19806.89775
+          },
+          {
+            "client_request_index": 7,
+            "lora_int_id": null,
+            "runtime_request_id": "4_2feeab1e-d903-45fd-9114-d39753162264",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206711113422,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19806.89775
+          },
+          {
+            "client_request_index": 8,
+            "lora_int_id": null,
+            "runtime_request_id": "8_63fb5ecd-be5d-4fdf-910e-49e991f3aac9",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206711113422,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19806.89775
+          },
+          {
+            "client_request_index": 9,
+            "lora_int_id": null,
+            "runtime_request_id": "12_50c95e0f-ec0f-481d-b620-fc3f91760aef",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206711113422,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19806.89775
+          },
+          {
+            "client_request_index": 10,
+            "lora_int_id": null,
+            "runtime_request_id": "16_df2759c9-873b-4b52-817a-86ea8c44c784",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206711113422,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19806.89775
+          },
+          {
+            "client_request_index": 11,
+            "lora_int_id": null,
+            "runtime_request_id": "20_2e2250b2-39ad-4f49-9ef3-aef4a4de1685",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206711113422,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19806.89775
+          },
+          {
+            "client_request_index": 12,
+            "lora_int_id": null,
+            "runtime_request_id": "3_8fa5c73d-7341-4799-8a1e-eab94795c149",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206001565163,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19097.349491
+          },
+          {
+            "client_request_index": 13,
+            "lora_int_id": null,
+            "runtime_request_id": "7_4aebf1a8-e57b-472b-95ca-6d8922e84ea1",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206001565163,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19097.349491
+          },
+          {
+            "client_request_index": 14,
+            "lora_int_id": null,
+            "runtime_request_id": "11_a6f2687b-b1ee-4bba-a677-92e5d8a8168b",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206001565163,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19097.349491
+          },
+          {
+            "client_request_index": 15,
+            "lora_int_id": null,
+            "runtime_request_id": "15_0782f8c9-bb54-4e1e-bf4a-a9fbafd29838",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206001565163,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19097.349491
+          },
+          {
+            "client_request_index": 16,
+            "lora_int_id": null,
+            "runtime_request_id": "19_9d198ce5-730a-4a91-ae40-067e3c293dd3",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206001565163,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19097.349491
+          },
+          {
+            "client_request_index": 17,
+            "lora_int_id": null,
+            "runtime_request_id": "23_64970295-994f-437d-8fda-20d5ceb52c6e",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647206001565163,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 19097.349491
+          },
+          {
+            "client_request_index": 18,
+            "lora_int_id": null,
+            "runtime_request_id": "1_49e5c004-10af-4322-ac20-21a249d57c4c",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647205285802276,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 18381.586604
+          },
+          {
+            "client_request_index": 19,
+            "lora_int_id": null,
+            "runtime_request_id": "5_99433d1f-6298-42e2-9100-03326d5724ab",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647205285802276,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 18381.586604
+          },
+          {
+            "client_request_index": 20,
+            "lora_int_id": null,
+            "runtime_request_id": "9_563f5a92-50eb-43dc-8ca1-f627f6f4e068",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647205285802276,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 18381.586604
+          },
+          {
+            "client_request_index": 21,
+            "lora_int_id": null,
+            "runtime_request_id": "13_14b35cc2-ccd3-49e7-af19-1b153e9d71ba",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647205285802276,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 18381.586604
+          },
+          {
+            "client_request_index": 22,
+            "lora_int_id": null,
+            "runtime_request_id": "17_cde2ddbe-72c1-470d-855c-51f648a01bed",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647205285802276,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 18381.586604
+          },
+          {
+            "client_request_index": 23,
+            "lora_int_id": null,
+            "runtime_request_id": "21_5202caf2-3254-4467-8b01-2445f9d7bdb6",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647205285802276,
+            "completion_source": "scheduler_finished_request_id",
+            "latency_ms": 18381.586604
+          },
+          {
+            "client_request_index": 24,
+            "lora_int_id": null,
+            "runtime_request_id": "25_e1b21548-db0f-495c-8353-5968b5f4c506",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647235325793039,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 48421.577367
+          },
+          {
+            "client_request_index": 25,
+            "lora_int_id": null,
+            "runtime_request_id": "29_c4c6cfd5-3b7a-4d4f-b73e-408f4cc34b35",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647235325793039,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 48421.577367
+          },
+          {
+            "client_request_index": 26,
+            "lora_int_id": null,
+            "runtime_request_id": "27_55820b9e-fee5-40cd-af3c-a11e17032389",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647235325793039,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 48421.577367
+          },
+          {
+            "client_request_index": 27,
+            "lora_int_id": null,
+            "runtime_request_id": "26_83e29b96-e450-4c40-b1ec-64e6a5f21c93",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647235325793039,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 48421.577367
+          },
+          {
+            "client_request_index": 28,
+            "lora_int_id": null,
+            "runtime_request_id": "24_309c4dc2-aff0-4670-8fa4-69405802fb6d",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647235325793039,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 48421.577367
+          },
+          {
+            "client_request_index": 29,
+            "lora_int_id": null,
+            "runtime_request_id": "28_dab9b233-42bb-4173-84ed-6bc7bd984d98",
+            "arrival_monotonic_ns": 1647186904215672,
+            "completion_monotonic_ns": 1647235325793039,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 48421.577367
+          }
+        ]
+      }
+    ],
+    "measured_trial": {
+      "trial_index": null,
+      "wave_index": 0,
+      "client_submit_monotonic_ns": 1647186904215672,
+      "client_return_monotonic_ns": 1647235325793039,
+      "request_count": 30,
+      "scheduler_admitted_request_count": 30,
+      "scheduler_completed_request_count": 24,
+      "client_completed_request_count": 0,
+      "last_completion_monotonic_ns": 1647235325793039,
+      "makespan_ms": 48421.577367,
+      "p50_request_latency_ms": 19344.271568,
+      "p95_request_latency_ms": 48421.577367,
+      "p99_request_latency_ms": 48421.577367,
+      "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+      "requests": [
+        {
+          "client_request_index": 0,
+          "lora_int_id": null,
+          "runtime_request_id": "2_2701b4e7-0af6-46ff-a4d0-0b8fd1015175",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206248487240,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19344.271568
+        },
+        {
+          "client_request_index": 1,
+          "lora_int_id": null,
+          "runtime_request_id": "6_b4ddba39-3e14-4c3c-a214-c6e655409f86",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206248487240,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19344.271568
+        },
+        {
+          "client_request_index": 2,
+          "lora_int_id": null,
+          "runtime_request_id": "10_f321b8f4-f22b-4f2d-9351-dcd97f65820d",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206248487240,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19344.271568
+        },
+        {
+          "client_request_index": 3,
+          "lora_int_id": null,
+          "runtime_request_id": "14_cc236eca-22ee-40bb-ae26-8483ca06fcca",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206248487240,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19344.271568
+        },
+        {
+          "client_request_index": 4,
+          "lora_int_id": null,
+          "runtime_request_id": "18_69310673-0128-42b8-95d4-ccdf29b283a3",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206248487240,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19344.271568
+        },
+        {
+          "client_request_index": 5,
+          "lora_int_id": null,
+          "runtime_request_id": "22_122df877-d193-4dc9-9ac4-5346f24ae4bf",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206248487240,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19344.271568
+        },
+        {
+          "client_request_index": 6,
+          "lora_int_id": null,
+          "runtime_request_id": "0_77cf3f30-aafe-49e1-8bfe-df1f1eba71f7",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206711113422,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19806.89775
+        },
+        {
+          "client_request_index": 7,
+          "lora_int_id": null,
+          "runtime_request_id": "4_2feeab1e-d903-45fd-9114-d39753162264",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206711113422,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19806.89775
+        },
+        {
+          "client_request_index": 8,
+          "lora_int_id": null,
+          "runtime_request_id": "8_63fb5ecd-be5d-4fdf-910e-49e991f3aac9",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206711113422,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19806.89775
+        },
+        {
+          "client_request_index": 9,
+          "lora_int_id": null,
+          "runtime_request_id": "12_50c95e0f-ec0f-481d-b620-fc3f91760aef",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206711113422,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19806.89775
+        },
+        {
+          "client_request_index": 10,
+          "lora_int_id": null,
+          "runtime_request_id": "16_df2759c9-873b-4b52-817a-86ea8c44c784",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206711113422,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19806.89775
+        },
+        {
+          "client_request_index": 11,
+          "lora_int_id": null,
+          "runtime_request_id": "20_2e2250b2-39ad-4f49-9ef3-aef4a4de1685",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206711113422,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19806.89775
+        },
+        {
+          "client_request_index": 12,
+          "lora_int_id": null,
+          "runtime_request_id": "3_8fa5c73d-7341-4799-8a1e-eab94795c149",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206001565163,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19097.349491
+        },
+        {
+          "client_request_index": 13,
+          "lora_int_id": null,
+          "runtime_request_id": "7_4aebf1a8-e57b-472b-95ca-6d8922e84ea1",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206001565163,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19097.349491
+        },
+        {
+          "client_request_index": 14,
+          "lora_int_id": null,
+          "runtime_request_id": "11_a6f2687b-b1ee-4bba-a677-92e5d8a8168b",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206001565163,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19097.349491
+        },
+        {
+          "client_request_index": 15,
+          "lora_int_id": null,
+          "runtime_request_id": "15_0782f8c9-bb54-4e1e-bf4a-a9fbafd29838",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206001565163,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19097.349491
+        },
+        {
+          "client_request_index": 16,
+          "lora_int_id": null,
+          "runtime_request_id": "19_9d198ce5-730a-4a91-ae40-067e3c293dd3",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206001565163,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19097.349491
+        },
+        {
+          "client_request_index": 17,
+          "lora_int_id": null,
+          "runtime_request_id": "23_64970295-994f-437d-8fda-20d5ceb52c6e",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647206001565163,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 19097.349491
+        },
+        {
+          "client_request_index": 18,
+          "lora_int_id": null,
+          "runtime_request_id": "1_49e5c004-10af-4322-ac20-21a249d57c4c",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647205285802276,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 18381.586604
+        },
+        {
+          "client_request_index": 19,
+          "lora_int_id": null,
+          "runtime_request_id": "5_99433d1f-6298-42e2-9100-03326d5724ab",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647205285802276,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 18381.586604
+        },
+        {
+          "client_request_index": 20,
+          "lora_int_id": null,
+          "runtime_request_id": "9_563f5a92-50eb-43dc-8ca1-f627f6f4e068",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647205285802276,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 18381.586604
+        },
+        {
+          "client_request_index": 21,
+          "lora_int_id": null,
+          "runtime_request_id": "13_14b35cc2-ccd3-49e7-af19-1b153e9d71ba",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647205285802276,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 18381.586604
+        },
+        {
+          "client_request_index": 22,
+          "lora_int_id": null,
+          "runtime_request_id": "17_cde2ddbe-72c1-470d-855c-51f648a01bed",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647205285802276,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 18381.586604
+        },
+        {
+          "client_request_index": 23,
+          "lora_int_id": null,
+          "runtime_request_id": "21_5202caf2-3254-4467-8b01-2445f9d7bdb6",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647205285802276,
+          "completion_source": "scheduler_finished_request_id",
+          "latency_ms": 18381.586604
+        },
+        {
+          "client_request_index": 24,
+          "lora_int_id": null,
+          "runtime_request_id": "25_e1b21548-db0f-495c-8353-5968b5f4c506",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647235325793039,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 48421.577367
+        },
+        {
+          "client_request_index": 25,
+          "lora_int_id": null,
+          "runtime_request_id": "29_c4c6cfd5-3b7a-4d4f-b73e-408f4cc34b35",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647235325793039,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 48421.577367
+        },
+        {
+          "client_request_index": 26,
+          "lora_int_id": null,
+          "runtime_request_id": "27_55820b9e-fee5-40cd-af3c-a11e17032389",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647235325793039,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 48421.577367
+        },
+        {
+          "client_request_index": 27,
+          "lora_int_id": null,
+          "runtime_request_id": "26_83e29b96-e450-4c40-b1ec-64e6a5f21c93",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647235325793039,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 48421.577367
+        },
+        {
+          "client_request_index": 28,
+          "lora_int_id": null,
+          "runtime_request_id": "24_309c4dc2-aff0-4670-8fa4-69405802fb6d",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647235325793039,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 48421.577367
+        },
+        {
+          "client_request_index": 29,
+          "lora_int_id": null,
+          "runtime_request_id": "28_dab9b233-42bb-4173-84ed-6bc7bd984d98",
+          "arrival_monotonic_ns": 1647186904215672,
+          "completion_monotonic_ns": 1647235325793039,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 48421.577367
+        }
+      ]
+    },
+    "completed_request_count": 0,
+    "failed_request_count": 30,
+    "makespan_ms": 48421.577367,
+    "p50_request_latency_ms": 19344.271568,
+    "p95_request_latency_ms": 48421.577367,
+    "p99_request_latency_ms": 48421.577367
+  },
+  "scheduler_event_count": 40,
+  "scheduler_wave_count": 40,
+  "peak_active_requests": 6,
+  "peak_waiting_requests": 2,
+  "global_peak_active_requests": 24,
+  "global_peak_waiting_requests": 6,
+  "scheduler_parallelism_by_worker": [
+    {
+      "process_id": 357200,
+      "cuda_visible_devices": "0",
+      "peak_active_requests": 6,
+      "peak_waiting_requests": 2,
+      "scheduler_wave_count": 10,
+      "scheduled_new_request_count": 9,
+      "finished_request_count": 7
+    },
+    {
+      "process_id": 358006,
+      "cuda_visible_devices": "1",
+      "peak_active_requests": 6,
+      "peak_waiting_requests": 2,
+      "scheduler_wave_count": 10,
+      "scheduled_new_request_count": 9,
+      "finished_request_count": 7
+    },
+    {
+      "process_id": 358813,
+      "cuda_visible_devices": "2",
+      "peak_active_requests": 6,
+      "peak_waiting_requests": 1,
+      "scheduler_wave_count": 10,
+      "scheduled_new_request_count": 8,
+      "finished_request_count": 7
+    },
+    {
+      "process_id": 359619,
+      "cuda_visible_devices": "3",
+      "peak_active_requests": 6,
+      "peak_waiting_requests": 1,
+      "scheduler_wave_count": 10,
+      "scheduled_new_request_count": 8,
+      "finished_request_count": 7
+    }
+  ],
+  "dit_event_count": 72,
+  "lora_event_count": 36,
+  "instrumentation_errors": [
+    "RuntimeError: RPC result router is closed"
+  ],
+  "edge_remote_rpc_summary": {
+    "rpc_event_count": 0,
+    "rpc_module_call_counts": {},
+    "rpc_request_step_module_call_counts": {},
+    "rpc_steps_observed_per_runtime_request": {},
+    "rpc_provider_roundtrip_total_ms": 0,
+    "rpc_provider_roundtrip_mean_ms": null,
+    "rpc_invocation_elapsed_total_ms": 0,
+    "rpc_activation_payload_total_bytes": 0,
+    "rpc_response_payload_total_bytes": 0,
+    "rpc_bidirectional_payload_total_bytes": 0
+  },
+  "planned_remote_rpc_upper_bound": 0,
+  "planned_remote_adapter_groups_per_wave": null,
+  "planned_remote_rpcs_per_denoise_wave": 0,
+  "planned_remote_rpcs_per_batched_request_group": 0,
+  "resident_lora_count": 0,
+  "resident_lora_ids": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "resident_gpu_lora_count": 0,
+  "resident_gpu_lora_slots": [
+    [
+      []
+    ],
+    [
+      []
+    ],
+    [
+      []
+    ],
+    [
+      []
+    ]
+  ],
+  "resident_lora_prewarm": [],
+  "resident_lora_sources": {},
+  "resident_lora_weight_artifacts": {},
+  "mixed_lora_batch": false,
+  "mixed_lora_requested_adapter_ids": [],
+  "mixed_lora_mapped_adapter_ids": [],
+  "mixed_lora_requested_weight_artifacts": [],
+  "mixed_lora_distinct_weight_artifact_count": 0,
+  "mixed_lora_mapped_slot_indices": [],
+  "mixed_lora_applied_slot_indices": [],
+  "mixed_lora_mapping_event_count": 0,
+  "mixed_lora_slot_apply_event_count": 0,
+  "mixed_lora_gpu_slot_swap_out_count": 0,
+  "mixed_lora_gpu_slot_swap_in_count": 0,
+  "mixed_lora_gpu_slot_swap_in_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_slot_swap_cycle_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_cache_add_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_preload_latency": {
+    "count": 0,
+    "total_ms": 0.0,
+    "mean_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "max_ms": null
+  },
+  "mixed_lora_gpu_slot_swap_verified": false,
+  "mixed_lora_requested_distinct_count": 0,
+  "mixed_lora_verified_wave_count": 0,
+  "mixed_lora_all_requested_ids_mapped": true,
+  "mixed_lora_activation_verified": true,
+  "completed_replica_ids": [],
+  "all_replicas_completed_requests": false,
+  "mixed_catalog_summary": null,
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_dp4_formal_20260815T0510Z_v2_n0_b6/all_cloud/client_30_batch_6/telemetry",
+  "resolved_deploy_config": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_dp4_formal_20260815T0510Z_v2_n0_b6/all_cloud/client_30_batch_6/resolved_deploy_config.yaml",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 6,
+    "client_concurrency": 30,
+    "configured_max_batch_size": 6,
+    "num_replicas": 4,
+    "devices": "0,1,2,3",
+    "tensor_parallel_size": 1,
+    "topology_name": "DP4",
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_adapter_ids": null,
+    "edge_timeout_s": 60.0,
+    "offload_execution_mode": "memory_only",
+    "edge_target_modules": null,
+    "max_planned_remote_rpcs": 64,
+    "allow_large_remote_rpc_plan": false,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "resident_lora_count": 0,
+    "resident_gpu_lora_count": 0,
+    "resident_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "mixed_lora_batch": false,
+    "mixed_lora_catalog": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog",
+    "mixed_lora_working_set": null,
+    "lora_wave_count": 1,
+    "lora_adapter_offset": 0,
+    "require_gpu_slot_swap": false,
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 8,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "exp1_dp4_formal_20260815T0510Z_v2_n0_b6"
+  }
+}

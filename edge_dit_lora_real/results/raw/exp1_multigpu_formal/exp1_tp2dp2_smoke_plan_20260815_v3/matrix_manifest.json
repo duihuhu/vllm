@@ -1,0 +1,72 @@
+{
+  "experiment": "Exp1 multi-GPU formal 30-request burst x batch sweep",
+  "matrix_id": "exp1_tp2dp2_smoke_plan_20260815_v3",
+  "execution_location": "cloud_docker",
+  "arrival": "barrier burst; one omni.generate call submits all requests",
+  "topology": {
+    "name": "TP2DP2",
+    "num_replicas": 1,
+    "tensor_parallel_size": 2,
+    "data_parallel_size": 2,
+    "devices": "0,1,2,3"
+  },
+  "resident_counts": [
+    8
+  ],
+  "batch_sizes": [
+    1
+  ],
+  "client_concurrency": 30,
+  "gpu_lora_slots_limit_per_replica": 6,
+  "warmup_runs": 0,
+  "measured_runs": 1,
+  "cells": [
+    {
+      "resident_lora_count": 8,
+      "configured_max_batch_size_per_replica": 1,
+      "run_id": "exp1_tp2dp2_smoke_plan_20260815_v3_n8_b1",
+      "command": [
+        "/root/miniconda3/envs/vllm-env/bin/python",
+        "scripts/run_real_batch_gate.py",
+        "--mode",
+        "all_cloud",
+        "--batch-size",
+        "1",
+        "--configured-max-batch-size",
+        "1",
+        "--client-concurrency",
+        "30",
+        "--num-replicas",
+        "1",
+        "--tensor-parallel-size",
+        "2",
+        "--data-parallel-size",
+        "2",
+        "--devices",
+        "0,1,2,3",
+        "--topology-name",
+        "TP2DP2",
+        "--resident-lora-count",
+        "8",
+        "--resident-gpu-lora-count",
+        "6",
+        "--warmup-runs",
+        "0",
+        "--measured-runs",
+        "1",
+        "--lora-wave-count",
+        "1",
+        "--run-id",
+        "exp1_tp2dp2_smoke_plan_20260815_v3_n8_b1",
+        "--mixed-lora-batch",
+        "--mixed-lora-working-set",
+        "8",
+        "--mixed-lora-catalog",
+        "adapters/derived/edge_replay_cloud_catalog_31",
+        "--require-gpu-slot-swap"
+      ],
+      "return_code": null,
+      "result_path": null
+    }
+  ]
+}

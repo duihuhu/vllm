@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "1": {
+      "ffn_hidden_dim": 10240,
+      "final_out_dims": [
+        64
+      ],
+      "supported": true,
+      "supported_tp_candidates": [
+        1,
+        2
+      ]
+    },
+    "2": {
+      "ffn_hidden_dim": 10240,
+      "final_out_dims": [
+        64
+      ],
+      "supported": true,
+      "supported_tp_candidates": [
+        1,
+        2
+      ]
+    },
+    "4": {
+      "exception": "Z-Image requires n_heads % tensor_parallel_size == 0, but got n_heads=30, tp=4. Supported tp candidates by n_heads: [1, 2, 3, 5, 6, 10, 15, 30]",
+      "exception_type": "ValueError",
+      "supported": false
+    }
+  },
+  "environment": "vllm-adapter/vllm-env",
+  "model_config": {
+    "all_f_patch_size": [
+      1
+    ],
+    "all_patch_size": [
+      2
+    ],
+    "dim": 3840,
+    "in_channels": 16,
+    "n_heads": 30,
+    "n_kv_heads": 30
+  }
+}

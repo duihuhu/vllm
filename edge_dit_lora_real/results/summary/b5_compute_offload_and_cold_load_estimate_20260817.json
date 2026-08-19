@@ -1,0 +1,60 @@
+{
+  "all_cloud_cold_load_estimate": {
+    "added_load_ms": 3325.885,
+    "cold_load_count": 5,
+    "cold_load_ms_per_lora": 665.177,
+    "elapsed_ms": 20302.97408095956,
+    "throughput_change_percent": -16.38126998900653,
+    "throughput_images_per_s": 0.24626933867236112
+  },
+  "calibrated_b5_all_cloud_lora_delta_ms": {
+    "cloud_a_plus_b_credit_removed_by_compute_offload": 601.2177312368505,
+    "cloud_retained_path": 3886.7839600803354
+  },
+  "compute_offload_estimates": [
+    {
+      "assumed_t_comm_ms_per_call": 0.2,
+      "communication_ms": 1088.0,
+      "elapsed_ms": 28354.751349722705,
+      "throughput_change_percent": -40.12612252681388,
+      "throughput_images_per_s": 0.17633728958970038
+    },
+    {
+      "assumed_t_comm_ms_per_call": 2.0,
+      "communication_ms": 10880.0,
+      "elapsed_ms": 38146.751349722705,
+      "throughput_change_percent": -55.495321409373524,
+      "throughput_images_per_s": 0.13107276040784913
+    }
+  ],
+  "fine_b1_breakdown_ms": {
+    "lora_a_plus_b": 257.6970878355205,
+    "lora_total": 1923.670753479004,
+    "retained_named_operations": 1266.6304958146065,
+    "unattributed_within_lora_total": 399.34316982887685
+  },
+  "limitations": [
+    "The B=5 base control is the historical memory_only Base-only execution. It is used only to calibrate the observed B=5 LoRA increment, not as a real offload result.",
+    "The B=1 fine-grained CUDA Event trace perturbs Warm execution. Its operation shares allocate the measured B=5 LoRA increment; they are not direct B=5 operation measurements.",
+    "The 2.002 ms Edge A+B value is a representative per-RPC GEMM assumption from the prior latency model, not a measured full 136-module B=5 Edge execution.",
+    "The Cold-LoRA estimate assumes five serial CPU-to-GPU slot loads. Concurrent loading, resident slots, and cache state can change it."
+  ],
+  "measured_b5_inputs": {
+    "all_cloud_warm_elapsed_ms": 16977.08908095956,
+    "all_cloud_warm_throughput_images_per_s": 0.2945145646674899,
+    "base_only_control_elapsed_ms": 12489.087389642373,
+    "observed_b5_lora_delta_ms": 4488.001691317186
+  },
+  "provenance": {
+    "all_cloud_b5_result": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b5_strict_20260813T061000Z/all_cloud/client_5_batch_5/result.json",
+    "base_control_b5_result": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/raw/batch_gate/bmax_offload_memory_only_20260812T100143Z/offload_equivalent/batch_5/result.json",
+    "classification": "estimated_from_measured_inputs",
+    "fine_breakdown_b1_result": "/home/hucc/cyn/vllm/edge_dit_lora_real/results/summary/lora_compute_breakdown_20260816_smoke2_by_operation.csv"
+  },
+  "workload": {
+    "batch_size": 5,
+    "distinct_adapter_groups": 5,
+    "remote_call_count": 5440,
+    "remote_calls_per_group": 1088
+  }
+}

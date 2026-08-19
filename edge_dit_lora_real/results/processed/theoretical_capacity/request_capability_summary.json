@@ -1,0 +1,12 @@
+{
+  "row_count": 192,
+  "supported_count": 30,
+  "status_counts": {
+    "framework-unsupported": 78,
+    "memory-limited": 24,
+    "network-limited": 60,
+    "supported": 30
+  },
+  "source": "estimated",
+  "warning": "1536 remains extrapolated; 512/768/1024 batch 1/2/4 use fresh CUDA calibration."
+}

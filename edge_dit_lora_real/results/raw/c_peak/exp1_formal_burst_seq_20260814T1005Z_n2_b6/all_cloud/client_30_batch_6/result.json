@@ -1,0 +1,1182 @@
+{
+  "run_id": "exp1_formal_burst_seq_20260814T1005Z_n2_b6",
+  "mode": "all_cloud",
+  "offload_execution_mode": null,
+  "experiment_kind": "c_peak",
+  "topology": {
+    "name": "single_gpu",
+    "num_replicas": 1,
+    "tensor_parallel_size": 1,
+    "devices": "0",
+    "total_gpu_count": 1
+  },
+  "requested_batch_size": 6,
+  "client_concurrency": 30,
+  "configured_max_batch_size": 6,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": false,
+      "elapsed_ms": 22656.27188119106,
+      "output_count": 0,
+      "errors": [
+        "OmniEngineDeadError: ('EngineCore encountered an issue. See stack trace (above) for the root cause.', 'Stage-0 inline diffusion engine is dead')"
+      ],
+      "metrics": [],
+      "request_lora_ids": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "completed_replica_ids": [],
+      "waves": [
+        {
+          "wave_index": 0,
+          "success": false,
+          "elapsed_ms": 22656.27188119106,
+          "output_count": 0,
+          "errors": [
+            "OmniEngineDeadError: ('EngineCore encountered an issue. See stack trace (above) for the root cause.', 'Stage-0 inline diffusion engine is dead')"
+          ],
+          "metrics": [],
+          "client_submit_monotonic_ns": 1578269024056423,
+          "client_submit_wall_time_ns": 1786703206792464048,
+          "client_return_monotonic_ns": 1578291680334034,
+          "client_return_wall_time_ns": 1786703229448742264,
+          "requests": [
+            {
+              "client_request_index": 0,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 1,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 2,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 3,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 4,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 5,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 6,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 7,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 8,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 9,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 10,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 11,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 12,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 13,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 14,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 15,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 16,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 17,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 18,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 19,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 20,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 21,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 22,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 23,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 24,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 25,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 26,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 27,
+              "lora_int_id": 2
+            },
+            {
+              "client_request_index": 28,
+              "lora_int_id": 1
+            },
+            {
+              "client_request_index": 29,
+              "lora_int_id": 2
+            }
+          ],
+          "request_lora_ids": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2
+          ],
+          "completed_replica_ids": []
+        }
+      ]
+    }
+  ],
+  "all_measured_success": false,
+  "actual_batch_sizes": [
+    1,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "actual_batch_reached_target": true,
+  "actual_batch_reached_configured_max": true,
+  "peak_cuda_max_allocated_bytes": 24584157184,
+  "all_forward_peak_cuda_max_allocated_bytes": 24584157184,
+  "after_model_init_hbm": {
+    "cuda_allocated_bytes": 20622568960,
+    "cuda_reserved_bytes": 21770534912,
+    "cuda_max_allocated_bytes": 21262593536,
+    "cuda_max_reserved_bytes": 21770534912,
+    "cuda_free_bytes": 11229855744,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_model_init_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 20622568960,
+        "cuda_reserved_bytes": 21770534912,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21770534912,
+        "cuda_free_bytes": 11229855744,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_resident_pool_hbm": {
+    "cuda_allocated_bytes": 21038427648,
+    "cuda_reserved_bytes": 21890072576,
+    "cuda_max_allocated_bytes": 21262593536,
+    "cuda_max_reserved_bytes": 21890072576,
+    "cuda_free_bytes": 10541989888,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21262593536,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_after_resident_pool_hbm": {
+    "cuda_allocated_bytes": 21038427648,
+    "cuda_reserved_bytes": 21890072576,
+    "cuda_max_allocated_bytes": 21038427648,
+    "cuda_max_reserved_bytes": 21890072576,
+    "cuda_free_bytes": 10541989888,
+    "cuda_total_bytes": 33670758400
+  },
+  "reset_after_resident_pool_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_warmup_hbm": {
+    "cuda_allocated_bytes": 21038427648,
+    "cuda_reserved_bytes": 21890072576,
+    "cuda_max_allocated_bytes": 21038430208,
+    "cuda_max_reserved_bytes": 21890072576,
+    "cuda_free_bytes": 10541989888,
+    "cuda_total_bytes": 33670758400
+  },
+  "after_warmup_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038430208,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "reset_before_measured_hbm": {
+    "cuda_allocated_bytes": 21038427648,
+    "cuda_reserved_bytes": 21890072576,
+    "cuda_max_allocated_bytes": 21038427648,
+    "cuda_max_reserved_bytes": 21890072576,
+    "cuda_free_bytes": 10541989888,
+    "cuda_total_bytes": 33670758400
+  },
+  "reset_before_measured_hbm_by_replica": [
+    [
+      {
+        "cuda_allocated_bytes": 21038427648,
+        "cuda_reserved_bytes": 21890072576,
+        "cuda_max_allocated_bytes": 21038427648,
+        "cuda_max_reserved_bytes": 21890072576,
+        "cuda_free_bytes": 10541989888,
+        "cuda_total_bytes": 33670758400
+      }
+    ]
+  ],
+  "after_measured_hbm": null,
+  "after_measured_hbm_by_replica": [],
+  "mean_elapsed_ms": null,
+  "p95_elapsed_ms": null,
+  "throughput_images_per_s": null,
+  "burst_lifecycle": {
+    "trials": [
+      {
+        "trial_index": null,
+        "wave_index": 0,
+        "client_submit_monotonic_ns": 1578269024056423,
+        "client_return_monotonic_ns": 1578291680334034,
+        "request_count": 30,
+        "scheduler_admitted_request_count": 6,
+        "scheduler_completed_request_count": 0,
+        "client_completed_request_count": 0,
+        "last_completion_monotonic_ns": 1578291680334034,
+        "makespan_ms": 22656.277611,
+        "p50_request_latency_ms": 22656.277611,
+        "p95_request_latency_ms": 22656.277611,
+        "p99_request_latency_ms": 22656.277611,
+        "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+        "requests": [
+          {
+            "client_request_index": 0,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 1,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 2,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 3,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 4,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 5,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 6,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 7,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 8,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 9,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 10,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 11,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 12,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 13,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 14,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 15,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 16,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 17,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 18,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 19,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 20,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 21,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 22,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 23,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 24,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 25,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 26,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 27,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 28,
+            "lora_int_id": 1,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          },
+          {
+            "client_request_index": 29,
+            "lora_int_id": 2,
+            "runtime_request_id": null,
+            "arrival_monotonic_ns": 1578269024056423,
+            "completion_monotonic_ns": 1578291680334034,
+            "completion_source": "client_return_fallback",
+            "latency_ms": 22656.277611
+          }
+        ]
+      }
+    ],
+    "measured_trial": {
+      "trial_index": null,
+      "wave_index": 0,
+      "client_submit_monotonic_ns": 1578269024056423,
+      "client_return_monotonic_ns": 1578291680334034,
+      "request_count": 30,
+      "scheduler_admitted_request_count": 6,
+      "scheduler_completed_request_count": 0,
+      "client_completed_request_count": 0,
+      "last_completion_monotonic_ns": 1578291680334034,
+      "makespan_ms": 22656.277611,
+      "p50_request_latency_ms": 22656.277611,
+      "p95_request_latency_ms": 22656.277611,
+      "p99_request_latency_ms": 22656.277611,
+      "completion_timestamp_source": "mixed_scheduler_and_client_return_fallback",
+      "requests": [
+        {
+          "client_request_index": 0,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 1,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 2,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 3,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 4,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 5,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 6,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 7,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 8,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 9,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 10,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 11,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 12,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 13,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 14,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 15,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 16,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 17,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 18,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 19,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 20,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 21,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 22,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 23,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 24,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 25,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 26,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 27,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 28,
+          "lora_int_id": 1,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        },
+        {
+          "client_request_index": 29,
+          "lora_int_id": 2,
+          "runtime_request_id": null,
+          "arrival_monotonic_ns": 1578269024056423,
+          "completion_monotonic_ns": 1578291680334034,
+          "completion_source": "client_return_fallback",
+          "latency_ms": 22656.277611
+        }
+      ]
+    },
+    "completed_request_count": 0,
+    "failed_request_count": 30,
+    "makespan_ms": 22656.277611,
+    "p50_request_latency_ms": 22656.277611,
+    "p95_request_latency_ms": 22656.277611,
+    "p99_request_latency_ms": 22656.277611
+  },
+  "scheduler_event_count": 9,
+  "scheduler_wave_count": 9,
+  "peak_active_requests": 6,
+  "peak_waiting_requests": 24,
+  "dit_event_count": 18,
+  "lora_event_count": 1101,
+  "instrumentation_errors": [
+    "RuntimeError: RPC result router is closed"
+  ],
+  "edge_remote_rpc_summary": {
+    "rpc_event_count": 0,
+    "rpc_module_call_counts": {},
+    "rpc_request_step_module_call_counts": {},
+    "rpc_steps_observed_per_runtime_request": {},
+    "rpc_provider_roundtrip_total_ms": 0,
+    "rpc_provider_roundtrip_mean_ms": null,
+    "rpc_invocation_elapsed_total_ms": 0,
+    "rpc_activation_payload_total_bytes": 0,
+    "rpc_response_payload_total_bytes": 0,
+    "rpc_bidirectional_payload_total_bytes": 0
+  },
+  "planned_remote_rpc_upper_bound": 0,
+  "planned_remote_adapter_groups_per_wave": null,
+  "planned_remote_rpcs_per_denoise_wave": 0,
+  "planned_remote_rpcs_per_batched_request_group": 0,
+  "resident_lora_count": 2,
+  "resident_lora_ids": [
+    [
+      1,
+      2
+    ]
+  ],
+  "resident_gpu_lora_count": 2,
+  "resident_gpu_lora_slots": [
+    [
+      [
+        {
+          "slot_index": 0,
+          "adapter_id": 1
+        },
+        {
+          "slot_index": 1,
+          "adapter_id": 2
+        }
+      ]
+    ]
+  ],
+  "resident_lora_prewarm": [
+    {
+      "adapter_id": 1,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 1,
+            "slot_index": 0,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              }
+            ],
+            "elapsed_ms": 607.910075,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541989888,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 2,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 2,
+            "slot_index": 1,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              }
+            ],
+            "elapsed_ms": 482.14953,
+            "hbm": {
+              "cuda_allocated_bytes": 21038427648,
+              "cuda_reserved_bytes": 21890072576,
+              "cuda_max_allocated_bytes": 21262593536,
+              "cuda_max_reserved_bytes": 21890072576,
+              "cuda_free_bytes": 10541989888,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "resident_lora_sources": {
+    "1": "adapters/derived/edge_replay_cloud_catalog/zimage_distill_patch",
+    "2": "adapters/derived/edge_replay_cloud_catalog/synth_distill_patch_00"
+  },
+  "resident_lora_weight_artifacts": {
+    "1": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/zimage_distill_patch/adapter_model.safetensors",
+    "2": "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/synth_distill_patch_00/adapter_model.safetensors"
+  },
+  "mixed_lora_batch": true,
+  "mixed_lora_requested_adapter_ids": [
+    1,
+    2
+  ],
+  "mixed_lora_mapped_adapter_ids": [
+    1,
+    2
+  ],
+  "mixed_lora_requested_weight_artifacts": [
+    "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/synth_distill_patch_00/adapter_model.safetensors",
+    "/workspace/edge_dit_lora_real/adapters/derived/edge_replay_cloud_catalog/zimage_distill_patch/adapter_model.safetensors"
+  ],
+  "mixed_lora_distinct_weight_artifact_count": 2,
+  "mixed_lora_mapped_slot_indices": [
+    0,
+    1
+  ],
+  "mixed_lora_applied_slot_indices": [
+    0,
+    1
+  ],
+  "mixed_lora_mapping_event_count": 9,
+  "mixed_lora_slot_apply_event_count": 1088,
+  "mixed_lora_gpu_slot_swap_out_count": 0,
+  "mixed_lora_gpu_slot_swap_in_count": 0,
+  "mixed_lora_gpu_slot_swap_verified": false,
+  "mixed_lora_verified_wave_count": 8,
+  "mixed_lora_all_requested_ids_mapped": true,
+  "mixed_lora_activation_verified": true,
+  "completed_replica_ids": [],
+  "all_replicas_completed_requests": false,
+  "mixed_catalog_summary": {
+    "entry_count": 8,
+    "generator": "deterministic_standard_lora_signflip_v1",
+    "root_seed": 20260813,
+    "source_tensor_sha256": "7af66e6befa630483ee55bd6dd9e36e7f0bfa0d433e7ae2310d3e0529be3bd1b",
+    "entries": [
+      {
+        "adapter_name": "zimage_distill_patch",
+        "tensor_content_sha256": "7af66e6befa630483ee55bd6dd9e36e7f0bfa0d433e7ae2310d3e0529be3bd1b"
+      },
+      {
+        "adapter_name": "synth_distill_patch_00",
+        "tensor_content_sha256": "a0320955d4e850e36ef91cffcbd769291b67fecf4646d0ebdc34872087013871"
+      },
+      {
+        "adapter_name": "synth_distill_patch_01",
+        "tensor_content_sha256": "df97154d968f49b15ad5218297bacc41d8d5fcd98425c263bec48e995395a375"
+      },
+      {
+        "adapter_name": "synth_distill_patch_02",
+        "tensor_content_sha256": "acfbf2c5a47ce6177ae438021d9065ae05f00b0904c612d0f15bf63da6746a94"
+      },
+      {
+        "adapter_name": "synth_distill_patch_03",
+        "tensor_content_sha256": "1d094e5041d247e52e67817668bab17624c4af91d7150a0a7051ba71fc8225a2"
+      },
+      {
+        "adapter_name": "synth_distill_patch_04",
+        "tensor_content_sha256": "9ae567cf381a183271941acb3ea06ae68b2b5e6eec7d533a6f7d9d49f6f5d036"
+      },
+      {
+        "adapter_name": "synth_distill_patch_05",
+        "tensor_content_sha256": "62472653fef59331637517d29ff2cae04cfa09b459df7bae616200f347437bc0"
+      },
+      {
+        "adapter_name": "synth_distill_patch_06",
+        "tensor_content_sha256": "38c32090322ed5b01a722391d7a517f06902bc7ed1df8a1e7470bd8abfcd3415"
+      }
+    ]
+  },
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_formal_burst_seq_20260814T1005Z_n2_b6/all_cloud/client_30_batch_6/telemetry",
+  "resolved_deploy_config": "/workspace/edge_dit_lora_real/results/raw/c_peak/exp1_formal_burst_seq_20260814T1005Z_n2_b6/all_cloud/client_30_batch_6/resolved_deploy_config.yaml",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 6,
+    "client_concurrency": 30,
+    "configured_max_batch_size": 6,
+    "num_replicas": 1,
+    "devices": "0",
+    "tensor_parallel_size": 1,
+    "topology_name": "single_gpu",
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_adapter_ids": null,
+    "edge_timeout_s": 60.0,
+    "offload_execution_mode": "memory_only",
+    "edge_target_modules": null,
+    "max_planned_remote_rpcs": 64,
+    "allow_large_remote_rpc_plan": false,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "resident_lora_count": 2,
+    "resident_gpu_lora_count": 2,
+    "resident_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "mixed_lora_batch": true,
+    "mixed_lora_catalog": "adapters/derived/edge_replay_cloud_catalog",
+    "mixed_lora_working_set": 2,
+    "lora_wave_count": 1,
+    "lora_adapter_offset": 0,
+    "require_gpu_slot_swap": false,
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 8,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "exp1_formal_burst_seq_20260814T1005Z_n2_b6"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "rtx5090_single": {
+    "pool_bytes": 7657661235.200001,
+    "capacities": {
+      "min": 44,
+      "median": 31,
+      "mean": 31,
+      "p95": 24,
+      "max": 24
+    },
+    "source": "measured"
+  },
+  "rtx5090_cluster_replicated": {
+    "pool_bytes_per_gpu": 7657661235.200001,
+    "capacities": {
+      "min": 44,
+      "median": 31,
+      "mean": 31,
+      "p95": 24,
+      "max": 24
+    },
+    "source": "measured",
+    "note": "Four independent replicas do not multiply distinct LoRA capacity."
+  },
+  "rtx5090_cluster_sharded": {
+    "pool_bytes_per_gpu": 7657661235.200001,
+    "capacities": {
+      "min": 176,
+      "median": 124,
+      "mean": 124,
+      "p95": 96,
+      "max": 96
+    },
+    "source": "measured"
+  },
+  "jetson_adapter_only": {
+    "pool_bytes": 51110110822.4,
+    "capacities": {
+      "min": 300,
+      "median": 209,
+      "mean": 209,
+      "p95": 164,
+      "max": 160
+    },
+    "source": "assumed",
+    "edge_lora_runtime_bytes": 2147483648,
+    "observed_lora_resident_bytes": [
+      170229760,
+      317521920
+    ],
+    "note": "The 2 GiB runtime reserve is an assumption. Measured adapter residency is used as the capacity denominator, not as runtime."
+  },
+  "jetson_full_model": {
+    "pool_bytes": 31782757990.4,
+    "capacities": {
+      "min": 186,
+      "median": 130,
+      "mean": 130,
+      "p95": 102,
+      "max": 100
+    },
+    "source": "estimated"
+  }
+}

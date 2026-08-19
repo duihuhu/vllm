@@ -1,0 +1,411 @@
+{
+  "run_id": "hbm_residency_20260812T084850Z_n31",
+  "mode": "all_cloud",
+  "offload_execution_mode": null,
+  "requested_batch_size": 1,
+  "configured_max_batch_size": 1,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": true,
+      "elapsed_ms": 2168.7485901638865,
+      "output_count": 1,
+      "errors": [],
+      "metrics": [
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 2166.2423610687256,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 2166.2423610687256,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 2166.558027267456,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        }
+      ]
+    }
+  ],
+  "all_measured_success": true,
+  "actual_batch_sizes": [
+    1,
+    1
+  ],
+  "actual_batch_reached_target": true,
+  "peak_cuda_max_allocated_bytes": 21444578304,
+  "mean_elapsed_ms": 2168.7485901638865,
+  "p95_elapsed_ms": 2168.7485901638865,
+  "throughput_images_per_s": 0.46109540060816023,
+  "scheduler_event_count": 2,
+  "dit_event_count": 4,
+  "lora_event_count": 33,
+  "resident_lora_count": 31,
+  "resident_lora_ids": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  ],
+  "resident_lora_prewarm": [
+    {
+      "adapter_id": 1,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 2,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 3,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 4,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 5,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 6,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 7,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 8,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 9,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 10,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 11,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 12,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 13,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 14,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 15,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 16,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 17,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 18,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 19,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 20,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 21,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 22,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 23,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 24,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 25,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 26,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 27,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 28,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 29,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 30,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    },
+    {
+      "adapter_id": 31,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ]
+    }
+  ],
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n31/all_cloud/batch_1/telemetry",
+  "resolved_deploy_config": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_residency_20260812T084850Z_n31/all_cloud/batch_1/resolved_deploy_config.yaml",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 1,
+    "configured_max_batch_size": 1,
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_timeout_s": 60.0,
+    "offload_execution_mode": "memory_only",
+    "edge_target_modules": null,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "resident_lora_count": 31,
+    "resident_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 1,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "hbm_residency_20260812T084850Z_n31"
+  }
+}

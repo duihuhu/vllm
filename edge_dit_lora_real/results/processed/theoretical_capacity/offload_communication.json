@@ -1,0 +1,25 @@
+{
+  "hybrid_remote_lora_naive": {
+    "bytes_per_request": 173479034880,
+    "gib_per_request": 161.56494140625,
+    "rpc_count": 2142,
+    "planned_serialization_and_rtt_s": 156.34558656,
+    "measured_link_serialization_and_rtt_s": 1643308.88515842,
+    "planned_network_limit_req_s": 0.006484933472094724,
+    "source": "measured"
+  },
+  "hybrid_remote_lora_fused": {
+    "bytes_per_request": 146087608320,
+    "gib_per_request": 136.0546875,
+    "rpc_count": 306,
+    "planned_serialization_and_rtt_s": 130.16165184000002,
+    "measured_link_serialization_and_rtt_s": 1383837.5633965645,
+    "planned_network_limit_req_s": 0.007700858498112484,
+    "source": "measured"
+  },
+  "hybrid_whole_request_routing": {
+    "bytes_per_request": 3149824,
+    "planned_io_s": 0.0037998435555555558,
+    "source": "assumed"
+  }
+}

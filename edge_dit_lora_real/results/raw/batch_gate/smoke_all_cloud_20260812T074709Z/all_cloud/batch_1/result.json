@@ -1,0 +1,87 @@
+{
+  "run_id": "smoke_all_cloud_20260812T074709Z",
+  "mode": "all_cloud",
+  "requested_batch_size": 1,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": true,
+      "elapsed_ms": 3778.4404170233756,
+      "output_count": 1,
+      "errors": [],
+      "metrics": [
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 3777.2371768951416,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1888.6185884475708,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 3777.5650024414062,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        }
+      ]
+    }
+  ],
+  "all_measured_success": true,
+  "actual_batch_sizes": [
+    1,
+    1,
+    1
+  ],
+  "actual_batch_reached_target": true,
+  "peak_cuda_max_allocated_bytes": 21444516352,
+  "mean_elapsed_ms": 3778.4404170233756,
+  "p95_elapsed_ms": 3778.4404170233756,
+  "throughput_images_per_s": 0.2646594598910711,
+  "scheduler_event_count": 3,
+  "dit_event_count": 6,
+  "lora_event_count": 3,
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/batch_gate/smoke_all_cloud_20260812T074709Z/all_cloud/batch_1/telemetry",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 1,
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_timeout_s": 60.0,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 2,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "smoke_all_cloud_20260812T074709Z"
+  }
+}

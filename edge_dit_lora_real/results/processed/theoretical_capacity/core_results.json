@@ -1,0 +1,433 @@
+{
+  "inventory": [
+    {
+      "name": "z-image-turbo-flow-dpo",
+      "absolute_path": "/workspace/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo",
+      "payload_path": "/workspace/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo/zit_fdpo_v1.safetensors",
+      "sha256": "1fd3c728ade7e1dec52f26ab5f860e7efd57abb06f740788f13b5b68bd94edc2",
+      "disk_size_bytes": 169691320,
+      "tensor_count": 720,
+      "parameter_count": 84802800,
+      "dtype_values": [
+        "torch.bfloat16"
+      ],
+      "format_family": "lokr_or_other",
+      "rank_values": [],
+      "target_module_count": 240,
+      "target_modules_sample": [
+        "diffusion_model.layers.0.adaLN_modulation.0",
+        "diffusion_model.layers.0.attention.to_k",
+        "diffusion_model.layers.0.attention.to_out.0",
+        "diffusion_model.layers.0.attention.to_q",
+        "diffusion_model.layers.0.attention.to_v",
+        "diffusion_model.layers.0.feed_forward.w1",
+        "diffusion_model.layers.0.feed_forward.w2",
+        "diffusion_model.layers.0.feed_forward.w3",
+        "diffusion_model.layers.1.adaLN_modulation.0",
+        "diffusion_model.layers.1.attention.to_k",
+        "diffusion_model.layers.1.attention.to_out.0",
+        "diffusion_model.layers.1.attention.to_q"
+      ],
+      "tensor_bytes_bf16": 169605600,
+      "source": "measured",
+      "key_sample": [
+        "diffusion_model.layers.0.adaLN_modulation.0.alpha",
+        "diffusion_model.layers.0.adaLN_modulation.0.lokr_w1",
+        "diffusion_model.layers.0.adaLN_modulation.0.lokr_w2",
+        "diffusion_model.layers.0.attention.to_k.alpha",
+        "diffusion_model.layers.0.attention.to_k.lokr_w1",
+        "diffusion_model.layers.0.attention.to_k.lokr_w2",
+        "diffusion_model.layers.0.attention.to_out.0.alpha",
+        "diffusion_model.layers.0.attention.to_out.0.lokr_w1",
+        "diffusion_model.layers.0.attention.to_out.0.lokr_w2",
+        "diffusion_model.layers.0.attention.to_q.alpha",
+        "diffusion_model.layers.0.attention.to_q.lokr_w1",
+        "diffusion_model.layers.0.attention.to_q.lokr_w2"
+      ],
+      "measured_resident_bytes": 170229760,
+      "resident_source": "measured"
+    },
+    {
+      "name": "zimage_distill_patch",
+      "absolute_path": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch",
+      "payload_path": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch/model.safetensors",
+      "sha256": "4baed399238265f65ec83b6181d6c2d4bd10f3d10f4fcf241adb6d3007e86abf",
+      "disk_size_bytes": 317579544,
+      "tensor_count": 476,
+      "parameter_count": 79380480,
+      "dtype_values": [
+        "torch.float32"
+      ],
+      "format_family": "standard_lora_ab",
+      "rank_values": [
+        32
+      ],
+      "target_module_count": 238,
+      "target_modules_sample": [
+        "context_refiner.0.attention.to_k",
+        "context_refiner.0.attention.to_out.0",
+        "context_refiner.0.attention.to_q",
+        "context_refiner.0.attention.to_v",
+        "context_refiner.0.feed_forward.w1",
+        "context_refiner.0.feed_forward.w2",
+        "context_refiner.0.feed_forward.w3",
+        "context_refiner.1.attention.to_k",
+        "context_refiner.1.attention.to_out.0",
+        "context_refiner.1.attention.to_q",
+        "context_refiner.1.attention.to_v",
+        "context_refiner.1.feed_forward.w1"
+      ],
+      "tensor_bytes_bf16": 158760960,
+      "source": "measured",
+      "key_sample": [
+        "context_refiner.0.attention.to_k.lora_A.default.weight",
+        "context_refiner.0.attention.to_k.lora_B.default.weight",
+        "context_refiner.0.attention.to_out.0.lora_A.default.weight",
+        "context_refiner.0.attention.to_out.0.lora_B.default.weight",
+        "context_refiner.0.attention.to_q.lora_A.default.weight",
+        "context_refiner.0.attention.to_q.lora_B.default.weight",
+        "context_refiner.0.attention.to_v.lora_A.default.weight",
+        "context_refiner.0.attention.to_v.lora_B.default.weight",
+        "context_refiner.0.feed_forward.w1.lora_A.default.weight",
+        "context_refiner.0.feed_forward.w1.lora_B.default.weight",
+        "context_refiner.0.feed_forward.w2.lora_A.default.weight",
+        "context_refiner.0.feed_forward.w2.lora_B.default.weight"
+      ],
+      "measured_resident_bytes": 317521920,
+      "resident_source": "measured"
+    }
+  ],
+  "lora_size_statistics_bytes": {
+    "min": 170229760,
+    "median": 243875840.0,
+    "mean": 243875840,
+    "p95": 310157312.0,
+    "max": 317521920
+  },
+  "capacity": {
+    "rtx5090_single": {
+      "pool_bytes": 7657661235.200001,
+      "capacities": {
+        "min": 44,
+        "median": 31,
+        "mean": 31,
+        "p95": 24,
+        "max": 24
+      },
+      "source": "measured"
+    },
+    "rtx5090_cluster_replicated": {
+      "pool_bytes_per_gpu": 7657661235.200001,
+      "capacities": {
+        "min": 44,
+        "median": 31,
+        "mean": 31,
+        "p95": 24,
+        "max": 24
+      },
+      "source": "measured",
+      "note": "Four independent replicas do not multiply distinct LoRA capacity."
+    },
+    "rtx5090_cluster_sharded": {
+      "pool_bytes_per_gpu": 7657661235.200001,
+      "capacities": {
+        "min": 176,
+        "median": 124,
+        "mean": 124,
+        "p95": 96,
+        "max": 96
+      },
+      "source": "measured"
+    },
+    "jetson_adapter_only": {
+      "pool_bytes": 51110110822.4,
+      "capacities": {
+        "min": 300,
+        "median": 209,
+        "mean": 209,
+        "p95": 164,
+        "max": 160
+      },
+      "source": "assumed",
+      "edge_lora_runtime_bytes": 2147483648,
+      "observed_lora_resident_bytes": [
+        170229760,
+        317521920
+      ],
+      "note": "The 2 GiB runtime reserve is an assumption. Measured adapter residency is used as the capacity denominator, not as runtime."
+    },
+    "jetson_full_model": {
+      "pool_bytes": 31782757990.4,
+      "capacities": {
+        "min": 186,
+        "median": 130,
+        "mean": 130,
+        "p95": 102,
+        "max": 100
+      },
+      "source": "estimated"
+    }
+  },
+  "vram": {
+    "cloud_single_gpu": {
+      "total_bytes": 34359738368,
+      "base_runtime_bytes": 20702140416,
+      "request_activation_bytes": 2563962880,
+      "safety_reserve_bytes": 3435973836.8,
+      "lora_pool_bytes": 7657661235.200001,
+      "source": "measured"
+    },
+    "jetson_adapter_only": {
+      "total_bytes": 68719476736,
+      "system_and_page_cache_reserve_bytes": 15461882265.6,
+      "runtime_bytes": 2147483648,
+      "lora_pool_bytes": 51110110822.4,
+      "source": "assumed"
+    }
+  },
+  "offload": {
+    "pure_cloud": {
+      "name": "pure_cloud",
+      "p50_s": {
+        "value": 3.0662880593910815,
+        "unit": "s",
+        "source": "existing_summary",
+        "formula": "latency lower bound",
+        "inputs": {}
+      },
+      "p95_s": {
+        "value": 3.0662880593910815,
+        "unit": "s",
+        "source": "existing_summary",
+        "formula": "no queueing sensitivity",
+        "inputs": {}
+      },
+      "throughput_req_s": {
+        "value": 1.3045088793106867,
+        "unit": "request/s",
+        "source": "existing_summary",
+        "formula": "stage bottleneck",
+        "inputs": {}
+      },
+      "completed_600s": {
+        "value": 782,
+        "unit": "request",
+        "source": "existing_summary",
+        "formula": "floor(duration * throughput)",
+        "inputs": {}
+      },
+      "c_max": {
+        "value": 8,
+        "unit": "concurrent requests",
+        "source": "estimated",
+        "formula": "largest fixed cluster candidate not exceeding C_memory",
+        "inputs": {
+          "c_memory_cluster": 12,
+          "candidates": [
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "note": "No fresh multi-request P95 scan was run in this pass."
+        }
+      }
+    },
+    "hybrid_remote_lora_naive": {
+      "name": "hybrid_remote_lora_naive",
+      "p50_s": {
+        "value": 159.4100647189508,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "latency lower bound",
+        "inputs": {}
+      },
+      "p95_s": {
+        "value": 159.4100647189508,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "no queueing sensitivity",
+        "inputs": {}
+      },
+      "throughput_req_s": {
+        "value": 0.006484933472094724,
+        "unit": "request/s",
+        "source": "estimated",
+        "formula": "stage bottleneck",
+        "inputs": {}
+      },
+      "completed_600s": {
+        "value": 3,
+        "unit": "request",
+        "source": "estimated",
+        "formula": "floor(duration * throughput)",
+        "inputs": {}
+      },
+      "c_max": {
+        "value": 0,
+        "unit": "concurrent requests meeting P95<=60s",
+        "source": "estimated",
+        "formula": "remote lower-bound P95 already exceeds SLO at C=1",
+        "inputs": {
+          "p95_lower_bound_s": 159.4100647189508
+        }
+      }
+    },
+    "hybrid_remote_lora_fused": {
+      "name": "hybrid_remote_lora_fused",
+      "p50_s": {
+        "value": 133.22612999895082,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "latency lower bound",
+        "inputs": {}
+      },
+      "p95_s": {
+        "value": 133.22612999895082,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "no queueing sensitivity",
+        "inputs": {}
+      },
+      "throughput_req_s": {
+        "value": 0.007700858498112484,
+        "unit": "request/s",
+        "source": "estimated",
+        "formula": "stage bottleneck",
+        "inputs": {}
+      },
+      "completed_600s": {
+        "value": 4,
+        "unit": "request",
+        "source": "estimated",
+        "formula": "floor(duration * throughput)",
+        "inputs": {}
+      },
+      "c_max": {
+        "value": 0,
+        "unit": "concurrent requests meeting P95<=60s",
+        "source": "estimated",
+        "formula": "remote lower-bound P95 already exceeds SLO at C=1",
+        "inputs": {
+          "p95_lower_bound_s": 133.22612999895082
+        }
+      }
+    },
+    "hybrid_whole_request_routing": {
+      "name": "hybrid_whole_request_routing",
+      "p50_s": {
+        "value": 60.003799843555555,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "latency lower bound",
+        "inputs": {}
+      },
+      "p95_s": {
+        "value": 60.003799843555555,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "no queueing sensitivity",
+        "inputs": {}
+      },
+      "throughput_req_s": {
+        "value": 1.3211744905320968,
+        "unit": "request/s",
+        "source": "estimated",
+        "formula": "stage bottleneck",
+        "inputs": {}
+      },
+      "completed_600s": {
+        "value": 792,
+        "unit": "request",
+        "source": "estimated",
+        "formula": "floor(duration * throughput)",
+        "inputs": {}
+      },
+      "c_max": {
+        "value": null,
+        "unit": "concurrent requests",
+        "source": "blocked",
+        "formula": "Jetson full-model runtime has not been measured",
+        "inputs": {}
+      },
+      "edge_full_model_validation": "blocked",
+      "ten_request_edge_assignment": 0
+    }
+  },
+  "communication": {
+    "hybrid_remote_lora_naive": {
+      "bytes_per_request": 173479034880,
+      "gib_per_request": 161.56494140625,
+      "rpc_count": 2142,
+      "planned_serialization_and_rtt_s": 156.34558656,
+      "measured_link_serialization_and_rtt_s": 1643308.88515842,
+      "planned_network_limit_req_s": 0.006484933472094724,
+      "source": "measured"
+    },
+    "hybrid_remote_lora_fused": {
+      "bytes_per_request": 146087608320,
+      "gib_per_request": 136.0546875,
+      "rpc_count": 306,
+      "planned_serialization_and_rtt_s": 130.16165184000002,
+      "measured_link_serialization_and_rtt_s": 1383837.5633965645,
+      "planned_network_limit_req_s": 0.007700858498112484,
+      "source": "measured"
+    },
+    "hybrid_whole_request_routing": {
+      "bytes_per_request": 3149824,
+      "planned_io_s": 0.0037998435555555558,
+      "source": "assumed"
+    }
+  },
+  "accounting": {
+    "pure_cloud": {
+      "active_gpu_hour": 0.008517466831641892,
+      "occupied_gpu_hour": 0.008517466831641892,
+      "billable_gpu_hour_serverless": 0.008517466831641892,
+      "billable_gpu_hour_fixed_window": 0.6666666666666666,
+      "edge_device_hour": 0.0,
+      "energy_upper_bound_kwh": 0.005877052113832905,
+      "rental_serverless_yuan": 0.06813973465313514,
+      "rental_fixed_window_yuan": 5.333333333333333,
+      "electricity_yuan": 0.004701641691066324,
+      "source": "estimated"
+    },
+    "hybrid_remote_lora_naive": {
+      "active_gpu_hour": 0.007478302584754096,
+      "occupied_gpu_hour": 0.4428057353304189,
+      "billable_gpu_hour_serverless": 0.4428057353304189,
+      "billable_gpu_hour_fixed_window": 0.6666666666666666,
+      "edge_device_hour": 0.0010341367456648085,
+      "energy_upper_bound_kwh": 0.3055980055827289,
+      "rental_serverless_yuan": 3.5429629510161837,
+      "rental_fixed_window_yuan": 5.333850401706165,
+      "electricity_yuan": 0.24447840446618316,
+      "source": "estimated"
+    },
+    "hybrid_remote_lora_fused": {
+      "active_gpu_hour": 0.007478302584754096,
+      "occupied_gpu_hour": 0.3700725833304189,
+      "billable_gpu_hour_serverless": 0.3700725833304189,
+      "billable_gpu_hour_fixed_window": 0.6666666666666666,
+      "edge_device_hour": 0.0010341367456648085,
+      "energy_upper_bound_kwh": 0.25541213070272895,
+      "rental_serverless_yuan": 2.961097735016184,
+      "rental_fixed_window_yuan": 5.333850401706165,
+      "electricity_yuan": 0.20432970456218316,
+      "source": "estimated"
+    },
+    "hybrid_whole_request_routing": {
+      "active_gpu_hour": 0.008517466831641892,
+      "occupied_gpu_hour": 0.008517466831641892,
+      "billable_gpu_hour_serverless": 0.008517466831641892,
+      "billable_gpu_hour_fixed_window": 0.6666666666666666,
+      "edge_device_hour": 0.0,
+      "energy_upper_bound_kwh": 0.005877052113832905,
+      "rental_serverless_yuan": 0.06813973465313514,
+      "rental_fixed_window_yuan": 5.333333333333333,
+      "electricity_yuan": 0.004701641691066324,
+      "source": "estimated"
+    }
+  }
+}

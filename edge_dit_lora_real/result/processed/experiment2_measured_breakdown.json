@@ -1,0 +1,47 @@
+{
+  "source": "measured_artifact_fusion",
+  "note": "This breakdown uses only measured artifacts. Fields that were not directly observable in the official Cloud runtime are left out rather than imputed.",
+  "config": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 9,
+    "after_run_id": "20260809T112941Z",
+    "protocol": "prefer_base_prewarm_runs"
+  },
+  "adapter": {
+    "source_adapter": "zimage_distill_patch",
+    "payload_path": "/workspace/edge_dit_lora_real/adapters/catalog/zimage_distill_patch/model.safetensors",
+    "file_size_bytes": 317579544,
+    "hbm_bytes": 317521920,
+    "load_ms_mean": 13.906383033220967,
+    "cpu_to_gpu_ms_mean": 104.59759101892512,
+    "repeats": 3
+  },
+  "measured_breakdown": {
+    "no_lora": {
+      "request_total_jct_ms_mean": 2693.8403793610632,
+      "stage_gen_time_ms_mean": 2692.1889305114746,
+      "non_stage_overhead_ms_mean": 1.6514488495886326
+    },
+    "warm_lora": {
+      "request_total_jct_ms_mean": 3066.2880593910813,
+      "stage_gen_time_ms_mean": 3064.4781589508057,
+      "non_stage_overhead_ms_mean": 1.809900440275669,
+      "first_activation_extra_ms_mean": 1983.3814988378435
+    },
+    "cold_lora": {
+      "request_total_jct_ms_mean": 6238.924637809396,
+      "stage_gen_time_ms_mean": 6237.245559692383,
+      "non_stage_overhead_ms_mean": 1.6790781170129776,
+      "cold_over_warm_total_delta_ms_mean": 3172.6365784183145,
+      "cold_over_warm_stage_delta_ms_mean": 3172.767400741577,
+      "measured_file_to_cpu_load_ms_mean": 13.906383033220967,
+      "measured_cpu_to_gpu_ms_mean": 104.59759101892512,
+      "residual_unexplained_cold_penalty_ms_mean": 3054.1326043661684
+    }
+  },
+  "diagnosis": {
+    "warm_faster_than_no_lora": false,
+    "interpretation": "The breakdown prefers corrected base-prewarm runs when available. If warm_lora still measures faster than no_lora, treat that as a residual measurement anomaly rather than evidence that steady-state LoRA compute is free or negative-cost."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "adapter_id": "zimage_distill_patch",
+  "event": "transport_ok",
+  "module": "layers.0.attention.to_q",
+  "ok": true,
+  "request_bytes": 983040
+}

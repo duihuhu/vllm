@@ -1,0 +1,7 @@
+utc	case	replicate	exit_code
+2026-08-17T09:29:18Z	base	0	0
+2026-08-17T09:30:35Z	route_only	0	0
+2026-08-17T09:31:58Z	route_gather	0	0
+2026-08-17T09:33:28Z	compute_no_writeback	0	0
+2026-08-17T09:34:44Z	warm	0	0
+2026-08-17T09:36:07Z	warm_host_cached	0	0

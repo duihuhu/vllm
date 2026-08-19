@@ -1,0 +1,137 @@
+{
+  "hypotheses": [
+    {
+      "id": "H1",
+      "hypothesis": "LoRA offload creates an extra request slot.",
+      "mechanism": "Net released VRAM exceeds one request peak increment.",
+      "required_condition": "net_freed >= request_peak_increment",
+      "metric": "extra_1024_request_slots",
+      "decision_threshold": 1,
+      "decision": "refuted",
+      "evidence": 0,
+      "explanation": "Two-LoRA offload adds cache space but not one complete 1024 request slot."
+    },
+    {
+      "id": "H2",
+      "hypothesis": "A larger cache gives sustained hit-rate gains.",
+      "mechanism": "Working set exceeds the pure-cloud cache.",
+      "required_condition": "catalog_size > pure_cloud_cache_slots",
+      "metric": "cache_hit_rate",
+      "decision_threshold": "positive only above capacity boundary",
+      "decision": "inconclusive",
+      "evidence": "decided by cache_benefit.json",
+      "explanation": "Catalog sensitivity is evaluated separately."
+    },
+    {
+      "id": "H3",
+      "hypothesis": "Released VRAM unlocks higher resolution or batch.",
+      "mechanism": "Net release crosses a measured memory threshold.",
+      "required_condition": "measured multi-resolution memory curve",
+      "metric": "newly_feasible_configurations",
+      "decision_threshold": 1,
+      "decision": "inconclusive",
+      "evidence": [],
+      "explanation": "Fresh full-pipeline memory calibration is required."
+    },
+    {
+      "id": "H4",
+      "hypothesis": "Remote-LoRA lowers end-to-end latency.",
+      "mechanism": "Edge compute plus communication is cheaper than cloud work saved.",
+      "required_condition": "hybrid p95 < pure-cloud p95",
+      "metric": "p95_latency_s",
+      "decision_threshold": 0,
+      "decision": "refuted",
+      "evidence": {
+        "value": 133.22612999895082,
+        "unit": "s",
+        "source": "estimated",
+        "formula": "no queueing sensitivity",
+        "inputs": {}
+      },
+      "explanation": "Fused planned-link lower bound already exceeds 60 seconds."
+    },
+    {
+      "id": "H5",
+      "hypothesis": "Whole-request routing increases 600-second completions.",
+      "mechanism": "Jetson completes at least one independent request.",
+      "required_condition": "validated edge full-model service",
+      "metric": "completed_600s",
+      "decision_threshold": 1,
+      "decision": "inconclusive",
+      "evidence": {
+        "name": "hybrid_whole_request_routing",
+        "p50_s": {
+          "value": 60.003799843555555,
+          "unit": "s",
+          "source": "estimated",
+          "formula": "latency lower bound",
+          "inputs": {}
+        },
+        "p95_s": {
+          "value": 60.003799843555555,
+          "unit": "s",
+          "source": "estimated",
+          "formula": "no queueing sensitivity",
+          "inputs": {}
+        },
+        "throughput_req_s": {
+          "value": 1.3211744905320968,
+          "unit": "request/s",
+          "source": "estimated",
+          "formula": "stage bottleneck",
+          "inputs": {}
+        },
+        "completed_600s": {
+          "value": 792,
+          "unit": "request",
+          "source": "estimated",
+          "formula": "floor(duration * throughput)",
+          "inputs": {}
+        },
+        "c_max": {
+          "value": null,
+          "unit": "concurrent requests",
+          "source": "blocked",
+          "formula": "Jetson full-model runtime has not been measured",
+          "inputs": {}
+        },
+        "edge_full_model_validation": "blocked",
+        "ten_request_edge_assignment": 0
+      },
+      "explanation": "Sensitivity is positive, but Jetson full-model runtime is blocked."
+    },
+    {
+      "id": "H6",
+      "hypothesis": "Fixed-window cloud GPU-hour falls after offload.",
+      "mechanism": "Fewer billable GPU seconds in a fixed reservation.",
+      "required_condition": "not possible under fixed 4-GPU, 600-second window",
+      "metric": "billable_gpu_hour_fixed_window",
+      "decision_threshold": 0.666667,
+      "decision": "refuted",
+      "evidence": 0.6666666666666666,
+      "explanation": "All modes retain 0.666667 billable GPU-hour."
+    },
+    {
+      "id": "H7",
+      "hypothesis": "Remote-LoRA reduces energy per request.",
+      "mechanism": "Avoided cloud kernels exceed network-wait and edge energy.",
+      "required_condition": "mode kWh and J/request below pure cloud",
+      "metric": "energy_upper_bound_kwh",
+      "decision_threshold": 0,
+      "decision": "refuted",
+      "evidence": {
+        "active_gpu_hour": 0.007478302584754096,
+        "occupied_gpu_hour": 0.3700725833304189,
+        "billable_gpu_hour_serverless": 0.3700725833304189,
+        "billable_gpu_hour_fixed_window": 0.6666666666666666,
+        "edge_device_hour": 0.0010341367456648085,
+        "energy_upper_bound_kwh": 0.25541213070272895,
+        "rental_serverless_yuan": 2.961097735016184,
+        "rental_fixed_window_yuan": 5.333850401706165,
+        "electricity_yuan": 0.20432970456218316,
+        "source": "estimated"
+      },
+      "explanation": "Synchronous communication keeps cloud context occupied much longer."
+    }
+  ]
+}

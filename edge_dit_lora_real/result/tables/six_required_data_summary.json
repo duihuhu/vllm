@@ -1,0 +1,77 @@
+{
+  "source": "/workspace/edge_dit_lora_real/result/processed/final_real_measurements.json",
+  "measurement_kind": "real_cloud_gpu_and_real_tcp_edge_rpc",
+  "request_definition": {
+    "kind": "one standard-LoRA residual RPC",
+    "adapter": "zimage_distill_patch",
+    "module_name": "context_refiner.0.attention.to_k",
+    "rows": 16,
+    "in_features": 3840,
+    "out_features": 3840,
+    "wire_precision": "fp16",
+    "note": "This is an actual provider/worker-compatible LoRA residual request, not a simulated network transfer."
+  },
+  "data_1_concurrent_lora_access": {
+    "peak_client_inflight_requests": 10,
+    "distinct_adapter_ids": 10,
+    "successful_requests": 10,
+    "latency_ms": {
+      "mean": 20999.237096006982,
+      "min": 11485.542461974546,
+      "max": 31195.971948094666,
+      "p95": 29772.514797048643
+    }
+  },
+  "data_2_cloud_gpu_resource": {
+    "adapter_payload_tensor_bytes": 317521920,
+    "cloud_hbm_allocated_delta_bytes": 317521920,
+    "cloud_hbm_reserved_delta_bytes": 343932928,
+    "cloud_free_memory_delta_bytes": 343932928,
+    "cpu_rss_delta_bytes": 34922496,
+    "file_to_cpu_ms": 14.500468038022518,
+    "cpu_to_gpu_ms": 146.73913293518126
+  },
+  "data_3_one_request_breakdown_ms": {
+    "cloud_activation_encode_ms": 0.23786094971001148,
+    "cloud_header_send_ms": 0.0841040164232254,
+    "cloud_activation_send_ms": 308.78283991478384,
+    "cloud_profile_recv_ms": 833.0879318527877,
+    "cloud_delta_recv_ms": 951.3967100065202,
+    "cloud_delta_decode_h2d_ms": 9.439022047445178,
+    "edge_decode_h2d_ms": 0.6734919734299183,
+    "edge_gemm_ms": 0.3326660953462124,
+    "edge_encode_d2h_ms": 0.17915014177560806,
+    "end_to_end_ms": 2164.898209972307
+  },
+  "data_4_real_transport_bytes_per_request": {
+    "tx_total_frame_bytes": 123091,
+    "rx_total_frame_bytes": 123184,
+    "total_frame_bytes": 246275,
+    "tx_header_frame_bytes": 207,
+    "tx_activation_frame_bytes": 122884,
+    "rx_profile_frame_bytes": 300,
+    "rx_delta_frame_bytes": 122884
+  },
+  "data_5_offload_capacity": {
+    "offloaded_cloud_hbm_bytes": 317521920,
+    "observed_single_rpc_cloud_tensor_bytes": 368640,
+    "memory_only_extra_concurrent_rpc_upper_bound": 861,
+    "validated_concurrent_rpc_count": 10,
+    "scope": "LoRA-residual RPC component only; this is not a claim about full Z-Image end-to-end admission."
+  },
+  "data_6_ten_request_cost_and_cloud_gpu_hours": {
+    "request_count": 10,
+    "cloud_gpu_price_per_hour_assumption": 2.5,
+    "pure_cloud_lora_gpu_hours": 2.5055228939486873e-07,
+    "edge_offloaded_lora_cloud_gpu_hours": 0.0,
+    "cloud_gpu_hours_saved": 2.5055228939486873e-07,
+    "cloud_gpu_cost_saved_usd": 6.263807234871719e-07,
+    "synchronous_edge_wall_time_ms": 209992.37096006982,
+    "note": "GPU-hour savings measure only cloud LoRA GEMM avoided. Network waiting and base-model compute are reported separately and are not represented as savings."
+  },
+  "interpretation_guardrails": [
+    "All transport values come from a real TCP exchange with the Jetson profile worker.",
+    "Capacity and cost are scoped to the LoRA residual component; no synthetic full-image network total is reported.",
+    "The dollar amount uses the recorded cloud-GPU hourly-price assumption."
+  ]
+}

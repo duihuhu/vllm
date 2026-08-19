@@ -1,0 +1,104 @@
+{
+  "generated_at_utc": "2026-08-14T07:46:27Z",
+  "classification": {
+    "dp4": "Measured",
+    "tp2dp2": "Measured",
+    "tp4": "Measured: Unsupported",
+    "cloud_base_cuda_event": "Measured",
+    "cloud_lora_cuda_event": "Measured",
+    "edge_lora_cuda_event": "Measured"
+  },
+  "exp4": {
+    "dp4_saturated": {
+      "result_path": "results/raw/c_peak/dp4_saturated_retry_20260814T064253Z/all_cloud/client_16_batch_4/result.json",
+      "topology": {
+        "name": "DP4_saturated",
+        "num_replicas": 4,
+        "tensor_parallel_size": 1,
+        "devices": "0,1,2,3",
+        "total_gpu_count": 4
+      },
+      "global_client_concurrency": 16,
+      "configured_max_batch_size_per_replica": 4,
+      "actual_batch_reached_configured_max": true,
+      "throughput_images_per_s": 3.0487187347046976,
+      "mean_elapsed_ms": 10496.21260096319,
+      "completed_replica_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distinct_weight_artifact_count": 8,
+      "swap_in_count": 4,
+      "swap_out_count": 4,
+      "peak_cuda_max_allocated_bytes": 22127095296
+    },
+    "tp2dp2_saturated": {
+      "result_path": "results/raw/c_peak/tp2dp2_saturated_20260814T064824Z/all_cloud/client_8_batch_4/result.json",
+      "topology": {
+        "name": "TP2DP2_saturated",
+        "num_replicas": 2,
+        "tensor_parallel_size": 2,
+        "devices": "0,1,2,3",
+        "total_gpu_count": 4
+      },
+      "global_client_concurrency": 8,
+      "configured_max_batch_size_per_replica": 4,
+      "actual_batch_reached_configured_max": true,
+      "throughput_images_per_s": 1.216094774011912,
+      "mean_elapsed_ms": 13156.869301572442,
+      "completed_replica_ids": [
+        0,
+        1
+      ],
+      "distinct_weight_artifact_count": 8,
+      "swap_in_count": 8,
+      "swap_out_count": 8,
+      "peak_cuda_max_allocated_bytes": 15881041920
+    },
+    "dp4_over_tp2dp2_throughput_ratio": 2.5069746206103134,
+    "tp4_reason": "Z-Image n_heads=30 and n_kv_heads=30 are not divisible by TP=4."
+  },
+  "exp6": {
+    "cloud_base_result_path": "results/raw/c_peak/exp6_cloud_base_only_event_20260814T062738Z/offload_equivalent/client_1_batch_1/result.json",
+    "cloud_base_event_path": "results/raw/c_peak/exp6_cloud_base_only_event_20260814T062738Z/offload_equivalent/client_1_batch_1/telemetry/dit_events.jsonl",
+    "cloud_base_wall_mean_ms": 2474.240099429153,
+    "cloud_base_throughput_images_per_s": 0.40416449488096007,
+    "cloud_base_measured_step_count": 16,
+    "cloud_base_cuda_event_step_mean_ms": 266.4345302581787,
+    "cloud_base_cuda_event_step_median_ms": 266.2088928222656,
+    "cloud_base_cuda_event_step_min_ms": 264.9694519042969,
+    "cloud_base_cuda_event_step_max_ms": 267.7149353027344,
+    "cloud_base_cuda_event_request_sums_ms": [
+      2129.0027465820312,
+      2133.949737548828
+    ],
+    "residual_result_path": "results/raw/final_real/20260814T074627Z/measurements.json",
+    "cloud_lora_cuda_event_mean_ms": 0.07317119836807251,
+    "cloud_lora_cuda_event_samples_ms": [
+      0.07996799796819687,
+      0.07126399874687195,
+      0.06911999732255936,
+      0.06854400038719177,
+      0.0769599974155426
+    ],
+    "edge_lora_synchronized_wall_ms": 0.5483143031597137,
+    "edge_lora_cuda_event_ms": 0.41942399740219116,
+    "framed_rpc_total_elapsed_ms": 81.50857500731945,
+    "tx_total_frame_bytes": 123082,
+    "rx_total_frame_bytes": 123223,
+    "edge_blocker": "The root-owned 9263 process could not be replaced by the test SSH account; the patched worker was started on 9264 for the real rerun.",
+    "processed_result_path": "results/processed/final_real_measurements.json",
+    "edge_lora_cuda_event_samples_ms": [
+      0.3312000036239624,
+      0.3760960102081299,
+      0.2762239873409271
+    ],
+    "edge_lora_cuda_event_mean_ms": 0.32784000039100647,
+    "edge_profile_rpc_total_elapsed_ms": 66.94069504737854,
+    "edge_profile_rpc_concurrency_success": 3,
+    "edge_worker_port": 9264,
+    "cloud_tunnel_port": 19264
+  }
+}

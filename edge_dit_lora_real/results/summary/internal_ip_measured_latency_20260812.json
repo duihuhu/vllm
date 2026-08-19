@@ -1,0 +1,281 @@
+{
+  "experiment": "internal_ip_cloud_edge_measured_latency",
+  "date": "2026-08-13",
+  "provenance": "[Measured] unless explicitly marked otherwise",
+  "path": {
+    "cloud_advertised_ssh_endpoint": "xuliangliang@10.195.42.78:2227",
+    "edge_advertised_ssh_endpoint": "jetson@10.204.109.116:80",
+    "edge_verified_ssh_endpoint": "test@10.204.109.116:80",
+    "edge_advertised_account_status": "UNVERIFIED/UNAVAILABLE; no jetson account was visible through the verified Edge login",
+    "cloud_container_endpoint": "172.17.0.1:19262/19263",
+    "host_tunnel_bind": "0.0.0.0:19262/19263",
+    "edge_worker_endpoints": "127.0.0.1:9262/9263",
+    "direct_edge_worker_ports": "9262/9263 unavailable externally",
+    "transport": "TCP framed RPC over SSH port forwarding",
+    "route_evidence": "The verified Edge SSH session observed client 10.195.42.78; the current usable data path forwards Edge localhost workers through the SSH endpoint on 10.204.109.116:80."
+  },
+  "network_baseline": {
+    "source": "results/internal_ip_recheck_20260813/network_baseline.json",
+    "measurement_kind": "internal_ip_network_baseline",
+    "run_id": "20260813T023314Z",
+    "provenance": "[Measured]",
+    "cloud_advertised_ssh_endpoint": "10.195.42.78:2227",
+    "edge_ssh_endpoint": "10.204.109.116:80",
+    "icmp_rtt": {
+      "count": 20,
+      "packet_loss_pct": 0.0,
+      "min_ms": 1.725,
+      "mean_ms": 1.868,
+      "max_ms": 2.015,
+      "mdev_ms": 0.07
+    },
+    "tcp_connect_to_edge_ssh": {
+      "count": 30,
+      "mean_ms": 3.0066241666666667,
+      "p50_ms": 2.8683035,
+      "p95_ms": 3.3610523500000005,
+      "min_ms": 2.768591,
+      "max_ms": 5.100953,
+      "samples_ms": [
+        5.100953,
+        3.123924,
+        3.221887,
+        2.853675,
+        2.847196,
+        2.831492,
+        2.87095,
+        2.834166,
+        2.865657,
+        2.802168,
+        2.834647,
+        2.891231,
+        2.959216,
+        2.886157,
+        2.91028,
+        3.253913,
+        3.288014,
+        2.883377,
+        2.813152,
+        2.837409,
+        2.784004,
+        3.420811,
+        3.112037,
+        2.768591,
+        2.847557,
+        2.810813,
+        2.826902,
+        3.003633,
+        2.878436,
+        2.836477
+      ]
+    },
+    "definitions": {
+      "icmp_rtt": "Layer-3 round-trip latency without application payload.",
+      "tcp_connect": "One TCP three-way handshake to the Edge SSH port."
+    }
+  },
+  "small_payload_framed_rpc_baseline": {
+    "source_directory": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z",
+    "definition": "Full application-level framed RPC through the SSH tunnel to the real Edge worker. This is not pure network RTT.",
+    "rows": [
+      {
+        "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_1.json",
+        "payload_bytes": 1,
+        "warmup_run_count": 5,
+        "measured_run_count": 30,
+        "success_count": 30,
+        "mean_full_framed_rpc_ms": 6.723115633333333,
+        "p95_full_framed_rpc_ms": 7.25635475
+      },
+      {
+        "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_64.json",
+        "payload_bytes": 64,
+        "warmup_run_count": 5,
+        "measured_run_count": 30,
+        "success_count": 30,
+        "mean_full_framed_rpc_ms": 6.6156825,
+        "p95_full_framed_rpc_ms": 6.7484309499999995
+      },
+      {
+        "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_1024.json",
+        "payload_bytes": 1024,
+        "warmup_run_count": 5,
+        "measured_run_count": 30,
+        "success_count": 30,
+        "mean_full_framed_rpc_ms": 6.842191,
+        "p95_full_framed_rpc_ms": 7.28725465
+      },
+      {
+        "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_32768.json",
+        "payload_bytes": 32768,
+        "warmup_run_count": 5,
+        "measured_run_count": 30,
+        "success_count": 30,
+        "mean_full_framed_rpc_ms": 7.386212366666666,
+        "p95_full_framed_rpc_ms": 9.1475504
+      }
+    ],
+    "all_payloads_sample_count": 120,
+    "comparison_payloads_bytes": [
+      1,
+      64,
+      1024
+    ],
+    "comparison_sample_count": 90,
+    "comparison_mean_full_framed_rpc_ms": 6.726996377777778,
+    "comparison_p50_full_framed_rpc_ms": 6.682067,
+    "comparison_p95_full_framed_rpc_ms": 7.1035684
+  },
+  "runtime_signature_evidence": {
+    "source": "results/raw/batch_gate/20260812T113313Z/offload_equivalent/client_1_batch_1/telemetry/lora_events.jsonl",
+    "request_resolution": [
+      1024,
+      1024
+    ],
+    "num_inference_steps": 1,
+    "actual_batch": 1,
+    "module_name": "transformer.noise_refiner.0.attention.to_out.0",
+    "remote_module_name": "noise_refiner.0.attention.to_out.0",
+    "input_tensor": {
+      "bytes": 31457280,
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "element_size_bytes": 2,
+      "numel": 15728640,
+      "role": "lora_activation_input",
+      "shape": [
+        4096,
+        3840
+      ],
+      "tensor_signature": "lora_activation_input|torch.bfloat16|4096x3840"
+    },
+    "residual_tensor": {
+      "bytes": 31457280,
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "element_size_bytes": 2,
+      "numel": 15728640,
+      "role": "lora_residual_output",
+      "shape": [
+        4096,
+        3840
+      ],
+      "tensor_signature": "lora_residual_output|torch.bfloat16|4096x3840"
+    },
+    "measured_remote_calls": 1,
+    "invocation_elapsed_ms": 6403.695925,
+    "provider_roundtrip_ms": 5974.060796899721,
+    "request_success": true,
+    "oom": false,
+    "worker_crash": false,
+    "instrumentation_error": false
+  },
+  "large_tensor_payload_aware_rpc": {
+    "source": "results/raw/final_real/20260812T114115Z/measurements.json",
+    "request_definition": {
+      "kind": "one standard-LoRA residual RPC",
+      "adapter": "zimage_distill_patch",
+      "module_name": "noise_refiner.0.attention.to_out.0",
+      "rows": 4096,
+      "in_features": 3840,
+      "out_features": 3840,
+      "wire_precision": "fp16",
+      "note": "This is an actual provider/worker-compatible LoRA residual request, not a simulated network transfer."
+    },
+    "request_count": 10,
+    "configured_client_concurrency": 1,
+    "peak_client_inflight_requests": 1,
+    "mean_round_trip_frame_bytes": 62915082.3,
+    "full_rpc_mean_ms": 5590.6334415776655,
+    "full_rpc_p95_ms": 5644.223075115588,
+    "edge_gemm_mean_ms": 2.001993265002966,
+    "edge_service_mean_ms": 23.929227329790592,
+    "non_edge_service_overhead_mean_ms": 5566.704214247875,
+    "non_edge_service_overhead_p95_ms": 5618.1936399196275,
+    "non_edge_service_overhead_definition": "full RPC minus Edge decode, GEMM, and encode service; includes Cloud codec, SSH payload transfer, framing, response wait, and synchronization. It is payload-aware and is not a fixed or pure T_comm value.",
+    "successful_requests": 10,
+    "failed_requests": 0
+  },
+  "latency_scenarios": {
+    "scenario_a_assumed": {
+      "provenance": "[Estimated]",
+      "t_comm_ms_per_rpc": 0.2,
+      "edge_added_latency_ms_per_rpc": 2.201993265002966
+    },
+    "scenario_b_assumed": {
+      "provenance": "[Estimated]",
+      "t_comm_ms_per_rpc": 2.0,
+      "edge_added_latency_ms_per_rpc": 4.001993265002966
+    },
+    "measured_small_payload_framed_rpc": {
+      "provenance": "[Measured]",
+      "full_framed_rpc_mean_ms": 6.726996377777778,
+      "full_framed_rpc_p95_ms": 7.1035684,
+      "definition": "Combined 1 B, 64 B, and 1 KiB application RPC baseline; not pure RTT and not interchangeable with a 60 MiB RPC."
+    },
+    "measured_large_tensor_payload_aware_rpc": {
+      "provenance": "[Measured]",
+      "full_rpc_mean_ms": 5590.6334415776655,
+      "full_rpc_p95_ms": 5644.223075115588,
+      "ratio_vs_scenario_a_edge_added": 2538.8967034693155,
+      "ratio_vs_scenario_b_edge_added": 1396.9622314128312
+    }
+  },
+  "full_worker_transport": [
+    {
+      "source": "results/measured_20260812/network/internal_ssh_full_worker_docker_20260812T112805Z/internal_ssh_full_worker_docker_to_edge_1048576.json",
+      "payload_bytes": 1048576,
+      "success_count": 3,
+      "measured_run_count": 3,
+      "mean_elapsed_ms": 113.255871,
+      "p95_elapsed_ms": 131.7299054,
+      "mean_payload_send_ms": 30.85512833333333,
+      "mean_payload_goodput_mbps": 1019.5634888464787
+    },
+    {
+      "source": "results/measured_20260812/network/internal_ssh_full_worker_docker_20260812T112805Z/internal_ssh_full_worker_docker_to_edge_4194304.json",
+      "payload_bytes": 4194304,
+      "success_count": 3,
+      "measured_run_count": 3,
+      "mean_elapsed_ms": 315.87509566666665,
+      "p95_elapsed_ms": 351.38118799999995,
+      "mean_payload_send_ms": 32.51921333333333,
+      "mean_payload_goodput_mbps": 3314.7010379042345
+    },
+    {
+      "source": "results/measured_20260812/network/internal_ssh_full_worker_docker_20260812T112805Z/internal_ssh_full_worker_docker_to_edge_16777216.json",
+      "payload_bytes": 16777216,
+      "success_count": 3,
+      "measured_run_count": 3,
+      "mean_elapsed_ms": 2222.540863333333,
+      "p95_elapsed_ms": 2345.0457417999996,
+      "mean_payload_send_ms": 1313.573971,
+      "mean_payload_goodput_mbps": 103.37479375251898
+    },
+    {
+      "source": "results/measured_20260812/network/internal_ssh_full_worker_docker_20260812T112805Z/internal_ssh_full_worker_docker_to_edge_31457280.json",
+      "payload_bytes": 31457280,
+      "success_count": 3,
+      "measured_run_count": 3,
+      "mean_elapsed_ms": 4326.349675333334,
+      "p95_elapsed_ms": 4341.5423842,
+      "mean_payload_send_ms": 3371.9650263333333,
+      "mean_payload_goodput_mbps": 74.64847613414868
+    }
+  ],
+  "capacity_gate": {
+    "b_max_all_cloud": 5,
+    "b_max_offload_equivalent": 5,
+    "slot_gain": 0,
+    "provenance": "[Measured]",
+    "decision": "The plan's stop gate remains active; full 238-module E2E offload is not run because Offload did not improve B_max."
+  },
+  "conclusion": "The internal network baseline is millisecond-level. The prior 5.59-second value was not raw internal-network latency; it was a payload-aware full RPC carrying about 60 MiB round trip. Large activation transfer remains impractical in this configuration, and the measured B_max gain remains zero.",
+  "limitations": [
+    "10.204.109.116:80 is the SSH management endpoint, not a raw worker port.",
+    "The worker is serial and does not perform concurrent request GEMMs.",
+    "Only one real remote module was enabled by the bounded smoke.",
+    "The full-request remote-call count remains NOT MEASURED.",
+    "vLLM and vLLM-Omni emit a major/minor version mismatch warning."
+  ]
+}

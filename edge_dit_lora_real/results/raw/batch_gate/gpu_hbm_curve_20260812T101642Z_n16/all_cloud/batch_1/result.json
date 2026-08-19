@@ -1,0 +1,1181 @@
+{
+  "run_id": "gpu_hbm_curve_20260812T101642Z_n16",
+  "mode": "all_cloud",
+  "offload_execution_mode": null,
+  "requested_batch_size": 1,
+  "configured_max_batch_size": 1,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": true,
+      "elapsed_ms": 1930.443505058065,
+      "output_count": 1,
+      "errors": [],
+      "metrics": [
+        {
+          "stage_metrics": {
+            "0": {
+              "stage_id": 0,
+              "final_output_type": "image",
+              "num_tokens_in": 0,
+              "num_tokens_out": 0,
+              "stage_gen_time_ms": 1928.7829399108887,
+              "postprocess_time_ms": 0.0,
+              "audio_frames": 0,
+              "audio_sample_rate": 0,
+              "audio_duration_s": 0.0,
+              "image_pixels": 1048576,
+              "denoise_step_latency_ms": 1928.7829399108887,
+              "output_unit_type": "image",
+              "output_unit_count": 1,
+              "serving_time_to_first_output_ms": 1928.947925567627,
+              "time_per_output_unit_ms": 0.0,
+              "inter_output_latency_ms": 0.0,
+              "inter_output_latencies_ms": [],
+              "vllm_ttft_ms": 0.0,
+              "vllm_tpot_ms": 0.0,
+              "vllm_itl_ms": 0.0,
+              "vllm_itls_ms": [],
+              "stage_name": "dit"
+            }
+          },
+          "stage_id": 0,
+          "final_output_type": "image",
+          "num_tokens_in": 0,
+          "num_tokens_out": 0
+        }
+      ]
+    }
+  ],
+  "all_measured_success": true,
+  "actual_batch_sizes": [
+    1,
+    1
+  ],
+  "actual_batch_reached_target": true,
+  "peak_cuda_max_allocated_bytes": 24309566464,
+  "mean_elapsed_ms": 1930.443505058065,
+  "p95_elapsed_ms": 1930.443505058065,
+  "throughput_images_per_s": 0.5180156774232673,
+  "scheduler_event_count": 2,
+  "dit_event_count": 4,
+  "lora_event_count": 34,
+  "resident_lora_count": 16,
+  "resident_lora_ids": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  ],
+  "resident_gpu_lora_count": 16,
+  "resident_gpu_lora_slots": [
+    [
+      [
+        {
+          "slot_index": 0,
+          "adapter_id": 1
+        },
+        {
+          "slot_index": 1,
+          "adapter_id": 2
+        },
+        {
+          "slot_index": 2,
+          "adapter_id": 3
+        },
+        {
+          "slot_index": 3,
+          "adapter_id": 4
+        },
+        {
+          "slot_index": 4,
+          "adapter_id": 5
+        },
+        {
+          "slot_index": 5,
+          "adapter_id": 6
+        },
+        {
+          "slot_index": 6,
+          "adapter_id": 7
+        },
+        {
+          "slot_index": 7,
+          "adapter_id": 8
+        },
+        {
+          "slot_index": 8,
+          "adapter_id": 9
+        },
+        {
+          "slot_index": 9,
+          "adapter_id": 10
+        },
+        {
+          "slot_index": 10,
+          "adapter_id": 11
+        },
+        {
+          "slot_index": 11,
+          "adapter_id": 12
+        },
+        {
+          "slot_index": 12,
+          "adapter_id": 13
+        },
+        {
+          "slot_index": 13,
+          "adapter_id": 14
+        },
+        {
+          "slot_index": 14,
+          "adapter_id": 15
+        },
+        {
+          "slot_index": 15,
+          "adapter_id": 16
+        }
+      ]
+    ]
+  ],
+  "resident_lora_prewarm": [
+    {
+      "adapter_id": 1,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 1,
+            "slot_index": 0,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              }
+            ],
+            "elapsed_ms": 1241.596824,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8442740736,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 2,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 2,
+            "slot_index": 1,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              }
+            ],
+            "elapsed_ms": 330.090961,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8442740736,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 3,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 3,
+            "slot_index": 2,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              }
+            ],
+            "elapsed_ms": 126.276948,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8442740736,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 4,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 4,
+            "slot_index": 3,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              }
+            ],
+            "elapsed_ms": 87.626161,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8442740736,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 5,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 5,
+            "slot_index": 4,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              }
+            ],
+            "elapsed_ms": 1031.092519,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8440643584,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 6,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 6,
+            "slot_index": 5,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              }
+            ],
+            "elapsed_ms": 627.830497,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8440643584,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 7,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 7,
+            "slot_index": 6,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              }
+            ],
+            "elapsed_ms": 550.231091,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8440643584,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 8,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 8,
+            "slot_index": 7,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              }
+            ],
+            "elapsed_ms": 1036.788524,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8440643584,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 9,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 9,
+            "slot_index": 8,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              }
+            ],
+            "elapsed_ms": 205.904252,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8440643584,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 10,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 10,
+            "slot_index": 9,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              }
+            ],
+            "elapsed_ms": 87.380194,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8438546432,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 11,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 11,
+            "slot_index": 10,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              },
+              {
+                "slot_index": 10,
+                "adapter_id": 11
+              }
+            ],
+            "elapsed_ms": 59.25013,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8438546432,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 12,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 12,
+            "slot_index": 11,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              },
+              {
+                "slot_index": 10,
+                "adapter_id": 11
+              },
+              {
+                "slot_index": 11,
+                "adapter_id": 12
+              }
+            ],
+            "elapsed_ms": 235.744571,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8438546432,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 13,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 13,
+            "slot_index": 12,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              },
+              {
+                "slot_index": 10,
+                "adapter_id": 11
+              },
+              {
+                "slot_index": 11,
+                "adapter_id": 12
+              },
+              {
+                "slot_index": 12,
+                "adapter_id": 13
+              }
+            ],
+            "elapsed_ms": 370.561862,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8438546432,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 14,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 14,
+            "slot_index": 13,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              },
+              {
+                "slot_index": 10,
+                "adapter_id": 11
+              },
+              {
+                "slot_index": 11,
+                "adapter_id": 12
+              },
+              {
+                "slot_index": 12,
+                "adapter_id": 13
+              },
+              {
+                "slot_index": 13,
+                "adapter_id": 14
+              }
+            ],
+            "elapsed_ms": 704.598388,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8438546432,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 15,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 15,
+            "slot_index": 14,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              },
+              {
+                "slot_index": 10,
+                "adapter_id": 11
+              },
+              {
+                "slot_index": 11,
+                "adapter_id": 12
+              },
+              {
+                "slot_index": 12,
+                "adapter_id": 13
+              },
+              {
+                "slot_index": 13,
+                "adapter_id": 14
+              },
+              {
+                "slot_index": 14,
+                "adapter_id": 15
+              }
+            ],
+            "elapsed_ms": 317.774419,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8436449280,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "adapter_id": 16,
+      "add_results": [
+        true
+      ],
+      "pin_results": [
+        true
+      ],
+      "gpu_slot_results": [
+        [
+          {
+            "adapter_id": 16,
+            "slot_index": 15,
+            "resident_gpu_slots": [
+              {
+                "slot_index": 0,
+                "adapter_id": 1
+              },
+              {
+                "slot_index": 1,
+                "adapter_id": 2
+              },
+              {
+                "slot_index": 2,
+                "adapter_id": 3
+              },
+              {
+                "slot_index": 3,
+                "adapter_id": 4
+              },
+              {
+                "slot_index": 4,
+                "adapter_id": 5
+              },
+              {
+                "slot_index": 5,
+                "adapter_id": 6
+              },
+              {
+                "slot_index": 6,
+                "adapter_id": 7
+              },
+              {
+                "slot_index": 7,
+                "adapter_id": 8
+              },
+              {
+                "slot_index": 8,
+                "adapter_id": 9
+              },
+              {
+                "slot_index": 9,
+                "adapter_id": 10
+              },
+              {
+                "slot_index": 10,
+                "adapter_id": 11
+              },
+              {
+                "slot_index": 11,
+                "adapter_id": 12
+              },
+              {
+                "slot_index": 12,
+                "adapter_id": 13
+              },
+              {
+                "slot_index": 13,
+                "adapter_id": 14
+              },
+              {
+                "slot_index": 14,
+                "adapter_id": 15
+              },
+              {
+                "slot_index": 15,
+                "adapter_id": 16
+              }
+            ],
+            "elapsed_ms": 320.216866,
+            "hbm": {
+              "cuda_allocated_bytes": 23677988352,
+              "cuda_reserved_bytes": 23989321728,
+              "cuda_max_allocated_bytes": 23677990912,
+              "cuda_max_reserved_bytes": 23989321728,
+              "cuda_free_bytes": 8436449280,
+              "cuda_total_bytes": 33670758400
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "telemetry_dir": "/workspace/edge_dit_lora_real/results/raw/batch_gate/gpu_hbm_curve_20260812T101642Z_n16/all_cloud/batch_1/telemetry",
+  "resolved_deploy_config": "/workspace/edge_dit_lora_real/results/raw/batch_gate/gpu_hbm_curve_20260812T101642Z_n16/all_cloud/batch_1/resolved_deploy_config.yaml",
+  "resolved_config": {
+    "mode": "all_cloud",
+    "batch_size": 1,
+    "configured_max_batch_size": 1,
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "model": "/data/models/Tongyi-MAI--Z-Image-Turbo",
+    "deploy_config": "/workspace/edge_dit_lora_real/configs/cloud/z_image_cloud_clean.yaml",
+    "lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "placeholder_lora": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_edge_placeholder",
+    "edge_host": "100.119.106.3",
+    "edge_port": 9262,
+    "edge_adapter_id": "synth_distill_patch_00",
+    "edge_timeout_s": 60.0,
+    "offload_execution_mode": "memory_only",
+    "edge_target_modules": null,
+    "lora_name": "zimage_distill_patch",
+    "lora_int_id": 1,
+    "lora_scale": 1.0,
+    "resident_lora_count": 16,
+    "resident_gpu_lora_count": 16,
+    "resident_lora_path": "/workspace/edge_dit_lora_real/adapters/derived/zimage_distill_patch_vllm",
+    "prompt": "a detailed studio portrait",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 1,
+    "guidance_scale": 0.0,
+    "seed": 42,
+    "run_id": "gpu_hbm_curve_20260812T101642Z_n16"
+  }
+}

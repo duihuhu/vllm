@@ -1,0 +1,34 @@
+{
+  "pure_cloud": {
+    "throughput_gain_percent": 0.0,
+    "p95_latency_reduction_percent": -0.0,
+    "completed_request_gain_600s": 0,
+    "concurrency_slot_gain": 0,
+    "energy_change_percent": 0.0,
+    "cost_change_percent": 0.0
+  },
+  "hybrid_remote_lora_naive": {
+    "throughput_gain_percent": -99.50288314821427,
+    "p95_latency_reduction_percent": -5098.796121934063,
+    "completed_request_gain_600s": -779,
+    "concurrency_slot_gain": 0,
+    "energy_change_percent": 5099.851892812698,
+    "cost_change_percent": 5099.554957253081
+  },
+  "hybrid_remote_lora_fused": {
+    "throughput_gain_percent": -99.40967373850444,
+    "p95_latency_reduction_percent": -4244.86673849578,
+    "completed_request_gain_600s": -778,
+    "concurrency_slot_gain": 0,
+    "energy_change_percent": 4245.9225093744135,
+    "cost_change_percent": 4245.6255738147975
+  },
+  "hybrid_whole_request_routing": {
+    "throughput_gain_percent": 1.2775391172665937,
+    "p95_latency_reduction_percent": -1856.8872422074853,
+    "completed_request_gain_600s": 10,
+    "concurrency_slot_gain": 0,
+    "energy_change_percent": 0.0,
+    "cost_change_percent": 0.0
+  }
+}

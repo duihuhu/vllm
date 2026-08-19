@@ -1,0 +1,40 @@
+{
+  "measurement_kind": "measured_real_edge_worker_transport",
+  "run_id": "exp6_transport_1048576_20260814",
+  "transport_label": "internal_ssh_tunnel_1048576",
+  "endpoint": {
+    "host": "127.0.0.1",
+    "port": 19263
+  },
+  "payload_bytes": 1048576,
+  "warmup_runs": [
+    {
+      "success": false,
+      "error_type": "RuntimeError",
+      "error_message": "edge transport response failed validation: {'ok': False, 'error': 'unsupported op: transport_ping'}"
+    }
+  ],
+  "measured_runs": [
+    {
+      "success": false,
+      "error_type": "RuntimeError",
+      "error_message": "edge transport response failed validation: {'ok': False, 'error': 'unsupported op: transport_ping'}"
+    },
+    {
+      "success": false,
+      "error_type": "RuntimeError",
+      "error_message": "edge transport response failed validation: {'ok': False, 'error': 'unsupported op: transport_ping'}"
+    },
+    {
+      "success": false,
+      "error_type": "RuntimeError",
+      "error_message": "edge transport response failed validation: {'ok': False, 'error': 'unsupported op: transport_ping'}"
+    }
+  ],
+  "success_count": 0,
+  "measured_run_count": 3,
+  "mean_elapsed_ms": null,
+  "p95_elapsed_ms": null,
+  "mean_payload_send_ms": null,
+  "mean_payload_goodput_mbps": null
+}

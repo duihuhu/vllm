@@ -1,0 +1,1951 @@
+{
+  "resolution": 1024,
+  "actual_nfe": 9,
+  "hook_row_count": 2142,
+  "naive_module_rpc": {
+    "tx_bytes": 79130787840,
+    "rx_bytes": 94348247040,
+    "total_bytes": 173479034880,
+    "message_count": 2142
+  },
+  "fused_block_rpc": {
+    "tx_bytes": 51739361280,
+    "rx_bytes": 94348247040,
+    "total_bytes": 146087608320,
+    "message_count": 306
+  },
+  "bytes_per_step": {
+    "0": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "1": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "2": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "3": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "4": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "5": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "6": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "7": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    },
+    "8": {
+      "tx_bytes": 8792309760,
+      "rx_bytes": 10483138560
+    }
+  },
+  "bytes_per_block": {
+    "context_refiner.0": {
+      "tx_bytes": 19169280,
+      "rx_bytes": 22855680,
+      "count": 63
+    },
+    "context_refiner.1": {
+      "tx_bytes": 19169280,
+      "rx_bytes": 22855680,
+      "count": 63
+    },
+    "layers.0": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.1": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.10": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.11": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.12": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.13": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.14": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.15": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.16": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.17": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.18": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.19": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.2": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.20": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.21": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.22": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.23": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.24": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.25": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.26": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.27": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.28": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.29": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.3": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.4": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.5": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.6": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.7": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.8": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "layers.9": {
+      "tx_bytes": 2472837120,
+      "rx_bytes": 2948382720,
+      "count": 63
+    },
+    "noise_refiner.0": {
+      "tx_bytes": 2453667840,
+      "rx_bytes": 2925527040,
+      "count": 63
+    },
+    "noise_refiner.1": {
+      "tx_bytes": 2453667840,
+      "rx_bytes": 2925527040,
+      "count": 63
+    }
+  },
+  "bytes_per_module": {
+    "context_refiner.0.attention.to_k": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.0.attention.to_out.0": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.0.attention.to_q": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.0.attention.to_v": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.0.feed_forward.w1": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 5898240,
+      "count": 9
+    },
+    "context_refiner.0.feed_forward.w2": {
+      "tx_bytes": 5898240,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.0.feed_forward.w3": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 5898240,
+      "count": 9
+    },
+    "context_refiner.1.attention.to_k": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.1.attention.to_out.0": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.1.attention.to_q": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.1.attention.to_v": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.1.feed_forward.w1": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 5898240,
+      "count": 9
+    },
+    "context_refiner.1.feed_forward.w2": {
+      "tx_bytes": 5898240,
+      "rx_bytes": 2211840,
+      "count": 9
+    },
+    "context_refiner.1.feed_forward.w3": {
+      "tx_bytes": 2211840,
+      "rx_bytes": 5898240,
+      "count": 9
+    },
+    "layers.0.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.0.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.0.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.0.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.0.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.0.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.0.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.1.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.1.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.1.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.1.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.1.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.1.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.1.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.10.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.10.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.10.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.10.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.10.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.10.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.10.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.11.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.11.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.11.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.11.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.11.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.11.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.11.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.12.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.12.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.12.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.12.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.12.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.12.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.12.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.13.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.13.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.13.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.13.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.13.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.13.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.13.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.14.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.14.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.14.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.14.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.14.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.14.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.14.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.15.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.15.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.15.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.15.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.15.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.15.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.15.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.16.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.16.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.16.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.16.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.16.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.16.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.16.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.17.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.17.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.17.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.17.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.17.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.17.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.17.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.18.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.18.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.18.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.18.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.18.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.18.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.18.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.19.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.19.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.19.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.19.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.19.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.19.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.19.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.2.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.2.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.2.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.2.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.2.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.2.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.2.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.20.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.20.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.20.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.20.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.20.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.20.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.20.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.21.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.21.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.21.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.21.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.21.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.21.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.21.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.22.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.22.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.22.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.22.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.22.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.22.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.22.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.23.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.23.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.23.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.23.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.23.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.23.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.23.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.24.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.24.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.24.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.24.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.24.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.24.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.24.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.25.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.25.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.25.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.25.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.25.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.25.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.25.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.26.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.26.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.26.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.26.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.26.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.26.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.26.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.27.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.27.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.27.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.27.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.27.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.27.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.27.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.28.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.28.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.28.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.28.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.28.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.28.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.28.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.29.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.29.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.29.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.29.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.29.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.29.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.29.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.3.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.3.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.3.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.3.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.3.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.3.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.3.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.4.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.4.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.4.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.4.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.4.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.4.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.4.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.5.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.5.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.5.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.5.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.5.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.5.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.5.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.6.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.6.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.6.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.6.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.6.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.6.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.6.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.7.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.7.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.7.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.7.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.7.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.7.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.7.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.8.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.8.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.8.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.8.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.8.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.8.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.8.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.9.attention.to_k": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.9.attention.to_out.0": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.9.attention.to_q": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.9.attention.to_v": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.9.feed_forward.w1": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "layers.9.feed_forward.w2": {
+      "tx_bytes": 760872960,
+      "rx_bytes": 285327360,
+      "count": 9
+    },
+    "layers.9.feed_forward.w3": {
+      "tx_bytes": 285327360,
+      "rx_bytes": 760872960,
+      "count": 9
+    },
+    "noise_refiner.0.attention.to_k": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.0.attention.to_out.0": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.0.attention.to_q": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.0.attention.to_v": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.0.feed_forward.w1": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 754974720,
+      "count": 9
+    },
+    "noise_refiner.0.feed_forward.w2": {
+      "tx_bytes": 754974720,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.0.feed_forward.w3": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 754974720,
+      "count": 9
+    },
+    "noise_refiner.1.attention.to_k": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.1.attention.to_out.0": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.1.attention.to_q": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.1.attention.to_v": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.1.feed_forward.w1": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 754974720,
+      "count": 9
+    },
+    "noise_refiner.1.feed_forward.w2": {
+      "tx_bytes": 754974720,
+      "rx_bytes": 283115520,
+      "count": 9
+    },
+    "noise_refiner.1.feed_forward.w3": {
+      "tx_bytes": 283115520,
+      "rx_bytes": 754974720,
+      "count": 9
+    }
+  },
+  "sample_rows": [
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.attention.to_q",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617091854336,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.attention.to_k",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617091854336,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.attention.to_v",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617091854336,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.attention.to_out.0",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617194614784,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.feed_forward.w1",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137616758407168,
+      "output_shape": [
+        1,
+        4096,
+        10240
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 41943040,
+      "output_bytes": 83886080
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.feed_forward.w3",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137616758407168,
+      "output_shape": [
+        1,
+        4096,
+        10240
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 41943040,
+      "output_bytes": 83886080
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.0.feed_forward.w2",
+      "block_name": "noise_refiner.0",
+      "input_shape": [
+        1,
+        4096,
+        10240
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 41943040,
+      "input_bytes": 83886080,
+      "input_ptr": 137616171204608,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.attention.to_q",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617127505920,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.attention.to_k",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617127505920,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.attention.to_v",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617127505920,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.attention.to_out.0",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137617158963200,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.feed_forward.w1",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137616758407168,
+      "output_shape": [
+        1,
+        4096,
+        10240
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 41943040,
+      "output_bytes": 83886080
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.feed_forward.w3",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 15728640,
+      "input_bytes": 31457280,
+      "input_ptr": 137616758407168,
+      "output_shape": [
+        1,
+        4096,
+        10240
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 41943040,
+      "output_bytes": 83886080
+    },
+    {
+      "step_idx": 0,
+      "module_name": "noise_refiner.1.feed_forward.w2",
+      "block_name": "noise_refiner.1",
+      "input_shape": [
+        1,
+        4096,
+        10240
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 41943040,
+      "input_bytes": 83886080,
+      "input_ptr": 137616171204608,
+      "output_shape": [
+        1,
+        4096,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 15728640,
+      "output_bytes": 31457280
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.attention.to_q",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618356436992,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.attention.to_k",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618356436992,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.attention.to_v",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618356436992,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.attention.to_out.0",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618357174272,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.feed_forward.w1",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618358779904,
+      "output_shape": [
+        1,
+        32,
+        10240
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 327680,
+      "output_bytes": 655360
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.feed_forward.w3",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618358779904,
+      "output_shape": [
+        1,
+        32,
+        10240
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 327680,
+      "output_bytes": 655360
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.0.feed_forward.w2",
+      "block_name": "context_refiner.0",
+      "input_shape": [
+        1,
+        32,
+        10240
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 327680,
+      "input_bytes": 655360,
+      "input_ptr": 137618660524032,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.1.attention.to_q",
+      "block_name": "context_refiner.1",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618192334848,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.1.attention.to_k",
+      "block_name": "context_refiner.1",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618192334848,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    },
+    {
+      "step_idx": 0,
+      "module_name": "context_refiner.1.attention.to_v",
+      "block_name": "context_refiner.1",
+      "input_shape": [
+        1,
+        32,
+        3840
+      ],
+      "input_dtype": "torch.bfloat16",
+      "input_numel": 122880,
+      "input_bytes": 245760,
+      "input_ptr": 137618192334848,
+      "output_shape": [
+        1,
+        32,
+        3840
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_numel": 122880,
+      "output_bytes": 245760
+    }
+  ],
+  "source": "measured",
+  "note": "Bytes are BF16 activation plus residual, never LoRA files."
+}

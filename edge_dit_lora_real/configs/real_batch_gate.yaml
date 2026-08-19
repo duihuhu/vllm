@@ -1,0 +1,22 @@
+# Experimental defaults. All values are overridable by CLI.
+batch_search:
+  candidates: [1, 2, 3, 4, 5, 6, 8]
+  warmup_runs: 2
+  measured_runs: 5
+  stop_on_oom: true
+  require_all_success: true
+request:
+  height: 1024
+  width: 1024
+  num_inference_steps: 8
+  guidance_scale: 0.0
+  prompt: a detailed studio portrait
+offload:
+  hbm_capacity_execution_mode: memory_only
+  full_rpc_execution_mode: remote
+  direct_tcp:
+    host: 100.119.106.3
+    port: 9262
+  ssh_tunnel:
+    cloud_container_host: 172.17.0.1
+    cloud_container_port: 19262

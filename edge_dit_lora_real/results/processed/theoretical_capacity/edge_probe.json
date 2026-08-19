@@ -1,0 +1,12 @@
+{
+  "host": "100.119.106.3",
+  "user": "test",
+  "command": "cd /mnt/ssd/cyn/vllm && source .venv-vllm-jetson/bin/activate && printf 'pwd='; pwd; printf 'python='; which python; python --version; printf 'memory\\n'; free -b; printf 'nvpmodel\\n'; nvpmodel -q 2>&1 | head -20; printf 'tegrastats\\n'; timeout 2 tegrastats --interval 500 2>&1 | head -4; printf 'disk\\n'; df -B1 /mnt/ssd | tail -1",
+  "returncode": 0,
+  "stdout": "pwd=/mnt/ssd/cyn/vllm\npython=/mnt/ssd/hucc/vllm/.venv/bin/python\nPython 3.8.10\nmemory\n              total        used        free      shared  buff/cache   available\nMem:    65853108224 22938791936  4953260032    91525120 37961056256 41933066240\nSwap:   32926531584    65011712 32861519872\nnvpmodel\nNV Power Mode: MAXN\n0\nNVPM ERROR: Error opening /sys/kernel/nvpmodel_emc_cap/emc_iso_cap: 13\nNVPM ERROR: failed to read PARAM EMC: ARG MAX_FREQ: PATH /sys/kernel/nvpmodel_emc_cap/emc_iso_cap\ntegrastats\n08-11-2026 20:54:30 RAM 22987/62802MB (lfb 12x4MB) SWAP 62/31401MB (cached 0MB) CPU [1%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201] EMC_FREQ 0% GR3D_FREQ 0% CV0@-256C CPU@50.312C Tboard@38C SOC2@46.656C Tdiode@40.25C SOC0@47.062C CV1@-256C GPU@45.875C tj@50.062C SOC1@47.031C CV2@-256C\n08-11-2026 20:54:30 RAM 22986/62802MB (lfb 12x4MB) SWAP 62/31401MB (cached 0MB) CPU [5%@2201,23%@2201,0%@2201,2%@2201,0%@2201,0%@2201,0%@2201,4%@2201,0%@2201,1%@2201,0%@2201,4%@2201] EMC_FREQ 0% GR3D_FREQ 0% CV0@-256C CPU@50.187C Tboard@38C SOC2@46.718C Tdiode@40.5C SOC0@47.062C CV1@-256C GPU@45.875C tj@50.187C SOC1@46.812C CV2@-256C\n08-11-2026 20:54:31 RAM 22986/62802MB (lfb 12x4MB) SWAP 62/31401MB (cached 0MB) CPU [0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201,0%@2201] EMC_FREQ 0% GR3D_FREQ 0% CV0@-256C CPU@50C Tboard@38C SOC2@46.687C Tdiode@40.25C SOC0@47.125C CV1@-256C GPU@45.906C tj@50C SOC1@46.75C CV2@-256C\ndisk\n/dev/nvme0n1p1 1967846088704 50660794368 1817148624896   3% /mnt/ssd\n",
+  "stderr": "",
+  "authentication": "password_via_ssh_askpass",
+  "source": "measured",
+  "scope": "read-only environment, memory, nvpmodel, and tegrastats probe",
+  "formal_python_requirement": ".venv-vllm-jetson/bin/python"
+}

@@ -1,0 +1,35 @@
+{
+  "measurement_kind": "measured_real_edge_worker_transport",
+  "run_id": "transport_direct_20260812T075620Z",
+  "transport_label": "direct_tcp_4194304",
+  "endpoint": {
+    "host": "100.119.106.3",
+    "port": 9262
+  },
+  "payload_bytes": 4194304,
+  "warmup_runs": [],
+  "measured_runs": [
+    {
+      "success": true,
+      "connect_ms": 61.75196,
+      "header_send_ms": 0.128479,
+      "payload_send_ms": 33294.526445,
+      "response_receive_ms": 6370.142358,
+      "elapsed_ms": 39726.64657,
+      "edge_response": {
+        "ok": true,
+        "event": "transport_ok",
+        "request_bytes": 4194304,
+        "adapter_id": "synth_distill_patch_00",
+        "module": ""
+      },
+      "effective_payload_goodput_mbps": 1.0078062547436841
+    }
+  ],
+  "success_count": 1,
+  "measured_run_count": 1,
+  "mean_elapsed_ms": 39726.64657,
+  "p95_elapsed_ms": 39726.64657,
+  "mean_payload_send_ms": 33294.526445,
+  "mean_payload_goodput_mbps": 1.0078062547436841
+}

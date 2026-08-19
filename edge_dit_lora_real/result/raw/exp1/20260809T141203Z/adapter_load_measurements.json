@@ -1,0 +1,46 @@
+{
+  "run_id": "20260809T141203Z",
+  "device": "cuda:0",
+  "rows": [
+    {
+      "source_adapter": "z-image-turbo-flow-dpo",
+      "structure_family": "flow_dpo_family",
+      "format_family": "lokr",
+      "payload_path": "/home/hucc/cyn/vllm/edge_dit_lora_real/adapters/catalog/z-image-turbo-flow-dpo/zit_fdpo_v1.safetensors",
+      "file_size_bytes": 169691320,
+      "parameter_count": 84802800,
+      "repeats": 3,
+      "load_ms": {
+        "mean": 43.663752653325595,
+        "min": 16.204318962991238,
+        "max": 97.97015297226608
+      },
+      "cpu_to_gpu_ms": {
+        "mean": 69.39074459175269,
+        "min": 59.984120074659586,
+        "max": 85.6973088812083
+      },
+      "hbm_bytes": 169605600
+    },
+    {
+      "source_adapter": "zimage_distill_patch",
+      "structure_family": "distill_patch_family",
+      "format_family": "standard_lora_ab",
+      "payload_path": "/home/hucc/cyn/vllm/edge_dit_lora_real/adapters/catalog/zimage_distill_patch/model.safetensors",
+      "file_size_bytes": 317579544,
+      "parameter_count": 79380480,
+      "repeats": 3,
+      "load_ms": {
+        "mean": 12.874012036869923,
+        "min": 12.713039061054587,
+        "max": 13.047795975580812
+      },
+      "cpu_to_gpu_ms": {
+        "mean": 103.39427475507061,
+        "min": 103.25058992020786,
+        "max": 103.58012118376791
+      },
+      "hbm_bytes": 317521920
+    }
+  ]
+}

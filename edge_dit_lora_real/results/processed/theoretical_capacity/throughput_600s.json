@@ -1,0 +1,170 @@
+{
+  "pure_cloud": {
+    "name": "pure_cloud",
+    "p50_s": {
+      "value": 3.0662880593910815,
+      "unit": "s",
+      "source": "existing_summary",
+      "formula": "latency lower bound",
+      "inputs": {}
+    },
+    "p95_s": {
+      "value": 3.0662880593910815,
+      "unit": "s",
+      "source": "existing_summary",
+      "formula": "no queueing sensitivity",
+      "inputs": {}
+    },
+    "throughput_req_s": {
+      "value": 1.3045088793106867,
+      "unit": "request/s",
+      "source": "existing_summary",
+      "formula": "stage bottleneck",
+      "inputs": {}
+    },
+    "completed_600s": {
+      "value": 782,
+      "unit": "request",
+      "source": "existing_summary",
+      "formula": "floor(duration * throughput)",
+      "inputs": {}
+    },
+    "c_max": {
+      "value": 8,
+      "unit": "concurrent requests",
+      "source": "estimated",
+      "formula": "largest fixed cluster candidate not exceeding C_memory",
+      "inputs": {
+        "c_memory_cluster": 12,
+        "candidates": [
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "note": "No fresh multi-request P95 scan was run in this pass."
+      }
+    }
+  },
+  "hybrid_remote_lora_naive": {
+    "name": "hybrid_remote_lora_naive",
+    "p50_s": {
+      "value": 159.4100647189508,
+      "unit": "s",
+      "source": "estimated",
+      "formula": "latency lower bound",
+      "inputs": {}
+    },
+    "p95_s": {
+      "value": 159.4100647189508,
+      "unit": "s",
+      "source": "estimated",
+      "formula": "no queueing sensitivity",
+      "inputs": {}
+    },
+    "throughput_req_s": {
+      "value": 0.006484933472094724,
+      "unit": "request/s",
+      "source": "estimated",
+      "formula": "stage bottleneck",
+      "inputs": {}
+    },
+    "completed_600s": {
+      "value": 3,
+      "unit": "request",
+      "source": "estimated",
+      "formula": "floor(duration * throughput)",
+      "inputs": {}
+    },
+    "c_max": {
+      "value": 0,
+      "unit": "concurrent requests meeting P95<=60s",
+      "source": "estimated",
+      "formula": "remote lower-bound P95 already exceeds SLO at C=1",
+      "inputs": {
+        "p95_lower_bound_s": 159.4100647189508
+      }
+    }
+  },
+  "hybrid_remote_lora_fused": {
+    "name": "hybrid_remote_lora_fused",
+    "p50_s": {
+      "value": 133.22612999895082,
+      "unit": "s",
+      "source": "estimated",
+      "formula": "latency lower bound",
+      "inputs": {}
+    },
+    "p95_s": {
+      "value": 133.22612999895082,
+      "unit": "s",
+      "source": "estimated",
+      "formula": "no queueing sensitivity",
+      "inputs": {}
+    },
+    "throughput_req_s": {
+      "value": 0.007700858498112484,
+      "unit": "request/s",
+      "source": "estimated",
+      "formula": "stage bottleneck",
+      "inputs": {}
+    },
+    "completed_600s": {
+      "value": 4,
+      "unit": "request",
+      "source": "estimated",
+      "formula": "floor(duration * throughput)",
+      "inputs": {}
+    },
+    "c_max": {
+      "value": 0,
+      "unit": "concurrent requests meeting P95<=60s",
+      "source": "estimated",
+      "formula": "remote lower-bound P95 already exceeds SLO at C=1",
+      "inputs": {
+        "p95_lower_bound_s": 133.22612999895082
+      }
+    }
+  },
+  "hybrid_whole_request_routing": {
+    "name": "hybrid_whole_request_routing",
+    "p50_s": {
+      "value": 60.003799843555555,
+      "unit": "s",
+      "source": "estimated",
+      "formula": "latency lower bound",
+      "inputs": {}
+    },
+    "p95_s": {
+      "value": 60.003799843555555,
+      "unit": "s",
+      "source": "estimated",
+      "formula": "no queueing sensitivity",
+      "inputs": {}
+    },
+    "throughput_req_s": {
+      "value": 1.3211744905320968,
+      "unit": "request/s",
+      "source": "estimated",
+      "formula": "stage bottleneck",
+      "inputs": {}
+    },
+    "completed_600s": {
+      "value": 792,
+      "unit": "request",
+      "source": "estimated",
+      "formula": "floor(duration * throughput)",
+      "inputs": {}
+    },
+    "c_max": {
+      "value": null,
+      "unit": "concurrent requests",
+      "source": "blocked",
+      "formula": "Jetson full-model runtime has not been measured",
+      "inputs": {}
+    },
+    "edge_full_model_validation": "blocked",
+    "ten_request_edge_assignment": 0
+  }
+}

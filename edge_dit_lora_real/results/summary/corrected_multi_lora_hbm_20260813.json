@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-08-13T05:30:00Z",
+  "status": "Measured",
+  "experiment": "corrected_multi_lora_hbm_and_bmax",
+  "workload": {
+    "resolution": "1024x1024",
+    "hbm_steps": 1,
+    "bmax_steps": 8,
+    "hbm_batch": 5,
+    "bmax_candidates": [
+      5,
+      6
+    ],
+    "warmup_runs": {
+      "hbm": 0,
+      "bmax": 1
+    },
+    "measured_runs": {
+      "hbm": 1,
+      "bmax": 2
+    }
+  },
+  "independent_weight_artifact_limit": {
+    "count": 1,
+    "explanation": "The eight edge_replay_cloud_catalog entries resolve to one standard-LoRA safetensors artifact; IDs and slots are distinct, weights are not independent training checkpoints."
+  },
+  "hbm_rows": [
+    {
+      "resident_lora_count": 1,
+      "active_working_set": 1,
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "after_resident_pool_allocated_bytes": 20813393408,
+      "after_resident_pool_allocated_gib": 19.38398313522339,
+      "measured_peak_allocated_bytes": 24401480704,
+      "measured_peak_allocated_gib": 22.7256498336792,
+      "request_interval_increment_bytes": 3588087296,
+      "request_interval_increment_gib": 3.3416666984558105,
+      "mixed_lora_batch": false,
+      "mapped_slot_indices": [],
+      "applied_slot_indices": [
+        0
+      ],
+      "verified_wave_count": 0,
+      "activation_verified": true,
+      "distinct_weight_artifact_count": 1,
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n1_k1_20260813T072000Z/all_cloud/client_5_batch_5/telemetry"
+    },
+    {
+      "resident_lora_count": 8,
+      "active_working_set": 5,
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "after_resident_pool_allocated_bytes": 22158339584,
+      "after_resident_pool_allocated_gib": 20.63656187057495,
+      "measured_peak_allocated_bytes": 24899253248,
+      "measured_peak_allocated_gib": 23.189236640930176,
+      "request_interval_increment_bytes": 2740913664,
+      "request_interval_increment_gib": 2.5526747703552246,
+      "mixed_lora_batch": true,
+      "mapped_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "applied_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "verified_wave_count": 1,
+      "activation_verified": true,
+      "distinct_weight_artifact_count": 1,
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n8_k5_20260813T072000Z/all_cloud/client_5_batch_5/telemetry"
+    },
+    {
+      "resident_lora_count": 16,
+      "active_working_set": 5,
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "after_resident_pool_allocated_bytes": 23677988352,
+      "after_resident_pool_allocated_gib": 22.05184507369995,
+      "measured_peak_allocated_bytes": 26418246656,
+      "measured_peak_allocated_gib": 24.603909492492676,
+      "request_interval_increment_bytes": 2740258304,
+      "request_interval_increment_gib": 2.5520644187927246,
+      "mixed_lora_batch": true,
+      "mapped_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "applied_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "verified_wave_count": 1,
+      "activation_verified": true,
+      "distinct_weight_artifact_count": 1,
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n16_k5_20260813T072000Z/all_cloud/client_5_batch_5/telemetry"
+    },
+    {
+      "resident_lora_count": 24,
+      "active_working_set": 5,
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "after_resident_pool_allocated_bytes": 25290567168,
+      "after_resident_pool_allocated_gib": 23.55367612838745,
+      "measured_peak_allocated_bytes": 28034888704,
+      "measured_peak_allocated_gib": 26.109524726867676,
+      "request_interval_increment_bytes": 2744321536,
+      "request_interval_increment_gib": 2.5558485984802246,
+      "mixed_lora_batch": true,
+      "mapped_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "applied_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "verified_wave_count": 1,
+      "activation_verified": true,
+      "distinct_weight_artifact_count": 1,
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n24_k5_20260813T072000Z/all_cloud/client_5_batch_5/telemetry"
+    },
+    {
+      "resident_lora_count": 31,
+      "active_working_set": 5,
+      "actual_batch_sizes": [
+        1,
+        5
+      ],
+      "after_resident_pool_allocated_bytes": 26625568256,
+      "after_resident_pool_allocated_gib": 24.796992778778076,
+      "measured_peak_allocated_bytes": 29368103936,
+      "measured_peak_allocated_gib": 27.35117816925049,
+      "request_interval_increment_bytes": 2742535680,
+      "request_interval_increment_gib": 2.554185390472412,
+      "mixed_lora_batch": true,
+      "mapped_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "applied_slot_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "verified_wave_count": 1,
+      "activation_verified": true,
+      "distinct_weight_artifact_count": 1,
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/hbm_boundary_n31_k5_20260813T072000Z/all_cloud/client_5_batch_5/telemetry"
+    }
+  ],
+  "comparisons": {
+    "resident_pool_n31_minus_n1_bytes": 5812174848,
+    "resident_pool_n31_minus_n1_gib": 5.4130096435546875,
+    "active_k5_request_increment_n31_gib": 2.554185390472412,
+    "active_k5_request_increment_n8_gib": 2.5526747703552246,
+    "active_k5_increment_n31_minus_n8_gib": 0.0015106201171875
+  },
+  "bmax": {
+    "all_cloud_resident_lora_count": 31,
+    "active_working_set": 5,
+    "stable_bmax": 5,
+    "batch_5": {
+      "success": true,
+      "peak_bytes": 29368103936,
+      "throughput_images_per_s": 0.2945145646674899,
+      "verified_wave_count": 24,
+      "activation_verified": true,
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b5_strict_20260813T061000Z/all_cloud/client_5_batch_5/telemetry"
+    },
+    "batch_6": {
+      "success": false,
+      "peak_bytes": 29918826496,
+      "errors": [
+        [
+          "ShutDown: "
+        ],
+        [
+          "ShutDown: "
+        ]
+      ],
+      "source_result": "/workspace/edge_dit_lora_real/results/raw/batch_gate/bmax_mixed_n31_k5_b6_strict_20260813T061000Z/all_cloud/client_6_batch_6/telemetry"
+    }
+  }
+}

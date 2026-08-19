@@ -1,0 +1,59 @@
+{
+  "measurement_kind": "internal_ip_network_baseline",
+  "run_id": "20260813T023314Z",
+  "provenance": "[Measured]",
+  "cloud_advertised_ssh_endpoint": "10.195.42.78:2227",
+  "edge_ssh_endpoint": "10.204.109.116:80",
+  "icmp_rtt": {
+    "count": 20,
+    "packet_loss_pct": 0.0,
+    "min_ms": 1.725,
+    "mean_ms": 1.868,
+    "max_ms": 2.015,
+    "mdev_ms": 0.07
+  },
+  "tcp_connect_to_edge_ssh": {
+    "count": 30,
+    "mean_ms": 3.0066241666666667,
+    "p50_ms": 2.8683035,
+    "p95_ms": 3.3610523500000005,
+    "min_ms": 2.768591,
+    "max_ms": 5.100953,
+    "samples_ms": [
+      5.100953,
+      3.123924,
+      3.221887,
+      2.853675,
+      2.847196,
+      2.831492,
+      2.87095,
+      2.834166,
+      2.865657,
+      2.802168,
+      2.834647,
+      2.891231,
+      2.959216,
+      2.886157,
+      2.91028,
+      3.253913,
+      3.288014,
+      2.883377,
+      2.813152,
+      2.837409,
+      2.784004,
+      3.420811,
+      3.112037,
+      2.768591,
+      2.847557,
+      2.810813,
+      2.826902,
+      3.003633,
+      2.878436,
+      2.836477
+    ]
+  },
+  "definitions": {
+    "icmp_rtt": "Layer-3 round-trip latency without application payload.",
+    "tcp_connect": "One TCP three-way handshake to the Edge SSH port."
+  }
+}

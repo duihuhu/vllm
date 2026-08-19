@@ -1,0 +1,78 @@
+{
+  "client_load": {
+    "configured_client_concurrency": 1,
+    "peak_client_inflight_requests": 1,
+    "request_count": 10
+  },
+  "communication_sensitivity_ms": {
+    "at_0_200_ms_per_rpc": 2.201993265002966,
+    "at_2_000_ms_per_rpc": 4.001993265002966,
+    "definition": "edge_gemm_mean + one assumed complete RPC latency",
+    "provenance": "[Estimated]"
+  },
+  "execution_location": "cloud_docker_to_edge_jetson",
+  "experiment": "experiment6_real_component_rpc",
+  "interpretation": "This result is a payload-aware full RPC, not a measurement of fixed or pure internal-network T_comm.",
+  "latency_ms": {
+    "cloud_activation_encode_mean": 46.709604165516794,
+    "cloud_activation_send_mean": 2001.1620949488133,
+    "cloud_connect_mean": 0.3239652141928673,
+    "cloud_delta_decode_h2d_mean": 45.76628729701042,
+    "cloud_delta_receive_mean": 2612.0749668218195,
+    "cloud_header_send_mean": 0.03918081056326628,
+    "cloud_profile_receive_mean": 884.1087816981599,
+    "edge_decode_h2d_mean": 6.224134471267462,
+    "edge_encode_d2h_mean": 15.703099593520164,
+    "edge_gemm_mean": 2.001993265002966,
+    "edge_service_mean": 23.929227329790592,
+    "full_rpc_max": 5644.447315018624,
+    "full_rpc_mean": 5590.6334415776655,
+    "full_rpc_min": 5564.231747994199,
+    "full_rpc_p95": 5644.223075115588,
+    "non_edge_service_overhead_definition": "full RPC minus Edge decode/GEMM/encode service; includes Cloud codec, SSH payload transfer, framing, response wait, and synchronization",
+    "non_edge_service_overhead_mean": 5566.704214247875,
+    "non_edge_service_overhead_p95": 5618.1936399196275,
+    "provenance": "[Measured]"
+  },
+  "limitations": [
+    "Measured tunnel timing includes SSH transport and Python framing.",
+    "It cannot be substituted for a bare TCP latency measurement.",
+    "Only one remote module is validated; the complete request RPC count and full 238-module offload remain NOT MEASURED.",
+    "The profile RPC uses FP16 while the bounded runtime smoke captured a BF16 activation with the same 4096x3840 shape."
+  ],
+  "measurement_source": "results/raw/final_real/20260812T114115Z/measurements.json",
+  "provenance": "[Measured] unless explicitly marked otherwise",
+  "request_definition": {
+    "adapter": "zimage_distill_patch",
+    "in_features": 3840,
+    "kind": "one standard-LoRA residual RPC",
+    "module_name": "noise_refiner.0.attention.to_out.0",
+    "note": "This is an actual provider/worker-compatible LoRA residual request, not a simulated network transfer.",
+    "out_features": 3840,
+    "rows": 4096,
+    "wire_precision": "fp16"
+  },
+  "rpc_payload_bytes": {
+    "mean_round_trip_frame_bytes": 62915082.3,
+    "mean_rx_total_frame_bytes": 31457587.3,
+    "mean_tx_total_frame_bytes": 31457495.0,
+    "provenance": "[Measured]"
+  },
+  "run_id": "20260812T114115Z",
+  "scope": "One standard-LoRA residual RPC through an SSH tunnel using the module and 4096x3840 shape captured by a real 1024x1024 vLLM-Omni forward. The profiling RPC uses FP16 wire tensors and is not a complete Z-Image request.",
+  "transport": {
+    "cloud_container_endpoint": "172.17.0.1:19263",
+    "edge_worker_endpoint": "127.0.0.1:9263",
+    "host_tunnel": "0.0.0.0:19263",
+    "provenance": "[Measured]",
+    "ssh_endpoint": "test@10.204.109.116:80"
+  },
+  "validation": {
+    "attempted_requests": 10,
+    "failed_requests": 0,
+    "instrumentation_error": false,
+    "oom": false,
+    "successful_requests": 10,
+    "worker_crash": false
+  }
+}

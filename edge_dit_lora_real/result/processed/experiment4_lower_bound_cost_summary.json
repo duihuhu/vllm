@@ -1,0 +1,27 @@
+{
+  "source": "real_transport_lower_bound_costing",
+  "inputs": {
+    "cloud_gpu_price_per_hour": 2.5,
+    "edge_electricity_price_per_kwh": 0.1,
+    "cloud_power_w": 575.0,
+    "edge_power_w": 60.0,
+    "request_count": 10
+  },
+  "pure_cloud": {
+    "request_ms_mean": 2730.5368366185576,
+    "total_ms_for_10": 27305.368366185576,
+    "cloud_gpu_hours_for_10": 0.00758482454616266,
+    "cost_usd_for_10": 0.018962061365406648
+  },
+  "cloud_edge_lower_bound": {
+    "request_ms_lower_bound": 1458882400.0929198,
+    "total_ms_for_10_lower_bound": 14588824000.9292,
+    "cloud_gpu_hours_for_10_lower_bound": 4052.451111369222,
+    "cost_usd_for_10_lower_bound": 10131.127778423055
+  },
+  "comparison": {
+    "delta_cloud_gpu_hours_lower_bound": 4052.443526544676,
+    "delta_cost_usd_lower_bound": 10131.10881636169,
+    "speedup_vs_pure_cloud_upper_bound": 1.8716634297902578e-06
+  }
+}

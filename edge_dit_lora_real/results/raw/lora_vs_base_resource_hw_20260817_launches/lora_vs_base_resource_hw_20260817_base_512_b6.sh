@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -u -o pipefail
+export CUDA_VISIBLE_DEVICES=0
+export VLLM_OMNI_EXPERIMENT_FLOPS=1
+python scripts/run_real_batch_gate.py \
+  --mode all_cloud \
+  --batch-size 6 \
+  --client-concurrency 6 \
+  --configured-max-batch-size 6 \
+  --base-only-request-count 6 \
+  --warmup-runs 1 \
+  --measured-runs 1 \
+  --model /data/models/Tongyi-MAI--Z-Image-Turbo \
+  --deploy-config configs/cloud/z_image_cloud_clean.yaml \
+  --height 512 \
+  --width 512 \
+  --num-inference-steps 8 \
+  --guidance-scale 0.0 \
+  --devices 0 \
+  --run-id lora_vs_base_resource_hw_20260817_base_512_b6

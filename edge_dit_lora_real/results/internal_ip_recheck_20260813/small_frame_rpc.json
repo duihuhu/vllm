@@ -1,0 +1,37 @@
+{
+  "provenance": "[Measured]",
+  "rows": [
+    {
+      "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_1.json",
+      "payload_bytes": 1,
+      "success_count": 30,
+      "measured_run_count": 30,
+      "mean_elapsed_ms": 6.723115633333334,
+      "p95_elapsed_ms": 7.25635475
+    },
+    {
+      "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_64.json",
+      "payload_bytes": 64,
+      "success_count": 30,
+      "measured_run_count": 30,
+      "mean_elapsed_ms": 6.6156825,
+      "p95_elapsed_ms": 6.7484309499999995
+    },
+    {
+      "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_1024.json",
+      "payload_bytes": 1024,
+      "success_count": 30,
+      "measured_run_count": 30,
+      "mean_elapsed_ms": 6.842191,
+      "p95_elapsed_ms": 7.28725465
+    },
+    {
+      "source": "results/measured_20260813/network/internal_ip_small_frame_docker_20260813T022904Z/internal_ip_ssh_small_frame_32768.json",
+      "payload_bytes": 32768,
+      "success_count": 30,
+      "measured_run_count": 30,
+      "mean_elapsed_ms": 7.386212366666666,
+      "p95_elapsed_ms": 9.1475504
+    }
+  ]
+}
